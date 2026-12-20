@@ -37,12 +37,19 @@ static void enter_deep_sleep(void)
 static void ui_task(void *arg)
 {
     (void)arg;
-    koleos_board_lock();
+    if (!koleos_board_lock()) {
+        ESP_LOGE(TAG, "LVGL lock failed during UI init");
+        vTaskDelete(NULL);
+        return;
+    }
     koleos_ui_init();
     koleos_board_unlock();
 
     uint32_t last_can_seen_ms = 0;
     uint64_t last_rx = 0;
+    int hour = -1;
+    uint32_t last_hour_ms = 0;
+    bool hour_valid = false;
 
     while (1) {
         uint32_t t = now_ms();
@@ -74,14 +81,18 @@ static void ui_task(void *arg)
         koleos_attitude_t att = {0};
         bool imu_ok = koleos_board_read_attitude(&att);
 
-        koleos_board_lock();
-        koleos_ui_tick(&snap, &s_fsm, att.roll_deg, att.pitch_deg, imu_ok && att.valid);
-        koleos_board_unlock();
+        if (!hour_valid || (t - last_hour_ms) >= 45000u) {
+            hour = koleos_board_hour_local();
+            last_hour_ms = t;
+            hour_valid = true;
+        }
+
+        if (koleos_board_lock()) {
+            koleos_ui_tick(&snap, &s_fsm, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
+            koleos_board_unlock();
+        }
 
         if (s_fsm.request_deep_sleep) {
-            koleos_board_lock();
-            koleos_ui_tick(&snap, &s_fsm, att.roll_deg, att.pitch_deg, imu_ok);
-            koleos_board_unlock();
             vTaskDelay(pdMS_TO_TICKS(50));
             enter_deep_sleep();
         }
@@ -108,6 +119,7 @@ void app_main(void)
 
     if (!koleos_board_init()) {
         ESP_LOGE(TAG, "Board init failed");
+        return;
     }
     if (!koleos_imu_init()) {
         ESP_LOGW(TAG, "QMI8658 init failed");

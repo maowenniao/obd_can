@@ -73,6 +73,11 @@ void vehicle_telemetry_init(vehicle_telemetry_t *t)
     }
 }
 
+uint8_t koleos_clamp_can_dlc(uint8_t dlc)
+{
+    return (dlc > KOLEOS_CAN_MAX_DLC) ? (uint8_t)KOLEOS_CAN_MAX_DLC : dlc;
+}
+
 void vehicle_telemetry_note_rx(vehicle_telemetry_t *t, uint64_t now_us)
 {
     t->last_rx_us = now_us;
@@ -139,6 +144,7 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
     if (t == NULL || data == NULL) {
         return false;
     }
+    dlc = koleos_clamp_can_dlc(dlc);
 
     uint32_t raw = 0;
     uint64_t now = stamp_of(t);
@@ -338,7 +344,11 @@ koleos_uds_status_t koleos_isotp_parse_sf(const uint8_t *data, uint8_t dlc,
                                           uint8_t *payload, uint8_t payload_cap,
                                           uint8_t *payload_len)
 {
-    if (data == NULL || payload == NULL || payload_len == NULL || dlc < 1) {
+    if (data == NULL || payload == NULL || payload_len == NULL) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    dlc = koleos_clamp_can_dlc(dlc);
+    if (dlc < 1) {
         return KOLEOS_UDS_MALFORMED;
     }
     if ((data[0] & 0xF0u) != 0x00u) {

@@ -7,20 +7,27 @@
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/event_groups.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "sdkconfig.h"
 
+#include <stdatomic.h>
 #include <stdio.h>
 #include <string.h>
 
 static const char *TAG = "koleos_can";
 
+#define KOLEOS_CAN_RX_EXIT_BIT   BIT0
+#define KOLEOS_CAN_UDS_EXIT_BIT  BIT1
+#define KOLEOS_CAN_STOP_WAIT_MS  500
+
 static SemaphoreHandle_t s_mux;
+static EventGroupHandle_t s_exit_evt;
 static vehicle_telemetry_t s_telem;
 static koleos_fuel_filter_t s_fuel;
-static bool s_running;
-static bool s_diag;
+static _Atomic bool s_running;
+static _Atomic bool s_diag;
 static TaskHandle_t s_rx_task;
 static TaskHandle_t s_uds_task;
 
@@ -46,11 +53,17 @@ static bool diag_id(uint32_t id)
     }
 }
 
+static uint8_t clamp_dlc(uint8_t dlc)
+{
+    return koleos_clamp_can_dlc(dlc);
+}
+
 static void log_hex(const char *dir, uint32_t id, const uint8_t *data, uint8_t dlc)
 {
-    if (!s_diag || !diag_id(id)) {
+    if (!atomic_load(&s_diag) || !diag_id(id) || data == NULL) {
         return;
     }
+    dlc = clamp_dlc(dlc);
     char line[80];
     int n = snprintf(line, sizeof(line), "%s %03lX [%u]", dir, (unsigned long)id, dlc);
     for (uint8_t i = 0; i < dlc && n < (int)sizeof(line) - 4; ++i) {
@@ -65,9 +78,11 @@ static void apply_fuel_locked(uint32_t now_ms)
     koleos_fuel_tick(&s_fuel, now_ms);
 }
 
-static void handle_uds_response_locked(uint32_t id, const uint8_t *data, uint8_t dlc)
+static bool handle_uds_response_locked(uint32_t id, const uint8_t *data, uint8_t dlc,
+                                       uint8_t tpms_pos[4])
 {
     uint16_t did = 0;
+    bool logged_tpms = false;
     if (!koleos_uds_did_from_frame(data, dlc, &did)) {
         uint8_t payload[8];
         uint8_t plen = 0;
@@ -75,7 +90,7 @@ static void handle_uds_response_locked(uint32_t id, const uint8_t *data, uint8_t
             KOLEOS_UDS_NEGATIVE) {
             ESP_LOGD(TAG, "UDS negative from %03lX", (unsigned long)id);
         }
-        return;
+        return false;
     }
 
     size_t n = 0;
@@ -90,12 +105,21 @@ static void handle_uds_response_locked(uint32_t id, const uint8_t *data, uint8_t
                                                                 payload, sizeof(payload), &plen);
         if (st == KOLEOS_UDS_OK && plen >= jobs[i].min_payload) {
             koleos_uds_apply_payload(&s_telem, (uint16_t)id, did, payload, plen);
-            if (s_diag && did == KOLEOS_DID_BCM_TPMS_POS && plen >= 4) {
-                ESP_LOGI(TAG, "TPMS 22 41 02 slot positions %02X %02X %02X %02X",
-                         payload[0], payload[1], payload[2], payload[3]);
+            if (atomic_load(&s_diag) && did == KOLEOS_DID_BCM_TPMS_POS && plen >= 4 &&
+                tpms_pos != NULL) {
+                memcpy(tpms_pos, payload, 4);
+                logged_tpms = true;
             }
         }
-        return;
+        return logged_tpms;
+    }
+    return false;
+}
+
+static void signal_exit(EventBits_t bit)
+{
+    if (s_exit_evt) {
+        xEventGroupSetBits(s_exit_evt, bit);
     }
 }
 
@@ -103,23 +127,31 @@ static void rx_task(void *arg)
 {
     (void)arg;
     twai_message_t msg;
-    while (s_running) {
+    while (atomic_load(&s_running)) {
         esp_err_t err = twai_receive(&msg, pdMS_TO_TICKS(50));
         uint32_t now_ms = (uint32_t)(esp_timer_get_time() / 1000);
-        xSemaphoreTake(s_mux, portMAX_DELAY);
+        if (!s_mux) {
+            continue;
+        }
         if (err != ESP_OK) {
+            xSemaphoreTake(s_mux, portMAX_DELAY);
             koleos_fuel_tick(&s_fuel, now_ms);
             xSemaphoreGive(s_mux);
             continue;
         }
         if (msg.extd || msg.rtr) {
-            xSemaphoreGive(s_mux);
             continue;
         }
-        log_hex("RX", msg.identifier, msg.data, msg.data_length_code);
+
+        uint8_t dlc = clamp_dlc(msg.data_length_code);
+        log_hex("RX", msg.identifier, msg.data, dlc);
+
+        uint8_t tpms_pos[4] = {0};
+        bool have_tpms = false;
+        xSemaphoreTake(s_mux, portMAX_DELAY);
         vehicle_telemetry_note_rx(&s_telem, (uint64_t)esp_timer_get_time());
-        if (!koleos_decode_passive(&s_telem, msg.identifier, msg.data, msg.data_length_code)) {
-            handle_uds_response_locked(msg.identifier, msg.data, msg.data_length_code);
+        if (!koleos_decode_passive(&s_telem, msg.identifier, msg.data, dlc)) {
+            have_tpms = handle_uds_response_locked(msg.identifier, msg.data, dlc, tpms_pos);
         }
         if (msg.identifier == KOLEOS_ID_FUEL) {
             apply_fuel_locked(now_ms);
@@ -128,7 +160,13 @@ static void rx_task(void *arg)
         }
         vehicle_telemetry_update_trip_max(&s_telem);
         xSemaphoreGive(s_mux);
+
+        if (have_tpms) {
+            ESP_LOGI(TAG, "TPMS 22 41 02 slot positions %02X %02X %02X %02X",
+                     tpms_pos[0], tpms_pos[1], tpms_pos[2], tpms_pos[3]);
+        }
     }
+    signal_exit(KOLEOS_CAN_RX_EXIT_BIT);
     vTaskDelete(NULL);
 }
 
@@ -138,7 +176,7 @@ static void uds_task(void *arg)
     size_t n = 0;
     const koleos_uds_job_t *jobs = koleos_uds_jobs(&n);
     size_t idx = 0;
-    while (s_running) {
+    while (atomic_load(&s_running)) {
         const koleos_uds_job_t *job = &jobs[idx];
         twai_message_t tx = {0};
         tx.identifier = job->req_id;
@@ -147,30 +185,45 @@ static void uds_task(void *arg)
         log_hex("TX", tx.identifier, tx.data, tx.data_length_code);
         (void)twai_transmit(&tx, pdMS_TO_TICKS(20));
         idx = (idx + 1u) % n;
-        vTaskDelay(pdMS_TO_TICKS(250));
+        (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(250));
     }
+    signal_exit(KOLEOS_CAN_UDS_EXIT_BIT);
     vTaskDelete(NULL);
 }
 
-static void ensure_state(void)
+static bool ensure_state(void)
 {
     if (!s_mux) {
         s_mux = xSemaphoreCreateMutex();
+        if (!s_mux) {
+            ESP_LOGE(TAG, "CAN mutex create failed");
+            return false;
+        }
         vehicle_telemetry_init(&s_telem);
         koleos_fuel_init(&s_fuel);
     }
+    if (!s_exit_evt) {
+        s_exit_evt = xEventGroupCreate();
+        if (!s_exit_evt) {
+            ESP_LOGE(TAG, "CAN exit event group create failed");
+            return false;
+        }
+    }
+    return true;
 }
 
 bool koleos_can_start(void)
 {
-    if (s_running) {
+    if (atomic_load(&s_running)) {
         return true;
     }
-    ensure_state();
+    if (!ensure_state()) {
+        return false;
+    }
 #if CONFIG_KOLEOS_DIAG_HEX_LOG
-    s_diag = true;
+    atomic_store(&s_diag, true);
 #else
-    s_diag = false;
+    atomic_store(&s_diag, false);
 #endif
 
     twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(
@@ -187,20 +240,52 @@ bool koleos_can_start(void)
         return false;
     }
 
-    s_running = true;
-    xTaskCreatePinnedToCore(rx_task, "twai_rx", 4096, NULL, 10, &s_rx_task, 0);
-    xTaskCreatePinnedToCore(uds_task, "uds_sched", 4096, NULL, 8, &s_uds_task, 0);
+    xEventGroupClearBits(s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT);
+    atomic_store(&s_running, true);
+    if (xTaskCreatePinnedToCore(rx_task, "twai_rx", 4096, NULL, 10, &s_rx_task, 0) != pdPASS) {
+        ESP_LOGE(TAG, "TWAI RX task create failed");
+        atomic_store(&s_running, false);
+        twai_stop();
+        twai_driver_uninstall();
+        return false;
+    }
+    if (xTaskCreatePinnedToCore(uds_task, "uds_sched", 4096, NULL, 8, &s_uds_task, 0) != pdPASS) {
+        ESP_LOGE(TAG, "UDS task create failed");
+        atomic_store(&s_running, false);
+        if (s_rx_task) {
+            /* RX task will exit on the next receive timeout. */
+        }
+        (void)xEventGroupWaitBits(s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT, pdTRUE, pdTRUE,
+                                  pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
+        twai_stop();
+        twai_driver_uninstall();
+        s_rx_task = NULL;
+        return false;
+    }
     ESP_LOGI(TAG, "TWAI 500 kbps on TX=%d RX=%d", KOLEOS_PIN_TWAI_TX, KOLEOS_PIN_TWAI_RX);
     return true;
 }
 
 void koleos_can_stop(void)
 {
-    if (!s_running) {
+    if (!atomic_load(&s_running)) {
         return;
     }
-    s_running = false;
-    vTaskDelay(pdMS_TO_TICKS(80));
+    atomic_store(&s_running, false);
+    if (s_uds_task) {
+        xTaskNotifyGive(s_uds_task);
+    }
+    if (s_exit_evt) {
+        EventBits_t bits = xEventGroupWaitBits(
+            s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT, pdTRUE, pdTRUE,
+            pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
+        if ((bits & (KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT)) !=
+            (KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT)) {
+            ESP_LOGW(TAG, "CAN tasks did not exit within %d ms", KOLEOS_CAN_STOP_WAIT_MS);
+        }
+    } else {
+        vTaskDelay(pdMS_TO_TICKS(80));
+    }
     twai_stop();
     twai_driver_uninstall();
     s_rx_task = NULL;
@@ -225,12 +310,14 @@ void koleos_can_snapshot(koleos_snapshot_t *out)
 
 void koleos_can_set_diag(bool enable)
 {
-    s_diag = enable;
+    atomic_store(&s_diag, enable);
 }
 
 void koleos_can_inject_demo(uint32_t now_ms)
 {
-    ensure_state();
+    if (!ensure_state() || !s_mux) {
+        return;
+    }
     xSemaphoreTake(s_mux, portMAX_DELAY);
     koleos_demo_fill(&s_telem, now_ms);
     apply_fuel_locked(now_ms);
@@ -242,7 +329,9 @@ void koleos_can_apply_imu(const vehicle_telemetry_t *imu_fields)
     if (imu_fields == NULL) {
         return;
     }
-    ensure_state();
+    if (!ensure_state() || !s_mux) {
+        return;
+    }
     xSemaphoreTake(s_mux, portMAX_DELAY);
     s_telem.lat_g = imu_fields->lat_g;
     s_telem.lon_g = imu_fields->lon_g;

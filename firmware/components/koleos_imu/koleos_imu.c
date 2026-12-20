@@ -5,6 +5,7 @@
 #include "qmi8658.h"
 
 #include <math.h>
+#include <stdatomic.h>
 #include <string.h>
 
 static const char *TAG = "koleos_imu";
@@ -16,8 +17,8 @@ static float s_last_ax;
 static float s_last_ay;
 static float s_last_az;
 static bool s_have_accel;
-static volatile bool s_tare_req;
-static volatile bool s_peak_req;
+static _Atomic bool s_tare_req;
+static _Atomic bool s_peak_req;
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -39,8 +40,8 @@ bool koleos_imu_init(void)
 {
     s_ready = false;
     s_have_accel = false;
-    s_tare_req = false;
-    s_peak_req = false;
+    atomic_store(&s_tare_req, false);
+    atomic_store(&s_peak_req, false);
     koleos_imu_filter_init(&s_filter);
 
     /* Shared I2C is already started by the Waveshare BSP. Do not re-init it. */
@@ -74,12 +75,12 @@ bool koleos_imu_ready(void)
 
 void koleos_imu_request_tare(void)
 {
-    s_tare_req = true;
+    atomic_store(&s_tare_req, true);
 }
 
 void koleos_imu_request_reset_peaks(void)
 {
-    s_peak_req = true;
+    atomic_store(&s_peak_req, true);
 }
 
 bool koleos_imu_sample(void)
@@ -98,18 +99,17 @@ bool koleos_imu_sample(void)
     s_last_az = koleos_imu_raw_to_g_4g(rz);
     s_have_accel = true;
 
-    if (s_tare_req) {
+    bool tare_req = atomic_exchange(&s_tare_req, false);
+    bool peak_req = atomic_exchange(&s_peak_req, false);
+    if (tare_req) {
         /* Prime EMA with the latest sample so tare uses the current mount. */
         s_filter.ema_x = s_last_ax;
         s_filter.ema_y = s_last_ay;
         s_filter.ema_z = s_last_az;
         koleos_imu_filter_tare(&s_filter);
         koleos_imu_filter_reset_peaks(&s_filter);
-        s_tare_req = false;
-        s_peak_req = false;
-    } else if (s_peak_req) {
+    } else if (peak_req) {
         koleos_imu_filter_reset_peaks(&s_filter);
-        s_peak_req = false;
     }
 
     koleos_imu_filter_push_raw(&s_filter, rx, ry, rz);

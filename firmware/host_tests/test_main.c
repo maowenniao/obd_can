@@ -8,6 +8,13 @@
 #include <stdio.h>
 #include <string.h>
 
+#ifndef NAN
+#define NAN (0.0f / 0.0f)
+#endif
+#ifndef INFINITY
+#define INFINITY (1.0f / 0.0f)
+#endif
+
 static int g_fails;
 static int g_passes;
 
@@ -158,6 +165,23 @@ static void test_passive_decoders(void)
     CHECK(!koleos_decode_passive(&t, 0x181, fuel, 5));
     CHECK(!koleos_decode_passive(&t, 0x625, fuel, 5));
     CHECK(!koleos_decode_passive(&t, 0x123, fuel, 5));
+
+    /* Frames with DLC > 8 must clamp to the classic CAN payload size. */
+    CHECK(koleos_clamp_can_dlc(0) == 0);
+    CHECK(koleos_clamp_can_dlc(8) == 8);
+    CHECK(koleos_clamp_can_dlc(9) == 8);
+    CHECK(koleos_clamp_can_dlc(15) == 8);
+    CHECK(koleos_clamp_can_dlc(255) == 8);
+    uint8_t cool_oversize[] = {120, 0, 0, 0, 0, 0, 0, 0};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_COOLANT, cool_oversize, 15));
+    CHECK_NEAR(t.coolant_c.value, 80.0f, 0.01f);
+    uint8_t isotp_oversize[] = {0x05, 0x62, 0x80, 0x0A, 0x01, 0x2C, 0x00, 0x00};
+    uint8_t payload_oversize[8];
+    uint8_t plen_oversize = 0;
+    CHECK(koleos_uds_parse_read_response(isotp_oversize, 12, KOLEOS_DID_BCM_PRESS_0,
+                                         payload_oversize, sizeof(payload_oversize),
+                                         &plen_oversize) == KOLEOS_UDS_OK);
+    CHECK(plen_oversize == 2);
 }
 
 static void test_uds_isotp(void)
@@ -546,6 +570,19 @@ static void test_imu_peaks_and_clamp(void)
     koleos_imu_clamp_g(-3.0f, 4.0f, 1.5f, &clat, &clon);
     CHECK_NEAR(koleos_imu_total_g(clat, clon), 1.5f, 0.001f);
     CHECK(clat < 0.0f && clon > 0.0f);
+
+    koleos_imu_clamp_g(NAN, 0.4f, 1.5f, &clat, &clon);
+    CHECK_NEAR(clat, 0.0f, 0.0001f);
+    CHECK_NEAR(clon, 0.4f, 0.0001f);
+    koleos_imu_clamp_g(0.2f, NAN, 1.5f, &clat, &clon);
+    CHECK_NEAR(clat, 0.2f, 0.0001f);
+    CHECK_NEAR(clon, 0.0f, 0.0001f);
+    koleos_imu_clamp_g(INFINITY, -INFINITY, 1.5f, &clat, &clon);
+    CHECK_NEAR(clat, 0.0f, 0.0001f);
+    CHECK_NEAR(clon, 0.0f, 0.0001f);
+    koleos_imu_clamp_g(-INFINITY, 0.3f, 1.5f, &clat, &clon);
+    CHECK_NEAR(clat, 0.0f, 0.0001f);
+    CHECK_NEAR(clon, 0.3f, 0.0001f);
 }
 
 static void test_imu_demo_trajectory(void)
@@ -581,10 +618,34 @@ static void test_imu_demo_trajectory(void)
     vehicle_telemetry_init(&telem);
     koleos_demo_fill(&telem, 4000);
     float peak_before = telem.peak_total_g;
+    CHECK(peak_before > 0.0f);
     koleos_demo_reset_peaks();
+    /* Reset is deferred until the next fill consumes the atomic request. */
+    CHECK_NEAR(telem.peak_total_g, peak_before, 0.0001f);
     koleos_demo_fill(&telem, 4030);
-    CHECK(telem.peak_total_g <= peak_before + 0.05f);
+    CHECK_NEAR(telem.peak_total_g, telem.total_g, 0.001f);
     CHECK(telem.imu_valid);
+}
+
+static void test_demo_peak_reset_request(void)
+{
+    vehicle_telemetry_t telem;
+    vehicle_telemetry_init(&telem);
+    for (uint32_t t = 0; t < 3000; t += 30) {
+        koleos_demo_fill(&telem, t);
+    }
+    float held = telem.peak_total_g;
+    CHECK(held > 0.2f);
+
+    koleos_demo_reset_peaks();
+    koleos_demo_reset_peaks(); /* second request stays latched until fill */
+    koleos_demo_fill(&telem, 3030);
+    CHECK(telem.peak_total_g <= telem.total_g + 0.001f);
+    CHECK(telem.peak_total_g < held);
+
+    float after = telem.peak_total_g;
+    koleos_demo_fill(&telem, 3060);
+    CHECK(telem.peak_total_g + 0.0001f >= after);
 }
 
 int main(void)
@@ -599,6 +660,7 @@ int main(void)
     test_imu_tare_and_ema();
     test_imu_peaks_and_clamp();
     test_imu_demo_trajectory();
+    test_demo_peak_reset_request();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

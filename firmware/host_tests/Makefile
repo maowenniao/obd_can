@@ -1,5 +1,5 @@
 CC ?= gcc
-CFLAGS ?= -std=c99 -Wall -Wextra -Werror -O0 -g
+CFLAGS ?= -std=c11 -Wall -Wextra -Werror -O0 -g
 ROOT := ..
 INCLUDES := -I$(ROOT)/components/koleos_protocol/include \
             -I$(ROOT)/components/koleos_fuel/include \

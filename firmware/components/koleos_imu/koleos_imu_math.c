@@ -47,7 +47,13 @@ void koleos_imu_clamp_g(float lat_g, float lon_g, float max_g,
 {
     float lat = lat_g;
     float lon = lon_g;
-    if (max_g < 0.0f) {
+    if (!isfinite(lat)) {
+        lat = 0.0f;
+    }
+    if (!isfinite(lon)) {
+        lon = 0.0f;
+    }
+    if (!isfinite(max_g) || max_g < 0.0f) {
         max_g = 0.0f;
     }
     float mag = koleos_imu_total_g(lat, lon);
