@@ -1,0 +1,170 @@
+name: Build Firmware
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - "firmware/**"
+      - ".github/workflows/build-firmware.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "firmware/**"
+      - ".github/workflows/build-firmware.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run host unit tests
+        run: make -C firmware/host_tests test
+
+  build-firmware:
+    needs: host-tests
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.1
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Mark workspace as a safe Git directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Build ESP32-S3 firmware
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py -C firmware set-target esp32s3
+          idf.py -C firmware build
+
+      - name: Package release assets
+        run: |
+          . /opt/esp/idf/export.sh
+          mkdir -p "$GITHUB_WORKSPACE/release-assets"
+
+          cp firmware/build/koleos_obd_gauge.bin \
+            "$GITHUB_WORKSPACE/release-assets/koleos_obd_gauge.bin"
+
+          (
+            cd firmware/build
+            esptool.py --chip esp32s3 merge_bin \
+              --output "$GITHUB_WORKSPACE/release-assets/koleos_obd_gauge_merged.bin" \
+              @flash_args
+          )
+
+          cp firmware/build/bootloader/bootloader.bin \
+            "$GITHUB_WORKSPACE/release-assets/bootloader.bin"
+          cp firmware/build/partition_table/partition-table.bin \
+            "$GITHUB_WORKSPACE/release-assets/partition-table.bin"
+          if [ -f firmware/build/ota_data_initial.bin ]; then
+            cp firmware/build/ota_data_initial.bin \
+              "$GITHUB_WORKSPACE/release-assets/ota_data_initial.bin"
+          fi
+          cp firmware/build/flash_args \
+            "$GITHUB_WORKSPACE/release-assets/flash_args"
+
+          (
+            cd "$GITHUB_WORKSPACE/release-assets"
+            files=(
+              koleos_obd_gauge.bin
+              koleos_obd_gauge_merged.bin
+              bootloader.bin
+              partition-table.bin
+              flash_args
+            )
+            if [ -f ota_data_initial.bin ]; then
+              files+=(ota_data_initial.bin)
+            fi
+            sha256sum "${files[@]}" > SHA256SUMS.txt
+          )
+
+          ls -l "$GITHUB_WORKSPACE/release-assets"
+          echo "----- flash_args -----"
+          cat "$GITHUB_WORKSPACE/release-assets/flash_args"
+          echo "----- SHA256SUMS.txt -----"
+          cat "$GITHUB_WORKSPACE/release-assets/SHA256SUMS.txt"
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: koleos-obd-firmware-${{ github.sha }}
+          path: release-assets/
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    needs: build-firmware
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download firmware artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: koleos-obd-firmware-${{ github.sha }}
+          path: release-assets
+
+      - name: Force-update firmware-latest tag
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          git tag -f firmware-latest "$GITHUB_SHA"
+          git push --force origin "refs/tags/firmware-latest"
+
+      - name: Publish versioned GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          make_latest: true
+          files: release-assets/*
+          body: |
+            ESP32-S3 firmware for the Koleos II OBD gauge, built with ESP-IDF 5.5.1.
+
+            ## Which file to use
+
+            - `koleos_obd_gauge.bin` — application image for P5 OTA. Upload it from `http://192.168.4.1/` (AP OTA) or use URL OTA.
+            - `koleos_obd_gauge_merged.bin` — single full-flash image starting at `0x0` for USB flashing of a blank or recovered board:
+
+            ```bash
+            esptool.py --chip esp32s3 write_flash 0x0 koleos_obd_gauge_merged.bin
+            ```
+
+            Individual images (`bootloader.bin`, `partition-table.bin`, `ota_data_initial.bin`) and `flash_args` are included for manual `esptool.py` flashes. Verify downloads with `SHA256SUMS.txt`.
+
+      - name: Publish rolling Latest Main Firmware release
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: firmware-latest
+          name: Latest Main Firmware
+          make_latest: true
+          files: release-assets/*
+          body: |
+            Rolling ESP32-S3 firmware from `${{ github.sha }}`, built with ESP-IDF 5.5.1.
+
+            ## Which file to use
+
+            - `koleos_obd_gauge.bin` — application image for P5 OTA. Upload it from `http://192.168.4.1/` (AP OTA) or use URL OTA.
+            - `koleos_obd_gauge_merged.bin` — single full-flash image starting at `0x0` for USB flashing of a blank or recovered board:
+
+            ```bash
+            esptool.py --chip esp32s3 write_flash 0x0 koleos_obd_gauge_merged.bin
+            ```
+
+            Individual images (`bootloader.bin`, `partition-table.bin`, `ota_data_initial.bin`) and `flash_args` are included for manual `esptool.py` flashes. Verify downloads with `SHA256SUMS.txt`.

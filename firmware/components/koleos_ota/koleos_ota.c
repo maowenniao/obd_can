@@ -39,7 +39,7 @@ static const char *TAG = "koleos_ota";
 #define CONFIG_KOLEOS_OTA_STA_PASSWORD ""
 #endif
 #ifndef CONFIG_KOLEOS_OTA_URL
-#define CONFIG_KOLEOS_OTA_URL ""
+#define CONFIG_KOLEOS_OTA_URL "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"
 #endif
 
 #define KOLEOS_OTA_NVS_NS          "koleos_ota"
@@ -104,7 +104,7 @@ static const char INDEX_HTML[] =
     "<div id='bar'><div id='fill'></div></div><p id='pct'>0%</p></div>"
     "<div class='card'><label>Station SSID</label><input id='ssid' maxlength='32'>"
     "<label>Station password</label><input id='pass' type='password' maxlength='63'>"
-    "<label>OTA URL</label><input id='url' maxlength='192' placeholder='http://192.168.4.2:8000/koleos_obd_gauge.bin'>"
+    "<label>OTA URL</label><input id='url' maxlength='256' placeholder='https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin'>"
     "<button onclick='save()'>SAVE WIFI AND URL</button><p id='msg'></p></div>"
     "<script>"
     "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
@@ -232,7 +232,7 @@ static void load_config(void)
         copy_trunc(s_sta_pass, sizeof(s_sta_pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
     }
     len = sizeof(s_ota_url);
-    if (nvs_get_str(h, "url", s_ota_url, &len) != ESP_OK) {
+    if (nvs_get_str(h, "url", s_ota_url, &len) != ESP_OK || s_ota_url[0] == '\0') {
         copy_trunc(s_ota_url, sizeof(s_ota_url), CONFIG_KOLEOS_OTA_URL);
     }
     nvs_close(h);
@@ -681,7 +681,7 @@ static esp_err_t root_get(httpd_req_t *req)
 static esp_err_t status_get(httpd_req_t *req)
 {
     koleos_ota_snapshot_t snap;
-    char json[384];
+    char json[640];
     koleos_ota_snapshot(&snap);
     snprintf(json, sizeof(json),
              "{\"state\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"progress\":%u,"
@@ -694,7 +694,7 @@ static esp_err_t status_get(httpd_req_t *req)
 
 static esp_err_t config_post(httpd_req_t *req)
 {
-    char body[384];
+    char body[1024];
     char ssid[KOLEOS_OTA_SSID_MAX + 1];
     char pass[KOLEOS_OTA_PASS_MAX];
     char url[KOLEOS_OTA_URL_MAX + 1];
@@ -891,6 +891,11 @@ static bool run_url_ota(void)
     http_cfg.timeout_ms = 15000;
     http_cfg.keep_alive_enable = true;
     http_cfg.crt_bundle_attach = esp_crt_bundle_attach;
+    /* GitHub Releases uses 2 HTTPS 302 hops; Location can exceed 1 KB. */
+    http_cfg.buffer_size = 4096;
+    http_cfg.buffer_size_tx = 2048;
+    http_cfg.disable_auto_redirect = false;
+    http_cfg.max_redirection_count = 10;
     memset(&ota_cfg, 0, sizeof(ota_cfg));
     ota_cfg.http_config = &http_cfg;
 
