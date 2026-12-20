@@ -681,6 +681,10 @@ static void test_ota_logic(void)
 
     CHECK(koleos_ota_url_valid("http://192.168.4.2:8000/koleos_obd_gauge.bin"));
     CHECK(koleos_ota_url_valid("https://example.com/fw.bin"));
+    CHECK(koleos_ota_url_valid(
+        "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"));
+    CHECK(koleos_ota_url_is_https(
+        "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"));
     CHECK(koleos_ota_url_is_https("https://example.com/fw.bin"));
     CHECK(!koleos_ota_url_is_https("http://example.com/fw.bin"));
     CHECK(!koleos_ota_url_valid(""));
@@ -689,6 +693,23 @@ static void test_ota_logic(void)
     CHECK(!koleos_ota_url_valid("http://"));
     CHECK(!koleos_ota_url_valid("https:// bad.com/fw.bin"));
     CHECK(!koleos_ota_url_valid("javascript:alert(1)"));
+    CHECK(KOLEOS_OTA_URL_MAX >= 256);
+    {
+        char url_256[KOLEOS_OTA_URL_MAX + 1];
+        char url_257[KOLEOS_OTA_URL_MAX + 2];
+        const char *prefix = "https://example.com/";
+        size_t prefix_len = strlen(prefix);
+        memset(url_256, 'a', sizeof(url_256));
+        memcpy(url_256, prefix, prefix_len);
+        url_256[KOLEOS_OTA_URL_MAX] = '\0';
+        CHECK(strlen(url_256) == 256);
+        CHECK(koleos_ota_url_valid(url_256));
+        memset(url_257, 'b', sizeof(url_257));
+        memcpy(url_257, prefix, prefix_len);
+        url_257[KOLEOS_OTA_URL_MAX + 1] = '\0';
+        CHECK(strlen(url_257) == 257);
+        CHECK(!koleos_ota_url_valid(url_257));
+    }
 
     CHECK(koleos_ota_clamp_progress(-4) == 0);
     CHECK(koleos_ota_clamp_progress(0) == 0);
@@ -733,6 +754,9 @@ static void test_ota_logic(void)
     CHECK(!koleos_ota_config_ready_for_url("", "http://192.168.1.2/fw.bin"));
     CHECK(!koleos_ota_config_ready_for_url("shop", ""));
     CHECK(koleos_ota_config_ready_for_url("shop", "http://192.168.1.2/fw.bin"));
+    CHECK(koleos_ota_config_ready_for_url(
+        "shop",
+        "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"));
 }
 
 int main(void)

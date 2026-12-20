@@ -46,6 +46,19 @@ Cursor: install the Espressif ESP-IDF extension, open this folder, select the `e
 
 `CONFIG_KOLEOS_DIAG_HEX_LOG` prints raw frames for `0x15C`, `0x29A`, `0x411`, `0x44E`, `0x549`, BCM `0x745/0x765`, TCM `0x7E1/0x7E9`, ECM `0x7E0/0x7E8`, and USM `0x74D/0x76D`. When a BCM `22 41 02` response arrives, the four slot-position bytes are logged so the slot-to-wheel order can be confirmed on the car.
 
+## CI / Prebuilt Firmware Releases
+
+GitHub Actions workflow `.github/workflows/build-firmware.yml` runs host unit tests and builds ESP32-S3 firmware with official ESP-IDF 5.5.1. Pull requests upload workflow artifacts. Pushes to `main`, `v*` tags, and manual `workflow_dispatch` publish GitHub Releases.
+
+- `koleos_obd_gauge.bin` — P5 OTA image for `http://192.168.4.1/` or URL OTA. URL OTA defaults to `https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin`.
+- `koleos_obd_gauge_merged.bin` — single USB full-flash image starting at `0x0`:
+
+```bash
+esptool.py --chip esp32s3 write_flash 0x0 koleos_obd_gauge_merged.bin
+```
+
+Rolling builds from `main` are published as the `firmware-latest` release.
+
 ### Host unit tests (no ESP-IDF, no hardware)
 
 ```bash
@@ -92,7 +105,7 @@ Ignition-off sequence: 10 consecutive seconds with no CAN frames → 2.5 s trip 
 The 16 MB flash uses a dual-OTA partition table (`ota_0` / `ota_1`, 4 MB each) with bootloader rollback. After `koleos_board_init()` succeeds, the running image is marked valid. Wi-Fi is not started at boot.
 
 - **AP OTA:** SoftAP `Koleos-OBD-OTA` (password `12345678`) and `http://192.168.4.1/` for `.bin` upload. The same page can save station SSID, password, and firmware URL to NVS namespace `koleos_ota`.
-- **URL OTA:** joins the saved station network and downloads with `esp_https_ota`. If SSID or URL is empty, the screen shows `SET WIFI & URL IN AP`.
+- **URL OTA:** joins the saved station network and downloads with `esp_https_ota`. If NVS has no custom URL, the default is `https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin`. If SSID is empty, the screen shows `SET WIFI & URL IN AP`.
 - **STOP:** shuts down the HTTP server and Wi-Fi and returns to idle.
 
 ## UI

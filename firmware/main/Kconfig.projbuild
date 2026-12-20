@@ -48,8 +48,10 @@ config KOLEOS_OTA_STA_PASSWORD
 
 config KOLEOS_OTA_URL
     string "OTA firmware URL"
-    default ""
+    default "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"
     help
-        Optional default HTTP or HTTPS URL of koleos_obd_gauge.bin for URL OTA.
+        Default HTTP or HTTPS URL of koleos_obd_gauge.bin for URL OTA.
+        Used when NVS has no custom URL saved. The GitHub Releases latest
+        download URL redirects to the current firmware-latest asset.
 
 endmenu
