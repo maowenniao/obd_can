@@ -1,0 +1,23 @@
+CC ?= gcc
+CFLAGS ?= -std=c99 -Wall -Wextra -Werror -O0 -g
+ROOT := ..
+INCLUDES := -I$(ROOT)/components/koleos_protocol/include \
+            -I$(ROOT)/components/koleos_fuel/include \
+            -I$(ROOT)/components/koleos_fsm/include \
+            -I$(ROOT)/components/koleos_demo/include
+SRCS := test_main.c \
+        $(ROOT)/components/koleos_protocol/koleos_protocol.c \
+        $(ROOT)/components/koleos_fuel/koleos_fuel.c \
+        $(ROOT)/components/koleos_fsm/koleos_fsm.c \
+        $(ROOT)/components/koleos_demo/koleos_demo.c
+
+.PHONY: test clean
+
+test: koleos_host_tests
+	./koleos_host_tests
+
+koleos_host_tests: $(SRCS)
+	$(CC) $(CFLAGS) $(INCLUDES) -o $@ $(SRCS) -lm
+
+clean:
+	rm -f koleos_host_tests

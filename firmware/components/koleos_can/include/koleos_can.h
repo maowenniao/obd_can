@@ -1,0 +1,28 @@
+#pragma once
+
+#include "koleos_fuel.h"
+#include "koleos_protocol.h"
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct {
+    vehicle_telemetry_t telem;
+    koleos_fuel_view_t fuel;
+    uint64_t last_rx_us;
+    bool can_alive;
+} koleos_snapshot_t;
+
+bool koleos_can_start(void);
+void koleos_can_stop(void);
+void koleos_can_snapshot(koleos_snapshot_t *out);
+void koleos_can_set_diag(bool enable);
+void koleos_can_inject_demo(uint32_t now_ms);
+
+#ifdef __cplusplus
+}
+#endif

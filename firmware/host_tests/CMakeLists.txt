@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.16)
+project(koleos_host_tests C)
+
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+set(ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+add_executable(koleos_host_tests
+    test_main.c
+    ${ROOT}/components/koleos_protocol/koleos_protocol.c
+    ${ROOT}/components/koleos_fuel/koleos_fuel.c
+    ${ROOT}/components/koleos_fsm/koleos_fsm.c
+    ${ROOT}/components/koleos_demo/koleos_demo.c
+)
+
+target_include_directories(koleos_host_tests PRIVATE
+    ${ROOT}/components/koleos_protocol/include
+    ${ROOT}/components/koleos_fuel/include
+    ${ROOT}/components/koleos_fsm/include
+    ${ROOT}/components/koleos_demo/include
+)
+
+target_compile_options(koleos_host_tests PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(koleos_host_tests PRIVATE m)
+
+enable_testing()
+add_test(NAME koleos_host_tests COMMAND koleos_host_tests)

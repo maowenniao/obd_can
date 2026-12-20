@@ -1,0 +1,460 @@
+#include "koleos_demo.h"
+#include "koleos_fsm.h"
+#include "koleos_fuel.h"
+#include "koleos_protocol.h"
+
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+
+static int g_fails;
+static int g_passes;
+
+#define CHECK(cond) do { \
+    if (cond) { g_passes++; } \
+    else { \
+        g_fails++; \
+        fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); \
+    } \
+} while (0)
+
+#define CHECK_NEAR(a, b, eps) CHECK(fabsf((a) - (b)) <= (eps))
+
+static void rx(vehicle_telemetry_t *t, uint64_t now_us)
+{
+    vehicle_telemetry_note_rx(t, now_us);
+}
+
+static void test_passive_decoders(void)
+{
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    rx(&t, 1000);
+
+    /* 0x15C: RPM 8000*0.125=1000; torque 12-bit 0x960 *0.5-400=800; RawSensor 10-bit 0x200*0.125=64%. */
+    uint8_t eng[] = {0x1F, 0x40, 0x96, 0x00, 0x00, 0x80, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_ENGINE, eng, 7));
+    CHECK(t.rpm.valid);
+    CHECK_NEAR(t.rpm.value, 1000.0f, 0.01f);
+    CHECK_NEAR(t.torque_nm.value, 800.0f, 0.01f);
+    CHECK_NEAR(t.accel_pct.value, 64.0f, 0.01f);
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_ENGINE, eng, 6));
+
+    /* Negative torque: raw 0 -> -400 Nm. 10-bit sensor uses i6 high bits. */
+    uint8_t eng_neg[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_ENGINE, eng_neg, 7));
+    CHECK_NEAR(t.torque_nm.value, -400.0f, 0.01f);
+    CHECK_NEAR(t.accel_pct.value, 0.125f, 0.001f);
+
+    uint8_t pt[] = {0x00, 0x00, 0x40, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_PT_SETPOINT, pt, 4));
+    CHECK_NEAR(t.pt_setpoint_pct.value, 32.0f, 0.01f);
+
+    /* Steering raw 0 -> -3276.7; raw 32767 -> 0.0. */
+    uint8_t sas0[] = {0x00, 0x00, 0x7F, 0xFF};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_STEERING, sas0, 4));
+    CHECK_NEAR(t.steer_deg.value, -3276.7f, 0.01f);
+    CHECK_NEAR(t.steer_rate_dps.value, 0.0f, 0.01f);
+    uint8_t sas[] = {0x80, 0x63, 0x7F, 0x9C}; /* 32867*0.1-3276.7=10.0; 32668*0.1-3276.7=-9.9 */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_STEERING, sas, 4));
+    CHECK_NEAR(t.steer_deg.value, 10.0f, 0.05f);
+    CHECK_NEAR(t.steer_rate_dps.value, -9.9f, 0.05f);
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_STEERING, sas, 3));
+
+    uint8_t front[] = {0x03, 0xE8, 0x03, 0xE8, 0x13, 0x88}; /* 1000 rpm, 50.00 km/h */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_WHEEL_FRONT, front, 6));
+    CHECK_NEAR(t.wheel_fr_rpm.value, 41.7f, 0.01f);
+    CHECK_NEAR(t.wheel_fl_rpm.value, 41.7f, 0.01f);
+    CHECK_NEAR(t.speed_kmh.value, 50.00f, 0.001f);
+
+    uint8_t rear[] = {0x01, 0xF4, 0x02, 0x58, 0x12, 0xC0}; /* RL 500, RR 600, ref 48.00 */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_WHEEL_REAR, rear, 6));
+    CHECK_NEAR(t.wheel_rl_rpm.value, 20.85f, 0.01f);
+    CHECK_NEAR(t.wheel_rr_rpm.value, 25.02f, 0.01f);
+    CHECK_NEAR(t.ref_speed_kmh.value, 48.00f, 0.001f);
+    CHECK_NEAR(t.speed_kmh.value, 50.00f, 0.001f); /* 0x29A still fresh */
+
+    uint8_t range_d[] = {0x00, 0x00, 0x00, 0x00, 0x03};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_RANGE, range_d, 5));
+    CHECK(t.gear_valid);
+    CHECK(t.gear == KOLEOS_GEAR_D);
+    CHECK(strcmp(koleos_gear_label(t.gear), "D") == 0);
+
+    uint8_t range_bad[] = {0x00, 0x00, 0x00, 0x00, 0x07};
+    rx(&t, 1000 + KOLEOS_PASSIVE_HOLD_US + 1);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_RANGE, range_bad, 5));
+    CHECK(!t.gear_valid);
+
+    uint8_t lever[] = {0, 0, 0, 0, 0, 0x0B};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_GEAR_LEVER, lever, 6));
+    CHECK(t.gear_valid);
+    CHECK(t.gear == KOLEOS_GEAR_M);
+    uint8_t lever_na[] = {0, 0, 0, 0, 0, 0x0F};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_GEAR_LEVER, lever_na, 6));
+    CHECK(!t.gear_valid);
+
+    uint8_t disp[] = {0xA0}; /* 5-bit 0x14 = 20 = M5, bitoffset 0 */
+    rx(&t, 3000000);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_GEAR_DISPLAY, disp, 1));
+    CHECK(t.gear == KOLEOS_GEAR_M5);
+    CHECK(strcmp(koleos_gear_label(t.gear), "M5") == 0);
+
+    uint8_t cool[] = {120};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_COOLANT, cool, 1));
+    CHECK_NEAR(t.coolant_c.value, 80.0f, 0.01f);
+    uint8_t cool_neg[] = {10};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_COOLANT, cool_neg, 1));
+    CHECK_NEAR(t.coolant_c.value, -30.0f, 0.01f);
+
+    uint8_t inj[] = {5};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL_INJ, inj, 1));
+    CHECK_NEAR(t.fuel_inj_mm3.value, 400.0f, 0.01f);
+    CHECK(!t.fuel_rate_lph.valid);
+
+    uint8_t odo[] = {0x01, 0x02, 0x03};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_ODOMETER, odo, 3));
+    CHECK(t.odometer_km.value == 0x010203u);
+
+    /* Fuel: bitoffset 1, 7 bits. 0x4C -> 0x4C & 0x7F = 76 L. High bit ignored. */
+    uint8_t fuel[] = {0x00, 0x00, 0x00, 0x00, 0xCC};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL, fuel, 5));
+    CHECK(t.fuel_raw_l.valid);
+    CHECK_NEAR(t.fuel_raw_l.value, 76.0f, 0.01f);
+    uint8_t fuel_short[] = {0x00, 0x00, 0x00, 0x00};
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_FUEL, fuel_short, 4));
+    CHECK(!t.fuel_raw_l.valid);
+
+    /* TPMS status packing and *30 mbar. FL status 1 = no pressure info. */
+    uint8_t tpms[] = {
+        (uint8_t)((0u << 3) | 1u),          /* RR OK, RL no info */
+        (uint8_t)((0u << 5) | (6u << 2)),   /* FR OK, FL underpressure */
+        80, 90, 70, 60
+    };
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_TPMS, tpms, 6));
+    CHECK(t.tire[KOLEOS_TIRE_FR].pressure_valid);
+    CHECK_NEAR(t.tire[KOLEOS_TIRE_FR].pressure_bar, 2.70f, 0.001f);
+    CHECK(t.tire[KOLEOS_TIRE_FL].status == 6);
+    CHECK_NEAR(t.tire[KOLEOS_TIRE_FL].pressure_bar, 2.40f, 0.001f);
+    CHECK(!t.tire[KOLEOS_TIRE_RL].online);
+    CHECK(t.tire[KOLEOS_TIRE_RL].pressure_raw == KOLEOS_TPMS_OFFLINE_RAW);
+    CHECK_NEAR(t.tire[KOLEOS_TIRE_RR].pressure_bar, 1.80f, 0.001f);
+
+    uint8_t soc[] = {0x00, 0x00, 0x14}; /* 6-bit 20 -> 79% */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_SOC, soc, 3));
+    CHECK_NEAR(t.battery_soc_pct.value, 79.0f, 0.01f);
+    uint8_t soc_hi[] = {0x00, 0x00, 0xFF}; /* low 6 bits 63 -> 100.5 */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_SOC, soc_hi, 3));
+    CHECK_NEAR(t.battery_soc_pct.value, 100.5f, 0.01f);
+
+    uint8_t volt[] = {0x00, 100};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BATT_VOLT, volt, 2));
+    CHECK_NEAR(t.module_voltage_v.value, 12.0f, 0.001f);
+
+    uint8_t cvt[] = {130};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_CVT_OIL, cvt, 1));
+    CHECK_NEAR(t.cvt_oil_c.value, 90.0f, 0.01f);
+
+    CHECK(!koleos_decode_passive(&t, 0x181, fuel, 5));
+    CHECK(!koleos_decode_passive(&t, 0x625, fuel, 5));
+    CHECK(!koleos_decode_passive(&t, 0x123, fuel, 5));
+}
+
+static void test_uds_isotp(void)
+{
+    uint8_t req[8];
+    koleos_uds_build_request(KOLEOS_DID_BCM_PRESS_0, req);
+    CHECK(req[0] == 0x03 && req[1] == 0x22 && req[2] == 0x80 && req[3] == 0x0A);
+
+    uint8_t pos[] = {0x05, 0x62, 0x80, 0x0A, 0x01, 0x2C, 0x00, 0x00};
+    uint8_t payload[8];
+    uint8_t plen = 0;
+    CHECK(koleos_uds_parse_read_response(pos, 8, KOLEOS_DID_BCM_PRESS_0, payload, sizeof(payload), &plen) == KOLEOS_UDS_OK);
+    CHECK(plen == 2);
+    CHECK(payload[0] == 0x01 && payload[1] == 0x2C);
+
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    rx(&t, 5000);
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_0, payload, plen));
+    CHECK(t.tpms_slot[0].pressure_valid);
+    CHECK_NEAR(t.tpms_slot[0].pressure_bar, 300.0f * 0.0075f, 0.0001f);
+    CHECK(!t.tire[KOLEOS_TIRE_FL].pressure_valid); /* slot order is not assumed */
+
+    uint8_t temp_raw[] = {60};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_0, temp_raw, 1));
+    CHECK_NEAR(t.tpms_slot[0].temp_c, 30.0f, 0.01f);
+    uint8_t temp_neg[] = {10};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_3, temp_neg, 1));
+    CHECK_NEAR(t.tpms_slot[3].temp_c, -20.0f, 0.01f);
+
+    uint8_t state[] = {1, 2, 3, 4};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_STATE, state, 4));
+    CHECK(t.tpms_state_valid && t.tpms_state[2] == 3);
+    uint8_t posn[] = {0x11, 0x22, 0x33, 0x44};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_POS, posn, 4));
+    CHECK(t.tpms_pos_valid && t.tpms_pos[0] == 0x11 && t.tpms_pos[3] == 0x44);
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_POS, posn, 3));
+
+    uint8_t neg[] = {0x03, 0x7F, 0x22, 0x31, 0x00, 0x00, 0x00, 0x00};
+    CHECK(koleos_uds_parse_read_response(neg, 8, KOLEOS_DID_BCM_PRESS_0, payload, sizeof(payload), &plen) == KOLEOS_UDS_NEGATIVE);
+
+    uint8_t mismatch[] = {0x04, 0x62, 0x80, 0x12, 0xA8, 0x00, 0x00, 0x00};
+    CHECK(koleos_uds_parse_read_response(mismatch, 8, KOLEOS_DID_BCM_PRESS_0, payload, sizeof(payload), &plen) == KOLEOS_UDS_DID_MISMATCH);
+
+    uint8_t malformed[] = {0x10, 0x62, 0x80, 0x0A, 0xA8, 0x00, 0x00, 0x00};
+    CHECK(koleos_uds_parse_read_response(malformed, 8, KOLEOS_DID_BCM_PRESS_0, payload, sizeof(payload), &plen) == KOLEOS_UDS_MALFORMED);
+
+    uint8_t shortf[] = {0x04, 0x62, 0x80};
+    CHECK(koleos_uds_parse_read_response(shortf, 3, KOLEOS_DID_BCM_PRESS_0, payload, sizeof(payload), &plen) == KOLEOS_UDS_MALFORMED);
+
+    uint16_t did = 0;
+    CHECK(koleos_uds_did_from_frame(pos, 8, &did));
+    CHECK(did == KOLEOS_DID_BCM_PRESS_0);
+
+    uint8_t cvt[] = {126}; /* 86 C */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_CVT_OIL, cvt, 1));
+    CHECK_NEAR(t.cvt_oil_c.value, 86.0f, 0.01f);
+
+    uint8_t gear[] = {18}; /* M3 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, gear, 1));
+    CHECK(t.gear == KOLEOS_GEAR_M3);
+    uint8_t gear_off[] = {0};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, gear_off, 1));
+    CHECK(!t.gear_valid);
+
+    uint8_t soc[] = {0x1F, 0x40}; /* 8000 * 0.01 = 80.00% */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_USM_RSP, KOLEOS_DID_USM_SOC, soc, 2));
+    CHECK_NEAR(t.battery_soc_pct.value, 80.00f, 0.001f);
+    uint8_t volt[] = {0x36, 0xB0}; /* 14000 * 0.001 = 14.000 V */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_USM_RSP, KOLEOS_DID_USM_VOLT, volt, 2));
+    CHECK_NEAR(t.module_voltage_v.value, 14.000f, 0.0001f);
+
+    uint8_t rpm[] = {0x00, 0x50}; /* 80 * 12.5 = 1000 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_RPM, rpm, 2));
+    CHECK_NEAR(t.rpm.value, 1000.0f, 0.01f);
+    uint8_t cool[] = {130}; /* 80 C, offset -50 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_COOLANT, cool, 1));
+    CHECK_NEAR(t.coolant_c.value, 80.0f, 0.01f);
+    uint8_t ecm_v[] = {100}; /* 8.00 V if applied */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_VOLT, ecm_v, 1));
+    CHECK_NEAR(t.module_voltage_v.value, 14.000f, 0.001f); /* USM still fresh, ECM does not win */
+    uint8_t pedal[] = {80};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_PEDAL, pedal, 1));
+    CHECK_NEAR(t.accel_pct.value, 40.0f, 0.01f);
+    uint8_t tq[] = {0x03, 0x84}; /* (900-800)/2 = 50 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_TORQUE, tq, 2));
+    CHECK_NEAR(t.torque_nm.value, 50.0f, 0.01f);
+    uint8_t tq_neg[] = {0x02, 0xBC}; /* (700-800)/2 = -50 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_TORQUE, tq_neg, 2));
+    CHECK_NEAR(t.torque_nm.value, -50.0f, 0.01f);
+    uint8_t ecm_soc[] = {10}; /* 74% if applied */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SOC, ecm_soc, 1));
+    CHECK_NEAR(t.battery_soc_pct.value, 80.00f, 0.001f); /* USM holds */
+    uint8_t spd[] = {0x01, 0xF4}; /* 500 / 10 = 50.0 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SPEED, spd, 2));
+    CHECK_NEAR(t.speed_kmh.value, 50.0f, 0.01f);
+    uint8_t spd_neg[] = {0xFF, 0xF6}; /* signed -10 / 10 = -1.0 on 4130 */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SPEED, spd_neg, 2));
+    CHECK_NEAR(t.speed_kmh.value, -1.0f, 0.01f);
+
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, 0x0142, ecm_v, 1));
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, 0x1101, cvt, 1));
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, 0x2001, payload, 2));
+
+    vehicle_telemetry_update_trip_max(&t);
+    CHECK(t.max_cvt_valid);
+    CHECK_NEAR(t.max_cvt_c, 86.0f, 0.01f);
+    CHECK(t.trip_voltage_valid);
+
+    size_t n = 0;
+    const koleos_uds_job_t *jobs = koleos_uds_jobs(&n);
+    CHECK(n == 21);
+    CHECK(jobs[0].req_id == KOLEOS_UDS_TCM_REQ);
+    CHECK(jobs[0].did == KOLEOS_DID_TCM_CVT_OIL);
+}
+
+static void test_multi_ecu_arbitration(void)
+{
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    rx(&t, 10000);
+
+    uint8_t cool[] = {120}; /* passive 80 C */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_COOLANT, cool, 1));
+    uint8_t ecm_cool[] = {140}; /* would be 90 C if applied */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_COOLANT, ecm_cool, 1));
+    CHECK_NEAR(t.coolant_c.value, 80.0f, 0.01f);
+
+    uint8_t soc_p[] = {0x00, 0x00, 0x14}; /* 79% */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_SOC, soc_p, 3));
+    uint8_t usm_soc[] = {0x23, 0x28}; /* 90.00% */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_USM_RSP, KOLEOS_DID_USM_SOC, usm_soc, 2));
+    CHECK_NEAR(t.battery_soc_pct.value, 79.0f, 0.01f);
+
+    uint8_t cvt_p[] = {120}; /* 80 C */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_CVT_OIL, cvt_p, 1));
+    uint8_t cvt_u[] = {140};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_CVT_OIL, cvt_u, 1));
+    CHECK_NEAR(t.cvt_oil_c.value, 80.0f, 0.01f);
+
+    uint8_t range[] = {0, 0, 0, 0, 0x03};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_RANGE, range, 5));
+    uint8_t tcm_gear[] = {2};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, tcm_gear, 1));
+    CHECK(t.gear == KOLEOS_GEAR_D);
+
+    /* After the passive hold expires, UDS fallback may write. */
+    rx(&t, 10000 + KOLEOS_PASSIVE_HOLD_US + 1);
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_COOLANT, ecm_cool, 1));
+    CHECK_NEAR(t.coolant_c.value, 90.0f, 0.01f);
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_USM_RSP, KOLEOS_DID_USM_SOC, usm_soc, 2));
+    CHECK_NEAR(t.battery_soc_pct.value, 90.00f, 0.001f);
+    uint8_t ecm_soc[] = {10}; /* 74% */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SOC, ecm_soc, 1));
+    CHECK_NEAR(t.battery_soc_pct.value, 90.00f, 0.001f); /* USM still preferred */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_CVT_OIL, cvt_u, 1));
+    CHECK_NEAR(t.cvt_oil_c.value, 100.0f, 0.01f);
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, tcm_gear, 1));
+    CHECK(t.gear == KOLEOS_GEAR_R);
+}
+
+static void test_fuel_filter(void)
+{
+    koleos_fuel_filter_t f;
+    koleos_fuel_init(&f);
+    CHECK_NEAR(f.tank_capacity_l, 65.0f, 0.01f);
+
+    koleos_fuel_view_t v;
+    koleos_fuel_view(&f, &v);
+    CHECK(v.show_dashes);
+    CHECK(!v.show_numeric);
+
+    /* 3 s moving average: 30, 40, 50 -> 40 after three samples in window. */
+    koleos_fuel_push(&f, 0, true, 30.0f);
+    koleos_fuel_push(&f, 200, true, 40.0f);
+    koleos_fuel_push(&f, 400, true, 50.0f);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.show_numeric);
+    CHECK_NEAR(v.liters, 40.0f, 0.01f);
+    CHECK_NEAR(v.percent, koleos_fuel_percent(40.0f, 65.0f), 0.05f);
+
+    /* Old samples fall out of the 3 s window. */
+    koleos_fuel_push(&f, 3600, true, 20.0f);
+    koleos_fuel_view(&f, &v);
+    CHECK_NEAR(v.liters, 20.0f, 0.01f);
+
+    /* Missing frames must not zero the tank; after stale timeout show dashes. */
+    koleos_fuel_tick(&f, 4000);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.show_numeric);
+    CHECK(v.liters > 1.0f);
+
+    koleos_fuel_tick(&f, 5000);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.show_dashes);
+    CHECK(!v.show_numeric);
+    CHECK(v.level == KOLEOS_FUEL_MISSING);
+
+    /* Invalid push does not invent a low-fuel alarm. */
+    koleos_fuel_reset(&f);
+    koleos_fuel_push(&f, 0, false, 0.0f);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.show_dashes);
+    CHECK(!v.amber);
+    CHECK(!v.red);
+
+    /* Low fuel amber below 15% of 65 L = 9.75 L. */
+    koleos_fuel_reset(&f);
+    koleos_fuel_push(&f, 0, true, 9.0f);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.amber);
+    CHECK(v.level == KOLEOS_FUEL_LOW);
+
+    /* Critical below 8% locks the numeric display. */
+    koleos_fuel_reset(&f);
+    koleos_fuel_push(&f, 0, true, 4.0f);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.red);
+    float locked = v.liters;
+    koleos_fuel_push(&f, 200, true, 3.0f);
+    koleos_fuel_view(&f, &v);
+    CHECK(v.red);
+    CHECK_NEAR(v.liters, locked, 0.01f);
+
+    CHECK(koleos_fuel_range_km(32.5f, 8.5f) > 300.0f);
+}
+
+static void test_fsm(void)
+{
+    koleos_fsm_t fsm;
+    koleos_fsm_init(&fsm);
+    CHECK(fsm.state == KOLEOS_FSM_BOOT);
+
+    koleos_fsm_on_can(&fsm, 100);
+    koleos_fsm_tick(&fsm, 100);
+    CHECK(fsm.state == KOLEOS_FSM_RUNNING);
+
+    /* 9.9 s of silence stays running. */
+    koleos_fsm_tick(&fsm, 100 + 9900);
+    CHECK(fsm.state == KOLEOS_FSM_RUNNING);
+
+    /* 10 consecutive seconds with no CAN -> summary. */
+    koleos_fsm_tick(&fsm, 100 + 10000);
+    CHECK(fsm.state == KOLEOS_FSM_SUMMARY);
+    CHECK(fsm.show_summary);
+
+    koleos_fsm_tick(&fsm, 100 + 10000 + 2499);
+    CHECK(fsm.state == KOLEOS_FSM_SUMMARY);
+
+    koleos_fsm_tick(&fsm, 100 + 10000 + 2500);
+    CHECK(fsm.state == KOLEOS_FSM_FADE);
+    CHECK(fsm.fade_active);
+
+    koleos_fsm_tick(&fsm, 100 + 10000 + 2500 + 500);
+    CHECK(fsm.state == KOLEOS_FSM_FADE);
+    CHECK(fsm.fade_pct < 100);
+
+    koleos_fsm_tick(&fsm, 100 + 10000 + 2500 + 1000);
+    CHECK(fsm.state == KOLEOS_FSM_SLEEP);
+    CHECK(fsm.request_twai_stop);
+    CHECK(fsm.request_deep_sleep);
+    CHECK(fsm.fade_pct == 0);
+
+    /* CAN during summary returns to running. */
+    koleos_fsm_init(&fsm);
+    koleos_fsm_on_can(&fsm, 0);
+    koleos_fsm_tick(&fsm, 10000);
+    CHECK(fsm.state == KOLEOS_FSM_SUMMARY);
+    koleos_fsm_on_can(&fsm, 11000);
+    CHECK(fsm.state == KOLEOS_FSM_RUNNING);
+
+    /* Demo hold never sleeps. */
+    koleos_fsm_init(&fsm);
+    koleos_fsm_set_demo_hold(&fsm, true);
+    koleos_fsm_tick(&fsm, 20000);
+    CHECK(fsm.state == KOLEOS_FSM_RUNNING);
+    CHECK(!fsm.request_deep_sleep);
+}
+
+static void test_demo_generator(void)
+{
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    koleos_demo_fill(&t, 1000);
+    CHECK(t.rpm.valid);
+    CHECK(t.speed_kmh.valid);
+    CHECK(t.fuel_raw_l.valid);
+    CHECK(t.gear_valid);
+}
+
+int main(void)
+{
+    test_passive_decoders();
+    test_uds_isotp();
+    test_multi_ecu_arbitration();
+    test_fuel_filter();
+    test_fsm();
+    test_demo_generator();
+    printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
+    return g_fails ? 1 : 0;
+}

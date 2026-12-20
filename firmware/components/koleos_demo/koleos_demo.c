@@ -1,0 +1,75 @@
+#include "koleos_demo.h"
+
+#include <math.h>
+#include <string.h>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
+{
+    float sec = (float)now_ms / 1000.0f;
+    float wave = sinf(sec * 0.7f);
+    float wave2 = sinf(sec * 0.35f + 1.2f);
+
+    vehicle_telemetry_note_rx(t, (uint64_t)now_ms * 1000ull);
+
+    t->rpm.valid = true;
+    t->rpm.value = 900.0f + (wave + 1.0f) * 1600.0f;
+    t->accel_pct.valid = true;
+    t->accel_pct.value = 12.0f + (wave + 1.0f) * 18.0f;
+    t->torque_nm.valid = true;
+    t->torque_nm.value = 40.0f + wave * 50.0f;
+    t->speed_kmh.valid = true;
+    t->speed_kmh.value = 48.0f + wave2 * 22.0f;
+    t->wheel_fl_rpm.valid = true;
+    t->wheel_fr_rpm.valid = true;
+    t->wheel_rl_rpm.valid = true;
+    t->wheel_rr_rpm.valid = true;
+    t->wheel_fl_rpm.value = t->speed_kmh.value * 8.0f;
+    t->wheel_fr_rpm.value = t->speed_kmh.value * 8.0f;
+    t->wheel_rl_rpm.value = t->speed_kmh.value * 8.0f;
+    t->wheel_rr_rpm.value = t->speed_kmh.value * 8.0f;
+    t->steer_deg.valid = true;
+    t->steer_deg.value = wave2 * 35.0f;
+    t->steer_rate_dps.valid = true;
+    t->steer_rate_dps.value = cosf(sec * 0.35f + 1.2f) * 12.0f;
+    t->gear_valid = true;
+    t->gear = KOLEOS_GEAR_D;
+    t->coolant_c.valid = true;
+    t->coolant_c.value = 88.0f + wave * 4.0f;
+    t->fuel_inj_mm3.valid = true;
+    t->fuel_inj_mm3.value = 20.0f + (wave + 1.0f) * 8.0f;
+    t->fuel_rate_lph.valid = false;
+    t->odometer_km.valid = true;
+    t->odometer_km.value = 48210u;
+    t->fuel_raw_l.valid = true;
+    t->fuel_raw_l.value = 38.0f + wave * 0.4f;
+
+    for (int i = 0; i < KOLEOS_TIRE_COUNT; ++i) {
+        t->tire[i].online = true;
+        t->tire[i].pressure_valid = true;
+        t->tire[i].temp_valid = true;
+        t->tire[i].pressure_raw = 168;
+        t->tire[i].pressure_bar = 2.30f + 0.02f * (float)i;
+        t->tire[i].temp_c = 28.0f + (float)i;
+    }
+    /* Exercise the offline TPMS path on the rear-left sensor. */
+    if (((now_ms / 8000u) % 2u) == 1u) {
+        t->tire[KOLEOS_TIRE_RL].online = false;
+        t->tire[KOLEOS_TIRE_RL].pressure_valid = false;
+        t->tire[KOLEOS_TIRE_RL].pressure_raw = KOLEOS_TPMS_OFFLINE_RAW;
+        t->tire[KOLEOS_TIRE_RL].temp_valid = false;
+    }
+
+    t->battery_soc_pct.valid = true;
+    t->battery_soc_pct.value = 82.0f;
+    t->module_voltage_v.valid = true;
+    t->module_voltage_v.value = 14.1f + wave * 0.15f;
+    t->cvt_oil_c.valid = true;
+    /* Periodically cross the CVT warning threshold so the P1 badge can be tapped. */
+    t->cvt_oil_c.value = (((now_ms / 10000u) % 2u) == 1u) ? 124.0f : 86.0f;
+
+    vehicle_telemetry_update_trip_max(t);
+}

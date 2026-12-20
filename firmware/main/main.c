@@ -1,0 +1,111 @@
+#include "koleos_board.h"
+#include "koleos_can.h"
+#include "koleos_fsm.h"
+#include "koleos_ui.h"
+
+#include "driver/gpio.h"
+#include "esp_log.h"
+#include "esp_sleep.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "nvs_flash.h"
+#include "sdkconfig.h"
+
+static const char *TAG = "koleos";
+
+static koleos_fsm_t s_fsm;
+
+static uint32_t now_ms(void)
+{
+    return (uint32_t)(esp_timer_get_time() / 1000);
+}
+
+static void enter_deep_sleep(void)
+{
+    ESP_LOGI(TAG, "Preparing deep sleep, wake on GPIO %d CAN RX", KOLEOS_PIN_TWAI_RX);
+    koleos_can_stop();
+    koleos_board_pmu_prepare_sleep();
+    gpio_reset_pin((gpio_num_t)KOLEOS_PIN_TWAI_RX);
+    gpio_set_direction((gpio_num_t)KOLEOS_PIN_TWAI_RX, GPIO_MODE_INPUT);
+    gpio_pullup_en((gpio_num_t)KOLEOS_PIN_TWAI_RX);
+    ESP_ERROR_CHECK(esp_sleep_enable_ext0_wakeup((gpio_num_t)KOLEOS_PIN_TWAI_RX, 0));
+    esp_deep_sleep_start();
+}
+
+static void ui_task(void *arg)
+{
+    (void)arg;
+    koleos_board_lock();
+    koleos_ui_init();
+    koleos_board_unlock();
+
+    uint32_t last_can_seen_ms = 0;
+    uint64_t last_rx = 0;
+
+    while (1) {
+        uint32_t t = now_ms();
+#if CONFIG_KOLEOS_DEMO_MODE
+        koleos_can_inject_demo(t);
+#endif
+        koleos_snapshot_t snap;
+        koleos_can_snapshot(&snap);
+
+        if (snap.last_rx_us != 0 && snap.last_rx_us != last_rx) {
+            last_rx = snap.last_rx_us;
+            last_can_seen_ms = t;
+            koleos_fsm_on_can(&s_fsm, t);
+        }
+        (void)last_can_seen_ms;
+        koleos_fsm_tick(&s_fsm, t);
+
+        koleos_attitude_t att = {0};
+        bool imu_ok = koleos_board_read_attitude(&att);
+
+        koleos_board_lock();
+        koleos_ui_tick(&snap, &s_fsm, att.roll_deg, att.pitch_deg, imu_ok && att.valid);
+        koleos_board_unlock();
+
+        if (s_fsm.request_deep_sleep) {
+            koleos_board_lock();
+            koleos_ui_tick(&snap, &s_fsm, att.roll_deg, att.pitch_deg, imu_ok);
+            koleos_board_unlock();
+            vTaskDelay(pdMS_TO_TICKS(50));
+            enter_deep_sleep();
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(30));
+    }
+}
+
+void app_main(void)
+{
+    esp_err_t nvs = nvs_flash_init();
+    if (nvs == ESP_ERR_NVS_NO_FREE_PAGES || nvs == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        nvs = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(nvs);
+
+    ESP_LOGI(TAG, "Koleos II OBD gauge starting");
+    koleos_fsm_init(&s_fsm);
+#if CONFIG_KOLEOS_DEMO_MODE
+    koleos_fsm_set_demo_hold(&s_fsm, true);
+    ESP_LOGW(TAG, "Demo/simulation mode is enabled");
+#endif
+
+    if (!koleos_board_init()) {
+        ESP_LOGE(TAG, "Board init failed");
+    }
+
+#if !CONFIG_KOLEOS_DEMO_MODE
+    if (!koleos_can_start()) {
+        ESP_LOGE(TAG, "TWAI start failed");
+    }
+#else
+    /* Demo still brings TWAI up so a live bus can be logged if present. */
+    (void)koleos_can_start();
+#endif
+
+    xTaskCreatePinnedToCore(ui_task, "ui", 12288, NULL, 5, NULL, 1);
+}
