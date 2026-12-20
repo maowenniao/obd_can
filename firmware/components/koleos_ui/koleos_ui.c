@@ -6,6 +6,7 @@
 #include "koleos_fuel.h"
 #include "koleos_imu.h"
 #include "koleos_imu_math.h"
+#include "koleos_ota.h"
 #include "koleos_protocol.h"
 
 #include "lvgl.h"
@@ -38,8 +39,8 @@
 
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
-static lv_obj_t *s_pages[4];
-static lv_obj_t *s_dots[4];
+static lv_obj_t *s_pages[5];
+static lv_obj_t *s_dots[5];
 static lv_obj_t *s_summary;
 static lv_obj_t *s_summary_bg;
 static lv_obj_t *s_fade;
@@ -92,6 +93,15 @@ static lv_obj_t *s_gm_lat;
 static lv_obj_t *s_gm_lon;
 static lv_obj_t *s_gm_peak;
 static lv_obj_t *s_gm_zero;
+static lv_obj_t *s_ota_ver;
+static lv_obj_t *s_ota_badge;
+static lv_obj_t *s_ota_status;
+static lv_obj_t *s_ota_info;
+static lv_obj_t *s_ota_bar;
+static lv_obj_t *s_ota_pct;
+static lv_obj_t *s_ota_ap;
+static lv_obj_t *s_ota_url;
+static lv_obj_t *s_ota_stop;
 static float s_trail_lat[7];
 static float s_trail_lon[7];
 static int s_trail_n;
@@ -152,7 +162,7 @@ static lv_obj_t *make_arc(lv_obj_t *parent, lv_coord_t size, uint16_t start, uin
 
 static void update_page_dots(void)
 {
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         if (!s_dots[i]) {
             continue;
         }
@@ -164,9 +174,9 @@ static void update_page_dots(void)
 static void show_page(int page)
 {
     if (page < 0) {
-        page = 3;
+        page = 4;
     }
-    if (page > 3) {
+    if (page > 4) {
         page = 0;
     }
     s_page = page;
@@ -187,7 +197,7 @@ static void on_tile_changed(lv_event_t *e)
 {
     (void)e;
     lv_obj_t *tile = lv_tileview_get_tile_act(s_tv);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         if (tile == s_pages[i]) {
             s_page = i;
             break;
@@ -638,6 +648,154 @@ static void build_p4(lv_obj_t *page)
     lv_obj_add_event_cb(s_gm_zero, on_gm_zero, LV_EVENT_CLICKED, NULL);
 }
 
+static lv_obj_t *make_ota_btn(lv_obj_t *page, const char *text, lv_color_t accent,
+                              lv_coord_t x, lv_coord_t y, lv_event_cb_t cb)
+{
+    lv_obj_t *btn = lv_btn_create(page);
+    lv_obj_set_size(btn, 118, 42);
+    lv_obj_align(btn, LV_ALIGN_TOP_MID, x, y);
+    lv_obj_set_style_bg_color(btn, COL_CARD, 0);
+    lv_obj_set_style_border_color(btn, accent, 0);
+    lv_obj_set_style_border_width(btn, 2, 0);
+    lv_obj_set_style_radius(btn, 14, 0);
+    lv_obj_set_style_shadow_width(btn, 0, 0);
+    lv_obj_t *lbl = lv_label_create(btn);
+    lv_label_set_text(lbl, text);
+    lv_obj_set_style_text_color(lbl, accent, 0);
+    lv_obj_set_style_text_font(lbl, &lv_font_montserrat_14, 0);
+    lv_obj_center(lbl);
+    lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, NULL);
+    return btn;
+}
+
+static void on_ota_ap(lv_event_t *e)
+{
+    (void)e;
+    koleos_ota_request_start_ap();
+}
+
+static void on_ota_url(lv_event_t *e)
+{
+    (void)e;
+    koleos_ota_request_start_url();
+}
+
+static void on_ota_stop(lv_event_t *e)
+{
+    (void)e;
+    koleos_ota_request_stop();
+}
+
+static void build_p5(lv_obj_t *page)
+{
+    lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
+    lv_label_set_text(title, "OTA UPDATE");
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 32);
+
+    s_ota_ver = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_ota_ver, "v1.0 · ota_0");
+    lv_obj_align(s_ota_ver, LV_ALIGN_TOP_MID, 0, 56);
+
+    s_ota_badge = lv_obj_create(page);
+    lv_obj_set_size(s_ota_badge, 168, 30);
+    lv_obj_align(s_ota_badge, LV_ALIGN_TOP_MID, 0, 84);
+    lv_obj_set_style_bg_color(s_ota_badge, COL_CARD, 0);
+    lv_obj_set_style_border_color(s_ota_badge, COL_INFO, 0);
+    lv_obj_set_style_border_width(s_ota_badge, 2, 0);
+    lv_obj_set_style_radius(s_ota_badge, 14, 0);
+    lv_obj_set_style_pad_all(s_ota_badge, 0, 0);
+    lv_obj_clear_flag(s_ota_badge, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_clear_flag(s_ota_badge, LV_OBJ_FLAG_CLICKABLE);
+    s_ota_status = make_label(s_ota_badge, &lv_font_montserrat_14, COL_INFO);
+    lv_label_set_text(s_ota_status, "IDLE");
+    lv_obj_center(s_ota_status);
+
+    s_ota_info = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_ota_info, "Wi-Fi off");
+    lv_obj_set_style_text_align(s_ota_info, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_width(s_ota_info, 280);
+    lv_label_set_long_mode(s_ota_info, LV_LABEL_LONG_DOT);
+    lv_obj_align(s_ota_info, LV_ALIGN_TOP_MID, 0, 124);
+
+    s_ota_bar = lv_bar_create(page);
+    lv_obj_set_size(s_ota_bar, 240, 14);
+    lv_obj_align(s_ota_bar, LV_ALIGN_TOP_MID, 0, 158);
+    lv_bar_set_range(s_ota_bar, 0, 100);
+    lv_bar_set_value(s_ota_bar, 0, LV_ANIM_OFF);
+    lv_obj_set_style_bg_color(s_ota_bar, COL_TRACK, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(s_ota_bar, COL_INFO, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(s_ota_bar, 7, LV_PART_MAIN);
+    lv_obj_set_style_radius(s_ota_bar, 7, LV_PART_INDICATOR);
+
+    s_ota_pct = make_label(page, &lv_font_montserrat_16, COL_WHITE);
+    lv_label_set_text(s_ota_pct, "0%");
+    lv_obj_align(s_ota_pct, LV_ALIGN_TOP_MID, 0, 180);
+
+    s_ota_ap = make_ota_btn(page, "AP OTA", COL_INFO, -68, 220, on_ota_ap);
+    s_ota_url = make_ota_btn(page, "URL OTA", COL_AMBER, 68, 220, on_ota_url);
+    s_ota_stop = make_ota_btn(page, "STOP", COL_SEC, 0, 276, on_ota_stop);
+}
+
+static lv_color_t ota_state_color(koleos_ota_state_t state)
+{
+    switch (state) {
+    case KOLEOS_OTA_AP_READY:
+    case KOLEOS_OTA_DONE:
+        return COL_OK;
+    case KOLEOS_OTA_CONNECTING:
+    case KOLEOS_OTA_DOWNLOADING:
+    case KOLEOS_OTA_STARTING:
+        return COL_AMBER;
+    case KOLEOS_OTA_FLASHING:
+    case KOLEOS_OTA_REBOOTING:
+        return COL_INFO;
+    case KOLEOS_OTA_ERROR:
+        return COL_RED;
+    case KOLEOS_OTA_IDLE:
+    default:
+        return COL_SEC;
+    }
+}
+
+static void update_p5(const koleos_ota_snapshot_t *ota)
+{
+    char buf[48];
+    lv_color_t color;
+    if (ota == NULL) {
+        return;
+    }
+    snprintf(buf, sizeof(buf), "v%s · %s",
+             ota->version[0] ? ota->version : "1.0",
+             ota->slot[0] ? ota->slot : "ota_0");
+    lv_label_set_text(s_ota_ver, buf);
+
+    color = ota_state_color(ota->state);
+    lv_label_set_text(s_ota_status, koleos_ota_state_label(ota->state));
+    lv_obj_set_style_text_color(s_ota_status, color, 0);
+    lv_obj_set_style_border_color(s_ota_badge, color, 0);
+
+    if (ota->info[0] != '\0') {
+        lv_label_set_text(s_ota_info, ota->info);
+    } else {
+        lv_label_set_text(s_ota_info, "Wi-Fi off");
+    }
+    lv_obj_set_style_text_color(s_ota_info, ota->wifi_on ? COL_INFO : COL_SEC, 0);
+
+    lv_bar_set_value(s_ota_bar, ota->progress, LV_ANIM_OFF);
+    snprintf(buf, sizeof(buf), "%u%%", (unsigned)ota->progress);
+    lv_label_set_text(s_ota_pct, buf);
+
+    if (ota->active) {
+        lv_obj_set_style_border_color(s_ota_stop, COL_RED, 0);
+        lv_obj_set_style_text_color(lv_obj_get_child(s_ota_stop, 0), COL_RED, 0);
+        lv_obj_clear_state(s_ota_stop, LV_STATE_DISABLED);
+    } else {
+        lv_obj_set_style_border_color(s_ota_stop, COL_SEC, 0);
+        lv_obj_set_style_text_color(lv_obj_get_child(s_ota_stop, 0), COL_SEC, 0);
+        lv_obj_add_state(s_ota_stop, LV_STATE_DISABLED);
+    }
+}
+
 static void update_p4(const vehicle_telemetry_t *t)
 {
     char buf[32];
@@ -728,8 +886,9 @@ void koleos_ui_init(void)
     s_pages[0] = lv_tileview_add_tile(s_tv, 0, 0, LV_DIR_RIGHT);
     s_pages[1] = lv_tileview_add_tile(s_tv, 1, 0, LV_DIR_HOR);
     s_pages[2] = lv_tileview_add_tile(s_tv, 2, 0, LV_DIR_HOR);
-    s_pages[3] = lv_tileview_add_tile(s_tv, 3, 0, LV_DIR_LEFT);
-    for (int i = 0; i < 4; ++i) {
+    s_pages[3] = lv_tileview_add_tile(s_tv, 3, 0, LV_DIR_HOR);
+    s_pages[4] = lv_tileview_add_tile(s_tv, 4, 0, LV_DIR_LEFT);
+    for (int i = 0; i < 5; ++i) {
         style_plain(s_pages[i]);
         lv_obj_add_flag(s_pages[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(s_pages[i], on_root_event, LV_EVENT_CLICKED, NULL);
@@ -738,7 +897,8 @@ void koleos_ui_init(void)
     build_p2(s_pages[1]);
     build_p3(s_pages[2]);
     build_p4(s_pages[3]);
-    for (int i = 0; i < 4; ++i) {
+    build_p5(s_pages[4]);
+    for (int i = 0; i < 5; ++i) {
         s_dots[i] = lv_obj_create(s_root);
         lv_obj_set_size(s_dots[i], 8, 8);
         lv_obj_set_style_radius(s_dots[i], LV_RADIUS_CIRCLE, 0);
@@ -746,7 +906,7 @@ void koleos_ui_init(void)
         lv_obj_set_style_bg_color(s_dots[i], COL_SEC, 0);
         lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID, (lv_coord_t)((i - 1) * 16 - 8), -16);
+        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID, (lv_coord_t)((i - 2) * 16), -16);
     }
     show_page(0);
 
@@ -892,10 +1052,15 @@ static void update_crosshair(float pitch, float roll)
 }
 
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
-                    float roll_deg, float pitch_deg, bool imu_valid, int hour_local)
+                    const koleos_ota_snapshot_t *ota, float roll_deg, float pitch_deg,
+                    bool imu_valid, int hour_local)
 {
-    const vehicle_telemetry_t *t = &snap->telem;
+    const vehicle_telemetry_t *t;
     char buf[48];
+    if (snap == NULL || fsm == NULL) {
+        return;
+    }
+    t = &snap->telem;
     if (!(fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP)) {
         apply_day_night(hour_local);
     }
@@ -1008,6 +1173,9 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
     if (s_page == 3) {
         update_p4(t);
+    }
+    if (s_page == 4) {
+        update_p5(ota);
     }
 
     if (imu_valid) {

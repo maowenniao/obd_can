@@ -20,7 +20,18 @@ void koleos_fsm_init(koleos_fsm_t *fsm)
 
 void koleos_fsm_set_demo_hold(koleos_fsm_t *fsm, bool hold)
 {
+    if (fsm == NULL) {
+        return;
+    }
     fsm->demo_hold = hold;
+}
+
+void koleos_fsm_set_sleep_hold(koleos_fsm_t *fsm, bool hold)
+{
+    if (fsm == NULL) {
+        return;
+    }
+    fsm->sleep_hold = hold;
 }
 
 static void enter(koleos_fsm_t *fsm, koleos_fsm_state_t state, uint32_t now_ms)
@@ -54,12 +65,26 @@ void koleos_fsm_on_can(koleos_fsm_t *fsm, uint32_t now_ms)
 
 void koleos_fsm_tick(koleos_fsm_t *fsm, uint32_t now_ms)
 {
+    if (fsm == NULL) {
+        return;
+    }
     if (fsm->demo_hold) {
         if (fsm->state == KOLEOS_FSM_BOOT) {
             enter(fsm, KOLEOS_FSM_RUNNING, now_ms);
         }
         fsm->request_twai_stop = false;
         fsm->request_deep_sleep = false;
+        return;
+    }
+    if (fsm->sleep_hold) {
+        if (fsm->state != KOLEOS_FSM_RUNNING) {
+            enter(fsm, KOLEOS_FSM_RUNNING, now_ms);
+        }
+        fsm->request_twai_stop = false;
+        fsm->request_deep_sleep = false;
+        fsm->show_summary = false;
+        fsm->fade_active = false;
+        fsm->fade_pct = 100;
         return;
     }
 

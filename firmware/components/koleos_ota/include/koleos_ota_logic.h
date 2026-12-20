@@ -1,0 +1,46 @@
+#pragma once
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define KOLEOS_OTA_SSID_MAX      32
+#define KOLEOS_OTA_PASS_MAX      64
+#define KOLEOS_OTA_URL_MAX      192
+#define KOLEOS_OTA_STATUS_MAX    48
+#define KOLEOS_OTA_INFO_MAX      64
+#define KOLEOS_OTA_VERSION_MAX   16
+#define KOLEOS_OTA_SLOT_MAX      16
+#define KOLEOS_OTA_IP_MAX        16
+
+typedef enum {
+    KOLEOS_OTA_IDLE = 0,
+    KOLEOS_OTA_STARTING,
+    KOLEOS_OTA_AP_READY,
+    KOLEOS_OTA_CONNECTING,
+    KOLEOS_OTA_DOWNLOADING,
+    KOLEOS_OTA_FLASHING,
+    KOLEOS_OTA_REBOOTING,
+    KOLEOS_OTA_DONE,
+    KOLEOS_OTA_ERROR
+} koleos_ota_state_t;
+
+bool koleos_ota_ssid_valid(const char *ssid);
+bool koleos_ota_sta_password_valid(const char *password);
+bool koleos_ota_ap_password_wpa2(const char *password);
+bool koleos_ota_url_valid(const char *url);
+bool koleos_ota_url_is_https(const char *url);
+uint8_t koleos_ota_clamp_progress(int percent);
+uint8_t koleos_ota_progress_pct(int written, int total);
+bool koleos_ota_state_inhibits_sleep(koleos_ota_state_t state);
+bool koleos_ota_transition_ok(koleos_ota_state_t from, koleos_ota_state_t to);
+const char *koleos_ota_state_label(koleos_ota_state_t state);
+bool koleos_ota_config_ready_for_url(const char *ssid, const char *url);
+
+#ifdef __cplusplus
+}
+#endif

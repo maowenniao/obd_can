@@ -2,6 +2,7 @@
 
 #include "koleos_can.h"
 #include "koleos_fsm.h"
+#include "koleos_ota.h"
 
 #include <stdbool.h>
 
@@ -11,7 +12,8 @@ extern "C" {
 
 void koleos_ui_init(void);
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
-                    float roll_deg, float pitch_deg, bool imu_valid, int hour_local);
+                    const koleos_ota_snapshot_t *ota, float roll_deg, float pitch_deg,
+                    bool imu_valid, int hour_local);
 
 #ifdef __cplusplus
 }

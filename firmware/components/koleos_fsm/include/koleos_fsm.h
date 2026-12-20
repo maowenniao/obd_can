@@ -28,6 +28,7 @@ typedef struct {
     uint32_t state_enter_ms;
     bool saw_can;
     bool demo_hold;
+    bool sleep_hold;
     bool request_twai_stop;
     bool request_deep_sleep;
     bool show_summary;
@@ -39,6 +40,7 @@ void koleos_fsm_init(koleos_fsm_t *fsm);
 void koleos_fsm_init_ex(koleos_fsm_t *fsm, uint32_t can_timeout_ms,
                         uint32_t summary_ms, uint32_t fade_ms);
 void koleos_fsm_set_demo_hold(koleos_fsm_t *fsm, bool hold);
+void koleos_fsm_set_sleep_hold(koleos_fsm_t *fsm, bool hold);
 void koleos_fsm_on_can(koleos_fsm_t *fsm, uint32_t now_ms);
 void koleos_fsm_tick(koleos_fsm_t *fsm, uint32_t now_ms);
 const char *koleos_fsm_state_name(koleos_fsm_state_t state);
