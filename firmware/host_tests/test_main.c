@@ -1,6 +1,7 @@
 #include "koleos_demo.h"
 #include "koleos_fsm.h"
 #include "koleos_fuel.h"
+#include "koleos_imu_math.h"
 #include "koleos_protocol.h"
 
 #include <math.h>
@@ -445,6 +446,145 @@ static void test_demo_generator(void)
     CHECK(t.speed_kmh.valid);
     CHECK(t.fuel_raw_l.valid);
     CHECK(t.gear_valid);
+    CHECK(t.imu_valid);
+    CHECK_NEAR(t.total_g, koleos_imu_total_g(t.lat_g, t.lon_g), 0.001f);
+}
+
+static void test_imu_raw_scale(void)
+{
+    CHECK_NEAR(koleos_imu_raw_to_g_4g(0), 0.0f, 0.0001f);
+    CHECK_NEAR(koleos_imu_raw_to_g_4g(8192), 1.0f, 0.0001f);
+    CHECK_NEAR(koleos_imu_raw_to_g_4g(-8192), -1.0f, 0.0001f);
+    CHECK_NEAR(koleos_imu_raw_to_g_4g(4096), 0.5f, 0.0001f);
+    CHECK_NEAR(koleos_imu_raw_to_g(16384, 16384.0f), 1.0f, 0.0001f);
+    CHECK_NEAR(koleos_imu_raw_to_g(100, 0.0f), 0.0f, 0.0001f);
+}
+
+static void test_imu_tare_and_ema(void)
+{
+    koleos_imu_filter_t f;
+    koleos_imu_filter_init(&f);
+
+    /* Level, stationary 1 g on Z: auto-tare should settle lat/lon near zero. */
+    for (int i = 0; i < KOLEOS_IMU_AUTO_TARE_SAMPLES + 4; ++i) {
+        koleos_imu_filter_push_g(&f, 0.01f, -0.02f, 0.999f);
+    }
+    CHECK(f.tared);
+    CHECK(f.valid);
+    CHECK(fabsf(f.lat_g) < 0.03f);
+    CHECK(fabsf(f.lon_g) < 0.03f);
+
+    /* Dashboard tilt: gravity leaks into X/Y until tare. */
+    koleos_imu_filter_init(&f);
+    for (int i = 0; i < 8; ++i) {
+        koleos_imu_filter_push_g(&f, 0.22f, 0.11f, 0.968f);
+    }
+    CHECK(!f.auto_tare_done || (fabsf(f.lat_g) < 0.05f && fabsf(f.lon_g) < 0.05f));
+    koleos_imu_filter_tare(&f);
+    koleos_imu_filter_push_g(&f, 0.22f, 0.11f, 0.968f);
+    CHECK(f.tared);
+    CHECK(fabsf(f.lat_g) < 0.02f);
+    CHECK(fabsf(f.lon_g) < 0.02f);
+
+    /* After tare, a 0.40 g lateral step is filtered but tracks the new value. */
+    for (int i = 0; i < 20; ++i) {
+        koleos_imu_filter_push_g(&f, 0.62f, 0.11f, 0.968f);
+    }
+    CHECK(f.lat_g > 0.30f);
+    CHECK(f.lat_g < 0.45f);
+
+    float ema = 0.0f;
+    ema = koleos_imu_ema(ema, 1.0f, 0.25f);
+    CHECK_NEAR(ema, 0.25f, 0.0001f);
+    ema = koleos_imu_ema(ema, 1.0f, 0.25f);
+    CHECK_NEAR(ema, 0.4375f, 0.0001f);
+    CHECK_NEAR(koleos_imu_ema(0.5f, 1.0f, 0.0f), 0.5f, 0.0001f);
+    CHECK_NEAR(koleos_imu_ema(0.5f, 1.0f, 1.0f), 1.0f, 0.0001f);
+}
+
+static void test_imu_peaks_and_clamp(void)
+{
+    koleos_imu_filter_t f;
+    koleos_imu_filter_init(&f);
+    koleos_imu_filter_push_vehicle(&f, 0.30f, -0.40f);
+    CHECK_NEAR(f.total_g, 0.50f, 0.001f);
+    CHECK_NEAR(f.peak_lat_g, 0.30f, 0.001f);
+    CHECK_NEAR(f.peak_lon_g, 0.40f, 0.001f);
+    CHECK_NEAR(f.peak_total_g, 0.50f, 0.001f);
+
+    for (int i = 0; i < 24; ++i) {
+        koleos_imu_filter_push_vehicle(&f, -0.80f, 0.10f);
+    }
+    CHECK(f.peak_lat_g >= 0.75f);
+    CHECK_NEAR(f.peak_lon_g, 0.40f, 0.02f);
+    CHECK(f.peak_total_g >= 0.75f);
+
+    float held_lat = f.peak_lat_g;
+    float held_tot = f.peak_total_g;
+    koleos_imu_filter_push_vehicle(&f, 0.05f, 0.05f);
+    CHECK_NEAR(f.peak_lat_g, held_lat, 0.001f);
+    CHECK_NEAR(f.peak_total_g, held_tot, 0.001f);
+
+    koleos_imu_filter_reset_peaks(&f);
+    CHECK_NEAR(f.peak_lat_g, 0.0f, 0.0001f);
+    CHECK_NEAR(f.peak_lon_g, 0.0f, 0.0001f);
+    CHECK_NEAR(f.peak_total_g, 0.0f, 0.0001f);
+
+    float clat = 0.0f, clon = 0.0f;
+    koleos_imu_clamp_g(0.40f, -0.20f, 1.5f, &clat, &clon);
+    CHECK_NEAR(clat, 0.40f, 0.0001f);
+    CHECK_NEAR(clon, -0.20f, 0.0001f);
+
+    koleos_imu_clamp_g(2.0f, 0.0f, 1.5f, &clat, &clon);
+    CHECK_NEAR(clat, 1.5f, 0.0001f);
+    CHECK_NEAR(clon, 0.0f, 0.0001f);
+
+    koleos_imu_clamp_g(1.2f, 1.2f, 1.5f, &clat, &clon);
+    CHECK_NEAR(koleos_imu_total_g(clat, clon), 1.5f, 0.001f);
+    CHECK(clat > 0.0f && clon > 0.0f);
+
+    koleos_imu_clamp_g(-3.0f, 4.0f, 1.5f, &clat, &clon);
+    CHECK_NEAR(koleos_imu_total_g(clat, clon), 1.5f, 0.001f);
+    CHECK(clat < 0.0f && clon > 0.0f);
+}
+
+static void test_imu_demo_trajectory(void)
+{
+    float lat0 = 0.0f, lon0 = 0.0f, lat1 = 0.0f, lon1 = 0.0f;
+    koleos_imu_demo_g(0, &lat0, &lon0);
+    koleos_imu_demo_g(2500, &lat1, &lon1);
+    CHECK(fabsf(lat1 - lat0) > 0.05f || fabsf(lon1 - lon0) > 0.05f);
+
+    float peak = 0.0f;
+    bool saw_lat = false;
+    bool saw_lon = false;
+    for (uint32_t t = 0; t < 20000; t += 100) {
+        float lat = 0.0f, lon = 0.0f;
+        koleos_imu_demo_g(t, &lat, &lon);
+        float tot = koleos_imu_total_g(lat, lon);
+        if (tot > peak) {
+            peak = tot;
+        }
+        if (fabsf(lat) > 0.25f) {
+            saw_lat = true;
+        }
+        if (fabsf(lon) > 0.20f) {
+            saw_lon = true;
+        }
+        CHECK(tot < 1.8f);
+    }
+    CHECK(saw_lat);
+    CHECK(saw_lon);
+    CHECK(peak > 0.70f);
+
+    vehicle_telemetry_t telem;
+    vehicle_telemetry_init(&telem);
+    koleos_demo_fill(&telem, 4000);
+    float peak_before = telem.peak_total_g;
+    koleos_demo_reset_peaks();
+    koleos_demo_fill(&telem, 4030);
+    CHECK(telem.peak_total_g <= peak_before + 0.05f);
+    CHECK(telem.imu_valid);
 }
 
 int main(void)
@@ -455,6 +595,10 @@ int main(void)
     test_fuel_filter();
     test_fsm();
     test_demo_generator();
+    test_imu_raw_scale();
+    test_imu_tare_and_ema();
+    test_imu_peaks_and_clamp();
+    test_imu_demo_trajectory();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

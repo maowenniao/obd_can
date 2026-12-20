@@ -2,12 +2,16 @@
 #include "koleos_suv_img.h"
 
 #include "koleos_board.h"
+#include "koleos_demo.h"
 #include "koleos_fuel.h"
+#include "koleos_imu.h"
+#include "koleos_imu_math.h"
 #include "koleos_protocol.h"
 
 #include "lvgl.h"
 #include "sdkconfig.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -34,7 +38,8 @@
 
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
-static lv_obj_t *s_pages[3];
+static lv_obj_t *s_pages[4];
+static lv_obj_t *s_dots[4];
 static lv_obj_t *s_summary;
 static lv_obj_t *s_summary_bg;
 static lv_obj_t *s_fade;
@@ -76,6 +81,20 @@ static lv_obj_t *s_sum_title;
 static lv_obj_t *s_sum_cool;
 static lv_obj_t *s_sum_cvt;
 static lv_obj_t *s_sum_volt;
+
+static lv_obj_t *s_gm_dial;
+static lv_obj_t *s_gm_ball;
+static lv_obj_t *s_gm_trail[7];
+static lv_obj_t *s_gm_total;
+static lv_obj_t *s_gm_lat;
+static lv_obj_t *s_gm_lon;
+static lv_obj_t *s_gm_peak;
+static lv_obj_t *s_gm_zero;
+static float s_trail_lat[7];
+static float s_trail_lon[7];
+static int s_trail_n;
+static float s_disp_lat;
+static float s_disp_lon;
 
 static float s_disp_rpm;
 static float s_disp_speed;
@@ -129,18 +148,30 @@ static lv_obj_t *make_arc(lv_obj_t *parent, lv_coord_t size, uint16_t start, uin
     return arc;
 }
 
+static void update_page_dots(void)
+{
+    for (int i = 0; i < 4; ++i) {
+        if (!s_dots[i]) {
+            continue;
+        }
+        lv_obj_set_style_bg_color(s_dots[i], i == s_page ? COL_INFO : COL_SEC, 0);
+        lv_obj_set_style_bg_opa(s_dots[i], i == s_page ? LV_OPA_COVER : LV_OPA_50, 0);
+    }
+}
+
 static void show_page(int page)
 {
     if (page < 0) {
-        page = 2;
+        page = 3;
     }
-    if (page > 2) {
+    if (page > 3) {
         page = 0;
     }
     s_page = page;
     if (s_tv) {
         lv_obj_set_tile_id(s_tv, (uint32_t)page, 0, LV_ANIM_OFF);
     }
+    update_page_dots();
 }
 
 #ifdef KOLEOS_UI_HOST_PREVIEW
@@ -154,12 +185,13 @@ static void on_tile_changed(lv_event_t *e)
 {
     (void)e;
     lv_obj_t *tile = lv_tileview_get_tile_act(s_tv);
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 4; ++i) {
         if (tile == s_pages[i]) {
             s_page = i;
             break;
         }
     }
+    update_page_dots();
 }
 
 static void on_root_event(lv_event_t *e)
@@ -432,6 +464,235 @@ static void build_p3(lv_obj_t *page)
     lv_obj_center(s_cvt_line);
 }
 
+static lv_color_t g_ball_color(float total_g)
+{
+    if (total_g >= 1.0f) {
+        return COL_RED;
+    }
+    if (total_g >= 0.7f) {
+        return COL_AMBER;
+    }
+    if (total_g >= 0.4f) {
+        return COL_OK;
+    }
+    return COL_INFO;
+}
+
+static void g_to_dial(float lat_g, float lon_g, lv_coord_t radius, lv_coord_t *dx, lv_coord_t *dy)
+{
+    float clat = lat_g;
+    float clon = lon_g;
+    koleos_imu_clamp_g(lat_g, lon_g, KOLEOS_IMU_DIAL_MAX_G, &clat, &clon);
+    *dx = (lv_coord_t)((clat / KOLEOS_IMU_DIAL_MAX_G) * (float)radius);
+    *dy = (lv_coord_t)((-clon / KOLEOS_IMU_DIAL_MAX_G) * (float)radius);
+}
+
+static void on_gm_draw(lv_event_t *e)
+{
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    lv_obj_t *dial = lv_event_get_target(e);
+    lv_area_t a;
+    lv_obj_get_coords(dial, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+    lv_coord_t r_outer = (lv_coord_t)((a.x2 - a.x1) / 2 - 4);
+
+    lv_draw_arc_dsc_t arc;
+    lv_draw_arc_dsc_init(&arc);
+    arc.width = 2;
+    arc.color = COL_SEC;
+    arc.opa = LV_OPA_70;
+    lv_point_t c = {cx, cy};
+    lv_draw_arc(draw_ctx, &arc, &c, (uint16_t)r_outer, 0, 360);
+    lv_draw_arc(draw_ctx, &arc, &c, (uint16_t)((r_outer * 2) / 3), 0, 360);
+    lv_draw_arc(draw_ctx, &arc, &c, (uint16_t)(r_outer / 3), 0, 360);
+
+    lv_draw_line_dsc_t line;
+    lv_draw_line_dsc_init(&line);
+    line.color = COL_SEC;
+    line.width = 1;
+    line.opa = LV_OPA_50;
+    lv_point_t h0 = {cx - r_outer, cy};
+    lv_point_t h1 = {cx + r_outer, cy};
+    lv_point_t v0 = {cx, cy - r_outer};
+    lv_point_t v1 = {cx, cy + r_outer};
+    lv_draw_line(draw_ctx, &line, &h0, &h1);
+    lv_draw_line(draw_ctx, &line, &v0, &v1);
+}
+
+static void request_gmeter_zero(void)
+{
+    koleos_imu_request_tare();
+    koleos_imu_request_reset_peaks();
+#if CONFIG_KOLEOS_DEMO_MODE
+    koleos_demo_reset_peaks();
+#endif
+    s_trail_n = 0;
+}
+
+static void on_gm_zero(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code == LV_EVENT_CLICKED || code == LV_EVENT_LONG_PRESSED) {
+        request_gmeter_zero();
+    }
+}
+
+static lv_obj_t *make_gm_mark(lv_obj_t *page, const char *text, lv_coord_t dx, lv_coord_t dy)
+{
+    lv_obj_t *lbl = make_label(page, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(lbl, text);
+    lv_obj_align_to(lbl, s_gm_dial, LV_ALIGN_CENTER, dx, dy);
+    return lbl;
+}
+
+static void build_p4(lv_obj_t *page)
+{
+    lv_obj_t *title = make_label(page, &lv_font_montserrat_14, COL_WHITE);
+    lv_label_set_text(title, "G-METER");
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
+
+    s_gm_total = make_label(page, &lv_font_montserrat_20, COL_INFO);
+    lv_label_set_text(s_gm_total, "TOTAL --");
+    lv_obj_align(s_gm_total, LV_ALIGN_TOP_MID, 0, 50);
+
+    s_gm_dial = lv_obj_create(page);
+    lv_obj_set_size(s_gm_dial, 268, 268);
+    lv_obj_align(s_gm_dial, LV_ALIGN_CENTER, 0, 4);
+    lv_obj_set_style_bg_color(s_gm_dial, COL_BG, 0);
+    lv_obj_set_style_bg_opa(s_gm_dial, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(s_gm_dial, 0, 0);
+    lv_obj_set_style_pad_all(s_gm_dial, 0, 0);
+    lv_obj_set_style_radius(s_gm_dial, LV_RADIUS_CIRCLE, 0);
+    lv_obj_clear_flag(s_gm_dial, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_gm_dial, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(s_gm_dial, on_gm_draw, LV_EVENT_DRAW_POST, NULL);
+    lv_obj_add_event_cb(s_gm_dial, on_gm_zero, LV_EVENT_LONG_PRESSED, NULL);
+
+    make_gm_mark(page, "ACCEL", 0, -108);
+    make_gm_mark(page, "BRAKE", 0, 108);
+    make_gm_mark(page, "L", -112, 0);
+    make_gm_mark(page, "R", 112, 0);
+    make_gm_mark(page, "0.5", 38, -38);
+    make_gm_mark(page, "1.0", 62, -62);
+    make_gm_mark(page, "1.5", 86, -86);
+
+    for (int i = 0; i < 7; ++i) {
+        s_gm_trail[i] = lv_obj_create(s_gm_dial);
+        lv_obj_set_size(s_gm_trail[i], 8, 8);
+        lv_obj_set_style_radius(s_gm_trail[i], LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_color(s_gm_trail[i], COL_INFO, 0);
+        lv_obj_set_style_bg_opa(s_gm_trail[i], LV_OPA_20, 0);
+        lv_obj_set_style_border_width(s_gm_trail[i], 0, 0);
+        lv_obj_clear_flag(s_gm_trail[i], LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_clear_flag(s_gm_trail[i], LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_add_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
+    }
+
+    s_gm_ball = lv_obj_create(s_gm_dial);
+    lv_obj_set_size(s_gm_ball, 22, 22);
+    lv_obj_set_style_radius(s_gm_ball, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_color(s_gm_ball, COL_INFO, 0);
+    lv_obj_set_style_bg_opa(s_gm_ball, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_color(s_gm_ball, COL_WHITE, 0);
+    lv_obj_set_style_border_width(s_gm_ball, 2, 0);
+    lv_obj_set_style_shadow_width(s_gm_ball, 16, 0);
+    lv_obj_set_style_shadow_color(s_gm_ball, COL_INFO, 0);
+    lv_obj_set_style_shadow_opa(s_gm_ball, LV_OPA_60, 0);
+    lv_obj_clear_flag(s_gm_ball, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(s_gm_ball, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, 0, 0);
+
+    s_gm_lat = make_label(page, &lv_font_montserrat_14, COL_INFO);
+    lv_label_set_text(s_gm_lat, "LAT --");
+    lv_obj_align(s_gm_lat, LV_ALIGN_BOTTOM_LEFT, 78, -78);
+
+    s_gm_lon = make_label(page, &lv_font_montserrat_14, COL_INFO);
+    lv_label_set_text(s_gm_lon, "LON --");
+    lv_obj_align(s_gm_lon, LV_ALIGN_BOTTOM_RIGHT, -78, -78);
+
+    s_gm_peak = make_label(page, &lv_font_montserrat_14, COL_AMBER);
+    lv_label_set_text(s_gm_peak, "PEAK --");
+    lv_obj_align(s_gm_peak, LV_ALIGN_BOTTOM_MID, 0, -78);
+
+    s_gm_zero = lv_btn_create(page);
+    lv_obj_set_size(s_gm_zero, 88, 28);
+    lv_obj_align(s_gm_zero, LV_ALIGN_BOTTOM_MID, 0, -42);
+    lv_obj_set_style_bg_color(s_gm_zero, COL_CARD, 0);
+    lv_obj_set_style_border_color(s_gm_zero, COL_INFO, 0);
+    lv_obj_set_style_border_width(s_gm_zero, 2, 0);
+    lv_obj_set_style_radius(s_gm_zero, 14, 0);
+    lv_obj_t *zl = lv_label_create(s_gm_zero);
+    lv_label_set_text(zl, "ZERO");
+    lv_obj_set_style_text_color(zl, COL_WHITE, 0);
+    lv_obj_set_style_text_font(zl, &lv_font_montserrat_14, 0);
+    lv_obj_center(zl);
+    lv_obj_add_event_cb(s_gm_zero, on_gm_zero, LV_EVENT_CLICKED, NULL);
+}
+
+static void update_p4(const vehicle_telemetry_t *t)
+{
+    char buf[32];
+    if (!t->imu_valid) {
+        lv_label_set_text(s_gm_total, "TOTAL --");
+        lv_label_set_text(s_gm_lat, "LAT --");
+        lv_label_set_text(s_gm_lon, "LON --");
+        lv_label_set_text(s_gm_peak, "PEAK --");
+        lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, 0, 0);
+        for (int i = 0; i < 7; ++i) {
+            lv_obj_add_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
+        }
+        return;
+    }
+
+    s_disp_lat = damp(s_disp_lat, t->lat_g);
+    s_disp_lon = damp(s_disp_lon, t->lon_g);
+    float total = koleos_imu_total_g(s_disp_lat, s_disp_lon);
+
+    snprintf(buf, sizeof(buf), "TOTAL %.2f", t->total_g);
+    lv_label_set_text(s_gm_total, buf);
+    lv_obj_set_style_text_color(s_gm_total, g_ball_color(t->total_g), 0);
+    snprintf(buf, sizeof(buf), "LAT %+.2f", t->lat_g);
+    lv_label_set_text(s_gm_lat, buf);
+    snprintf(buf, sizeof(buf), "LON %+.2f", t->lon_g);
+    lv_label_set_text(s_gm_lon, buf);
+    snprintf(buf, sizeof(buf), "PEAK %.2f", t->peak_total_g);
+    lv_label_set_text(s_gm_peak, buf);
+
+    lv_coord_t dx = 0, dy = 0;
+    g_to_dial(s_disp_lat, s_disp_lon, 112, &dx, &dy);
+    lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, dx, dy);
+    lv_color_t bc = g_ball_color(total);
+    lv_obj_set_style_bg_color(s_gm_ball, bc, 0);
+    lv_obj_set_style_shadow_color(s_gm_ball, bc, 0);
+
+    if (s_trail_n < 7) {
+        s_trail_lat[s_trail_n] = s_disp_lat;
+        s_trail_lon[s_trail_n] = s_disp_lon;
+        s_trail_n++;
+    } else {
+        for (int i = 0; i < 6; ++i) {
+            s_trail_lat[i] = s_trail_lat[i + 1];
+            s_trail_lon[i] = s_trail_lon[i + 1];
+        }
+        s_trail_lat[6] = s_disp_lat;
+        s_trail_lon[6] = s_disp_lon;
+    }
+    for (int i = 0; i < 7; ++i) {
+        if (i >= s_trail_n) {
+            lv_obj_add_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
+            continue;
+        }
+        lv_coord_t tx = 0, ty = 0;
+        g_to_dial(s_trail_lat[i], s_trail_lon[i], 112, &tx, &ty);
+        lv_obj_clear_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
+        lv_obj_align(s_gm_trail[i], LV_ALIGN_CENTER, tx, ty);
+        lv_opa_t opa = (lv_opa_t)(30 + (i * 18));
+        lv_obj_set_style_bg_opa(s_gm_trail[i], opa, 0);
+        lv_obj_set_style_bg_color(s_gm_trail[i], g_ball_color(koleos_imu_total_g(s_trail_lat[i], s_trail_lon[i])), 0);
+    }
+}
+
 static void apply_day_night(void)
 {
     int hour = koleos_board_hour_local();
@@ -459,8 +720,9 @@ void koleos_ui_init(void)
 
     s_pages[0] = lv_tileview_add_tile(s_tv, 0, 0, LV_DIR_RIGHT);
     s_pages[1] = lv_tileview_add_tile(s_tv, 1, 0, LV_DIR_HOR);
-    s_pages[2] = lv_tileview_add_tile(s_tv, 2, 0, LV_DIR_LEFT);
-    for (int i = 0; i < 3; ++i) {
+    s_pages[2] = lv_tileview_add_tile(s_tv, 2, 0, LV_DIR_HOR);
+    s_pages[3] = lv_tileview_add_tile(s_tv, 3, 0, LV_DIR_LEFT);
+    for (int i = 0; i < 4; ++i) {
         style_plain(s_pages[i]);
         lv_obj_add_flag(s_pages[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(s_pages[i], on_root_event, LV_EVENT_CLICKED, NULL);
@@ -468,6 +730,17 @@ void koleos_ui_init(void)
     build_p1(s_pages[0]);
     build_p2(s_pages[1]);
     build_p3(s_pages[2]);
+    build_p4(s_pages[3]);
+    for (int i = 0; i < 4; ++i) {
+        s_dots[i] = lv_obj_create(s_root);
+        lv_obj_set_size(s_dots[i], 8, 8);
+        lv_obj_set_style_radius(s_dots[i], LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_border_width(s_dots[i], 0, 0);
+        lv_obj_set_style_bg_color(s_dots[i], COL_SEC, 0);
+        lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID, (lv_coord_t)((i - 1) * 16 - 8), -16);
+    }
     show_page(0);
 
     s_summary_bg = lv_obj_create(s_root);
@@ -703,6 +976,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
 
     update_p2(t);
+    update_p4(t);
 
     if (imu_valid) {
         s_disp_pitch = damp(s_disp_pitch, pitch_deg);

@@ -158,6 +158,15 @@ typedef struct {
     koleos_sig_f_t cvt_oil_c;
     koleos_sig_f_t module_voltage_v;
 
+    /* QMI8658 G-meter (mutex-protected with the rest of this snapshot). */
+    float lat_g;
+    float lon_g;
+    float total_g;
+    float peak_lat_g;
+    float peak_lon_g;
+    float peak_total_g;
+    bool imu_valid;
+
     bool max_coolant_valid;
     float max_coolant_c;
     bool max_cvt_valid;

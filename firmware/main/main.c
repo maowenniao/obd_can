@@ -1,6 +1,7 @@
 #include "koleos_board.h"
 #include "koleos_can.h"
 #include "koleos_fsm.h"
+#include "koleos_imu.h"
 #include "koleos_ui.h"
 
 #include "driver/gpio.h"
@@ -48,6 +49,8 @@ static void ui_task(void *arg)
 #if CONFIG_KOLEOS_DEMO_MODE
         koleos_can_inject_demo(t);
 #endif
+        (void)koleos_imu_sample();
+
         koleos_snapshot_t snap;
         koleos_can_snapshot(&snap);
 
@@ -58,6 +61,15 @@ static void ui_task(void *arg)
         }
         (void)last_can_seen_ms;
         koleos_fsm_tick(&s_fsm, t);
+
+#if !CONFIG_KOLEOS_DEMO_MODE
+        {
+            vehicle_telemetry_t imu_telem = {0};
+            koleos_imu_apply_to_telemetry(&imu_telem);
+            koleos_can_apply_imu(&imu_telem);
+            koleos_can_snapshot(&snap);
+        }
+#endif
 
         koleos_attitude_t att = {0};
         bool imu_ok = koleos_board_read_attitude(&att);
@@ -96,6 +108,9 @@ void app_main(void)
 
     if (!koleos_board_init()) {
         ESP_LOGE(TAG, "Board init failed");
+    }
+    if (!koleos_imu_init()) {
+        ESP_LOGW(TAG, "QMI8658 init failed");
     }
 
 #if !CONFIG_KOLEOS_DEMO_MODE

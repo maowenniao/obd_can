@@ -7,8 +7,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "koleos_imu.h"
 #include "pcf85063a.h"
-#include "qmi8658.h"
 
 #include <math.h>
 #include <string.h>
@@ -17,8 +17,6 @@ static const char *TAG = "koleos_board";
 
 static bool s_display_ready;
 static uint8_t s_brightness = 80;
-static qmi8658_dev_t s_imu;
-static bool s_imu_ready;
 static pcf85063a_dev_t s_rtc;
 static bool s_rtc_ready;
 static axp2101_t s_pmu;
@@ -113,16 +111,9 @@ bool koleos_board_read_attitude(koleos_attitude_t *out)
     out->valid = false;
     out->roll_deg = 0.0f;
     out->pitch_deg = 0.0f;
-    if (!s_imu_ready) {
+    if (!koleos_imu_read_attitude(&out->roll_deg, &out->pitch_deg)) {
         return false;
     }
-
-    float ax = 0, ay = 0, az = 0;
-    if (qmi8658_read_accel(&s_imu, &ax, &ay, &az) != ESP_OK) {
-        return false;
-    }
-    out->roll_deg = atan2f(ay, az) * (180.0f / (float)M_PI);
-    out->pitch_deg = atan2f(-ax, sqrtf(ay * ay + az * az)) * (180.0f / (float)M_PI);
     out->valid = true;
     return true;
 }
@@ -184,12 +175,7 @@ bool koleos_board_init(void)
         ESP_LOGW(TAG, "AXP2101 init failed");
     }
 
-    if (qmi8658_init(&s_imu, bus, QMI8658_ADDRESS_HIGH) == ESP_OK) {
-        s_imu_ready = true;
-        ESP_LOGI(TAG, "QMI8658 ready");
-    } else {
-        ESP_LOGW(TAG, "QMI8658 init failed");
-    }
+    /* QMI8658 is owned by koleos_imu on this same shared bus handle. */
 
     if (pcf85063a_init(&s_rtc, bus, PCF85063A_ADDRESS) == ESP_OK) {
         s_rtc_ready = true;

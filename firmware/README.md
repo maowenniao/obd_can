@@ -42,7 +42,7 @@ idf.py -p PORT flash monitor
 
 Cursor: install the Espressif ESP-IDF extension, open this folder, select the `esp32s3` target, then Build / Flash.
 
-`CONFIG_KOLEOS_DEMO_MODE` defaults to **on** so the UI can run on the bench without a car. Turn it off in `idf.py menuconfig` → *Koleos II OBD gauge* before in-vehicle use.
+`CONFIG_KOLEOS_DEMO_MODE` defaults to **on** so the UI can run on the bench without a car. Demo mode also feeds a smooth synthetic G-force trajectory so the P4 ball animates without driving. Turn demo mode off in `idf.py menuconfig` → *Koleos II OBD gauge* before in-vehicle use.
 
 `CONFIG_KOLEOS_DIAG_HEX_LOG` prints raw frames for `0x15C`, `0x29A`, `0x411`, `0x44E`, `0x549`, BCM `0x745/0x765`, TCM `0x7E1/0x7E9`, ECM `0x7E0/0x7E8`, and USM `0x74D/0x76D`. When a BCM `22 41 02` response arrives, the four slot-position bytes are logged so the slot-to-wheel order can be confirmed on the car.
 
@@ -60,7 +60,7 @@ or:
 make -C host_tests test
 ```
 
-The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, and the 10 s CAN-timeout → summary → sleep state machine.
+The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, and the demo G-force trajectory.
 
 ## Board drivers
 
@@ -71,19 +71,19 @@ The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing,
 | CO5300 466×466 AMOLED + CST9217 touch | `waveshare/esp32_s3_touch_amoled_1_75` 3.0.1 (`bsp_display_start`) |
 | Shared I2C GPIO 14/15 | BSP `bsp_i2c_init` |
 | AXP2101 | Local I2C driver on the shared bus, chip-id `0x4A`, VBAT ADC |
-| QMI8658 | `waveshare/qmi8658` 2.0.2, address `0x6B` |
+| QMI8658 | `koleos_imu` on the shared BSP I2C bus, `waveshare/qmi8658` 2.0.2, address `0x6B`, ±4 g |
 | PCF85063 | `waveshare/pcf85063a` 2.1.0, address `0x51` |
 | ES8311 + NS4150B | BSP `bsp_audio_codec_speaker_init` |
 
-LVGL flush, touch input, and the LVGL task come from the BSP / `esp_lvgl_adapter`. Brightness uses CO5300 command `0x51`. P3 roll/pitch come from QMI8658 accelerometer samples. Day/night brightness reads the RTC hour. Alert chimes play an 880 Hz tone through ES8311.
+LVGL flush, touch input, and the LVGL task come from the BSP / `esp_lvgl_adapter`. Brightness uses CO5300 command `0x51`. P3 roll/pitch and the P4 G-Meter come from QMI8658 accelerometer samples. The IMU driver reuses the BSP I2C handle and does not re-init GPIO 14/15. Day/night brightness reads the RTC hour. Alert chimes play an 880 Hz tone through ES8311.
 
 The first flash of a physical board still needs on-hardware confirmation of touch orientation, speaker volume, and RTC time. This tree has not been run on the Waveshare board.
 
 ## Architecture
 
 - **Core 0:** TWAI RX task + UDS `0x22` scheduler (250 ms) updating a mutex-protected `vehicle_telemetry_t`, `last_rx_us`, and trip maxima.
-- **Core 1:** LVGL UI, gestures, QMI8658 sampling, threshold alerts, ES8311 chime triggers.
-- Protocol decode (`koleos_protocol`), fuel filter (`koleos_fuel`), and sleep FSM (`koleos_fsm`) have **no ESP-IDF dependency**.
+- **Core 1:** LVGL UI, gestures, QMI8658 sampling, G-Meter filtering, threshold alerts, ES8311 chime triggers.
+- Protocol decode (`koleos_protocol`), fuel filter (`koleos_fuel`), sleep FSM (`koleos_fsm`), and IMU math (`koleos_imu_math`) have **no ESP-IDF dependency**.
 
 Ignition-off sequence: 10 consecutive seconds with no CAN frames → 2.5 s trip summary (max coolant, max CVT oil, battery voltage) → fade to black → stop/uninstall TWAI → GPIO 18 ext0 wake → `esp_deep_sleep_start()`.
 
@@ -93,15 +93,17 @@ Palette: background `#000000`, normal `#18D97A` / `#38BDF8`, secondary `#8E9299`
 
 | Gesture | Action |
 | --- | --- |
-| Horizontal swipe | P1 / P2 / P3 |
+| Horizontal swipe | P1 / P2 / P3 / P4 |
 | Double-tap | Return to P1 |
 | Tap CVT rim badge | Jump to P3 |
+| Tap ZERO or long-press G-Meter dial | Tare mount angle and clear peak G |
 
-All three pages stay inside the 466×466 circular safe zone. Labels are English only.
+All four pages stay inside the 466×466 circular safe zone. Labels are English only.
 
 - **P1 Main:** upper RPM gauge `0–6` / `RPM x1000` with cyan→green→amber→red zones and a live needle; `ECO` plus `OBD CONNECTED` or `DEMO MODE`; large white speed; cyan gear badge; coolant and fuel rim arcs; footer voltage and odometer. CVT oil stays off P1 unless over threshold, then a tappable `CVT` badge opens P3.
 - **P2 TPMS:** `TPMS` title, cyan top-down SUV wireframe, inward FL/FR/RL/RR cards with pressure, `°C`, and `OK` / `LOW` / `OFFLINE` pills. Offline uses a red empty frame. Footer: `TPMS: NORMAL | 4-WHEEL` or a warning summary.
 - **P3:** `TELEMETRY & POWER`, attitude crosshair with pitch/roll, steering arc, amber battery card, cyan CVT/load card, caption `KOLEOS CMF LIVE`.
+- **P4 G-Meter:** radar dial with `0.5G` / `1.0G` / `1.5G` rings, `ACCEL`/`BRAKE`/`L`/`R` axes, live ball coloured by magnitude, fading trail, `TOTAL` / `LAT` / `LON` / `PEAK` readouts, and a `ZERO` pill.
 - **Trip summary:** dimmed backdrop and English card `TRIP SUMMARY` / `COOLANT MAX` / `CVT MAX` / `BATTERY`.
 
 Day/night brightness uses the RTC hour when available (dim 20:00–06:00).
@@ -188,9 +190,10 @@ components/
   koleos_protocol/     CAN + UDS decode (host-testable)
   koleos_fuel/         slosh filter (host-testable)
   koleos_fsm/          ignition / sleep FSM (host-testable)
-  koleos_demo/         bench simulation
+  koleos_demo/         bench simulation, including synthetic G-force
+  koleos_imu/          QMI8658 driver + host-testable G-meter math
   koleos_can/          TWAI + UDS scheduler
-  koleos_ui/           LVGL P1/P2/P3
-  koleos_board/        Waveshare BSP, AXP2101, QMI8658, RTC, ES8311
+  koleos_ui/           LVGL P1/P2/P3/P4
+  koleos_board/        Waveshare BSP, AXP2101, RTC, ES8311
 host_tests/            gcc/CMake tests
 ```

@@ -236,3 +236,20 @@ void koleos_can_inject_demo(uint32_t now_ms)
     apply_fuel_locked(now_ms);
     xSemaphoreGive(s_mux);
 }
+
+void koleos_can_apply_imu(const vehicle_telemetry_t *imu_fields)
+{
+    if (imu_fields == NULL) {
+        return;
+    }
+    ensure_state();
+    xSemaphoreTake(s_mux, portMAX_DELAY);
+    s_telem.lat_g = imu_fields->lat_g;
+    s_telem.lon_g = imu_fields->lon_g;
+    s_telem.total_g = imu_fields->total_g;
+    s_telem.peak_lat_g = imu_fields->peak_lat_g;
+    s_telem.peak_lon_g = imu_fields->peak_lon_g;
+    s_telem.peak_total_g = imu_fields->peak_total_g;
+    s_telem.imu_valid = imu_fields->imu_valid;
+    xSemaphoreGive(s_mux);
+}

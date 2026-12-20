@@ -22,6 +22,7 @@ void koleos_can_stop(void);
 void koleos_can_snapshot(koleos_snapshot_t *out);
 void koleos_can_set_diag(bool enable);
 void koleos_can_inject_demo(uint32_t now_ms);
+void koleos_can_apply_imu(const vehicle_telemetry_t *imu_fields);
 
 #ifdef __cplusplus
 }
