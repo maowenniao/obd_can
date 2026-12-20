@@ -60,7 +60,7 @@ or:
 make -C host_tests test
 ```
 
-The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, and the demo G-force trajectory.
+The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, the demo G-force trajectory, and OTA URL/SSID validation, progress clamping, state transitions, and sleep-inhibit logic.
 
 ## Board drivers
 
@@ -85,7 +85,15 @@ The first flash of a physical board still needs on-hardware confirmation of touc
 - **Core 1:** LVGL UI, gestures, QMI8658 sampling, G-Meter filtering, threshold alerts, ES8311 chime triggers.
 - Protocol decode (`koleos_protocol`), fuel filter (`koleos_fuel`), sleep FSM (`koleos_fsm`), and IMU math (`koleos_imu_math`) have **no ESP-IDF dependency**.
 
-Ignition-off sequence: 10 consecutive seconds with no CAN frames → 2.5 s trip summary (max coolant, max CVT oil, battery voltage) → fade to black → stop/uninstall TWAI → GPIO 18 ext0 wake → `esp_deep_sleep_start()`.
+Ignition-off sequence: 10 consecutive seconds with no CAN frames → 2.5 s trip summary (max coolant, max CVT oil, battery voltage) → fade to black → stop/uninstall TWAI → GPIO 18 ext0 wake → `esp_deep_sleep_start()`. While P5 OTA is active the sleep path is held off.
+
+## Firmware OTA
+
+The 16 MB flash uses a dual-OTA partition table (`ota_0` / `ota_1`, 4 MB each) with bootloader rollback. After `koleos_board_init()` succeeds, the running image is marked valid. Wi-Fi is not started at boot.
+
+- **AP OTA:** SoftAP `Koleos-OBD-OTA` (password `12345678`) and `http://192.168.4.1/` for `.bin` upload. The same page can save station SSID, password, and firmware URL to NVS namespace `koleos_ota`.
+- **URL OTA:** joins the saved station network and downloads with `esp_https_ota`. If SSID or URL is empty, the screen shows `SET WIFI & URL IN AP`.
+- **STOP:** shuts down the HTTP server and Wi-Fi and returns to idle.
 
 ## UI
 
@@ -93,17 +101,19 @@ Palette: background `#000000`, normal `#18D97A` / `#38BDF8`, secondary `#8E9299`
 
 | Gesture | Action |
 | --- | --- |
-| Horizontal swipe | P1 / P2 / P3 / P4 |
+| Horizontal swipe | P1 / P2 / P3 / P4 / P5 |
 | Double-tap | Return to P1 |
 | Tap CVT rim badge | Jump to P3 |
 | Tap ZERO or long-press G-Meter dial | Tare mount angle and clear peak G |
+| P5 AP OTA / URL OTA / STOP | Start SoftAP upload, start STA URL flash, or shut Wi-Fi down |
 
-All four pages stay inside the 466×466 circular safe zone. Labels are English only.
+All five pages stay inside the 466×466 circular safe zone. Labels are English only.
 
 - **P1 Main:** upper RPM gauge `0–6` / `RPM x1000` with cyan→green→amber→red zones and a live needle; `ECO` plus `OBD CONNECTED` or `DEMO MODE`; large white speed; cyan gear badge; coolant and fuel rim arcs; footer voltage and odometer. CVT oil stays off P1 unless over threshold, then a tappable `CVT` badge opens P3.
 - **P2 TPMS:** `TPMS` title, cyan top-down SUV wireframe, inward FL/FR/RL/RR cards with pressure, `°C`, and `OK` / `LOW` / `OFFLINE` pills. Offline uses a red empty frame. Footer: `TPMS: NORMAL | 4-WHEEL` or a warning summary.
 - **P3:** `TELEMETRY & POWER`, attitude crosshair with pitch/roll, steering arc, amber battery card, cyan CVT/load card, caption `KOLEOS CMF LIVE`.
 - **P4 G-Meter:** radar dial with `0.5G` / `1.0G` / `1.5G` rings, `ACCEL`/`BRAKE`/`L`/`R` axes, live ball coloured by magnitude, fading trail, `TOTAL` / `LAT` / `LON` / `PEAK` readouts, and a `ZERO` pill.
+- **P5 OTA:** `OTA UPDATE`, firmware version and running slot, status badge, progress bar, and `AP OTA` / `URL OTA` / `STOP`. Wi-Fi stays off until a P5 start button is pressed.
 - **Trip summary:** dimmed backdrop and English card `TRIP SUMMARY` / `COOLANT MAX` / `CVT MAX` / `BATTERY`.
 
 Day/night brightness uses the RTC hour when available (dim 20:00–06:00).
@@ -184,6 +194,7 @@ This protocol has not been checked on a physical Koleos or on the gauge board.
 ```
 CMakeLists.txt
 sdkconfig.defaults
+partitions.csv
 idf_component.yml
 main/                  app_main, Kconfig, managed deps
 components/
@@ -193,7 +204,8 @@ components/
   koleos_demo/         bench simulation, including synthetic G-force
   koleos_imu/          QMI8658 driver + host-testable G-meter math
   koleos_can/          TWAI + UDS scheduler
-  koleos_ui/           LVGL P1/P2/P3/P4
+  koleos_ui/           LVGL P1/P2/P3/P4/P5
+  koleos_ota/          on-demand Wi-Fi OTA + host-testable logic
   koleos_board/        Waveshare BSP, AXP2101, RTC, ES8311
 host_tests/            gcc/CMake tests
 ```

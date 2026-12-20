@@ -2,10 +2,12 @@
 #include "koleos_can.h"
 #include "koleos_fsm.h"
 #include "koleos_imu.h"
+#include "koleos_ota.h"
 #include "koleos_ui.h"
 
 #include "driver/gpio.h"
 #include "esp_log.h"
+#include "esp_ota_ops.h"
 #include "esp_sleep.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -67,6 +69,7 @@ static void ui_task(void *arg)
             koleos_fsm_on_can(&s_fsm, t);
         }
         (void)last_can_seen_ms;
+        koleos_fsm_set_sleep_hold(&s_fsm, koleos_ota_is_active());
         koleos_fsm_tick(&s_fsm, t);
 
 #if !CONFIG_KOLEOS_DEMO_MODE
@@ -87,12 +90,15 @@ static void ui_task(void *arg)
             hour_valid = true;
         }
 
+        koleos_ota_snapshot_t ota;
+        koleos_ota_snapshot(&ota);
+
         if (koleos_board_lock()) {
-            koleos_ui_tick(&snap, &s_fsm, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
+            koleos_ui_tick(&snap, &s_fsm, &ota, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
             koleos_board_unlock();
         }
 
-        if (s_fsm.request_deep_sleep) {
+        if (s_fsm.request_deep_sleep && !koleos_ota_is_active()) {
             vTaskDelay(pdMS_TO_TICKS(50));
             enter_deep_sleep();
         }
@@ -120,6 +126,10 @@ void app_main(void)
     if (!koleos_board_init()) {
         ESP_LOGE(TAG, "Board init failed");
         return;
+    }
+    (void)esp_ota_mark_app_valid_cancel_rollback();
+    if (!koleos_ota_init()) {
+        ESP_LOGW(TAG, "OTA init failed; Wi-Fi remains off");
     }
     if (!koleos_imu_init()) {
         ESP_LOGW(TAG, "QMI8658 init failed");

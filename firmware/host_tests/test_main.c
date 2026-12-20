@@ -2,6 +2,7 @@
 #include "koleos_fsm.h"
 #include "koleos_fuel.h"
 #include "koleos_imu_math.h"
+#include "koleos_ota_logic.h"
 #include "koleos_protocol.h"
 
 #include <math.h>
@@ -459,6 +460,19 @@ static void test_fsm(void)
     koleos_fsm_tick(&fsm, 20000);
     CHECK(fsm.state == KOLEOS_FSM_RUNNING);
     CHECK(!fsm.request_deep_sleep);
+
+    /* OTA sleep hold blocks the 10 s no-CAN deep-sleep path. */
+    koleos_fsm_init(&fsm);
+    koleos_fsm_on_can(&fsm, 0);
+    koleos_fsm_tick(&fsm, 0);
+    koleos_fsm_set_sleep_hold(&fsm, true);
+    koleos_fsm_tick(&fsm, 20000);
+    CHECK(fsm.state == KOLEOS_FSM_RUNNING);
+    CHECK(!fsm.request_deep_sleep);
+    CHECK(!fsm.show_summary);
+    koleos_fsm_set_sleep_hold(&fsm, false);
+    koleos_fsm_tick(&fsm, 30000);
+    CHECK(fsm.state == KOLEOS_FSM_SUMMARY);
 }
 
 static void test_demo_generator(void)
@@ -648,6 +662,79 @@ static void test_demo_peak_reset_request(void)
     CHECK(telem.peak_total_g + 0.0001f >= after);
 }
 
+static void test_ota_logic(void)
+{
+    CHECK(koleos_ota_ssid_valid("Koleos-OBD-OTA"));
+    CHECK(koleos_ota_ssid_valid("A"));
+    CHECK(!koleos_ota_ssid_valid(""));
+    CHECK(!koleos_ota_ssid_valid(NULL));
+    CHECK(!koleos_ota_ssid_valid("bad\nssid"));
+    CHECK(!koleos_ota_ssid_valid("012345678901234567890123456789012")); /* 33 chars */
+
+    CHECK(koleos_ota_sta_password_valid(""));
+    CHECK(koleos_ota_sta_password_valid("12345678"));
+    CHECK(!koleos_ota_sta_password_valid("short"));
+    CHECK(!koleos_ota_sta_password_valid(NULL));
+    CHECK(koleos_ota_ap_password_wpa2("12345678"));
+    CHECK(!koleos_ota_ap_password_wpa2("1234567"));
+    CHECK(!koleos_ota_ap_password_wpa2(""));
+
+    CHECK(koleos_ota_url_valid("http://192.168.4.2:8000/koleos_obd_gauge.bin"));
+    CHECK(koleos_ota_url_valid("https://example.com/fw.bin"));
+    CHECK(koleos_ota_url_is_https("https://example.com/fw.bin"));
+    CHECK(!koleos_ota_url_is_https("http://example.com/fw.bin"));
+    CHECK(!koleos_ota_url_valid(""));
+    CHECK(!koleos_ota_url_valid(NULL));
+    CHECK(!koleos_ota_url_valid("ftp://example.com/fw.bin"));
+    CHECK(!koleos_ota_url_valid("http://"));
+    CHECK(!koleos_ota_url_valid("https:// bad.com/fw.bin"));
+    CHECK(!koleos_ota_url_valid("javascript:alert(1)"));
+
+    CHECK(koleos_ota_clamp_progress(-4) == 0);
+    CHECK(koleos_ota_clamp_progress(0) == 0);
+    CHECK(koleos_ota_clamp_progress(55) == 55);
+    CHECK(koleos_ota_clamp_progress(100) == 100);
+    CHECK(koleos_ota_clamp_progress(140) == 100);
+    CHECK(koleos_ota_progress_pct(0, 1000) == 0);
+    CHECK(koleos_ota_progress_pct(250, 1000) == 25);
+    CHECK(koleos_ota_progress_pct(1000, 1000) == 100);
+    CHECK(koleos_ota_progress_pct(1500, 1000) == 100);
+    CHECK(koleos_ota_progress_pct(10, 0) == 0);
+    CHECK(koleos_ota_progress_pct(-1, 100) == 0);
+
+    CHECK(!koleos_ota_state_inhibits_sleep(KOLEOS_OTA_IDLE));
+    CHECK(koleos_ota_state_inhibits_sleep(KOLEOS_OTA_AP_READY));
+    CHECK(koleos_ota_state_inhibits_sleep(KOLEOS_OTA_CONNECTING));
+    CHECK(koleos_ota_state_inhibits_sleep(KOLEOS_OTA_DOWNLOADING));
+    CHECK(koleos_ota_state_inhibits_sleep(KOLEOS_OTA_FLASHING));
+    CHECK(koleos_ota_state_inhibits_sleep(KOLEOS_OTA_REBOOTING));
+    CHECK(!koleos_ota_state_inhibits_sleep(KOLEOS_OTA_ERROR));
+    CHECK(!koleos_ota_state_inhibits_sleep(KOLEOS_OTA_DONE));
+
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_IDLE, KOLEOS_OTA_STARTING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_STARTING, KOLEOS_OTA_AP_READY));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_STARTING, KOLEOS_OTA_CONNECTING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_AP_READY, KOLEOS_OTA_FLASHING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_CONNECTING, KOLEOS_OTA_DOWNLOADING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_DOWNLOADING, KOLEOS_OTA_FLASHING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_FLASHING, KOLEOS_OTA_REBOOTING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_AP_READY, KOLEOS_OTA_IDLE));
+    CHECK(!koleos_ota_transition_ok(KOLEOS_OTA_FLASHING, KOLEOS_OTA_IDLE));
+    CHECK(!koleos_ota_transition_ok(KOLEOS_OTA_IDLE, KOLEOS_OTA_FLASHING));
+    CHECK(koleos_ota_transition_ok(KOLEOS_OTA_CONNECTING, KOLEOS_OTA_ERROR));
+
+    CHECK(strcmp(koleos_ota_state_label(KOLEOS_OTA_IDLE), "IDLE") == 0);
+    CHECK(strcmp(koleos_ota_state_label(KOLEOS_OTA_AP_READY), "AP READY") == 0);
+    CHECK(strcmp(koleos_ota_state_label(KOLEOS_OTA_CONNECTING), "CONNECTING") == 0);
+    CHECK(strcmp(koleos_ota_state_label(KOLEOS_OTA_FLASHING), "FLASHING") == 0);
+    CHECK(strcmp(koleos_ota_state_label(KOLEOS_OTA_DONE), "DONE") == 0);
+    CHECK(strcmp(koleos_ota_state_label(KOLEOS_OTA_ERROR), "ERROR") == 0);
+
+    CHECK(!koleos_ota_config_ready_for_url("", "http://192.168.1.2/fw.bin"));
+    CHECK(!koleos_ota_config_ready_for_url("shop", ""));
+    CHECK(koleos_ota_config_ready_for_url("shop", "http://192.168.1.2/fw.bin"));
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -661,6 +748,7 @@ int main(void)
     test_imu_peaks_and_clamp();
     test_imu_demo_trajectory();
     test_demo_peak_reset_request();
+    test_ota_logic();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

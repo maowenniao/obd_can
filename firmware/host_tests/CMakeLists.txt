@@ -13,6 +13,7 @@ add_executable(koleos_host_tests
     ${ROOT}/components/koleos_fsm/koleos_fsm.c
     ${ROOT}/components/koleos_demo/koleos_demo.c
     ${ROOT}/components/koleos_imu/koleos_imu_math.c
+    ${ROOT}/components/koleos_ota/koleos_ota_logic.c
 )
 
 target_include_directories(koleos_host_tests PRIVATE
@@ -21,6 +22,7 @@ target_include_directories(koleos_host_tests PRIVATE
     ${ROOT}/components/koleos_fsm/include
     ${ROOT}/components/koleos_demo/include
     ${ROOT}/components/koleos_imu/include
+    ${ROOT}/components/koleos_ota/include
 )
 
 target_compile_options(koleos_host_tests PRIVATE -Wall -Wextra -Werror)

@@ -22,4 +22,34 @@ config KOLEOS_TANK_CAPACITY_L
     help
         Koleos II tanks are typically listed at 60-65 L. Default is 65 L.
 
+config KOLEOS_OTA_AP_SSID
+    string "OTA SoftAP SSID"
+    default "Koleos-OBD-OTA"
+    help
+        SSID advertised only after AP OTA is started on the P5 screen.
+
+config KOLEOS_OTA_AP_PASSWORD
+    string "OTA SoftAP password"
+    default "12345678"
+    help
+        WPA2-PSK password (8+ characters). Shorter values start an open AP.
+
+config KOLEOS_OTA_STA_SSID
+    string "OTA station SSID"
+    default ""
+    help
+        Optional default Wi-Fi SSID for URL OTA. Empty until set in NVS or menuconfig.
+
+config KOLEOS_OTA_STA_PASSWORD
+    string "OTA station password"
+    default ""
+    help
+        Optional default Wi-Fi password for URL OTA.
+
+config KOLEOS_OTA_URL
+    string "OTA firmware URL"
+    default ""
+    help
+        Optional default HTTP or HTTPS URL of koleos_obd_gauge.bin for URL OTA.
+
 endmenu
