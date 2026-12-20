@@ -1,11 +1,22 @@
 #include "koleos_demo.h"
+#include "koleos_imu_math.h"
 
 #include <math.h>
+#include <stdatomic.h>
 #include <string.h>
+
+static koleos_imu_filter_t s_demo_g;
+static bool s_demo_g_ready;
+static _Atomic bool s_demo_peak_req;
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
 #endif
+
+void koleos_demo_reset_peaks(void)
+{
+    atomic_store(&s_demo_peak_req, true);
+}
 
 void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
 {
@@ -70,6 +81,25 @@ void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
     t->cvt_oil_c.valid = true;
     /* Periodically cross the CVT warning threshold so the P1 badge can be tapped. */
     t->cvt_oil_c.value = (((now_ms / 10000u) % 2u) == 1u) ? 124.0f : 86.0f;
+
+    if (!s_demo_g_ready) {
+        koleos_imu_filter_init(&s_demo_g);
+        s_demo_g_ready = true;
+    }
+    if (atomic_exchange(&s_demo_peak_req, false)) {
+        koleos_imu_filter_reset_peaks(&s_demo_g);
+    }
+    float lat = 0.0f;
+    float lon = 0.0f;
+    koleos_imu_demo_g(now_ms, &lat, &lon);
+    koleos_imu_filter_push_vehicle(&s_demo_g, lat, lon);
+    t->lat_g = s_demo_g.lat_g;
+    t->lon_g = s_demo_g.lon_g;
+    t->total_g = s_demo_g.total_g;
+    t->peak_lat_g = s_demo_g.peak_lat_g;
+    t->peak_lon_g = s_demo_g.peak_lon_g;
+    t->peak_total_g = s_demo_g.peak_total_g;
+    t->imu_valid = true;
 
     vehicle_telemetry_update_trip_max(t);
 }

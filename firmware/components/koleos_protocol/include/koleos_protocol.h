@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 #define KOLEOS_CAN_BITRATE_KBPS 500
+#define KOLEOS_CAN_MAX_DLC      8u
 
 /* Passive IDs from 15_40__CAN_V_M5H_v6.0 (xZJ). */
 #define KOLEOS_ID_ENGINE          0x15Cu
@@ -158,6 +159,15 @@ typedef struct {
     koleos_sig_f_t cvt_oil_c;
     koleos_sig_f_t module_voltage_v;
 
+    /* QMI8658 G-meter (mutex-protected with the rest of this snapshot). */
+    float lat_g;
+    float lon_g;
+    float total_g;
+    float peak_lat_g;
+    float peak_lon_g;
+    float peak_total_g;
+    bool imu_valid;
+
     bool max_coolant_valid;
     float max_coolant_c;
     bool max_cvt_valid;
@@ -196,6 +206,7 @@ typedef struct {
 void vehicle_telemetry_init(vehicle_telemetry_t *t);
 void vehicle_telemetry_note_rx(vehicle_telemetry_t *t, uint64_t now_us);
 void vehicle_telemetry_update_trip_max(vehicle_telemetry_t *t);
+uint8_t koleos_clamp_can_dlc(uint8_t dlc);
 
 bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_t *data, uint8_t dlc);
 

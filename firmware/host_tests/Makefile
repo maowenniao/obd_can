@@ -1,15 +1,17 @@
 CC ?= gcc
-CFLAGS ?= -std=c99 -Wall -Wextra -Werror -O0 -g
+CFLAGS ?= -std=c11 -Wall -Wextra -Werror -O0 -g
 ROOT := ..
 INCLUDES := -I$(ROOT)/components/koleos_protocol/include \
             -I$(ROOT)/components/koleos_fuel/include \
             -I$(ROOT)/components/koleos_fsm/include \
-            -I$(ROOT)/components/koleos_demo/include
+            -I$(ROOT)/components/koleos_demo/include \
+            -I$(ROOT)/components/koleos_imu/include
 SRCS := test_main.c \
         $(ROOT)/components/koleos_protocol/koleos_protocol.c \
         $(ROOT)/components/koleos_fuel/koleos_fuel.c \
         $(ROOT)/components/koleos_fsm/koleos_fsm.c \
-        $(ROOT)/components/koleos_demo/koleos_demo.c
+        $(ROOT)/components/koleos_demo/koleos_demo.c \
+        $(ROOT)/components/koleos_imu/koleos_imu_math.c
 
 .PHONY: test clean
 

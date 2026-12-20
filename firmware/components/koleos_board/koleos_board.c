@@ -7,24 +7,25 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "koleos_imu.h"
 #include "pcf85063a.h"
-#include "qmi8658.h"
 
 #include <math.h>
+#include <stdatomic.h>
 #include <string.h>
 
 static const char *TAG = "koleos_board";
 
 static bool s_display_ready;
-static uint8_t s_brightness = 80;
-static qmi8658_dev_t s_imu;
-static bool s_imu_ready;
+static uint8_t s_brightness = 0xFF;
 static pcf85063a_dev_t s_rtc;
 static bool s_rtc_ready;
 static axp2101_t s_pmu;
 static esp_codec_dev_handle_t s_spk;
 static SemaphoreHandle_t s_chime_sem;
+static SemaphoreHandle_t s_spk_mux;
 static bool s_codec_open;
+static _Atomic bool s_sleep_requested;
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -35,13 +36,17 @@ static void chime_task(void *arg)
     (void)arg;
     const int sample_rate = 22050;
     const int samples = sample_rate / 8; /* 125 ms */
-    int16_t buf[256];
+    static int16_t buf[256];
 
     while (1) {
-        if (xSemaphoreTake(s_chime_sem, portMAX_DELAY) != pdTRUE) {
+        if (!s_chime_sem || xSemaphoreTake(s_chime_sem, portMAX_DELAY) != pdTRUE) {
             continue;
         }
-        if (s_spk == NULL) {
+        if (!s_spk_mux || xSemaphoreTake(s_spk_mux, portMAX_DELAY) != pdTRUE) {
+            continue;
+        }
+        if (atomic_load(&s_sleep_requested) || s_spk == NULL) {
+            xSemaphoreGive(s_spk_mux);
             continue;
         }
         if (!s_codec_open) {
@@ -52,6 +57,7 @@ static void chime_task(void *arg)
             };
             if (esp_codec_dev_open(s_spk, &fs) != ESP_OK) {
                 ESP_LOGW(TAG, "ES8311 open failed");
+                xSemaphoreGive(s_spk_mux);
                 continue;
             }
             s_codec_open = true;
@@ -66,17 +72,19 @@ static void chime_task(void *arg)
                 float t = (float)(written + i) / (float)sample_rate;
                 buf[i] = (int16_t)(sinf(2.0f * (float)M_PI * 880.0f * t) * 12000.0f);
             }
-            if (esp_codec_dev_write(s_spk, buf, n * (int)sizeof(int16_t)) != ESP_OK) {
+            if (atomic_load(&s_sleep_requested) ||
+                esp_codec_dev_write(s_spk, buf, n * (int)sizeof(int16_t)) != ESP_OK) {
                 break;
             }
             written += n;
         }
+        xSemaphoreGive(s_spk_mux);
     }
 }
 
-void koleos_board_lock(void)
+bool koleos_board_lock(void)
 {
-    (void)bsp_display_lock((uint32_t)-1);
+    return bsp_display_lock((uint32_t)-1) == ESP_OK;
 }
 
 void koleos_board_unlock(void)
@@ -94,6 +102,9 @@ void koleos_board_set_brightness(uint8_t percent)
     if (percent > 100) {
         percent = 100;
     }
+    if (percent == s_brightness) {
+        return;
+    }
     s_brightness = percent;
     if (s_display_ready) {
         (void)bsp_display_brightness_set(percent);
@@ -102,7 +113,7 @@ void koleos_board_set_brightness(uint8_t percent)
 
 uint8_t koleos_board_brightness(void)
 {
-    return s_brightness;
+    return (s_brightness == 0xFF) ? 0 : s_brightness;
 }
 
 bool koleos_board_read_attitude(koleos_attitude_t *out)
@@ -113,31 +124,36 @@ bool koleos_board_read_attitude(koleos_attitude_t *out)
     out->valid = false;
     out->roll_deg = 0.0f;
     out->pitch_deg = 0.0f;
-    if (!s_imu_ready) {
+    if (!koleos_imu_read_attitude(&out->roll_deg, &out->pitch_deg)) {
         return false;
     }
-
-    float ax = 0, ay = 0, az = 0;
-    if (qmi8658_read_accel(&s_imu, &ax, &ay, &az) != ESP_OK) {
-        return false;
-    }
-    out->roll_deg = atan2f(ay, az) * (180.0f / (float)M_PI);
-    out->pitch_deg = atan2f(-ax, sqrtf(ay * ay + az * az)) * (180.0f / (float)M_PI);
     out->valid = true;
     return true;
 }
 
 void koleos_board_chime(void)
 {
-    if (s_chime_sem) {
+    if (s_chime_sem && !atomic_load(&s_sleep_requested)) {
         xSemaphoreGive(s_chime_sem);
     }
 }
 
 void koleos_board_pmu_prepare_sleep(void)
 {
-    koleos_board_set_brightness(0);
-    if (s_spk && s_codec_open) {
+    atomic_store(&s_sleep_requested, true);
+    if (koleos_board_lock()) {
+        koleos_board_set_brightness(0);
+        koleos_board_unlock();
+    } else {
+        koleos_board_set_brightness(0);
+    }
+    if (s_spk_mux && xSemaphoreTake(s_spk_mux, pdMS_TO_TICKS(200)) == pdTRUE) {
+        if (s_spk && s_codec_open) {
+            (void)esp_codec_dev_close(s_spk);
+            s_codec_open = false;
+        }
+        xSemaphoreGive(s_spk_mux);
+    } else if (s_spk && s_codec_open) {
         (void)esp_codec_dev_close(s_spk);
         s_codec_open = false;
     }
@@ -165,6 +181,8 @@ bool koleos_board_init(void)
     ESP_LOGI(TAG, "I2C SCL=%d SDA=%d reserved; TWAI TX=%d RX=%d",
              KOLEOS_PIN_I2C_SCL, KOLEOS_PIN_I2C_SDA, KOLEOS_PIN_TWAI_TX, KOLEOS_PIN_TWAI_RX);
 
+    atomic_store(&s_sleep_requested, false);
+
     if (bsp_i2c_init() != ESP_OK) {
         ESP_LOGE(TAG, "Shared I2C init failed");
         return false;
@@ -184,12 +202,7 @@ bool koleos_board_init(void)
         ESP_LOGW(TAG, "AXP2101 init failed");
     }
 
-    if (qmi8658_init(&s_imu, bus, QMI8658_ADDRESS_HIGH) == ESP_OK) {
-        s_imu_ready = true;
-        ESP_LOGI(TAG, "QMI8658 ready");
-    } else {
-        ESP_LOGW(TAG, "QMI8658 init failed");
-    }
+    /* QMI8658 is owned by koleos_imu on this same shared bus handle. */
 
     if (pcf85063a_init(&s_rtc, bus, PCF85063A_ADDRESS) == ESP_OK) {
         s_rtc_ready = true;
@@ -204,8 +217,22 @@ bool koleos_board_init(void)
     } else {
         (void)esp_codec_dev_set_out_vol(s_spk, 70);
         s_chime_sem = xSemaphoreCreateBinary();
-        xTaskCreate(chime_task, "chime", 4096, NULL, 4, NULL);
-        ESP_LOGI(TAG, "ES8311 speaker ready");
+        s_spk_mux = xSemaphoreCreateMutex();
+        if (!s_chime_sem || !s_spk_mux) {
+            ESP_LOGW(TAG, "ES8311 sync objects create failed");
+            if (s_chime_sem) {
+                vSemaphoreDelete(s_chime_sem);
+                s_chime_sem = NULL;
+            }
+            if (s_spk_mux) {
+                vSemaphoreDelete(s_spk_mux);
+                s_spk_mux = NULL;
+            }
+        } else if (xTaskCreate(chime_task, "chime", 6144, NULL, 4, NULL) != pdPASS) {
+            ESP_LOGW(TAG, "ES8311 chime task create failed");
+        } else {
+            ESP_LOGI(TAG, "ES8311 speaker ready");
+        }
     }
 
     return true;

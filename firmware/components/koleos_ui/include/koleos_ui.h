@@ -11,7 +11,7 @@ extern "C" {
 
 void koleos_ui_init(void);
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
-                    float roll_deg, float pitch_deg, bool imu_valid);
+                    float roll_deg, float pitch_deg, bool imu_valid, int hour_local);
 
 #ifdef __cplusplus
 }

@@ -59,7 +59,7 @@ bool koleos_board_read_attitude(koleos_attitude_t *out);
 void koleos_board_chime(void);
 void koleos_board_pmu_prepare_sleep(void);
 int koleos_board_hour_local(void); /* 0-23, or -1 if RTC unavailable */
-void koleos_board_lock(void);
+bool koleos_board_lock(void);
 void koleos_board_unlock(void);
 
 #ifdef __cplusplus

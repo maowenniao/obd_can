@@ -45,10 +45,14 @@ esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
     err = read_reg(pmu, AXP2101_REG_CHIP_ID, &id);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "AXP2101 not responding on I2C 0x%02X", AXP2101_I2C_ADDR);
+        (void)i2c_master_bus_rm_device(pmu->dev);
+        pmu->dev = NULL;
         return err;
     }
     if (id != AXP2101_CHIP_ID) {
         ESP_LOGE(TAG, "Unexpected AXP2101 chip id 0x%02X", id);
+        (void)i2c_master_bus_rm_device(pmu->dev);
+        pmu->dev = NULL;
         return ESP_ERR_NOT_FOUND;
     }
 
@@ -56,11 +60,15 @@ esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
     uint8_t adc = 0;
     err = read_reg(pmu, AXP2101_REG_ADC_CTRL, &adc);
     if (err != ESP_OK) {
+        (void)i2c_master_bus_rm_device(pmu->dev);
+        pmu->dev = NULL;
         return err;
     }
     adc |= 0x0D; /* VBAT, VBUS, VSYS */
     err = write_reg(pmu, AXP2101_REG_ADC_CTRL, adc);
     if (err != ESP_OK) {
+        (void)i2c_master_bus_rm_device(pmu->dev);
+        pmu->dev = NULL;
         return err;
     }
 
