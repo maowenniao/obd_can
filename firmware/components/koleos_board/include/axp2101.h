@@ -1,0 +1,28 @@
+#pragma once
+
+#include "driver/i2c_master.h"
+#include "esp_err.h"
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define AXP2101_I2C_ADDR 0x34
+#define AXP2101_CHIP_ID  0x4A
+
+typedef struct {
+    i2c_master_bus_handle_t bus;
+    i2c_master_dev_handle_t dev;
+    bool ready;
+} axp2101_t;
+
+esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus);
+esp_err_t axp2101_read_battery_mv(axp2101_t *pmu, uint16_t *mv);
+esp_err_t axp2101_prepare_sleep(axp2101_t *pmu);
+
+#ifdef __cplusplus
+}
+#endif

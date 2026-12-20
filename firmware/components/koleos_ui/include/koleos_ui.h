@@ -1,0 +1,18 @@
+#pragma once
+
+#include "koleos_can.h"
+#include "koleos_fsm.h"
+
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void koleos_ui_init(void);
+void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
+                    float roll_deg, float pitch_deg, bool imu_valid);
+
+#ifdef __cplusplus
+}
+#endif

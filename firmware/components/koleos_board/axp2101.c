@@ -1,0 +1,106 @@
+#include "axp2101.h"
+
+#include "esp_log.h"
+
+static const char *TAG = "axp2101";
+
+enum {
+    AXP2101_REG_STATUS1 = 0x00,
+    AXP2101_REG_CHIP_ID = 0x03,
+    AXP2101_REG_ADC_CTRL = 0x30,
+    AXP2101_REG_VBAT_H = 0x34,
+    AXP2101_REG_VBAT_L = 0x35,
+};
+
+static esp_err_t write_reg(axp2101_t *pmu, uint8_t reg, uint8_t val)
+{
+    uint8_t buf[2] = {reg, val};
+    return i2c_master_transmit(pmu->dev, buf, sizeof(buf), 100);
+}
+
+static esp_err_t read_reg(axp2101_t *pmu, uint8_t reg, uint8_t *val)
+{
+    return i2c_master_transmit_receive(pmu->dev, &reg, 1, val, 1, 100);
+}
+
+esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
+{
+    if (pmu == NULL || bus == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    pmu->bus = bus;
+    pmu->ready = false;
+
+    i2c_device_config_t cfg = {
+        .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = AXP2101_I2C_ADDR,
+        .scl_speed_hz = 400000,
+    };
+    esp_err_t err = i2c_master_bus_add_device(bus, &cfg, &pmu->dev);
+    if (err != ESP_OK) {
+        return err;
+    }
+
+    uint8_t id = 0;
+    err = read_reg(pmu, AXP2101_REG_CHIP_ID, &id);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "AXP2101 not responding on I2C 0x%02X", AXP2101_I2C_ADDR);
+        return err;
+    }
+    if (id != AXP2101_CHIP_ID) {
+        ESP_LOGE(TAG, "Unexpected AXP2101 chip id 0x%02X", id);
+        return ESP_ERR_NOT_FOUND;
+    }
+
+    /* Enable VBAT / VBUS / VSYS ADC channels used for board telemetry. */
+    uint8_t adc = 0;
+    err = read_reg(pmu, AXP2101_REG_ADC_CTRL, &adc);
+    if (err != ESP_OK) {
+        return err;
+    }
+    adc |= 0x0D; /* VBAT, VBUS, VSYS */
+    err = write_reg(pmu, AXP2101_REG_ADC_CTRL, adc);
+    if (err != ESP_OK) {
+        return err;
+    }
+
+    pmu->ready = true;
+    uint16_t mv = 0;
+    if (axp2101_read_battery_mv(pmu, &mv) == ESP_OK) {
+        ESP_LOGI(TAG, "AXP2101 ready, battery %u mV", mv);
+    } else {
+        ESP_LOGI(TAG, "AXP2101 ready");
+    }
+    return ESP_OK;
+}
+
+esp_err_t axp2101_read_battery_mv(axp2101_t *pmu, uint16_t *mv)
+{
+    if (pmu == NULL || mv == NULL || !pmu->ready) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    uint8_t hi = 0;
+    uint8_t lo = 0;
+    esp_err_t err = read_reg(pmu, AXP2101_REG_VBAT_H, &hi);
+    if (err != ESP_OK) {
+        return err;
+    }
+    err = read_reg(pmu, AXP2101_REG_VBAT_L, &lo);
+    if (err != ESP_OK) {
+        return err;
+    }
+    *mv = (uint16_t)(((hi & 0x1F) << 8) | lo);
+    return ESP_OK;
+}
+
+esp_err_t axp2101_prepare_sleep(axp2101_t *pmu)
+{
+    if (pmu == NULL || !pmu->ready) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    /* Keep the existing power rails; the gauge wakes from TWAI, not PMU IRQ. */
+    uint8_t status = 0;
+    (void)read_reg(pmu, AXP2101_REG_STATUS1, &status);
+    ESP_LOGI(TAG, "AXP2101 sleep prepare, status1=0x%02X", status);
+    return ESP_OK;
+}

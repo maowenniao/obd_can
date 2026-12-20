@@ -1,0 +1,219 @@
+#pragma once
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define KOLEOS_CAN_BITRATE_KBPS 500
+
+/* Passive IDs from 15_40__CAN_V_M5H_v6.0 (xZJ). */
+#define KOLEOS_ID_ENGINE          0x15Cu
+#define KOLEOS_ID_PT_SETPOINT     0x15Au
+#define KOLEOS_ID_STEERING        0x0E1u
+#define KOLEOS_ID_WHEEL_FRONT     0x29Au
+#define KOLEOS_ID_WHEEL_REAR      0x1DEu
+#define KOLEOS_ID_GEAR_LEVER      0x18Du
+#define KOLEOS_ID_RANGE           0x194u
+#define KOLEOS_ID_GEAR_DISPLAY    0x41Fu
+#define KOLEOS_ID_COOLANT         0x411u
+#define KOLEOS_ID_FUEL_INJ        0x412u
+#define KOLEOS_ID_ODOMETER        0x36Fu
+#define KOLEOS_ID_FUEL            0x44Eu
+#define KOLEOS_ID_TPMS            0x549u
+#define KOLEOS_ID_SOC             0x224u
+#define KOLEOS_ID_BATT_VOLT       0x450u
+#define KOLEOS_ID_CVT_OIL         0x3A8u
+
+#define KOLEOS_UDS_ECM_REQ       0x7E0u
+#define KOLEOS_UDS_ECM_RSP       0x7E8u
+#define KOLEOS_UDS_TCM_REQ       0x7E1u
+#define KOLEOS_UDS_TCM_RSP       0x7E9u
+#define KOLEOS_UDS_BCM_REQ       0x745u
+#define KOLEOS_UDS_BCM_RSP       0x765u
+#define KOLEOS_UDS_USM_REQ       0x74Du
+#define KOLEOS_UDS_USM_RSP       0x76Du
+
+#define KOLEOS_UDS_SID_READ      0x22u
+#define KOLEOS_UDS_SID_POS       0x62u
+#define KOLEOS_UDS_SID_NEG       0x7Fu
+
+#define KOLEOS_DID_TCM_CVT_OIL     0x110Cu
+#define KOLEOS_DID_TCM_GEAR        0x1119u
+#define KOLEOS_DID_BCM_PRESS_0     0x800Au
+#define KOLEOS_DID_BCM_PRESS_1     0x8012u
+#define KOLEOS_DID_BCM_PRESS_2     0x8019u
+#define KOLEOS_DID_BCM_PRESS_3     0x8020u
+#define KOLEOS_DID_BCM_TEMP_0      0x800Bu
+#define KOLEOS_DID_BCM_TEMP_1      0x8013u
+#define KOLEOS_DID_BCM_TEMP_2      0x801Au
+#define KOLEOS_DID_BCM_TEMP_3      0x8021u
+#define KOLEOS_DID_BCM_TPMS_STATE  0x40EEu
+#define KOLEOS_DID_BCM_TPMS_POS    0x4102u
+#define KOLEOS_DID_USM_SOC         0x6037u
+#define KOLEOS_DID_USM_VOLT        0x6005u
+#define KOLEOS_DID_ECM_RPM         0x1201u
+#define KOLEOS_DID_ECM_COOLANT     0x1101u
+#define KOLEOS_DID_ECM_VOLT        0x1103u
+#define KOLEOS_DID_ECM_PEDAL       0x117Cu
+#define KOLEOS_DID_ECM_TORQUE      0x2004u
+#define KOLEOS_DID_ECM_SOC         0x2958u
+#define KOLEOS_DID_ECM_SPEED       0x121Au
+
+#define KOLEOS_TPMS_OFFLINE_RAW  0xFFu
+#define KOLEOS_TIRE_FL 0
+#define KOLEOS_TIRE_FR 1
+#define KOLEOS_TIRE_RR 2
+#define KOLEOS_TIRE_RL 3
+#define KOLEOS_TIRE_COUNT 4
+#define KOLEOS_TPMS_SLOT_COUNT 4
+
+/* Passive sample stays preferred over UDS fallback for this long. */
+#define KOLEOS_PASSIVE_HOLD_US 1000000ull
+
+typedef enum {
+    KOLEOS_GEAR_P = 0,
+    KOLEOS_GEAR_R = 1,
+    KOLEOS_GEAR_N = 2,
+    KOLEOS_GEAR_D = 3,
+    KOLEOS_GEAR_M = 4,
+    KOLEOS_GEAR_S = 5,
+    KOLEOS_GEAR_L = 6,
+    KOLEOS_GEAR_M1 = 16,
+    KOLEOS_GEAR_M2 = 17,
+    KOLEOS_GEAR_M3 = 18,
+    KOLEOS_GEAR_M4 = 19,
+    KOLEOS_GEAR_M5 = 20,
+    KOLEOS_GEAR_M6 = 21,
+    KOLEOS_GEAR_M7 = 22,
+    KOLEOS_GEAR_M8 = 23,
+    KOLEOS_GEAR_UNKNOWN = 0xFF
+} koleos_gear_t;
+
+typedef struct {
+    bool valid;
+    float value;
+} koleos_sig_f_t;
+
+typedef struct {
+    bool valid;
+    uint32_t value;
+} koleos_sig_u32_t;
+
+typedef struct {
+    bool online;
+    bool pressure_valid;
+    bool temp_valid;
+    float pressure_bar;
+    float temp_c;
+    uint8_t pressure_raw;
+    uint8_t status;
+} koleos_tire_t;
+
+typedef struct {
+    bool pressure_valid;
+    bool temp_valid;
+    float pressure_bar;
+    float temp_c;
+    uint16_t pressure_raw;
+    uint8_t temp_raw;
+} koleos_tpms_slot_t;
+
+typedef struct {
+    uint64_t last_rx_us;
+    uint32_t frame_count;
+
+    koleos_sig_f_t rpm;
+    koleos_sig_f_t accel_pct;
+    koleos_sig_f_t torque_nm;
+    koleos_sig_f_t pt_setpoint_pct;
+    koleos_sig_f_t wheel_fr_rpm;
+    koleos_sig_f_t wheel_fl_rpm;
+    koleos_sig_f_t wheel_rr_rpm;
+    koleos_sig_f_t wheel_rl_rpm;
+    koleos_sig_f_t speed_kmh;
+    koleos_sig_f_t ref_speed_kmh;
+    koleos_sig_f_t steer_deg;
+    koleos_sig_f_t steer_rate_dps;
+    bool gear_valid;
+    koleos_gear_t gear;
+    koleos_sig_f_t coolant_c;
+    koleos_sig_f_t fuel_inj_mm3;
+    /* Instantaneous L/h is not broadcast on the 15-40 matrix. Always invalid. */
+    koleos_sig_f_t fuel_rate_lph;
+    koleos_sig_u32_t odometer_km;
+    koleos_sig_f_t fuel_raw_l;
+
+    koleos_tire_t tire[KOLEOS_TIRE_COUNT];
+    koleos_tpms_slot_t tpms_slot[KOLEOS_TPMS_SLOT_COUNT];
+    bool tpms_state_valid;
+    uint8_t tpms_state[KOLEOS_TPMS_SLOT_COUNT];
+    bool tpms_pos_valid;
+    uint8_t tpms_pos[KOLEOS_TPMS_SLOT_COUNT];
+
+    koleos_sig_f_t battery_soc_pct;
+    koleos_sig_f_t cvt_oil_c;
+    koleos_sig_f_t module_voltage_v;
+
+    bool max_coolant_valid;
+    float max_coolant_c;
+    bool max_cvt_valid;
+    float max_cvt_c;
+    bool trip_voltage_valid;
+    float trip_voltage_v;
+
+    uint64_t passive_rpm_us;
+    uint64_t passive_accel_us;
+    uint64_t passive_torque_us;
+    uint64_t passive_speed_us;
+    uint64_t passive_coolant_us;
+    uint64_t passive_soc_us;
+    uint64_t passive_volt_us;
+    uint64_t passive_cvt_us;
+    uint64_t passive_gear_us;
+    uint64_t passive_tpms_us;
+    uint64_t usm_soc_us;
+    uint64_t usm_volt_us;
+} vehicle_telemetry_t;
+
+typedef enum {
+    KOLEOS_UDS_OK = 0,
+    KOLEOS_UDS_NEGATIVE,
+    KOLEOS_UDS_MALFORMED,
+    KOLEOS_UDS_DID_MISMATCH
+} koleos_uds_status_t;
+
+typedef struct {
+    uint16_t req_id;
+    uint16_t rsp_id;
+    uint16_t did;
+    uint8_t min_payload;
+} koleos_uds_job_t;
+
+void vehicle_telemetry_init(vehicle_telemetry_t *t);
+void vehicle_telemetry_note_rx(vehicle_telemetry_t *t, uint64_t now_us);
+void vehicle_telemetry_update_trip_max(vehicle_telemetry_t *t);
+
+bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_t *data, uint8_t dlc);
+
+void koleos_uds_build_request(uint16_t did, uint8_t out[8]);
+koleos_uds_status_t koleos_isotp_parse_sf(const uint8_t *data, uint8_t dlc,
+                                          uint8_t *payload, uint8_t payload_cap,
+                                          uint8_t *payload_len);
+koleos_uds_status_t koleos_uds_parse_read_response(const uint8_t *data, uint8_t dlc,
+                                                   uint16_t expected_did,
+                                                   uint8_t *payload, uint8_t payload_cap,
+                                                   uint8_t *payload_len);
+bool koleos_uds_did_from_frame(const uint8_t *data, uint8_t dlc, uint16_t *did);
+bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t did,
+                              const uint8_t *payload, uint8_t payload_len);
+
+const koleos_uds_job_t *koleos_uds_jobs(size_t *count);
+const char *koleos_gear_label(koleos_gear_t gear);
+
+#ifdef __cplusplus
+}
+#endif

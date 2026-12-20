@@ -1,0 +1,25 @@
+menu "Koleos II OBD gauge"
+
+config KOLEOS_DEMO_MODE
+    bool "Bench demo / simulation data generator"
+    default y
+    help
+        Feeds synthetic vehicle telemetry so the LVGL UI can be exercised
+        without a car. Disable this before in-vehicle use.
+
+config KOLEOS_DIAG_HEX_LOG
+    bool "Raw hex diagnostic logger"
+    default n
+    help
+        Logs raw frames for 0x15C, 0x29A, 0x411, 0x44E, 0x549, 0x745/0x765,
+        0x7E1/0x7E9, 0x7E0/0x7E8 and 0x74D/0x76D, including BCM 22 41 02
+        slot-position bytes.
+
+config KOLEOS_TANK_CAPACITY_L
+    int "Fuel tank capacity (litres)"
+    default 65
+    range 50 80
+    help
+        Koleos II tanks are typically listed at 60-65 L. Default is 65 L.
+
+endmenu

@@ -1,0 +1,648 @@
+#include "koleos_protocol.h"
+
+#include <string.h>
+
+static uint16_t be16(const uint8_t *p)
+{
+    return (uint16_t)(((uint16_t)p[0] << 8) | p[1]);
+}
+
+static int16_t be16s(const uint8_t *p)
+{
+    return (int16_t)be16(p);
+}
+
+static void set_f(koleos_sig_f_t *s, float v)
+{
+    s->valid = true;
+    s->value = v;
+}
+
+/* DDT bit fields: start at the MSB of byte i, skip bitoffset bits, take bitlen bits. */
+static bool extract_bits(const uint8_t *data, uint8_t dlc, uint8_t i, uint8_t bitoffset,
+                         uint8_t bitlen, uint32_t *out)
+{
+    if (data == NULL || out == NULL || bitlen == 0 || bitlen > 32 || bitoffset > 7) {
+        return false;
+    }
+    uint16_t start = (uint16_t)i * 8u + bitoffset;
+    uint16_t end = (uint16_t)(start + bitlen);
+    if (dlc < (uint8_t)((end + 7u) / 8u)) {
+        return false;
+    }
+    uint32_t v = 0;
+    for (uint8_t k = 0; k < bitlen; ++k) {
+        uint16_t bit = (uint16_t)(start + k);
+        uint8_t byte = (uint8_t)(bit / 8u);
+        uint8_t shift = (uint8_t)(7u - (bit % 8u));
+        v = (v << 1) | (uint32_t)((data[byte] >> shift) & 1u);
+    }
+    *out = v;
+    return true;
+}
+
+static uint64_t stamp_of(const vehicle_telemetry_t *t)
+{
+    return t->last_rx_us ? t->last_rx_us : 1ull;
+}
+
+static bool passive_fresh(const vehicle_telemetry_t *t, uint64_t stamp)
+{
+    if (stamp == 0) {
+        return false;
+    }
+    uint64_t now = stamp_of(t);
+    if (now < stamp) {
+        return true;
+    }
+    return (now - stamp) < KOLEOS_PASSIVE_HOLD_US;
+}
+
+static void set_gear(vehicle_telemetry_t *t, koleos_gear_t gear, bool valid)
+{
+    t->gear = valid ? gear : KOLEOS_GEAR_UNKNOWN;
+    t->gear_valid = valid;
+}
+
+void vehicle_telemetry_init(vehicle_telemetry_t *t)
+{
+    memset(t, 0, sizeof(*t));
+    t->gear = KOLEOS_GEAR_UNKNOWN;
+    for (int i = 0; i < KOLEOS_TIRE_COUNT; ++i) {
+        t->tire[i].pressure_raw = KOLEOS_TPMS_OFFLINE_RAW;
+    }
+}
+
+void vehicle_telemetry_note_rx(vehicle_telemetry_t *t, uint64_t now_us)
+{
+    t->last_rx_us = now_us;
+    t->frame_count++;
+}
+
+void vehicle_telemetry_update_trip_max(vehicle_telemetry_t *t)
+{
+    if (t->coolant_c.valid) {
+        if (!t->max_coolant_valid || t->coolant_c.value > t->max_coolant_c) {
+            t->max_coolant_c = t->coolant_c.value;
+            t->max_coolant_valid = true;
+        }
+    }
+    if (t->cvt_oil_c.valid) {
+        if (!t->max_cvt_valid || t->cvt_oil_c.value > t->max_cvt_c) {
+            t->max_cvt_c = t->cvt_oil_c.value;
+            t->max_cvt_valid = true;
+        }
+    }
+    if (t->module_voltage_v.valid) {
+        t->trip_voltage_v = t->module_voltage_v.value;
+        t->trip_voltage_valid = true;
+    }
+}
+
+static bool decode_gear_display(uint8_t raw, koleos_gear_t *gear)
+{
+    switch (raw) {
+    case 1: *gear = KOLEOS_GEAR_P; return true;
+    case 2: *gear = KOLEOS_GEAR_R; return true;
+    case 3: *gear = KOLEOS_GEAR_N; return true;
+    case 4: *gear = KOLEOS_GEAR_D; return true;
+    case 5: *gear = KOLEOS_GEAR_S; return true;
+    case 6: *gear = KOLEOS_GEAR_L; return true;
+    default:
+        if (raw >= 16 && raw <= 23) {
+            *gear = (koleos_gear_t)raw;
+            return true;
+        }
+        return false;
+    }
+}
+
+static void apply_tpms_wheel(koleos_tire_t *tire, uint8_t status, uint8_t raw)
+{
+    tire->status = status;
+    /* 0x549 status 1 = no pressure information. */
+    if (status == 1) {
+        tire->online = false;
+        tire->pressure_valid = false;
+        tire->pressure_bar = 0.0f;
+        tire->pressure_raw = KOLEOS_TPMS_OFFLINE_RAW;
+        return;
+    }
+    tire->online = true;
+    tire->pressure_valid = true;
+    tire->pressure_raw = raw;
+    tire->pressure_bar = (float)raw * 0.03f; /* raw * 30 mbar */
+}
+
+bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_t *data, uint8_t dlc)
+{
+    if (t == NULL || data == NULL) {
+        return false;
+    }
+
+    uint32_t raw = 0;
+    uint64_t now = stamp_of(t);
+
+    switch (can_id) {
+    case KOLEOS_ID_ENGINE:
+        if (!extract_bits(data, dlc, 0, 0, 16, &raw)) {
+            return false;
+        }
+        set_f(&t->rpm, (float)raw * 0.125f);
+        t->passive_rpm_us = now;
+        if (!extract_bits(data, dlc, 2, 0, 12, &raw)) {
+            return false;
+        }
+        set_f(&t->torque_nm, (float)raw * 0.5f - 400.0f);
+        t->passive_torque_us = now;
+        if (!extract_bits(data, dlc, 5, 0, 10, &raw)) {
+            return false;
+        }
+        set_f(&t->accel_pct, (float)raw * 0.125f);
+        t->passive_accel_us = now;
+        return true;
+
+    case KOLEOS_ID_PT_SETPOINT:
+        if (!extract_bits(data, dlc, 2, 0, 10, &raw)) {
+            return false;
+        }
+        set_f(&t->pt_setpoint_pct, (float)raw * 0.125f);
+        return true;
+
+    case KOLEOS_ID_STEERING:
+        if (dlc < 4) {
+            return false;
+        }
+        set_f(&t->steer_deg, (float)be16(&data[0]) * 0.1f - 3276.7f);
+        set_f(&t->steer_rate_dps, (float)be16(&data[2]) * 0.1f - 3276.7f);
+        return true;
+
+    case KOLEOS_ID_WHEEL_FRONT:
+        if (dlc < 6) {
+            return false;
+        }
+        set_f(&t->wheel_fr_rpm, (float)be16(&data[0]) * 0.0417f);
+        set_f(&t->wheel_fl_rpm, (float)be16(&data[2]) * 0.0417f);
+        set_f(&t->speed_kmh, (float)be16(&data[4]) * 0.01f);
+        t->passive_speed_us = now;
+        return true;
+
+    case KOLEOS_ID_WHEEL_REAR:
+        if (dlc < 6) {
+            return false;
+        }
+        set_f(&t->wheel_rl_rpm, (float)be16(&data[0]) * 0.0417f);
+        set_f(&t->wheel_rr_rpm, (float)be16(&data[2]) * 0.0417f);
+        set_f(&t->ref_speed_kmh, (float)be16(&data[4]) * 0.01f);
+        if (!passive_fresh(t, t->passive_speed_us)) {
+            set_f(&t->speed_kmh, t->ref_speed_kmh.value);
+        }
+        return true;
+
+    case KOLEOS_ID_GEAR_LEVER:
+        if (!extract_bits(data, dlc, 5, 4, 4, &raw)) {
+            return false;
+        }
+        if (passive_fresh(t, t->passive_gear_us)) {
+            return true;
+        }
+        if (raw <= 3) {
+            set_gear(t, (koleos_gear_t)raw, true);
+        } else if (raw == 11) {
+            set_gear(t, KOLEOS_GEAR_M, true);
+        } else {
+            set_gear(t, KOLEOS_GEAR_UNKNOWN, false);
+        }
+        return true;
+
+    case KOLEOS_ID_RANGE:
+        if (!extract_bits(data, dlc, 4, 5, 3, &raw)) {
+            return false;
+        }
+        if (passive_fresh(t, t->passive_gear_us) &&
+            (t->gear == KOLEOS_GEAR_S || t->gear == KOLEOS_GEAR_L ||
+             (t->gear >= KOLEOS_GEAR_M1 && t->gear <= KOLEOS_GEAR_M8))) {
+            return true;
+        }
+        if (raw <= 4) {
+            set_gear(t, (koleos_gear_t)raw, true);
+            t->passive_gear_us = now;
+        } else if (!passive_fresh(t, t->passive_gear_us)) {
+            set_gear(t, KOLEOS_GEAR_UNKNOWN, false);
+        }
+        return true;
+
+    case KOLEOS_ID_GEAR_DISPLAY: {
+        /* File lists 5 bits at i0 and no bitoffset; DDT default bitoffset is 0. */
+        if (!extract_bits(data, dlc, 0, 0, 5, &raw)) {
+            return false;
+        }
+        koleos_gear_t gear = KOLEOS_GEAR_UNKNOWN;
+        if (decode_gear_display((uint8_t)raw, &gear)) {
+            set_gear(t, gear, true);
+            t->passive_gear_us = now;
+        } else if (!passive_fresh(t, t->passive_gear_us) || t->gear == KOLEOS_GEAR_UNKNOWN) {
+            set_gear(t, KOLEOS_GEAR_UNKNOWN, false);
+        }
+        return true;
+    }
+
+    case KOLEOS_ID_COOLANT:
+        if (dlc < 1) {
+            return false;
+        }
+        set_f(&t->coolant_c, (float)data[0] - 40.0f);
+        t->passive_coolant_us = now;
+        return true;
+
+    case KOLEOS_ID_FUEL_INJ:
+        if (dlc < 1) {
+            return false;
+        }
+        set_f(&t->fuel_inj_mm3, (float)data[0] * 80.0f);
+        t->fuel_rate_lph.valid = false;
+        return true;
+
+    case KOLEOS_ID_ODOMETER:
+        if (dlc < 3) {
+            return false;
+        }
+        t->odometer_km.valid = true;
+        t->odometer_km.value = ((uint32_t)data[0] << 16) | ((uint32_t)data[1] << 8) | data[2];
+        return true;
+
+    case KOLEOS_ID_FUEL:
+        if (!extract_bits(data, dlc, 4, 1, 7, &raw)) {
+            t->fuel_raw_l.valid = false;
+            return false;
+        }
+        set_f(&t->fuel_raw_l, (float)raw);
+        return true;
+
+    case KOLEOS_ID_TPMS: {
+        uint32_t st_rr = 0, st_rl = 0, st_fr = 0, st_fl = 0;
+        if (dlc < 6 ||
+            !extract_bits(data, dlc, 0, 2, 3, &st_rr) ||
+            !extract_bits(data, dlc, 0, 5, 3, &st_rl) ||
+            !extract_bits(data, dlc, 1, 0, 3, &st_fr) ||
+            !extract_bits(data, dlc, 1, 3, 3, &st_fl)) {
+            return false;
+        }
+        apply_tpms_wheel(&t->tire[KOLEOS_TIRE_FL], (uint8_t)st_fl, data[2]);
+        apply_tpms_wheel(&t->tire[KOLEOS_TIRE_FR], (uint8_t)st_fr, data[3]);
+        apply_tpms_wheel(&t->tire[KOLEOS_TIRE_RL], (uint8_t)st_rl, data[4]);
+        apply_tpms_wheel(&t->tire[KOLEOS_TIRE_RR], (uint8_t)st_rr, data[5]);
+        t->passive_tpms_us = now;
+        return true;
+    }
+
+    case KOLEOS_ID_SOC:
+        if (!extract_bits(data, dlc, 2, 2, 6, &raw)) {
+            return false;
+        }
+        set_f(&t->battery_soc_pct, (float)raw * 0.5f + 69.0f);
+        t->passive_soc_us = now;
+        return true;
+
+    case KOLEOS_ID_BATT_VOLT:
+        if (dlc < 2) {
+            return false;
+        }
+        set_f(&t->module_voltage_v, (float)data[1] * 0.06f + 6.0f);
+        t->passive_volt_us = now;
+        return true;
+
+    case KOLEOS_ID_CVT_OIL:
+        if (dlc < 1) {
+            return false;
+        }
+        set_f(&t->cvt_oil_c, (float)data[0] - 40.0f);
+        t->passive_cvt_us = now;
+        return true;
+
+    default:
+        return false;
+    }
+}
+
+void koleos_uds_build_request(uint16_t did, uint8_t out[8])
+{
+    memset(out, 0, 8);
+    out[0] = 0x03;
+    out[1] = KOLEOS_UDS_SID_READ;
+    out[2] = (uint8_t)(did >> 8);
+    out[3] = (uint8_t)(did & 0xFFu);
+}
+
+koleos_uds_status_t koleos_isotp_parse_sf(const uint8_t *data, uint8_t dlc,
+                                          uint8_t *payload, uint8_t payload_cap,
+                                          uint8_t *payload_len)
+{
+    if (data == NULL || payload == NULL || payload_len == NULL || dlc < 1) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    if ((data[0] & 0xF0u) != 0x00u) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    uint8_t len = (uint8_t)(data[0] & 0x0Fu);
+    if (len == 0 || len > 7 || dlc < (uint8_t)(1u + len)) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    if (len > payload_cap) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    memcpy(payload, &data[1], len);
+    *payload_len = len;
+    return KOLEOS_UDS_OK;
+}
+
+koleos_uds_status_t koleos_uds_parse_read_response(const uint8_t *data, uint8_t dlc,
+                                                   uint16_t expected_did,
+                                                   uint8_t *payload, uint8_t payload_cap,
+                                                   uint8_t *payload_len)
+{
+    uint8_t sf[7];
+    uint8_t sf_len = 0;
+    koleos_uds_status_t st = koleos_isotp_parse_sf(data, dlc, sf, sizeof(sf), &sf_len);
+    if (st != KOLEOS_UDS_OK) {
+        return st;
+    }
+    if (sf_len >= 3 && sf[0] == KOLEOS_UDS_SID_NEG) {
+        return KOLEOS_UDS_NEGATIVE;
+    }
+    if (sf_len < 3 || sf[0] != KOLEOS_UDS_SID_POS) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    uint16_t did = (uint16_t)(((uint16_t)sf[1] << 8) | sf[2]);
+    if (did != expected_did) {
+        return KOLEOS_UDS_DID_MISMATCH;
+    }
+    uint8_t n = (uint8_t)(sf_len - 3u);
+    if (n > payload_cap) {
+        return KOLEOS_UDS_MALFORMED;
+    }
+    if (n > 0) {
+        memcpy(payload, &sf[3], n);
+    }
+    *payload_len = n;
+    return KOLEOS_UDS_OK;
+}
+
+bool koleos_uds_did_from_frame(const uint8_t *data, uint8_t dlc, uint16_t *did)
+{
+    uint8_t sf[7];
+    uint8_t sf_len = 0;
+    if (did == NULL) {
+        return false;
+    }
+    if (koleos_isotp_parse_sf(data, dlc, sf, sizeof(sf), &sf_len) != KOLEOS_UDS_OK) {
+        return false;
+    }
+    if (sf_len < 3 || sf[0] != KOLEOS_UDS_SID_POS) {
+        return false;
+    }
+    *did = (uint16_t)(((uint16_t)sf[1] << 8) | sf[2]);
+    return true;
+}
+
+static int bcm_press_slot(uint16_t did)
+{
+    switch (did) {
+    case KOLEOS_DID_BCM_PRESS_0: return 0;
+    case KOLEOS_DID_BCM_PRESS_1: return 1;
+    case KOLEOS_DID_BCM_PRESS_2: return 2;
+    case KOLEOS_DID_BCM_PRESS_3: return 3;
+    default: return -1;
+    }
+}
+
+static int bcm_temp_slot(uint16_t did)
+{
+    switch (did) {
+    case KOLEOS_DID_BCM_TEMP_0: return 0;
+    case KOLEOS_DID_BCM_TEMP_1: return 1;
+    case KOLEOS_DID_BCM_TEMP_2: return 2;
+    case KOLEOS_DID_BCM_TEMP_3: return 3;
+    default: return -1;
+    }
+}
+
+bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t did,
+                              const uint8_t *payload, uint8_t payload_len)
+{
+    if (t == NULL || payload == NULL) {
+        return false;
+    }
+
+    if (rsp_id == KOLEOS_UDS_TCM_RSP) {
+        if (did == KOLEOS_DID_TCM_CVT_OIL) {
+            if (payload_len < 1) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_cvt_us)) {
+                set_f(&t->cvt_oil_c, (float)payload[0] - 40.0f);
+            }
+            return true;
+        }
+        if (did == KOLEOS_DID_TCM_GEAR) {
+            if (payload_len < 1) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_gear_us)) {
+                koleos_gear_t gear = KOLEOS_GEAR_UNKNOWN;
+                if (decode_gear_display(payload[0], &gear)) {
+                    set_gear(t, gear, true);
+                } else {
+                    set_gear(t, KOLEOS_GEAR_UNKNOWN, false);
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    if (rsp_id == KOLEOS_UDS_BCM_RSP) {
+        int slot = bcm_press_slot(did);
+        if (slot >= 0) {
+            if (payload_len < 2) {
+                return false;
+            }
+            uint16_t raw = be16(payload);
+            t->tpms_slot[slot].pressure_raw = raw;
+            t->tpms_slot[slot].pressure_valid = true;
+            t->tpms_slot[slot].pressure_bar = (float)raw * 0.0075f; /* raw * 7.5 mBar */
+            return true;
+        }
+        slot = bcm_temp_slot(did);
+        if (slot >= 0) {
+            if (payload_len < 1) {
+                return false;
+            }
+            t->tpms_slot[slot].temp_raw = payload[0];
+            t->tpms_slot[slot].temp_valid = true;
+            t->tpms_slot[slot].temp_c = (float)payload[0] - 30.0f;
+            return true;
+        }
+        if (did == KOLEOS_DID_BCM_TPMS_STATE) {
+            if (payload_len < 4) {
+                return false;
+            }
+            memcpy(t->tpms_state, payload, 4);
+            t->tpms_state_valid = true;
+            return true;
+        }
+        if (did == KOLEOS_DID_BCM_TPMS_POS) {
+            if (payload_len < 4) {
+                return false;
+            }
+            memcpy(t->tpms_pos, payload, 4);
+            t->tpms_pos_valid = true;
+            return true;
+        }
+        return false;
+    }
+
+    if (rsp_id == KOLEOS_UDS_USM_RSP) {
+        if (did == KOLEOS_DID_USM_SOC) {
+            if (payload_len < 2) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_soc_us)) {
+                set_f(&t->battery_soc_pct, (float)be16(payload) * 0.01f);
+                t->usm_soc_us = stamp_of(t);
+            }
+            return true;
+        }
+        if (did == KOLEOS_DID_USM_VOLT) {
+            if (payload_len < 2) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_volt_us)) {
+                set_f(&t->module_voltage_v, (float)be16(payload) * 0.001f);
+                t->usm_volt_us = stamp_of(t);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    if (rsp_id == KOLEOS_UDS_ECM_RSP) {
+        switch (did) {
+        case KOLEOS_DID_ECM_RPM:
+            if (payload_len < 2) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_rpm_us)) {
+                set_f(&t->rpm, (float)be16(payload) * 12.5f);
+            }
+            return true;
+        case KOLEOS_DID_ECM_COOLANT:
+            if (payload_len < 1) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_coolant_us)) {
+                set_f(&t->coolant_c, (float)payload[0] - 50.0f);
+            }
+            return true;
+        case KOLEOS_DID_ECM_VOLT:
+            if (payload_len < 1) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_volt_us) && !passive_fresh(t, t->usm_volt_us)) {
+                set_f(&t->module_voltage_v, (float)payload[0] * 0.08f);
+            }
+            return true;
+        case KOLEOS_DID_ECM_PEDAL:
+            if (payload_len < 1) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_accel_us)) {
+                set_f(&t->accel_pct, (float)payload[0] / 2.0f);
+            }
+            return true;
+        case KOLEOS_DID_ECM_TORQUE:
+            if (payload_len < 2) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_torque_us)) {
+                set_f(&t->torque_nm, ((float)be16(payload) - 800.0f) / 2.0f);
+            }
+            return true;
+        case KOLEOS_DID_ECM_SOC:
+            if (payload_len < 1) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_soc_us) && !passive_fresh(t, t->usm_soc_us)) {
+                set_f(&t->battery_soc_pct, (float)payload[0] * 0.5f + 69.0f);
+            }
+            return true;
+        case KOLEOS_DID_ECM_SPEED:
+            if (payload_len < 2) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_speed_us)) {
+                /* 4130 marks this DID signed; 5D07/5D0B mark it unsigned. Formula is raw/10. */
+                set_f(&t->speed_kmh, (float)be16s(payload) / 10.0f);
+            }
+            return true;
+        default:
+            return false;
+        }
+    }
+
+    return false;
+}
+
+static const koleos_uds_job_t k_jobs[] = {
+    {KOLEOS_UDS_TCM_REQ, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_CVT_OIL, 1},
+    {KOLEOS_UDS_TCM_REQ, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, 1},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_0, 2},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_1, 2},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_2, 2},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_3, 2},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_0, 1},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_1, 1},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_2, 1},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_3, 1},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_STATE, 4},
+    {KOLEOS_UDS_BCM_REQ, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_POS, 4},
+    {KOLEOS_UDS_USM_REQ, KOLEOS_UDS_USM_RSP, KOLEOS_DID_USM_SOC, 2},
+    {KOLEOS_UDS_USM_REQ, KOLEOS_UDS_USM_RSP, KOLEOS_DID_USM_VOLT, 2},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_RPM, 2},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_COOLANT, 1},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_VOLT, 1},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_PEDAL, 1},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_TORQUE, 2},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SOC, 1},
+    {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SPEED, 2},
+};
+
+const koleos_uds_job_t *koleos_uds_jobs(size_t *count)
+{
+    if (count) {
+        *count = sizeof(k_jobs) / sizeof(k_jobs[0]);
+    }
+    return k_jobs;
+}
+
+const char *koleos_gear_label(koleos_gear_t gear)
+{
+    switch (gear) {
+    case KOLEOS_GEAR_P: return "P";
+    case KOLEOS_GEAR_R: return "R";
+    case KOLEOS_GEAR_N: return "N";
+    case KOLEOS_GEAR_D: return "D";
+    case KOLEOS_GEAR_M: return "M";
+    case KOLEOS_GEAR_S: return "S";
+    case KOLEOS_GEAR_L: return "L";
+    case KOLEOS_GEAR_M1: return "M1";
+    case KOLEOS_GEAR_M2: return "M2";
+    case KOLEOS_GEAR_M3: return "M3";
+    case KOLEOS_GEAR_M4: return "M4";
+    case KOLEOS_GEAR_M5: return "M5";
+    case KOLEOS_GEAR_M6: return "M6";
+    case KOLEOS_GEAR_M7: return "M7";
+    case KOLEOS_GEAR_M8: return "M8";
+    default: return "-";
+    }
+}
