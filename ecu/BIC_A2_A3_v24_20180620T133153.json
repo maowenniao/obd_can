@@ -1,0 +1,4698 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "734", 
+	"funcname": "MIU", 
+	"funcaddr": "59", 
+	"send_id": "714"
+}, 
+"devices": [
+	{
+	"dtc": 37641, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "SYS ON"
+	}, 
+	{
+	"dtc": 37709, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN-V controller"
+	}, 
+	{
+	"dtc": 37708, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN-M controller"
+	}, 
+	{
+	"dtc": 37635, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Battery power supply"
+	}, 
+	{
+	"dtc": 37697, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Virgin configuration"
+	}, 
+	{
+	"dtc": 37859, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "LCD"
+	}, 
+	{
+	"dtc": 37681, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Temp sensor line"
+	}, 
+	{
+	"dtc": 37700, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "E2PROM"
+	}
+], 
+"ecuname": "BIC/A2/A3 v24", 
+"autoidents": [
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0201"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0301"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0410"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0416"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0500"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0510"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0620"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0710"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0840"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0000", 
+	"soft": "0900"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0004", 
+	"soft": "0900"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0003", 
+	"soft": "1000"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0001", 
+	"soft": "1100"
+	}, 
+	{
+	"diagversion": "20", 
+	"supplier": "DX2", 
+	"version": "0002", 
+	"soft": "1200"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "RDBLID.CANM diag", 
+	"replybytes": "61B4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "21B4"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR2", 
+	"replybytes": "6180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "DataRead.CrashDetectionState", 
+	"replybytes": "62AB3100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CrashDetectionState": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB31"
+	}, 
+	{
+	"name": "DataRead.Language", 
+	"replybytes": "62AB2600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Language": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB26"
+	}, 
+	{
+	"name": "DataRead.CarTemperatureValue", 
+	"replybytes": "62A51400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CarTemperatureValue": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22A514"
+	}, 
+	{
+	"name": "IOControl.ExtONLine", 
+	"replybytes": "700100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"OutputTemporaryControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300100"
+	}, 
+	{
+	"name": "DataRead.Wakeup Info", 
+	"replybytes": "62AB1F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Wakeup Info": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB1F"
+	}, 
+	{
+	"name": "DataRead.RearGearEngaged", 
+	"replybytes": "62AB1C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RearGearEngaged": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB1C"
+	}, 
+	{
+	"name": "DataWrite.RSDisplay_BANK2", 
+	"replybytes": "6EAC4C", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"RSDisplay_BANK2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC4C0101525F6F7F8F9AA3A7AAAAA9A8A7A6A4A3A1A1A09890887F78787878787A0190730190640101251C646401906464646464646400460075009A00BE00E0010850606E7474745A6E0106015003646400014E4549474500000000000000444F554345000000000000004E4F524D414C45000000000050726F67726573736976650053504F52542B000000000000010507000B010064AA14284664788C0014283C50643E45505A61693F46515B626B4148525D646C4249545E656E444B5560676F454C576168700A2800440064009B00C800E400F400960000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.SoundCommand", 
+	"replybytes": "62AB2800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SoundCommand": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB28"
+	}, 
+	{
+	"name": "DataRead.ECU Configuration", 
+	"replybytes": "62AC1C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU Configuration.MM unit": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration.Temp sensor": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration. Sys ON": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration.PTT": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration.President": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AC1C"
+	}, 
+	{
+	"name": "Output Control", 
+	"replybytes": "700100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Logical Output 15.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Analog Output 2.param": {
+		"firstbyte": 4
+		}, 
+		"Logical Output 12.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 6.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"Logical Output 1.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 14.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Analog Output 4.param": {
+		"firstbyte": 4
+		}, 
+		"Logical Output 5.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Output Permanent Control List": {
+		"firstbyte": 2
+		}, 
+		"Analog Output 3.param": {
+		"firstbyte": 4
+		}, 
+		"Analog Output 0.param": {
+		"firstbyte": 4
+		}, 
+		"Logical Output 3.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 11.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output All.param": {
+		"firstbyte": 4
+		}, 
+		"Logical Output 8.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 7.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 13.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Analog Output 1.param": {
+		"firstbyte": 4
+		}, 
+		"PWM Vehicle Speed.param": {
+		"firstbyte": 4
+		}, 
+		"Analog Output 5.param": {
+		"firstbyte": 4
+		}, 
+		"Analog Output 6.param": {
+		"firstbyte": 4
+		}, 
+		"Analog Output 7.param": {
+		"firstbyte": 4
+		}, 
+		"PWM Engine RPM.param": {
+		"firstbyte": 4
+		}, 
+		"Logical Output 9.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 2.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 4.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Logical Output 10.param": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3001000000"
+	}, 
+	{
+	"name": "DataWrite.CarMaker", 
+	"replybytes": "6EAC14", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"CarMaker": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC1400"
+	}, 
+	{
+	"name": "DataRead.Hardwaretemperaturevalue", 
+	"replybytes": "62A50600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Hardwaretemperaturevalue": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22A506"
+	}, 
+	{
+	"name": "DataRead.FuelAutonomy", 
+	"replybytes": "62AB290000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FuelAutonomy": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22AB29"
+	}, 
+	{
+	"name": "DataRead.ApplicationDiag_MM", 
+	"replybytes": "62AB2200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ApplicationDiag_MM": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB22"
+	}, 
+	{
+	"name": "DataRead.PTT Button", 
+	"replybytes": "62A60300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PTT Button.PTT Button_pressed": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PTT Button.PTT Button": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22A603"
+	}, 
+	{
+	"name": "DataRead.RSDisplay_BANK1", 
+	"replybytes": "62AC4B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RSDisplay_BANK1": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 243, 
+	"sentbytes": "22AC4B"
+	}, 
+	{
+	"name": "DataRead.RSDisplay_BANK2", 
+	"replybytes": "62AC4C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RSDisplay_BANK2": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 243, 
+	"sentbytes": "22AC4C"
+	}, 
+	{
+	"name": "ReadDataByLocalIdentifier.traceability", 
+	"replybytes": "6184", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"RDBLID traceability serial number": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RDBLID traceability year of production": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"RDBLID Record local ID": {
+		"firstbyte": 2
+		}, 
+		"RDBLID traceability supplier number_ITG": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RDBLID traceability week": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataRead.DisplayActivation", 
+	"replybytes": "62AB0100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DisplayActivation": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB01"
+	}, 
+	{
+	"name": "DataRead.Stored script", 
+	"replybytes": "62C82000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Stored script.9": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Stored script.8": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Stored script.10": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Stored script.3": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Stored script.2": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Stored script.15": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Stored script.0": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Stored script.13": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Stored script.12": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Stored script.5": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Stored script.7": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Stored script.6": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Stored script.14": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Stored script.11": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Stored script.4": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Stored script.1": {
+		"ref": true, 
+		"firstbyte": 18
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "22C820"
+	}, 
+	{
+	"name": "IOControl.DisplayCheck", 
+	"replybytes": "702200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"IOControl.Parameters": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30222001"
+	}, 
+	{
+	"name": "IOControl.Availibility", 
+	"replybytes": "700000000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOControl.Availability.DataD": {
+		"firstbyte": 6
+		}, 
+		"IOControl.Availability.DataA": {
+		"firstbyte": 3
+		}, 
+		"IOControl.Availability.DataB": {
+		"firstbyte": 4
+		}, 
+		"IOControl.Availability.DataC": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"IOControl.Availibility.Rq": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3000"
+	}, 
+	{
+	"name": "DataRead.VehicleSpeed", 
+	"replybytes": "62AB1B0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22AB1B"
+	}, 
+	{
+	"name": "ReadMemoryByAddress", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"RMBA MemoryAddress": {
+		"firstbyte": 2
+		}, 
+		"RMBA MemorySize": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "23000000000000", 
+	"shiftbytescount": 1
+	}, 
+	{
+	"name": "DataRead.User_Identification_MM", 
+	"replybytes": "62AB2500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User_Identification_MM": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB25"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N_1", 
+	"replybytes": "61FD", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FD"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N_3", 
+	"replybytes": "61F9", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F9"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N_2", 
+	"replybytes": "61FB", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FB"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N_5", 
+	"replybytes": "61F5", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F5"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N_4", 
+	"replybytes": "61F7", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F7"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N_6", 
+	"replybytes": "61F3", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F3"
+	}, 
+	{
+	"name": "DataWrite.Time display", 
+	"replybytes": "6EAC0A", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"Time display": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC0A02"
+	}, 
+	{
+	"name": "ReadDataByLocalIdentifier.VIN", 
+	"replybytes": "6181", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"LID_ VIN_ V I N": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"LID_ VIN_ CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "ECUReset.testparameter", 
+	"replybytes": "5141", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"ECUR_reset type_R": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1141"
+	}, 
+	{
+	"name": "DataWrite.RSDisplay_BANK1", 
+	"replybytes": "6EAC4B", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"RSDisplay_BANK1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC4B03545552424F00000000000000000000002EE0753030D46D626172000006504150494C4C4F4E00000000000000002EE032C82EEA25000000000001434F55504C45000000000000000000002EE03C282EEA4E2E6D000000025055495353414E4345000000000000002EE038A42EEA636800000000075072657373696F6E20467265696E00002EE0332C2EEA6261720000000454B0204875696C6500000000000000002EE033902EEAB043000000000554B020416972000000000000000000002EE033902EEAB04300000000025055495353414E4345000000000000002EE038A42EEA6368000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Wake up signals", 
+	"replybytes": "62A40100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Wake up signals.Ext_ON": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Wake up signals.Bat_Tempo": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22A401"
+	}, 
+	{
+	"name": "DataRead.Temperature display", 
+	"replybytes": "62AC0900", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temperature display": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AC09"
+	}, 
+	{
+	"name": "WDBLID_CANM diag", 
+	"replybytes": "7BB4", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"CAN_M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB40000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Satellite_buttons", 
+	"replybytes": "62A60100000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Satellite_buttons.Vol_decrease": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.Right": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Satellite_buttons.Left_pressed": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.High_pressed": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.PPSeek_increase_pressed": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.Sup": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.High": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.PPVol_increase": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Satellite_buttons.PPMode": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Satellite_buttons.PPSeek_decrease": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Satellite_buttons.Vol_increase_pressed": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.PPVol_decrease": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Satellite_buttons.Sup_pressed": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.PPSeek_increase": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Satellite_buttons.PPSeek_decrease_pressed": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.Rep": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.Vol_increase": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.PPVol_increase_pressed": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.Rep_pressed": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.Val_pressed": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.Low": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.Val": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Satellite_buttons.PPVol_decrease_pressed": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.Right_pressed": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.Low_pressed": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.Vol_decrease_pressed": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_buttons.PPMode_pressed": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_buttons.Left": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22A601"
+	}, 
+	{
+	"name": "ReadDataByLocalIdentifier.CANM network management", 
+	"replybytes": "6185", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RDBLID CANMMUX audio counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"RDBLID CANMMUX Bus Mute Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"RDBLID CANMMUX Bus Off": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RDBLID CANMMUX Bus Mute": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"RDBLID CANMMUX Bus Off Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RDBLID CANMMUX Ref Messagerie": {
+		"firstbyte": 3
+		}, 
+		"RDBLID CANMMUX audio": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"RDBLID Record local ID": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 62, 
+	"sentbytes": "2185"
+	}, 
+	{
+	"name": "DataRead.VehiculeManufacturerSparPartNumber", 
+	"replybytes": "62F18700000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehiculeManufacturerSparPartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.FuelLevelDisplayed", 
+	"replybytes": "62AB3000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FuelLevelDisplayed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB30"
+	}, 
+	{
+	"name": "DataRead.Temperature value", 
+	"replybytes": "62AB2400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temperature value": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB24"
+	}, 
+	{
+	"name": "DataRead.Dimming value", 
+	"replybytes": "62AB2000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Dimming value": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB20"
+	}, 
+	{
+	"name": "DataRead.Satellite_rotary", 
+	"replybytes": "62A6020000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Satellite_rotary.Molette B pressed": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_rotary.Molette Haut pressed": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_rotary.Molette Bas pressed": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_rotary.Molette A pressed": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite_rotary.Molette C": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_rotary.Molette Bas": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_rotary.Molette Haut": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_rotary.Molette B": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_rotary.Molette A": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Satellite_rotary.Molette C pressed": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22A602"
+	}, 
+	{
+	"name": "DataRead.Identification.Daimler", 
+	"replybytes": "61EF0000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Daimler_HW_part_nbr": {
+		"firstbyte": 3
+		}, 
+		"Daimler_SW_part_nbr": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "21EF"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTCMask", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCIStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"DTCIStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"DTCIStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"DTCIStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "190200"
+	}, 
+	{
+	"name": "DataRead.VehicleIdentifier default value", 
+	"replybytes": "62AC1A00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleIdentifier default value": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22AC1A"
+	}, 
+	{
+	"name": "DataRead.LightSensorStatus", 
+	"replybytes": "62AB2300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LightSensorStatus": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB23"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N_3", 
+	"replybytes": "61F8", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F8"
+	}, 
+	{
+	"name": "DataRead.DayNightStatus", 
+	"replybytes": "62AB2100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DayNightStatus": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB21"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N_5", 
+	"replybytes": "61F4", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F4"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N_4", 
+	"replybytes": "61F6", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F6"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N_6", 
+	"replybytes": "61F2", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F2"
+	}, 
+	{
+	"name": "DataRead.CarMaker", 
+	"replybytes": "62AC1400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CarMaker": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AC14"
+	}, 
+	{
+	"name": "DataRead.VehicleIdentifier", 
+	"replybytes": "62AB1A00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22AB1A"
+	}, 
+	{
+	"name": "DataRead.OutputLines", 
+	"replybytes": "62A40200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputLines.unused": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"OutputLines.SYST_ON": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22A402"
+	}, 
+	{
+	"name": "DataWrite.VehicleIdentifier default value", 
+	"replybytes": "6EAC1A", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"VehicleIdentifier default value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC1AFFFFFFFF"
+	}, 
+	{
+	"name": "ReadDataByLocalIdentifier.CANV network management", 
+	"replybytes": "6182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RDBLID CANVMUX Bus Mute": {
+		"firstbyte": 6
+		}, 
+		"RDBLID CANVMUX A2 A3 fault": {
+		"firstbyte": 16
+		}, 
+		"RDBLID CANVMUX message set ref": {
+		"firstbyte": 3
+		}, 
+		"RDBLID CANVMUX Bus Off": {
+		"firstbyte": 5
+		}, 
+		"RDBLID CANVMUX A2 A3 fault counter": {
+		"bitoffset": 2, 
+		"firstbyte": 16
+		}, 
+		"RDBLID CANVMUX Bus Off Counter": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"RDBLID CANVMUX Bus Mute Counter": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"RDBLID Record local ID": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 41, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "ECUReset.config", 
+	"replybytes": "5140", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"ECUR_reset type_R": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1140"
+	}, 
+	{
+	"name": "DataRead.AIRBAGCrashOrder", 
+	"replybytes": "62AB320000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AIRBAGCrashOrder": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22AB32"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.DistanceTotalizer", 
+	"replybytes": "62AB1D00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DistanceTotalizer": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22AB1D"
+	}, 
+	{
+	"name": "DataRead.Vehicle environment", 
+	"replybytes": "62AC1500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle environment": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AC15"
+	}, 
+	{
+	"name": "RDBLID.CANM conf", 
+	"replybytes": "61B3", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "21B3"
+	}, 
+	{
+	"name": "DataRead.History.Ident.0", 
+	"replybytes": "61F0", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F0"
+	}, 
+	{
+	"name": "DataRead.ITMActivity", 
+	"replybytes": "62AB0600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ITMActivity.ITMActivity": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ITMActivity.availability": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB06"
+	}, 
+	{
+	"name": "DataRead.NetworkDiag_MM", 
+	"replybytes": "62AB1E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"NetworkDiag_MM": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB1E"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.N", 
+	"replybytes": "61FF", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FF"
+	}, 
+	{
+	"name": "DataRead.Battery level", 
+	"replybytes": "62A50100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Battery level": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22A501"
+	}, 
+	{
+	"name": "DataWrite.Time of the day", 
+	"replybytes": "6EAC0F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Time of the day": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC0F0000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "WDBLID_CANM conf", 
+	"replybytes": "7BB3", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"CAN_M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB30000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Time display", 
+	"replybytes": "62AC0A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Time display": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AC0A"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N_1", 
+	"replybytes": "61FC", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FC"
+	}, 
+	{
+	"name": "DataWrite.BacklightLevel", 
+	"replybytes": "6EAC30", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"BacklightLevel.Day level": {
+		"firstbyte": 6
+		}, 
+		"BacklightLevel.Night max level": {
+		"firstbyte": 4
+		}, 
+		"BacklightLevel.Night min level": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC30FF01FF"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N_2", 
+	"replybytes": "61FA", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FA"
+	}, 
+	{
+	"name": "DataWrite.Vehicle environment", 
+	"replybytes": "6EAC15", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Vehicle environment": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC1500"
+	}, 
+	{
+	"name": "DataRead.BacklightLevel", 
+	"replybytes": "62AC30000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"BacklightLevel.Day level": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"BacklightLevel.Night max level": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BacklightLevel.Night min level": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22AC30"
+	}, 
+	{
+	"name": "WriteDataByLocalId.VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"LID_ VIN_ V I N": {
+		"firstbyte": 3
+		}, 
+		"LID_ VIN_ CRC": {
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Temperature display", 
+	"replybytes": "6EAC09", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Temperature display": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC0901"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.0", 
+	"replybytes": "61F1", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"CrcOfLogSave": {
+		"firstbyte": 25
+		}, 
+		"NumberOfReprogrammings": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"DateOfReprogramming": {
+		"firstbyte": 19
+		}, 
+		"SaveMarking": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F1"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"replybytes": "50C0", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"SDS_type of diagnostic session_R": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataRead.RadioActivity", 
+	"replybytes": "62AB0500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RadioActivity": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB05"
+	}, 
+	{
+	"name": "DataWrite.ECU Configuration", 
+	"replybytes": "6EAC1C", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"ECU Configuration.Temp sensor": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration.MM unit": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration. Sys ON": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration.PTT": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"ECU Configuration.President": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EAC1C02"
+	}, 
+	{
+	"name": "ECUReset.hard", 
+	"replybytes": "5101", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"ECUR_reset type_R": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "DataRead.History.Ident.N", 
+	"replybytes": "61FE", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FE"
+	}, 
+	{
+	"name": "DataRead.Time of the day", 
+	"replybytes": "62AC0F0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Time of the day": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22AC0F"
+	}, 
+	{
+	"name": "DataRead.TemperatureUnit", 
+	"replybytes": "62AB2700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"TemperatureUnit": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22AB27"
+	}
+], 
+"data": {
+	"DistanceTotalizer": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RearGearEngaged": {
+	"byte": true
+	}, 
+	"Satellite_buttons.Vol_decrease": {
+	"comment": "Vol- key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"CrcOfLogSave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Logical Output 11.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Vehicle environment": {
+	"comment": "CANV/CANM transfert script", 
+	"lists": {
+		"0": "no transfert", 
+		"1": "Script 1 - x38/x43/x47/B32/x91/x95", 
+		"2": "Script 2 - P32M/H45", 
+		"3": "script 3 J84", 
+		"4": "script 4 J81", 
+		"5": "script 5 X83", 
+		"6": "script 6 X61 or X62", 
+		"7": "script 7 reserved", 
+		"8": "script 8 X85", 
+		"9": "script 9 X44", 
+		"10": "script 10 no transfert for Wakeup by CAN", 
+		"11": "script 11 x95RS", 
+		"12": "script 12  x85RS or x44RS", 
+		"13": "script 13 L38VE", 
+		"14": "Script 14 - x07 R*S/x52/x82/x87/x98", 
+		"15": "Script 15 - x61VE"
+	}
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"2": "283C3"
+	}
+	}, 
+	"RDBLID traceability supplier number_ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "213"
+	}, 
+	"Satellite_buttons.Left_pressed": {
+	"comment": "left key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Satellite_buttons.PPSeek_increase_pressed": {
+	"comment": "president Seek+ status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Satellite_buttons.High": {
+	"comment": "High key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "HARDW", 
+		"1": "285J9"
+	}
+	}, 
+	"Stored script.9": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.8": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"VehiculeManufacturerSparPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Stored script.3": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.2": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.1": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.0": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.7": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Output Control Command": {
+	"comment": "Testing output : Command enumeration", 
+	"lists": {
+		"0": "Start temporry test", 
+		"1": "Status", 
+		"17": "Stop test", 
+		"32": "Start permanent test"
+	}
+	}, 
+	"Stored script.5": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.4": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"VehicleIdentifier": {
+	"comment": "last 7th digit of VIN", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"BacklightLevel.Night max level": {
+	"comment": "niveau lumonisit\u00e9 maximum de nuit", 
+	"byte": true
+	}, 
+	"Satellite_buttons.Vol_increase_pressed": {
+	"comment": "Vol+ key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Logical Output 14.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Temperature display": {
+	"lists": {
+		"0": "No temperature to be displayed", 
+		"1": "Display temperature in \u00b0C", 
+		"255": "no change"
+	}
+	}, 
+	"Temperature value": {
+	"byte": true
+	}, 
+	"Satellite_rotary.Molette C pressed": {
+	"comment": "Rotary C switch status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Has not been closed since last clear", 
+		"1": "Has been closed since last clear"
+	}
+	}, 
+	"Logical Output 5.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ECU Configuration.MM unit": {
+	"comment": "multimedia unit presence configuration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not present", 
+		"1": "Present"
+	}
+	}, 
+	"RDBLID traceability week": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "week number in the year"
+	}, 
+	"ECU Configuration.Temp sensor": {
+	"comment": "temperature sensor presence configuration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not present", 
+		"1": "Present"
+	}
+	}, 
+	"ITMActivity.ITMActivity": {
+	"comment": "CAN-M data", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "no event", 
+		"1": "Event indicating activity"
+	}
+	}, 
+	"NetworkDiag_MM": {
+	"byte": true
+	}, 
+	"User_Identification_MM": {
+	"byte": true
+	}, 
+	"ECUR_reset type_R": {
+	"comment": "Type of reset asked by the tool", 
+	"lists": {
+		"64": "Configuration reset", 
+		"1": "Hard reset", 
+		"65": "Test parameters reset"
+	}
+	}, 
+	"OutputLines.unused": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not active", 
+		"1": "active"
+	}
+	}, 
+	"CrashDetectionState": {
+	"byte": true
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37697": "Virgin configuration", 
+		"37635": "Battery power supply", 
+		"37700": "E2PROM", 
+		"37641": "SYS ON", 
+		"37708": "CAN-M controller", 
+		"37709": "CAN-V controller", 
+		"37681": "Temp sensor line", 
+		"37859": "LCD"
+	}
+	}, 
+	"Satellite_rotary.Molette B pressed": {
+	"comment": "Rotary B switch status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Has not been closed since last clear", 
+		"1": "Has been closed since last clear"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCIStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"PWM Engine RPM.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "RPM"
+	}, 
+	"Satellite_rotary.Molette Haut pressed": {
+	"comment": "Rotary to the high direction status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not moved to the low direction since last clear", 
+		"1": "Moved to the high direction since last clear"
+	}
+	}, 
+	"Output Control Status": {
+	"comment": "Testing output : Status", 
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"18": "Problem in the test", 
+		"17": "Manually stopped"
+	}
+	}, 
+	"Satellite_buttons.Val": {
+	"comment": "Val  key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Wake up signals.Ext_ON": {
+	"comment": "status of Ext_ON line", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not active", 
+		"1": "active"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IOControl.Availibility.Rq": {
+	"comment": "Request for availibility", 
+	"lists": {
+		"0": "Request for availibility LID from 0 to 19", 
+		"32": "Request for availibility LID from 21 to 39"
+	}
+	}, 
+	"AIRBAGCrashOrder": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"RDBLID CANVMUX A2 A3 fault": {
+	"comment": "present", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"OutputTemporaryControlList": {
+	"comment": "Testing output : List of all output with permanent test", 
+	"lists": {
+		"1": "Ext_ON pulse"
+	}
+	}, 
+	"ECU Configuration.PTT": {
+	"comment": "Push To Talk Configuration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Present", 
+		"1": "Present"
+	}
+	}, 
+	"Wake up signals.Bat_Tempo": {
+	"comment": "status of +Bat_Tempo line", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not active", 
+		"1": "active"
+	}
+	}, 
+	"RDBLID CANMMUX Ref Messagerie": {
+	"comment": "version \u00e9dition du document d\u00e9crivant la messagerie CAN-M", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IOControl.Availability.DataD": {
+	"lists": {
+		"0": "Not available", 
+		"128": "Available"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"VehicleSpeed": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IOControl.Availability.DataB": {
+	"lists": {
+		"0": "Not available", 
+		"128": "Available"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Session Name": {
+	"comment": "type of diagnostic session to be activated", 
+	"lists": {
+		"192": "After sales, development & factory session", 
+		"129": "Default session", 
+		"250": "JCAE specific session 1", 
+		"251": "JCAE specific session 2", 
+		"133": "Main ECU reprogram session"
+	}
+	}, 
+	"RDBLID CANMMUX Bus Mute": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"Satellite_buttons.PPMode": {
+	"comment": "president Mode key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Satellite_buttons.PPVol_decrease": {
+	"comment": "president Vol - key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"IOControl.Availibility": {
+	"comment": "Request for availibility", 
+	"lists": {
+		"0": "Request for availibility LID from 0 to 19", 
+		"32": "Request for availibility LID from 21 to 39"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"BacklightLevel.Day level": {
+	"comment": "niveau lumonisit\u00e9 de jour", 
+	"byte": true
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCIStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CarTemperatureValue": {
+	"scaled": true, 
+	"format": "#000", 
+	"unit": "degrees", 
+	"offset": -40.0
+	}, 
+	"Satellite_buttons.Sup_pressed": {
+	"comment": "Sup key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Output Permanent Control List": {
+	"comment": "Testing output : List of all output with permanent test", 
+	"lists": {
+		"0": "Logical Output All", 
+		"1": "Logical Output 1", 
+		"2": "Logical Output 2", 
+		"3": "Logical Output 3", 
+		"4": "Logical Output 4", 
+		"5": "Logical Output 5", 
+		"6": "Logical Output 6", 
+		"7": "Logical Output 7", 
+		"8": "Logical Output 8", 
+		"9": "Logical Output 9", 
+		"10": "Logical Output 10", 
+		"11": "Logical Output 11", 
+		"12": "Logical Output 12", 
+		"13": "Logical Output 13", 
+		"14": "Logical Output 14", 
+		"15": "Logical Output 15", 
+		"32": "Analog Output 0", 
+		"33": "Analog Output 1", 
+		"34": "Analog Output 2", 
+		"35": "Analog Output 3", 
+		"36": "Analog Output 4", 
+		"37": "Analog Output 5", 
+		"38": "Analog Output 6", 
+		"39": "Analog Output 7", 
+		"49": "PWM Engine RPM", 
+		"50": "PWM Vehicle Speed"
+	}
+	}, 
+	"TimeOfReprogramming": {
+	"comment": "Hour, Minute of the reprogramming", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ECU Configuration. Sys ON": {
+	"comment": "SYS ON management configuration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "SYS ON =0 in MMOFF state", 
+		"1": "SYS ON =1 in MMOFF state"
+	}
+	}, 
+	"DateOfReprogramming": {
+	"comment": "date of the reprogramming yy.mm.dd", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Satellite_buttons.Vol_decrease_pressed": {
+	"comment": "Vol- key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"VehicleIdentifier default value": {
+	"comment": "For CAN-V simulation", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RDBLID traceability year of production": {
+	"comment": "Year of production", 
+	"lists": {
+		"48": "2010", 
+		"49": "2011", 
+		"50": "2012", 
+		"51": "2013", 
+		"52": "2004", 
+		"53": "2005", 
+		"54": "2006", 
+		"55": "2007", 
+		"56": "2008", 
+		"57": "2009"
+	}
+	}, 
+	"RadioActivity": {
+	"comment": "CAN-M data", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "no event", 
+		"1": "Event indicating activity"
+	}
+	}, 
+	"Satellite_buttons.PPVol_increase_pressed": {
+	"comment": "president Vol+key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Satellite_rotary.Molette Bas": {
+	"comment": "Rotary to the low direction status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently moved", 
+		"1": "Currently moved to the low direction"
+	}
+	}, 
+	"ApplicationDiag_MM": {
+	"byte": true
+	}, 
+	"PWM Vehicle Speed.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "Km/H"
+	}, 
+	"RDBLID Record local ID": {
+	"comment": "identifies a predifined group of data tobe returned to the tool", 
+	"lists": {
+		"128": "Renault system identification", 
+		"129": "Vehicle identification number", 
+		"130": "CAN-V network management", 
+		"132": "Traceability information", 
+		"133": "CAN-M network management (A2/A3 only)"
+	}
+	}, 
+	"Hardwaretemperaturevalue": {
+	"scaled": true, 
+	"format": "#000", 
+	"unit": "degrees", 
+	"offset": -40.0
+	}, 
+	"Analog Output 7.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"Satellite_buttons.Low": {
+	"comment": "Low  key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "Testing output : List of all output with temporary test", 
+	"lists": {
+		"34": "Display check"
+	}
+	}, 
+	"NumberOfReprogrammings": {
+	"scaled": true
+	}, 
+	"Satellite_buttons.PPVol_decrease_pressed": {
+	"comment": "president Vol- key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Satellite_buttons.Right_pressed": {
+	"comment": "right key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Satellite_buttons.PPMode_pressed": {
+	"comment": "president Mode key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Logical Output 7.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RDBLID CANMMUX audio": {
+	"comment": "audio ECU status", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "present", 
+		"2": "missing", 
+		"3": "missing confirmed"
+	}
+	}, 
+	"SaveMarking": {
+	"scaled": true
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"RMBA MemorySize": {
+	"comment": "memory size to be dumped", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"RDBLID CANMMUX Bus Off": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"RSDisplay_BANK1": {
+	"comment": "Configuration premi\u00e8re page RSDisplay", 
+	"bytescount": 240, 
+	"byte": true, 
+	"bitscount": 1920
+	}, 
+	"RSDisplay_BANK2": {
+	"comment": "Configuration seconde page RSDisplay", 
+	"bytescount": 240, 
+	"byte": true, 
+	"bitscount": 1920
+	}, 
+	"RDBLID CANVMUX Bus Mute": {
+	"comment": "status", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"Stored script.6": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"Logical Output 12.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Time display": {
+	"lists": {
+		"0": "No time to be displayed", 
+		"1": "Display time in 12h format", 
+		"2": "Display time in 24h format", 
+		"255": "reserved"
+	}
+	}, 
+	"Satellite_buttons.High_pressed": {
+	"comment": "High key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Analog Output 1.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"Satellite_buttons.Sup": {
+	"comment": "Sup key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Analog Output 5.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Time of the day": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ProgrammingToolReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Satellite_buttons.PPSeek_decrease": {
+	"comment": "president Seek -  key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Logical Output 6.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RDBLID CANMMUX Bus Mute Counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"RDBLID CANVMUX Bus Off": {
+	"comment": "status", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"Logical Output 1.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ECU Configuration.President": {
+	"comment": "President Pack presence configuration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not present", 
+		"1": "Present"
+	}
+	}, 
+	"Stored script.14": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Satellite_buttons.PPSeek_increase": {
+	"comment": "president Seek + key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Language": {
+	"byte": true
+	}, 
+	"Logical Output 3.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"Satellite_buttons.Rep": {
+	"comment": "Rep key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Stored script.12": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"ProgrammingSiteReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Logical Output 13.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Satellite_rotary.Molette C": {
+	"comment": "Rotary C switch status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Is not currently closed", 
+		"1": "Is currently closed"
+	}
+	}, 
+	"Satellite_buttons.Val_pressed": {
+	"comment": "Val key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Satellite_rotary.Molette A": {
+	"comment": "Rotary A switch status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Is not currently closed", 
+		"1": "Is currently closed"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CAN_M topo": {
+	"comment": "CAN-M topo", 
+	"bytescount": 11, 
+	"byte": true, 
+	"bitscount": 88
+	}, 
+	"Satellite_buttons.PPSeek_decrease_pressed": {
+	"comment": "president Seek- key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"ApprovalNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCIStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Logical Output 9.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Dimming value": {
+	"byte": true
+	}, 
+	"LightSensorStatus": {
+	"byte": true
+	}, 
+	"RDBLID CANMMUX Bus Off Counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"RMBA MemoryAddress": {
+	"comment": "memory address to be dumped", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Daimler_HW_part_nbr": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Daimler hardware part number"
+	}, 
+	"SupplierNumber": {
+	"comment": "Supplier code (hexa)", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Satellite_buttons.Low_pressed": {
+	"comment": "Low key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"FuelAutonomy": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Satellite_buttons.Left": {
+	"comment": "Left key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Analog Output 3.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"CarMaker": {
+	"comment": "car maker configuration", 
+	"lists": {
+		"0": "Renault", 
+		"1": "Nissan", 
+		"2": "Other (no start screen)", 
+		"3": "Dacia", 
+		"4": "Samsung"
+	}
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"Satellite_buttons.Right": {
+	"comment": "Right key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"RDBLID CANMMUX audio counter": {
+	"comment": "audio ECU (R3-07, NR5, ...) fault counter", 
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Logical Output 15.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RDBLID CANVMUX message set ref": {
+	"comment": "version \u00e9dition du document d\u00e9crivant la messagerie CAN-V", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Stored script.15": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"TemperatureUnit": {
+	"byte": true
+	}, 
+	"Stored script.13": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Satellite_rotary.Molette Bas pressed": {
+	"comment": "Rotary to the low direction status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not moved to the low direction since last clear", 
+		"1": "Moved to the low direction since last clear"
+	}
+	}, 
+	"Stored script.11": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"Stored script.10": {
+	"comment": "Stored script", 
+	"lists": {
+		"0": "No script in this software", 
+		"1": "v0.1", 
+		"2": "v0.2", 
+		"3": "v0.3", 
+		"4": "v0.4", 
+		"5": "v0.5", 
+		"6": "v0.6", 
+		"7": "v0.7", 
+		"8": "v0.8", 
+		"9": "v0.9", 
+		"16": "v1.0", 
+		"17": "v1.1", 
+		"18": "v1.2", 
+		"19": "v1.3", 
+		"20": "v1.4", 
+		"21": "v1.5", 
+		"22": "v1.6", 
+		"23": "v1.7", 
+		"24": "v1.8", 
+		"25": "v1.9", 
+		"26": "v2.0", 
+		"27": "v2.1"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range/zero adjust.failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component /system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"Logical Output 4.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"136": "5DIGITS", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"LID_ VIN_ V I N": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Serial number of the car, written at Renault factory"
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"Satellite_buttons.Vol_increase": {
+	"comment": "Vol+  key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Battery level": {
+	"scaled": true, 
+	"comment": "Battery level", 
+	"step": 0.2, 
+	"unit": "V", 
+	"format": "#00.0"
+	}, 
+	"ITMActivity.availability": {
+	"comment": "Availibilty of data", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not available", 
+		"1": "Available"
+	}
+	}, 
+	"Satellite_buttons.PPVol_increase": {
+	"comment": "president Vol +  key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Logical Output 10.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Wakeup Info": {
+	"byte": true
+	}, 
+	"Logical Output 2.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PTT Button.PTT Button_pressed": {
+	"comment": "Push To Talk status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "pressed since last clear"
+	}
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"LID_ VIN_ CRC": {
+	"comment": "key code confirming the validity of the VIN, written at Renault factory", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"SDS_type of diagnostic session_R": {
+	"comment": "type of diagnostic session to be activated", 
+	"lists": {
+		"192": "After sales, development & factory session", 
+		"129": "Default session", 
+		"250": "JCAE specific session 1", 
+		"251": "JCAE specific session 2", 
+		"133": "Main ECU reprogram session"
+	}
+	}, 
+	"RDBLID CANVMUX A2 A3 fault counter": {
+	"comment": "0", 
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Analog Output 4.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"RDBLID CANVMUX Bus Mute Counter": {
+	"comment": "V_Mute counter", 
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Analog Output 0.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"RDBLID traceability serial number": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "production umber in the week"
+	}, 
+	"FuelLevelDisplayed": {
+	"byte": true
+	}, 
+	"DTCIStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"PTT Button.PTT Button": {
+	"comment": "Push To Talk status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently pressed", 
+		"1": "Currectly pressed"
+	}
+	}, 
+	"Logical Output All.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Satellite_rotary.Molette B": {
+	"comment": "Rotary B switch status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Is not currently closed", 
+		"1": "Is currently closed"
+	}
+	}, 
+	"Logical Output 8.param": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"BacklightLevel.Night min level": {
+	"comment": "niveau lumonisit\u00e9 minimum de nuit", 
+	"byte": true
+	}, 
+	"IOControl.Parameters": {
+	"comment": "type of test to be proceeded", 
+	"lists": {
+		"1": "Bright", 
+		"2": "Black"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"IOControl.Availability.DataA": {
+	"lists": {
+		"0": "Not available", 
+		"128": "Available"
+	}
+	}, 
+	"Satellite_buttons.Rep_pressed": {
+	"comment": "Rep key status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed since last clear", 
+		"1": "Pressed since last clear"
+	}
+	}, 
+	"Analog Output 6.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"OutputLines.SYST_ON": {
+	"comment": "status of SYS_ON line", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not active", 
+		"1": "active"
+	}
+	}, 
+	"Daimler_SW_part_nbr": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Daimler software part number"
+	}, 
+	"SoundCommand": {
+	"byte": true
+	}, 
+	"IOControl.Availability.DataC": {
+	"lists": {
+		"0": "Not available", 
+		"128": "Available"
+	}
+	}, 
+	"Analog Output 2.param": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "Volt"
+	}, 
+	"Satellite_rotary.Molette A pressed": {
+	"comment": "Rotary A switch status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Has not been closed since last clear", 
+		"1": "Has been closed since last clear"
+	}
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DisplayActivation": {
+	"comment": "CAN-M data", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "not activated", 
+		"1": "Activated", 
+		"2": "Invalid value 1", 
+		"3": "Invalid value 2"
+	}
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"RDBLID CANVMUX Bus Off Counter": {
+	"comment": "V_BusOff counter", 
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Satellite_rotary.Molette Haut": {
+	"comment": "Rotary to the high direction status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not curently moved", 
+		"1": "Currently moved to the high direction"
+	}
+	}, 
+	"DayNightStatus": {
+	"byte": true
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

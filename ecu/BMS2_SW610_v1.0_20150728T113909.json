@@ -1,0 +1,3901 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "7B6", 
+	"funcname": "LBC2", 
+	"funcaddr": "A8", 
+	"send_id": "796"
+}, 
+"devices": [
+	{
+	"dtc": 7073, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Cell input lines"
+	}, 
+	{
+	"dtc": 7090, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Second ASIC (redundacy)"
+	}, 
+	{
+	"dtc": 7089, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Safety CPU/Slave Communication"
+	}, 
+	{
+	"dtc": 7086, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "External NV memory (EEPROM, FLASH)"
+	}, 
+	{
+	"dtc": 7085, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Internal memory RAM/ROM"
+	}, 
+	{
+	"dtc": 7072, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Low voltage supply input"
+	}, 
+	{
+	"dtc": 7091, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN Engine (safety CPU)"
+	}
+], 
+"ecuname": "BMS2_SED_SW610", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "AE0", 
+	"version": "0000", 
+	"soft": "0610"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.Cell_9_V", 
+	"replybytes": "629029", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_9_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229029"
+	}, 
+	{
+	"name": "DataWrite.DCR_DCH", 
+	"replybytes": "6E91C7", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DCR_DCH": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91C70000"
+	}, 
+	{
+	"name": "DataWrite.LGC_DCR_d_buff", 
+	"replybytes": "6E9802", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LGC_DCR_d_buff": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E980200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Parking_hist", 
+	"replybytes": "6291D2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Parking_hist": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 53, 
+	"sentbytes": "2291D2"
+	}, 
+	{
+	"name": "DataRead.CANV_EcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB1", 
+	"replybytes": "62EFB1"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Supplier", 
+	"replybytes": "5060", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1060"
+	}, 
+	{
+	"name": "RoutineControl_MainRelayOutputControl", 
+	"replybytes": "7101B00200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "3101B00200"
+	}, 
+	{
+	"name": "DataRead.Cell_15_V", 
+	"replybytes": "62902F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_15_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22902F"
+	}, 
+	{
+	"name": "DataRead.CANMM_DiagEcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB4", 
+	"replybytes": "62EFB4"
+	}, 
+	{
+	"name": "DataRead.SOH_GP", 
+	"replybytes": "6291BD", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SOH_GP": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291BD"
+	}, 
+	{
+	"name": "DataRead.CAN_multi_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF8F", 
+	"replybytes": "62EF8F"
+	}, 
+	{
+	"name": "OutputControl.Start.DID_Cobra", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F000000"
+	}, 
+	{
+	"name": "DataRead.Cell_5_V", 
+	"replybytes": "629025", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_5_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229025"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 67, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F190", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataWrite.Bat_life_t", 
+	"replybytes": "6E91C1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Bat_life_t": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91C1000000"
+	}, 
+	{
+	"name": "DataWrite.Driving_hist", 
+	"replybytes": "6E91D1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Driving_hist": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.Generated_Power", 
+	"replybytes": "62900E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Generated_Power": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22900E"
+	}, 
+	{
+	"name": "DataWrite.Tcan_abs", 
+	"replybytes": "6E91DC", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Tcan_abs": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91DC00"
+	}, 
+	{
+	"name": "DataRead.Temp_sens_fail", 
+	"replybytes": "62912F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_sens_fail": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 11, 
+	"sentbytes": "22912F"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F194", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCOccurrenceCounter", 
+	"replybytes": "5906000000008200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000082"
+	}, 
+	{
+	"name": "DataRead.CANADAS_EcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB9", 
+	"replybytes": "62EFB9"
+	}, 
+	{
+	"name": "DataRead.CANLSFT_DiagEcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB6", 
+	"replybytes": "62EFB6"
+	}, 
+	{
+	"name": "DataRead.Cell_17_V", 
+	"replybytes": "629031", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_17_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229031"
+	}, 
+	{
+	"name": "DataRead.Pw_Specific_der_rate", 
+	"replybytes": "6291DE", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pw_Specific_der_rate": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291DE"
+	}, 
+	{
+	"name": "DataRead.U_thd_relay_diag", 
+	"replybytes": "629809", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"U_thd_relay_diag": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229809"
+	}, 
+	{
+	"name": "DataWrite.Vmax_buffer", 
+	"replybytes": "6E91D4", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vmax_buffer": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D40000"
+	}, 
+	{
+	"name": "DataRead.programmingOperationFingerPrint", 
+	"replybytes": "62F010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"programmingOperationFingerPrint": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "22F010"
+	}, 
+	{
+	"name": "DataRead.Temp_1_raw_V", 
+	"replybytes": "629175", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_1_raw_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229175"
+	}, 
+	{
+	"name": "DataRead.OCV", 
+	"replybytes": "62912A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OCV": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22912A"
+	}, 
+	{
+	"name": "DataRead.Cell_2_V", 
+	"replybytes": "629022", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_2_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229022"
+	}, 
+	{
+	"name": "DataRead.LV_BAT", 
+	"replybytes": "629011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LV_BAT": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229011"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC_CPDD Import", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "1902FF"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.24x16", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.24bits": {
+		"firstbyte": 3
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"MemorySize.16bits": {
+		"firstbyte": 6
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "23230000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC_CPDD Import", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "190A"
+	}, 
+	{
+	"name": "DataRead.DCR_DCH", 
+	"replybytes": "6291C7", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DCR_DCH": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2291C7"
+	}, 
+	{
+	"name": "RoutineControl_BMSChangeUpdateCommand", 
+	"replybytes": "7101B00600", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "3101B00600"
+	}, 
+	{
+	"name": "RoutineControl_BatteryCellChangeUpdateCommand", 
+	"replybytes": "7101B00500", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "3101B00500"
+	}, 
+	{
+	"name": "RoutineControl_PrechargeRelayControlOutput", 
+	"replybytes": "7101B00100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "3101B00100"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataRead.Tcan_abs", 
+	"replybytes": "6291DC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tcan_abs": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291DC"
+	}, 
+	{
+	"name": "DataWrite.T2", 
+	"replybytes": "6E9805", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"T2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E98050000"
+	}, 
+	{
+	"name": "DataRead.I_thd_relay_diag", 
+	"replybytes": "62980A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"I_thd_relay_diag": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22980A"
+	}, 
+	{
+	"name": "DataRead.applicationDataIdentification", 
+	"replybytes": "62F182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"applicationDataIdentification": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 14, 
+	"sentbytes": "22F182"
+	}, 
+	{
+	"name": "RoutineControl.Start", 
+	"replybytes": "7101000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31010000"
+	}, 
+	{
+	"name": "DataWrite.Pw_Specific_der_rate", 
+	"replybytes": "6E91DE", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Pw_Specific_der_rate": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91DE00"
+	}, 
+	{
+	"name": "DataRead.CANLSFT_EcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB5", 
+	"replybytes": "62EFB5"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataRead.Bat_life_t", 
+	"replybytes": "6291C1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Bat_life_t": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2291C1"
+	}, 
+	{
+	"name": "DataRead.DID_DisplayedTemperature", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "224456", 
+	"replybytes": "624456"
+	}, 
+	{
+	"name": "DataWrite.BIN", 
+	"replybytes": "6E901B", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"BIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E901B00000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F188", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead.HVB_TempMaxSfty", 
+	"replybytes": "6291D9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVB_TempMaxSfty": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291D9"
+	}, 
+	{
+	"name": "DataRead.Cell_12_V", 
+	"replybytes": "62902C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_12_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22902C"
+	}, 
+	{
+	"name": "DataWrite.LGC_DCR_d_av", 
+	"replybytes": "6E9801", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LGC_DCR_d_av": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E98010000"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.Generic", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "2300"
+	}, 
+	{
+	"name": "DataRead.SOH_AP", 
+	"replybytes": "6291BC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SOH_AP": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291BC"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataRead.I_BAT_raw", 
+	"replybytes": "62900B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"I_BAT_raw": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22900B"
+	}, 
+	{
+	"name": "RoutineControl", 
+	"replybytes": "7100000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList": {
+		"firstbyte": 3
+		}, 
+		"RoutineControlType": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31000000000000"
+	}, 
+	{
+	"name": "DataRead.Cell_14_V", 
+	"replybytes": "62902E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_14_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22902E"
+	}, 
+	{
+	"name": "DataRead.CANV_DiagEcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB2", 
+	"replybytes": "62EFB2"
+	}, 
+	{
+	"name": "DataRead.Cell_16_V", 
+	"replybytes": "629030", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_16_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229030"
+	}, 
+	{
+	"name": "DataRead.Cell_11_V", 
+	"replybytes": "62902B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_11_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22902B"
+	}, 
+	{
+	"name": "DataRead.Nbr_det_a_logic", 
+	"replybytes": "629807", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Nbr_det_a_logic": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229807"
+	}, 
+	{
+	"name": "DataRead.FAN_sp", 
+	"replybytes": "62912E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FAN_sp": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22912E"
+	}, 
+	{
+	"name": "DataRead.CANADAS_DiagEcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFBA", 
+	"replybytes": "62EFBA"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.16x8", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"MemorySize.8bits": {
+		"firstbyte": 5
+		}, 
+		"MemoryAddress.16bits": {
+		"firstbyte": 3
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "2312000000"
+	}, 
+	{
+	"name": "DataWrite.Nbr_det_b_logic", 
+	"replybytes": "6E9808", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Nbr_det_b_logic": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E980800"
+	}, 
+	{
+	"name": "DataRead.Batt_mileage", 
+	"replybytes": "6291CF", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Batt_mileage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2291CF"
+	}, 
+	{
+	"name": "DataRead.BSOC", 
+	"replybytes": "629001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSOC": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229001"
+	}, 
+	{
+	"name": "RoutineControl_FANControl", 
+	"replybytes": "7101B00300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "3101B00300"
+	}, 
+	{
+	"name": "DataWrite.Batt_mileage", 
+	"replybytes": "6E91CF", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Batt_mileage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91CF000000"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.32x8", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.32bits": {
+		"firstbyte": 3
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"MemorySize.8bits": {
+		"firstbyte": 7
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "23140000000000"
+	}, 
+	{
+	"name": "OutputControl.Start.DID_Wiper", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2FFFFFFF0000"
+	}, 
+	{
+	"name": "DataRead.secutity accessFingerPrint", 
+	"deny_sds": [], 
+	"minbytes": 13, 
+	"sentbytes": "22F011", 
+	"replybytes": "62F011"
+	}, 
+	{
+	"name": "DataWrite.Gen_pw_der_rate", 
+	"replybytes": "6E91D7", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Gen_pw_der_rate": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D700"
+	}, 
+	{
+	"name": "DataWrite.DCR_CHG", 
+	"replybytes": "6E91C6", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DCR_CHG": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91C60000"
+	}, 
+	{
+	"name": "DataRead.OperationalReference", 
+	"replybytes": "62F012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OperationalReference": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F012"
+	}, 
+	{
+	"name": "DataRead.Cell_1_V", 
+	"replybytes": "629021", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_1_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229021"
+	}, 
+	{
+	"name": "DataWrite.LGC_EOL_cmd", 
+	"replybytes": "6E91DD", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LGC_EOL_cmd": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91DD00000000"
+	}, 
+	{
+	"name": "DataRead.Cell_Pack_V_coh", 
+	"replybytes": "6291DA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_Pack_V_coh": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2291DA"
+	}, 
+	{
+	"name": "DataWrite.LGC_DCR_c_buff", 
+	"replybytes": "6E9804", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LGC_DCR_c_buff": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E980400000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Cell_20_V", 
+	"replybytes": "629034", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_20_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229034"
+	}, 
+	{
+	"name": "ReportDTCInformation.ReportDTCFaultDetectionCounter_CPDD Import", 
+	"replybytes": "591400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 5
+		}, 
+		"DTCFaultDetectionCounter": {
+		"firstbyte": 6
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1914"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.Cell_3_V", 
+	"replybytes": "629023", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_3_V": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229023"
+	}, 
+	{
+	"name": "DataRead.Cell_19_V", 
+	"replybytes": "629033", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_19_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229033"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F195", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "DataRead.LV_BAT_raw", 
+	"replybytes": "629010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LV_BAT_raw": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229010"
+	}, 
+	{
+	"name": "DataRead.crt_up_thd", 
+	"replybytes": "6291DB", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"crt_up_thd": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291DB"
+	}, 
+	{
+	"name": "DataWrite.Bat_kWh_sum", 
+	"replybytes": "6E91C2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Bat_kWh_sum": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91C2000000"
+	}, 
+	{
+	"name": "DataRead.I_BAT", 
+	"replybytes": "62900D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"I_BAT": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22900D"
+	}, 
+	{
+	"name": "DataRead.Cell_V_Max_nr", 
+	"replybytes": "629008", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_V_Max_nr": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229008"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.24x8", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.24bits": {
+		"firstbyte": 3
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"MemorySize.8bits": {
+		"firstbyte": 6
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "231300000000"
+	}, 
+	{
+	"name": "DataRead.CANEL_DiagEcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB8", 
+	"replybytes": "62EFB8"
+	}, 
+	{
+	"name": "DataRead.Cell_13_V", 
+	"replybytes": "62902D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_13_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22902D"
+	}, 
+	{
+	"name": "RoutineControl.RequestRoutineResults", 
+	"replybytes": "7103000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31030000"
+	}, 
+	{
+	"name": "DataWrite.Cell_Pack_V_coh", 
+	"replybytes": "6E91DA", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Cell_Pack_V_coh": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91DA0000"
+	}, 
+	{
+	"name": "DataRead.Temp_Max", 
+	"replybytes": "629014", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_Max": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229014"
+	}, 
+	{
+	"name": "DataRead.HV_BAT_cell", 
+	"replybytes": "629006", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HV_BAT_cell": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229006"
+	}, 
+	{
+	"name": "DataRead.LINDOOR_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF8A", 
+	"replybytes": "62EF8A"
+	}, 
+	{
+	"name": "DataWrite.crt_up_thd", 
+	"replybytes": "6E91DB", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"crt_up_thd": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91DB00"
+	}, 
+	{
+	"name": "DataRead.LGC_EOL_cmd", 
+	"replybytes": "6291DD", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LGC_EOL_cmd": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "2291DD"
+	}, 
+	{
+	"name": "DataWrite.LGC_DCR_c_av", 
+	"replybytes": "6E9803", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LGC_DCR_c_av": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E98030000"
+	}, 
+	{
+	"name": "DataRead.SOH", 
+	"replybytes": "629003", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SOH": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229003"
+	}, 
+	{
+	"name": "DataRead.DCR_CHG", 
+	"replybytes": "6291C6", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DCR_CHG": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2291C6"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTCSnapshotIdentification", 
+	"replybytes": "590300000001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCSnapshotRecordNumber": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1903000000FF"
+	}, 
+	{
+	"name": "OutputControl.Start.DID_DisplayedTemperature", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F44550300"
+	}, 
+	{
+	"name": "RoutineControl_Start_ResetSM1", 
+	"replybytes": "7101B00400", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "3101B00400"
+	}, 
+	{
+	"name": "DataRead.Vmin_buffer", 
+	"replybytes": "6291D5", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vmin_buffer": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2291D5"
+	}, 
+	{
+	"name": "DataWrite.U_thd_relay_diag", 
+	"replybytes": "6E9809", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"U_thd_relay_diag": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E980900"
+	}, 
+	{
+	"name": "DataRead.VehicleManufacturerSparePartNumber_N", 
+	"replybytes": "62F1A1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleManufacturerSparePartNumber_N": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A1"
+	}, 
+	{
+	"name": "DataRead.Cell_10_V", 
+	"replybytes": "62902A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_10_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22902A"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.BSOC_min", 
+	"replybytes": "6291B9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSOC_min": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291B9"
+	}, 
+	{
+	"name": "DataRead.M_rly_ctl", 
+	"replybytes": "6291CA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"M_rly_ctl": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291CA"
+	}, 
+	{
+	"name": "DataWrite.Pw_der_rate", 
+	"replybytes": "6E91D6", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Pw_der_rate": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D600"
+	}, 
+	{
+	"name": "DataWrite.Nbr_det_a_logic", 
+	"replybytes": "6E9807", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Nbr_det_a_logic": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E980700"
+	}, 
+	{
+	"name": "DataRead.TIN", 
+	"replybytes": "62901C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"TIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22901C"
+	}, 
+	{
+	"name": "DataRead.Gen_pw_der_rate", 
+	"replybytes": "6291D7", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Gen_pw_der_rate": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291D7"
+	}, 
+	{
+	"name": "DataRead.Temp", 
+	"replybytes": "629012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229012"
+	}, 
+	{
+	"name": "DataWrite.I_thd_relay_diag", 
+	"replybytes": "6E980A", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"I_thd_relay_diag": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E980A0000"
+	}, 
+	{
+	"name": "DataWrite.HVB_TempMaxPerfLimitHot", 
+	"replybytes": "6E91D8", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"HVB_TempMaxPerfLimitHot": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D800"
+	}, 
+	{
+	"name": "DataRead.LGC_DCR_d_buff", 
+	"replybytes": "629802", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LGC_DCR_d_buff": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 43, 
+	"sentbytes": "229802"
+	}, 
+	{
+	"name": "DataRead.Slave_Fail_stt", 
+	"replybytes": "629129", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Slave_Fail_stt": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229129"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "6EF190", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1900000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.HVB_TempMaxPerfLimitHot", 
+	"replybytes": "6291D8", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVB_TempMaxPerfLimitHot": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291D8"
+	}, 
+	{
+	"name": "DataRead.SOH_min", 
+	"replybytes": "6291BB", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SOH_min": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291BB"
+	}, 
+	{
+	"name": "DataRead.T3", 
+	"replybytes": "629806", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"T3": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229806"
+	}, 
+	{
+	"name": "DataRead.T2", 
+	"replybytes": "629805", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"T2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229805"
+	}, 
+	{
+	"name": "DataRead.CANMM_EcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB3", 
+	"replybytes": "62EFB3"
+	}, 
+	{
+	"name": "DataRead.LGC_DCR_c_buff", 
+	"replybytes": "629804", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LGC_DCR_c_buff": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 43, 
+	"sentbytes": "229804"
+	}, 
+	{
+	"name": "DataRead.CANMM_Diagmux_85", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF85", 
+	"replybytes": "62EF85"
+	}, 
+	{
+	"name": "DataRead.CANMM_Diagmux_86", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF86", 
+	"replybytes": "62EF86"
+	}, 
+	{
+	"name": "DataRead.LINRLSW_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF89", 
+	"replybytes": "62EF89"
+	}, 
+	{
+	"name": "RoutineControl.Stop", 
+	"replybytes": "7102000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31020000"
+	}, 
+	{
+	"name": "DataRead.BSOC_max", 
+	"replybytes": "6291BA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSOC_max": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291BA"
+	}, 
+	{
+	"name": "DataWrite.Mission_hist", 
+	"replybytes": "6E91D3", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Mission_hist": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.LGC_DCR_c_av", 
+	"replybytes": "629803", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LGC_DCR_c_av": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229803"
+	}, 
+	{
+	"name": "DataRead.P_rly_ctl", 
+	"replybytes": "6291CB", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"P_rly_ctl": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291CB"
+	}, 
+	{
+	"name": "DataRead.Nbr_det_b_logic", 
+	"replybytes": "629808", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Nbr_det_b_logic": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229808"
+	}, 
+	{
+	"name": "DataRead.Cell_18_V", 
+	"replybytes": "629032", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_18_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229032"
+	}, 
+	{
+	"name": "DataRead.Cell_8_V", 
+	"replybytes": "629028", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_8_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229028"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F191", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "DataRead.BMS_CAN_stt", 
+	"replybytes": "62901E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BMS_CAN_stt": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22901E"
+	}, 
+	{
+	"name": "OutputControl.Stop", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F000000"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.Cell_7_V", 
+	"replybytes": "629027", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_7_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229027"
+	}, 
+	{
+	"name": "DataRead.BMS_CAN_req", 
+	"replybytes": "62901F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BMS_CAN_req": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22901F"
+	}, 
+	{
+	"name": "DataRead.HV_BAT", 
+	"replybytes": "629005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HV_BAT": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229005"
+	}, 
+	{
+	"name": "DataRead.LINEVC_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF8B", 
+	"replybytes": "62EF8B"
+	}, 
+	{
+	"name": "DataRead.Cell_V_Min", 
+	"replybytes": "629009", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_V_Min": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229009"
+	}, 
+	{
+	"name": "DataRead.Cell_V_Max", 
+	"replybytes": "629007", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_V_Max": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229007"
+	}, 
+	{
+	"name": "DataRead.Mission_hist", 
+	"replybytes": "6291D3", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Mission_hist": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4095, 
+	"sentbytes": "2291D3"
+	}, 
+	{
+	"name": "DataWrite.Parking_hist", 
+	"replybytes": "6E91D2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Parking_hist": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "DataRead.BIN", 
+	"replybytes": "62901B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 28, 
+	"sentbytes": "22901B"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F0000000000"
+	}, 
+	{
+	"name": "DataWrite.HVB_TempMaxSfty", 
+	"replybytes": "6E91D9", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"HVB_TempMaxSfty": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D900"
+	}, 
+	{
+	"name": "DataRead.Cell_4_V", 
+	"replybytes": "629024", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_4_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229024"
+	}, 
+	{
+	"name": "DataRead.Temp_2_raw_V", 
+	"replybytes": "629176", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_2_raw_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229176"
+	}, 
+	{
+	"name": "DataRead.CANEL_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF88", 
+	"replybytes": "62EF88"
+	}, 
+	{
+	"name": "DataRead.Driving_hist", 
+	"replybytes": "6291D1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Driving_hist": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 53, 
+	"sentbytes": "2291D1"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.32x16", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.32bits": {
+		"firstbyte": 3
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"MemorySize.16bits": {
+		"firstbyte": 7
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "2324000000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.Temp_Min", 
+	"replybytes": "629013", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_Min": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229013"
+	}, 
+	{
+	"name": "DataWrite.Vmin_buffer", 
+	"replybytes": "6E91D5", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vmin_buffer": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E91D50000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000083"
+	}, 
+	{
+	"name": "DataRead.Vmax_buffer", 
+	"replybytes": "6291D4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vmax_buffer": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2291D4"
+	}, 
+	{
+	"name": "DataWrite.TIN", 
+	"replybytes": "6E901C", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"TIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E901C0000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Cell_V_Min_nr", 
+	"replybytes": "62900A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_V_Min_nr": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22900A"
+	}, 
+	{
+	"name": "DataRead.I_BAT_offset", 
+	"replybytes": "62900C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"I_BAT_offset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22900C"
+	}, 
+	{
+	"name": "DataRead.LINALT_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF8D", 
+	"replybytes": "62EF8D"
+	}, 
+	{
+	"name": "DataRead.Cell_6_V", 
+	"replybytes": "629026", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cell_6_V": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229026"
+	}, 
+	{
+	"name": "DataRead.AVL_E", 
+	"replybytes": "6291C8", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AVL_E": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2291C8"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.Available_Power", 
+	"replybytes": "62900F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Available_Power": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22900F"
+	}, 
+	{
+	"name": "DataRead.Bal_swt_stt", 
+	"replybytes": "62912B", 
+	"deny_sds": [
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"Bal_swt_stt": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22912B"
+	}, 
+	{
+	"name": "DataRead.bootSoftwareIdentification", 
+	"replybytes": "62F180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"bootSoftwareIdentification": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F180"
+	}, 
+	{
+	"name": "DataRead.CANLSFT_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF87", 
+	"replybytes": "62EF87"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.16x16", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2
+		}, 
+		"MemorySize.16bits": {
+		"firstbyte": 5
+		}, 
+		"MemoryAddress.16bits": {
+		"firstbyte": 3
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "232200000000"
+	}, 
+	{
+	"name": "DataRead.CANEL_EcuList", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EFB7", 
+	"replybytes": "62EFB7"
+	}, 
+	{
+	"name": "DataWrite.T3", 
+	"replybytes": "6E9806", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"T3": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E98060000"
+	}, 
+	{
+	"name": "DataRead.CANV_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF82", 
+	"replybytes": "62EF82"
+	}, 
+	{
+	"name": "ReportDTCInformation.ReportDTCFaultDetectionCounter", 
+	"replybytes": "591400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 5
+		}, 
+		"DTCFaultDetectionCounter": {
+		"firstbyte": 6
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1914", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.USOC", 
+	"replybytes": "629002", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"USOC": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229002"
+	}, 
+	{
+	"name": "DataRead.CANADAS_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF8E", 
+	"replybytes": "62EF8E"
+	}, 
+	{
+	"name": "DataRead.CS_V_sply", 
+	"replybytes": "62912D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CS_V_sply": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22912D"
+	}, 
+	{
+	"name": "DataRead.Temp_sens_2", 
+	"replybytes": "629132", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_sens_2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229132"
+	}, 
+	{
+	"name": "DataRead.Temp_sens_1", 
+	"replybytes": "629131", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Temp_sens_1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229131"
+	}, 
+	{
+	"name": "DataRead.LGC_DCR_d_av", 
+	"replybytes": "629801", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LGC_DCR_d_av": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229801"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.FAN_sp_ctl", 
+	"replybytes": "6291C9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FAN_sp_ctl": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291C9"
+	}, 
+	{
+	"name": "DataRead.Bat_kWh_sum", 
+	"replybytes": "6291C2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Bat_kWh_sum": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2291C2"
+	}, 
+	{
+	"name": "DataRead.LINBATT_Diagmux", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22EF8C", 
+	"replybytes": "62EF8C"
+	}, 
+	{
+	"name": "DataRead.Pw_der_rate", 
+	"replybytes": "6291D6", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pw_der_rate": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2291D6"
+	}
+], 
+"data": {
+	"Tcan_abs": {
+	"scaled": true, 
+	"comment": "CAN absence time threshold to consider frame as \"confirmed absent\"", 
+	"unit": "s"
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "ECU serial number"
+	}, 
+	"Vmin_buffer": {
+	"comment": "Cell undervoltage threshold for derating start", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"offset": 1.0, 
+	"unit": "V"
+	}, 
+	"TIN": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "Traceability Identification Number (TIN)"
+	}, 
+	"crt_up_thd": {
+	"scaled": true, 
+	"comment": "Pack overcurrent threshold for alert", 
+	"unit": "A"
+	}, 
+	"Temp_Min": {
+	"scaled": true, 
+	"comment": "Minimum Temperature", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"SOH_min": {
+	"scaled": true, 
+	"comment": "Battery SOH min", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"Cell_15_V": {
+	"comment": "Cell 15 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Temp_Max": {
+	"scaled": true, 
+	"comment": "Maximum Temperature", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"OperationalReference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Operational Reference (Ref C if available or Ref B or 0 if no Ref)"
+	}, 
+	"HV_BAT_cell": {
+	"comment": "Sum of all Cell Voltage", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Generated_Power": {
+	"comment": "Maximum Generated Power (After Restriction)", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.25, 
+	"bytescount": 2, 
+	"unit": "kW"
+	}, 
+	"Cell_17_V": {
+	"comment": "Cell 17 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Parking_hist": {
+	"comment": "Parking history (T\u00b0Max/BSOC)", 
+	"bytescount": 50, 
+	"byte": true, 
+	"bitscount": 400
+	}, 
+	"programmingOperationFingerPrint": {
+	"comment": "Only for programmable ECU", 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"MemorySize.16bits": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "For ReadMemoryByAddress with 16 bits length for memory size"
+	}, 
+	"ALFID.lengthOfMemorySize": {
+	"bitscount": 4, 
+	"lists": {
+		"1": "8 bits", 
+		"2": "16 bits", 
+		"3": "24 bits", 
+		"4": "32 bits"
+	}
+	}, 
+	"Cell_12_V": {
+	"comment": "Cell 12 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"FAN_sp_ctl": {
+	"scaled": true, 
+	"comment": "FAN control request", 
+	"step": 0.3921569, 
+	"unit": "%", 
+	"format": "#0.0000000"
+	}, 
+	"BMS_CAN_stt": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "BMS State on CAN", 
+	"format": "bin"
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 64, 
+	"byte": true, 
+	"bitscount": 512, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"Cell_14_V": {
+	"comment": "Cell 14 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"MemoryAddress.32bits": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "For ReadMemoryByAddress with 32 bits memory address", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"MemorySize.8bits": {
+	"scaled": true, 
+	"comment": "For ReadMemoryByAddress with 8 bits length for memory size"
+	}, 
+	"SOH_AP": {
+	"scaled": true, 
+	"comment": "Battery SOH (Available Power calculation)", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Cell_10_V": {
+	"comment": "Cell 10 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Cell_19_V": {
+	"comment": "Cell 19 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"RoutineControlType": {
+	"comment": "Routine control type - VALUES OTHER THAN 1, 2 & 3 ARE RESERVED AND SHOULD NOT BE USED.", 
+	"lists": {
+		"1": "StartRoutine", 
+		"2": "StopRoutine", 
+		"3": "RequestRoutineResults"
+	}
+	}, 
+	"Cell_Pack_V_coh": {
+	"comment": "Sum of cells/pack voltage coherency threshold", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Temp_sens_fail": {
+	"comment": "Temperature sensors in failure", 
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"CS_V_sply": {
+	"comment": "AD Current sensor voltage supply", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Temp_2_raw_V": {
+	"comment": "Temperature sensor n\u00b02 raw AD voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"AVL_E": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Available Energy", 
+	"bitscount": 16, 
+	"unit": "Wh"
+	}, 
+	"P_rly_ctl": {
+	"comment": "Precharge relay control request", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OPEN", 
+		"1": "CLOSE"
+	}
+	}, 
+	"Cell_8_V": {
+	"comment": "Cell 8 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"OCV": {
+	"comment": "Open Cell Voltage", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"Temp": {
+	"scaled": true, 
+	"comment": "Average Temperature", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"LGC_EOL_cmd": {
+	"comment": "LGC EOL Command", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Software Number (Supplier)"
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"LGC_DCR_d_buff": {
+	"comment": "LGC: DCR Discharge Buffer", 
+	"bytescount": 40, 
+	"byte": true, 
+	"bitscount": 320
+	}, 
+	"Bat_life_t": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Pack Time Life (since 1st power-up)", 
+	"bitscount": 24, 
+	"unit": "min"
+	}, 
+	"Cell_11_V": {
+	"comment": "Cell 11 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"I_BAT": {
+	"comment": "Instant Current of Battery (CAN value)", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.25, 
+	"bytescount": 2, 
+	"offset": -500.0, 
+	"unit": "A"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Cell_13_V": {
+	"comment": "Cell 13 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Vmax_buffer": {
+	"comment": "Cell overvoltage threshold for derating start", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"Batt_mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Battery mileage", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"LV_BAT_raw": {
+	"comment": "AD value of Sensor Low Voltage Supply", 
+	"bitscount": 16, 
+	"format": "#0.000000", 
+	"scaled": true, 
+	"step": 0.000122, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Bat_kWh_sum": {
+	"comment": "Sum of discharged kWh since beginning of Life", 
+	"bitscount": 24, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 3, 
+	"unit": "kWh"
+	}, 
+	"Cell_V_Min_nr": {
+	"scaled": true, 
+	"comment": "Number of Minimum Cell Voltage"
+	}, 
+	"SOH_GP": {
+	"scaled": true, 
+	"comment": "Battery SOH (Generated Power calculation)", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"I_BAT_raw": {
+	"comment": "Current Sensor A/D value", 
+	"bitscount": 16, 
+	"format": "#0.000000", 
+	"scaled": true, 
+	"step": 0.000122, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"BMS_CAN_req": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Request From CAN", 
+	"format": "bin"
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Hardware Number (ref A)"
+	}, 
+	"Temp_sens_2": {
+	"scaled": true, 
+	"comment": "Temperature sensor n\u00b02 value.", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"Temp_sens_1": {
+	"scaled": true, 
+	"comment": "Temperature sensor n\u00b01 value.", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"HV_BAT": {
+	"comment": "Pack Voltage (CAN value)", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Cell_V_Max": {
+	"comment": "Maximum Cell Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Cell_9_V": {
+	"comment": "Cell 9 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Driving_hist": {
+	"comment": "Driving history (T\u00b0Max/BSOC)", 
+	"bytescount": 50, 
+	"byte": true, 
+	"bitscount": 400
+	}, 
+	"Cell_1_V": {
+	"comment": "Cell 1 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Cell_V_Min": {
+	"comment": "Minimum Cell Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"USOC": {
+	"scaled": true, 
+	"comment": "Battery USOC", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"diagnosticVersion": {
+	"scaled": true, 
+	"comment": "VDIAG"
+	}, 
+	"ALFID.lengthOfMemoryAddress": {
+	"bitscount": 4, 
+	"lists": {
+		"1": "8 bits", 
+		"2": "16 bits", 
+		"3": "24 bits", 
+		"4": "32 bits"
+	}
+	}, 
+	"DTCFaultDetectionCounter": {
+	"scaled": true, 
+	"comment": "DTC fault detction counter"
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "Software Version (Supplier)"
+	}, 
+	"Available_Power": {
+	"comment": "Maximum Available Power (After Restriction)", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.25, 
+	"bytescount": 2, 
+	"unit": "kW"
+	}, 
+	"DTCSnapshotRecordNumber": {
+	"byte": true
+	}, 
+	"Temp_1_raw_V": {
+	"comment": "Temperature sensor n\u00b01 raw AD voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"LGC_DCR_c_av": {
+	"comment": "LGC: Average of DCR charge", 
+	"bitscount": 16, 
+	"format": "#0.0", 
+	"scaled": true, 
+	"step": 0.1, 
+	"bytescount": 2, 
+	"unit": "mOhm"
+	}, 
+	"HVB_TempMaxPerfLimitHot": {
+	"scaled": true, 
+	"comment": "Overtemperature threshold for derating", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"Bal_swt_stt": {
+	"comment": "Balancing switches status", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"LGC_DCR_c_buff": {
+	"comment": "LGC: DCR Charge Buffer", 
+	"bytescount": 40, 
+	"byte": true, 
+	"bitscount": 320
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"bootSoftwareIdentification": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "Boot Version"
+	}, 
+	"LV_BAT": {
+	"comment": "Low Voltage Supply", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Cell_7_V": {
+	"comment": "Cell 7 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"I_thd_relay_diag": {
+	"comment": "Current threshold of relay diagnosis", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "A"
+	}, 
+	"applicationDataIdentification": {
+	"comment": "Calibration Number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Nbr_det_a_logic": {
+	"scaled": true, 
+	"comment": "Number of failure detection of relay diagnosis by current"
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM (ref B)"
+	}, 
+	"MemoryAddress.24bits": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"comment": "For ReadMemoryByAddress with 24 bits memory address"
+	}, 
+	"IOCTL.DataIdentifier": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Data Identifier received in reply to InputOutputControl request"
+	}, 
+	"Cell_3_V": {
+	"comment": "Cell 3 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"I_BAT_offset": {
+	"comment": "Current Sensor Offset value", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.25, 
+	"bytescount": 2, 
+	"offset": -500.0, 
+	"unit": "A"
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"IOCTL.StatusRecord.Parameter": {
+	"comment": "Input Output control status", 
+	"lists": {
+		"0": "returnControlToECU", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "shortTermAdjustment"
+	}
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "List of Data Identifiers for Input Output Control - The list defined here is AN EXAMPLE.", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"17493": "DID_DisplayedTemperature", 
+		"17494": "DID_Wiper", 
+		"17495": "DID_Cobra"
+	}
+	}, 
+	"Cell_V_Max_nr": {
+	"scaled": true, 
+	"comment": "Number of Maximum Cell Voltage"
+	}, 
+	"Cell_5_V": {
+	"comment": "Cell 5 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number (NOT USED !!!!!!!!!!!)"
+	}, 
+	"Cell_20_V": {
+	"comment": "Cell 20 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Nbr_det_b_logic": {
+	"scaled": true, 
+	"comment": "Number of failure detection of relay diagnosis by voltage"
+	}, 
+	"OutputControlCommand": {
+	"comment": "Input Output control parameter list", 
+	"lists": {
+		"0": "Stop", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "Start Permanent"
+	}
+	}, 
+	"Pw_Specific_der_rate": {
+	"scaled": true, 
+	"comment": "SED specific 2nd decreasing power rate", 
+	"step": 10.0, 
+	"unit": "W/s"
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adj. failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or sys. operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"BIN": {
+	"bytesascii": true, 
+	"bytescount": 25, 
+	"byte": true, 
+	"bitscount": 200, 
+	"comment": "Battery Identification Number (BIN)"
+	}, 
+	"FAN_sp": {
+	"comment": "FAN speed", 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -32768.0, 
+	"unit": "rpm"
+	}, 
+	"Slave_Fail_stt": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Slaves Failure Status", 
+	"format": "bin"
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Cell_16_V": {
+	"comment": "Cell 16 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"VehicleManufacturerSparePartNumber_N": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Vehicle Manufacturer Spare Part Number (Nissan)"
+	}, 
+	"M_rly_ctl": {
+	"comment": "Main relay control request", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OPEN", 
+		"1": "CLOSE"
+	}
+	}, 
+	"DCR_CHG": {
+	"comment": "DC resistance (charge direction)", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.25, 
+	"bytescount": 2, 
+	"unit": "mOhm"
+	}, 
+	"Cell_2_V": {
+	"comment": "Cell 2 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"RoutineIdentifierList": {
+	"comment": "Routine identifier - This is an example. See documentation for more information.", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"17665": "ROUTINE_Temperature_Wave"
+	}
+	}, 
+	"LGC_DCR_d_av": {
+	"comment": "LGC: Average of DCR discharge", 
+	"bitscount": 16, 
+	"format": "#0.0", 
+	"scaled": true, 
+	"step": 0.1, 
+	"bytescount": 2, 
+	"unit": "mOhm"
+	}, 
+	"BSOC_max": {
+	"scaled": true, 
+	"comment": "Battery SOC max", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Cell_4_V": {
+	"comment": "Cell 4 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"T2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Duration of relay diagnosis by current", 
+	"bitscount": 16, 
+	"unit": "ms"
+	}, 
+	"T3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Duration of relay diagnosis by voltage", 
+	"bitscount": 16, 
+	"unit": "ms"
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "DTC count"
+	}, 
+	"RoutineStatusRecord.RoutineInfo": {
+	"comment": "Routine information", 
+	"bitscount": 4, 
+	"lists": {
+		"0": "RoutineEnded", 
+		"1": "RoutineAborted", 
+		"2": "RoutineActive"
+	}
+	}, 
+	"BSOC": {
+	"scaled": true, 
+	"comment": "Battery SOC", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"Cell_6_V": {
+	"comment": "Cell 6 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"DCR_DCH": {
+	"comment": "DC resistance (discharge direction)", 
+	"bitscount": 16, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 0.25, 
+	"bytescount": 2, 
+	"unit": "mOhm"
+	}, 
+	"U_thd_relay_diag": {
+	"scaled": true, 
+	"comment": "Voltage threshold of relay diagnosis", 
+	"step": 0.1, 
+	"unit": "V", 
+	"format": "#0.0"
+	}, 
+	"Pw_der_rate": {
+	"scaled": true, 
+	"comment": "Decreasing power rate in derating", 
+	"step": 10.0, 
+	"unit": "W/s"
+	}, 
+	"HVB_TempMaxSfty": {
+	"scaled": true, 
+	"comment": "Overtemperature threshold for SM1", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"Cell_18_V": {
+	"comment": "Cell 18 Voltage", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Gen_pw_der_rate": {
+	"scaled": true, 
+	"comment": "DecreasingRateForGeneratedPower", 
+	"step": 10.0, 
+	"unit": "W/s"
+	}, 
+	"MemoryAddress.16bits": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "For ReadMemoryByAddress with 16 bits memory address"
+	}, 
+	"SOH": {
+	"scaled": true, 
+	"comment": "Battery SOH", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"Mission_hist": {
+	"comment": "Mission history (T\u00b0ini/end, USOC ini/end, delta Ah, EOS, Mode)", 
+	"bytescount": 512, 
+	"byte": true, 
+	"bitscount": 4096
+	}, 
+	"BSOC_min": {
+	"scaled": true, 
+	"comment": "Battery SOC min", 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

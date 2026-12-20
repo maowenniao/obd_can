@@ -1,0 +1,3080 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "773", 
+	"funcname": "4WS", 
+	"funcaddr": "23", 
+	"send_id": "753"
+}, 
+"devices": [
+	{
+	"dtc": 22656, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Temperature of ECU (protection mode)"
+	}, 
+	{
+	"dtc": 22532, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Driver or Current sensor"
+	}, 
+	{
+	"dtc": 22625, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IGN Signal"
+	}, 
+	{
+	"dtc": 22657, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Abnormal system wake up"
+	}, 
+	{
+	"dtc": 22629, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Actuator stuck ou capteur effet hall"
+	}, 
+	{
+	"dtc": 22536, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Current overshoot (failure mode)"
+	}, 
+	{
+	"dtc": 50200, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "CAN - Brake invalid messages received"
+	}, 
+	{
+	"dtc": 22529, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Relay"
+	}, 
+	{
+	"dtc": 22530, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Main MPU"
+	}, 
+	{
+	"dtc": 22658, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "System not configured"
+	}, 
+	{
+	"dtc": 22593, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Motor or Driver"
+	}, 
+	{
+	"dtc": 49449, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "CAN - Brake frames absent"
+	}, 
+	{
+	"dtc": 22624, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "CAN - 4WS frame absent"
+	}, 
+	{
+	"dtc": 49408, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "CAN - ECM frame absent"
+	}, 
+	{
+	"dtc": 22534, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Temperature Sensor"
+	}, 
+	{
+	"dtc": 61443, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Power Supply"
+	}, 
+	{
+	"dtc": 22592, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Absolute Sensor wires"
+	}, 
+	{
+	"dtc": 49472, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "CAN - BCM frame absent"
+	}, 
+	{
+	"dtc": 22560, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Hall Sensor Signals"
+	}, 
+	{
+	"dtc": 22531, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Servo MPU"
+	}, 
+	{
+	"dtc": 22535, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Temperature of ECU (Failure mode)"
+	}, 
+	{
+	"dtc": 22561, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Position sensors"
+	}, 
+	{
+	"dtc": 22528, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Internal memory - EEPROM"
+	}
+], 
+"ecuname": "4RD W91 V2.4", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"receivebyte_dataitems": {
+		"Matrix gain for forward pole placement index (1-9) \u00a4C_Kcech_1_9]": {
+		"firstbyte": 13
+		}, 
+		"Vehicle speeds for pole placement gain interpolation \u00a4C_Uint_kmh]": {
+		"firstbyte": 3
+		}, 
+		"Vehicle Speed under which Forward Dynamic FFD angle equals 0 \u00a4C_VspeedLim_kmh]": {
+		"firstbyte": 12
+		}, 
+		"Matrix gain for forward pole placement index (10-18) \u00a4C_Kcech_10_18]": {
+		"firstbyte": 31
+		}, 
+		"Matrix gain for forward pole placement index (19-27) \u00a4C_Kcech_19_27]": {
+		"firstbyte": 49
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 66, 
+	"sentbytes": "210B", 
+	"name": "RDBLId - Forward Dynamic FFD Parameters Set"
+	}, 
+	{
+	"name": "DataRead.ESP RWA Position Seen", 
+	"replybytes": "62021900", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ESP_RWAPositionSeen": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220219"
+	}, 
+	{
+	"name": "DataRead.CAN Emitters Absent", 
+	"replybytes": "62050200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ESP absence flag": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"ECM absence flag": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"BCM absence flag": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220502"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Reverse Calibration of desired static gain index (1-28) \u00a4C_Rev_Average_Tgs]": {
+		"firstbyte": 31
+		}, 
+		"Reverse Static FFD Table Vehicle Speed Vector (1-28) \u00a4C_Rev_VehicleSpeed_Vector_kmh]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 86, 
+	"sentbytes": "2108", 
+	"name": "RDBLId - Reverse Static FFD Parameters Set n1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Code VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Crc": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "RDBLId - VIN"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Reverse Calibration of progressivity between SWA and static RWA index (1-28) \u00a4C_Rev_Slope]": {
+		"firstbyte": 3
+		}, 
+		"Reverse Dead Zone angle values for each vehicle speed (1-28) \u00a4C_Rev_DeadZone_Vector_deg]": {
+		"firstbyte": 31
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 58, 
+	"sentbytes": "2109", 
+	"name": "RDBLId - Reverse Static FFD Parameters Set n2"
+	}, 
+	{
+	"name": "DataRead.Motor Current", 
+	"replybytes": "62012C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Motor Measured current": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012C"
+	}, 
+	{
+	"sentbytes": "300111", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "IO Control RWAPostionRequest Stop"
+	}, 
+	{
+	"name": "WDBLId - Static & Dynamic Inhibition Flags Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Enable/ disable static or dynamic functions \u00a4C_Functions_Enable_Disable]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1A00"
+	}, 
+	{
+	"name": "DataRead.Mu Split RWA request", 
+	"replybytes": "62013500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Mu split RWA Request": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220135"
+	}, 
+	{
+	"name": "WDBLId - Global Saturations Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vehicle Speed Saturation Table (1-6) \u00a4C_RWS_Sat_U]": {
+		"firstbyte": 3
+		}, 
+		"Rear Wheel Angle Saturation table (1-6) \u00a4C_RWS_Sat_Value]": {
+		"firstbyte": 9
+		}, 
+		"Max Rear Wheel Angle \u00a4C_MaximumRWA_deg]": {
+		"firstbyte": 15
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B03010A648C96A075757543323275"
+	}, 
+	{
+	"name": "WDBLId - General Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Dist_RearAxle_COG \u00a4C_L2]": {
+		"firstbyte": 5
+		}, 
+		"Actuator Dynamic \u00a4C_tau_actuator_model]": {
+		"firstbyte": 9
+		}, 
+		"Front Steering Gear Ratio \u00a4C_Dem]": {
+		"firstbyte": 10
+		}, 
+		"Vehicle Weight \u00a4C_M]": {
+		"firstbyte": 3
+		}, 
+		"Front Cornering Stiffness \u00a4C_D1]": {
+		"firstbyte": 6
+		}, 
+		"Rear Cornering Stiffness \u00a4C_D2]": {
+		"firstbyte": 7
+		}, 
+		"Vertical Inertia \u00a4C_Iz]": {
+		"firstbyte": 8
+		}, 
+		"Dist_FrontAxle_COG \u00a4C_L1]": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B010000000000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "310101000000", 
+	"name": "StatusRoutine - OscillationOfActuator"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"VehicleSpeed Filter Time Constant \u00a4C_TimeConstant_VehicleSpeed_Filter]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "2102", 
+	"name": "RDBLId - Functional Data Processing Parameters Set"
+	}, 
+	{
+	"name": "WDBLId - Supervisor Transitions Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Forward Dynamic FFD activation vehicle speed threshold \u00a4C_MediumVehicleSpeedOverThrs]": {
+		"firstbyte": 3
+		}, 
+		"Forward Dynamic FFD deactivation vehicle speed threshold \u00a4C_MediumVehicleSpeedUnderThrs]": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B040000"
+	}, 
+	{
+	"name": "StartRoutine - Actuator testing", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Actuator Test pattern": {
+		"firstbyte": 4
+		}, 
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310100000000"
+	}, 
+	{
+	"name": "WDBLId - Functional Data Processing Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VehicleSpeed Filter Time Constant \u00a4C_TimeConstant_VehicleSpeed_Filter]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0200"
+	}, 
+	{
+	"name": "StartRoutine - OscillationOfActuator", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Speed of actuator for oscillation routine": {
+		"firstbyte": 5
+		}, 
+		"Duration of the routine": {
+		"firstbyte": 6
+		}, 
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}, 
+		"Max Value for actuator oscillation (while in start routine)": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310100000000"
+	}, 
+	{
+	"name": "DataRead.Absolut Sensor position", 
+	"replybytes": "62013700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Absolute sensor position": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220137"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Forward Dynamic FFD activation vehicle speed threshold \u00a4C_MediumVehicleSpeedOverThrs]": {
+		"firstbyte": 3
+		}, 
+		"Forward Dynamic FFD deactivation vehicle speed threshold \u00a4C_MediumVehicleSpeedUnderThrs]": {
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 4, 
+	"sentbytes": "2104", 
+	"name": "RDBLId - Supervisor Transitions Parameters Set"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Module Mute Compter Parameter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"C_Mute Parameter": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Producer ECM Compter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Messagerie CAN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Bus Off Status Parameter": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Producer BCM Status": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Producer ECM Status": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Producer ECM C_absent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"C_Bus Off Parameter": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Module Mute Statut Parameter": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Producer ABS/ESP Status": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Producer BCM Compter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Bus Off Compter Parameter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Producer BCM C_absent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Producer ABS/ESP C_absent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Producer ABS/ESP Compter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 62, 
+	"sentbytes": "2182", 
+	"name": "*RW-RDBLI_NetworkDiag"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Enable/ disable static or dynamic functions \u00a4C_Functions_Enable_Disable]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "211A", 
+	"name": "RDBLId - Static & Dynamic Inhibition Flags Parameters Set"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Semaine de production du bloc": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Algorithme Serveur Version Number": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Code MPR": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Ann\u00e9e de production du bloc": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Algorithme Serveur Version Number 3et4": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Code ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Algorithme Serveur Version Number 2": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Num\u00e9ro de la ligne de production du bloc": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Systeme Serveur": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Identificateur de Diagnostic": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Num\u00e9ro du bloc  : 0 265": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Compteur": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Algorithme Serveur BB-Number": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Code constructeur": {
+		"ref": true, 
+		"firstbyte": 26
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "RW-RDBLI - RenaultSystemId"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "StopRoutine - OscillationOfActuator", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineExitStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3201"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Actuator to wheel ratio \u00a4T_ActToWheelRatio]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "210D", 
+	"name": "RDBLId - Actuator to wheel ratio"
+	}, 
+	{
+	"name": "DataRead.Static FFD Request", 
+	"replybytes": "62013400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Static FFD RWA Request": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220134"
+	}, 
+	{
+	"name": "WDBLId - Reverse Static FFD Parameters Set n1", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reverse Calibration of desired static gain index (1-28) \u00a4C_Rev_Average_Tgs]": {
+		"firstbyte": 31
+		}, 
+		"Reverse Static FFD Table Vehicle Speed Vector (1-28) \u00a4C_Rev_VehicleSpeed_Vector_kmh]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B08000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "WDBLId - Reverse Static FFD Parameters Set n2", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reverse Calibration of progressivity between SWA and static RWA index (1-28) \u00a4C_Rev_Slope]": {
+		"firstbyte": 3
+		}, 
+		"Reverse Dead Zone angle values for each vehicle speed (1-28) \u00a4C_Rev_DeadZone_Vector_deg]": {
+		"firstbyte": 31
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.EngineStatus", 
+	"replybytes": "62050100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engine Status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220501"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Dead Zone angle values for each vehicle speed (1-28) \u00a4C_Fwd_DeadZone_Vector_deg]": {
+		"firstbyte": 31
+		}, 
+		"Calibration of progressivity between SWA and static RWA index (1-28) \u00a4C_Fwd_Slope]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 58, 
+	"sentbytes": "2107", 
+	"name": "RDBLId - Forward Static FFD Parameters Set n2"
+	}, 
+	{
+	"name": "DataRead.Rear Wheel Angle Position (CAN)", 
+	"replybytes": "62013300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Rear Wheel Angle Position": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220133"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Static FFD Table Vehicle Speed Vector (1-28) \u00a4C_Fwd_VehicleSpeed_Vector_kmh]": {
+		"firstbyte": 3
+		}, 
+		"Calibration of desired static gain index (1-28) \u00a4C_Fwd_Average_Tgs]": {
+		"firstbyte": 31
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 86, 
+	"sentbytes": "2106", 
+	"name": "RDBLId - Forward Static FFD Parameters Set n1"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Motor Measured current": {
+		"firstbyte": 8
+		}, 
+		"Static FFD RWA Request": {
+		"firstbyte": 9
+		}, 
+		"Vehicle Speed Sign": {
+		"firstbyte": 14
+		}, 
+		"Failure Lamp State": {
+		"firstbyte": 7
+		}, 
+		"Steering Wheel Angle": {
+		"firstbyte": 3
+		}, 
+		"Steering Wheel Angle Speed": {
+		"firstbyte": 5
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 21
+		}, 
+		"Rear Wheel Angle Speed": {
+		"firstbyte": 10
+		}, 
+		"Dynamic FFD RWA Request": {
+		"firstbyte": 11
+		}, 
+		"Steering Wheel Angle Calculated Offset": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 17
+		}, 
+		"Duration of the event": {
+		"firstbyte": 22
+		}, 
+		"RWS Status": {
+		"firstbyte": 15
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 20
+		}, 
+		"VehicleSpeed": {
+		"firstbyte": 13
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 764, 
+	"sentbytes": "2121", 
+	"name": "RDBLId - DataRecorder"
+	}, 
+	{
+	"name": "DataRead.Battery Voltage", 
+	"replybytes": "62012F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Battery Voltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012F"
+	}, 
+	{
+	"name": "WDBLId - Temporary available parameters in EEPROM", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Max difference between RWAOpenLoopRequest sent to ESP and ESP_RWASeen \u00a4T_RWAMaxGapSeenSent_deg]": {
+		"firstbyte": 3
+		}, 
+		"RWA under which system is considered to be in position 0 \u00a4T_RWAToAllowPowerOff]": {
+		"firstbyte": 6
+		}, 
+		"Max number of tolerated overgap between RWAOpenLoopRequest sent to ESP and ESP_RWASeen \u00a4T_RWAGap_NumberOf_IV_BeforeDM]": {
+		"firstbyte": 4
+		}, 
+		"Time where system continues to return to 0 when 1km/h was reached \u00a4T_TimeOneKmhBeforePowerOff]": {
+		"firstbyte": 5
+		}, 
+		"Max V Speed saturation for models \u00a4T_U_ms_model_max]": {
+		"firstbyte": 7
+		}, 
+		"Min V Speed saturation for models \u00a4T_U_ms_model_min]": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1F000000000000"
+	}, 
+	{
+	"name": "DataRead.VehicleSpeed", 
+	"replybytes": "62020400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleSpeed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220204"
+	}, 
+	{
+	"name": "DataRead.VehicleSpeed Sign", 
+	"replybytes": "62020500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Speed Sign": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220205"
+	}, 
+	{
+	"name": "WDBLId - Enable/ disable mu split function", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Enable / disable mu split function \u00a4C_MuSplit_Enable_Disable]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0E00"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"SFFD Limitation table - Vehicle speed vector (1-5) \u00a4C_SFF_Limitation_U_kmh]": {
+		"firstbyte": 3
+		}, 
+		"Max RWA value at high speed for Static FFD \u00a4C_HighSpeed_Max_SFF_Angle]": {
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 8, 
+	"sentbytes": "2105", 
+	"name": "RDBLId - Static FFD Parameters Set"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Dist_RearAxle_COG \u00a4C_L2]": {
+		"firstbyte": 5
+		}, 
+		"Actuator Dynamic \u00a4C_tau_actuator_model]": {
+		"firstbyte": 9
+		}, 
+		"Front Steering Gear Ratio \u00a4C_Dem]": {
+		"firstbyte": 10
+		}, 
+		"Vehicle Weight \u00a4C_M]": {
+		"firstbyte": 3
+		}, 
+		"Front Cornering Stiffness \u00a4C_D1]": {
+		"firstbyte": 6
+		}, 
+		"Rear Cornering Stiffness \u00a4C_D2]": {
+		"firstbyte": 7
+		}, 
+		"Vertical Inertia \u00a4C_Iz]": {
+		"firstbyte": 8
+		}, 
+		"Dist_FrontAxle_COG \u00a4C_L1]": {
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 10, 
+	"sentbytes": "2101", 
+	"name": "RDBLId - General Paramaters Set"
+	}, 
+	{
+	"name": "WDBLId - Downgraded Mode Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Maximum locked angle where driving of the car is authorized \u00a4C_MaxLockRWAForDriving]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1000"
+	}, 
+	{
+	"name": "DataRead.Failure Lamp State", 
+	"replybytes": "62011A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Failure Lamp State": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22011A"
+	}, 
+	{
+	"name": "DataRead.RWS Status", 
+	"replybytes": "62013200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RWS Status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220132"
+	}, 
+	{
+	"name": "DataRead.ESP RWA Request Type", 
+	"replybytes": "62021400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ESP RWA Request Type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220214"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Maximum locked angle where driving of the car is authorized \u00a4C_MaxLockRWAForDriving]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "2110", 
+	"name": "RDBLId - Downgraded Mode Parameters Set"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"IO_ControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "300101", 
+	"name": "IO Control RWAPostionRequest Status"
+	}, 
+	{
+	"name": "DataRead.Rear Wheel Angle Speed", 
+	"replybytes": "62013800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Rear Wheel Angle Speed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220138"
+	}, 
+	{
+	"name": "WDBLId - Forward Static FFD Parameters Set n2", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Dead Zone angle values for each vehicle speed (1-28) \u00a4C_Fwd_DeadZone_Vector_deg]": {
+		"firstbyte": 31
+		}, 
+		"Calibration of progressivity between SWA and static RWA index (1-28) \u00a4C_Fwd_Slope]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "WDBLId - Forward Static FFD Parameters Set n1", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Static FFD Table Vehicle Speed Vector (1-28) \u00a4C_Fwd_VehicleSpeed_Vector_kmh]": {
+		"firstbyte": 3
+		}, 
+		"Calibration of desired static gain index (1-28) \u00a4C_Fwd_Average_Tgs]": {
+		"firstbyte": 31
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B06000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Dynamic FFD Request", 
+	"replybytes": "62015300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Dynamic FFD RWA Request": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220153"
+	}, 
+	{
+	"name": "DataRead.GenericApplicativeDiagEnable", 
+	"replybytes": "62050300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"GenericApplicativeDiagEnable": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220503"
+	}, 
+	{
+	"name": "DataRead.ECU Temperature", 
+	"replybytes": "62012E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU Measured temperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012E"
+	}, 
+	{
+	"name": "DataRead.Steering Wheel Angle Status", 
+	"replybytes": "62010200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SWA Status initialisation flag": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"SWA Status failure flag": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"SWA Calibration flag": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220102"
+	}, 
+	{
+	"name": "DataRead.Steering Wheel Angle", 
+	"replybytes": "6201000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Steering Wheel Angle": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220100"
+	}, 
+	{
+	"name": "WDBLId - Dynamic FFD Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DFF Limitation Table SWA Values (1-4) \u00a4C_Dff_limitation_SWA_Thrs]": {
+		"firstbyte": 3
+		}, 
+		"Dynamic gain saturation index (1-4) \u00a4C_Dff_limitation_Coeff]": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0A0000000000000000"
+	}, 
+	{
+	"name": "DataRead.Brake Status", 
+	"replybytes": "62020800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Speed sign failure flag": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"AYCInRegulation": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"SWA Gradient failure flag": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"AYCMalfunction": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"ABSMalfunction": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"ABSInRegulation": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Vehicle Speed Gradient failure flag": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220208"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DFF Limitation Table SWA Values (1-4) \u00a4C_Dff_limitation_SWA_Thrs]": {
+		"firstbyte": 3
+		}, 
+		"Dynamic gain saturation index (1-4) \u00a4C_Dff_limitation_Coeff]": {
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 10, 
+	"sentbytes": "210A", 
+	"name": "RDBLId - Dynamic FFD Parameters Set"
+	}, 
+	{
+	"name": "Output Control", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Rear Wheel Angle Position Request.Value": {
+		"firstbyte": 4
+		}, 
+		"Output Permanent Control List": {
+		"firstbyte": 2
+		}, 
+		"Lamp Activation Request.Value": {
+		"firstbyte": 4
+		}, 
+		"Output Control Command": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30010100"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "WDBLId - Static FFD Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SFFD Limitation table - Vehicle speed vector (1-5) \u00a4C_SFF_Limitation_U_kmh]": {
+		"firstbyte": 3
+		}, 
+		"Max RWA value at high speed for Static FFD \u00a4C_HighSpeed_Max_SFF_Angle]": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B05000000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Enable/ disable development frames": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "210F", 
+	"name": "RDBLId - Enable/ disable Development frames"
+	}, 
+	{
+	"name": "DataRead.ESP RWA Request", 
+	"replybytes": "62021300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ESP RWA Request": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220213"
+	}, 
+	{
+	"name": "WDBLId - Actuator to wheel ratio", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Actuator to wheel ratio \u00a4T_ActToWheelRatio]": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0D00"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Vehicle Speed Saturation Table (1-6) \u00a4C_RWS_Sat_U]": {
+		"firstbyte": 3
+		}, 
+		"Rear Wheel Angle Saturation table (1-6) \u00a4C_RWS_Sat_Value]": {
+		"firstbyte": 9
+		}, 
+		"Max Rear Wheel Angle \u00a4C_MaximumRWA_deg]": {
+		"firstbyte": 15
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 15, 
+	"sentbytes": "2103", 
+	"name": "RDBLId - Global Saturations Parameters Set"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "WDBLId - Forward Dynamic FFD Parameters Set", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Matrix gain for forward pole placement index (1-9) \u00a4C_Kcech_1_9]": {
+		"firstbyte": 13
+		}, 
+		"Vehicle speeds for pole placement gain interpolation \u00a4C_Uint_kmh]": {
+		"firstbyte": 3
+		}, 
+		"Vehicle Speed under which Forward Dynamic FFD angle equals 0 \u00a4C_VspeedLim_kmh]": {
+		"firstbyte": 12
+		}, 
+		"Matrix gain for forward pole placement index (10-18) \u00a4C_Kcech_10_18]": {
+		"firstbyte": 31
+		}, 
+		"Matrix gain for forward pole placement index (19-27) \u00a4C_Kcech_19_27]": {
+		"firstbyte": 49
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0B32465A6E8296AABED228A87A4476666C1E7DE7730D6EE67D8D72F86E367EB2718E6F4A7E1C71F66F547EAF7041704A7E5C707B704A7E1B70A970407EE86FCE70"
+	}, 
+	{
+	"name": "DataRead.Steering Wheel Angle Speed", 
+	"replybytes": "62010100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Steering Wheel Angle Speed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220101"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Enable / disable mu split function \u00a4C_MuSplit_Enable_Disable]": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "210E", 
+	"name": "RDBLId - Enable/ disable mu split function"
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Max difference between RWAOpenLoopRequest sent to ESP and ESP_RWASeen \u00a4T_RWAMaxGapSeenSent_deg]": {
+		"firstbyte": 3
+		}, 
+		"RWA under which system is considered to be in position 0 \u00a4T_RWAToAllowPowerOff]": {
+		"firstbyte": 6
+		}, 
+		"Max number of tolerated overgap between RWAOpenLoopRequest sent to ESP and ESP_RWASeen \u00a4T_RWAGap_NumberOf_IV_BeforeDM]": {
+		"firstbyte": 4
+		}, 
+		"Time where system continues to return to 0 when 1km/h was reached \u00a4T_TimeOneKmhBeforePowerOff]": {
+		"firstbyte": 5
+		}, 
+		"Max V Speed saturation for models \u00a4T_U_ms_model_max]": {
+		"firstbyte": 7
+		}, 
+		"Min V Speed saturation for models \u00a4T_U_ms_model_min]": {
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 8, 
+	"sentbytes": "211F", 
+	"name": "RDBLId - Temporary available parameters in EEPROM"
+	}, 
+	{
+	"name": "DataRead.Steering Wheel Angle calculated offset", 
+	"replybytes": "62010300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Steering Wheel Angle Calculated Offset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220103"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Motor Measured current": {
+		"firstbyte": 12
+		}, 
+		"Static FFD RWA Request": {
+		"firstbyte": 6
+		}, 
+		"Battery Voltage": {
+		"firstbyte": 13
+		}, 
+		"Dynamic FFD RWA Request": {
+		"firstbyte": 7
+		}, 
+		"Absolute sensor position": {
+		"firstbyte": 9
+		}, 
+		"Steering Wheel Angle": {
+		"firstbyte": 3
+		}, 
+		"Mu split RWA Request": {
+		"firstbyte": 8
+		}, 
+		"ECU Measured temperature": {
+		"firstbyte": 11
+		}, 
+		"VehicleSpeed_status_frame": {
+		"firstbyte": 5
+		}, 
+		"RWS Status": {
+		"firstbyte": 14
+		}, 
+		"RearWheelAnglePosition (CAN copy)": {
+		"firstbyte": 10
+		}
+	}, 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"minbytes": 14, 
+	"sentbytes": "2122", 
+	"name": "RDBLId - System Status Frame"
+	}, 
+	{
+	"name": "IO Control RWAPostionRequest Start", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Rear Wheel Angle Position Request (Short List)": {
+		"firstbyte": 4
+		}, 
+		"Rear Wheel Angle Position Request (Long List)": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "30012000"
+	}, 
+	{
+	"name": "DataRead.Driver Brake", 
+	"replybytes": "62020E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DriverBrake": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22020E"
+	}, 
+	{
+	"name": "RW-WDBLI - VIN", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Code VIN": {
+		"firstbyte": 3
+		}, 
+		"Crc": {
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "WDBLId - Enable/ disable Development frames", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Enable/ disable development frames": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0F11"
+	}
+], 
+"data": {
+	"Static FFD Table Vehicle Speed Vector (1-28) \u00a4C_Fwd_VehicleSpeed_Vector_kmh]": {
+	"bytescount": 28, 
+	"byte": true, 
+	"bitscount": 224
+	}, 
+	"Battery Voltage": {
+	"scaled": true, 
+	"step": 0.2, 
+	"unit": "V"
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"Steering Wheel Angle Speed": {
+	"scaled": true, 
+	"step": 10.0, 
+	"unit": "\u00b0/s", 
+	"offset": -1270.0
+	}, 
+	"Mu split RWA Request": {
+	"scaled": true, 
+	"step": 0.03, 
+	"format": "0.00", 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"Num\u00e9ro de la ligne de production du bloc": {
+	"scaled": true
+	}, 
+	"Time where system continues to return to 0 when 1km/h was reached \u00a4T_TimeOneKmhBeforePowerOff]": {
+	"scaled": true, 
+	"step": 0.1, 
+	"unit": "s"
+	}, 
+	"Algorithme Serveur BB-Number": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Vehicle speeds for pole placement gain interpolation \u00a4C_Uint_kmh]": {
+	"bytescount": 9, 
+	"byte": true, 
+	"bitscount": 72
+	}, 
+	"DFF Limitation Table SWA Values (1-4) \u00a4C_Dff_limitation_SWA_Thrs]": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Duration of the routine": {
+	"lists": {
+		"0": "0 s", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"10": "10", 
+		"140": "140", 
+		"130": "130", 
+		"20": "20", 
+		"150": "150", 
+		"30": "30", 
+		"160": "160", 
+		"40": "40", 
+		"170": "170", 
+		"50": "50", 
+		"180": "180", 
+		"60": "60", 
+		"190": "190", 
+		"70": "70", 
+		"200": "200", 
+		"80": "80", 
+		"210": "210", 
+		"90": "90", 
+		"220": "220", 
+		"100": "100", 
+		"230": "230", 
+		"110": "110", 
+		"240": "240", 
+		"120": "120", 
+		"250": "250"
+	}
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"32": "Start Permanent", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RearWheelAnglePosition (CAN copy)": {
+	"scaled": true, 
+	"step": 0.03, 
+	"format": "0.00", 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"Duration of the event": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.498, 
+	"bitscount": 16, 
+	"unit": "s"
+	}, 
+	"Forward Dynamic FFD deactivation vehicle speed threshold \u00a4C_MediumVehicleSpeedUnderThrs]": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"Reverse Static FFD Table Vehicle Speed Vector (1-28) \u00a4C_Rev_VehicleSpeed_Vector_kmh]": {
+	"bytescount": 28, 
+	"byte": true, 
+	"bitscount": 224
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Module Mute Compter Parameter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Reverse Calibration of desired static gain index (1-28) \u00a4C_Rev_Average_Tgs]": {
+	"bytescount": 56, 
+	"byte": true, 
+	"bitscount": 448
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"128": "Probl\u00e8me en cours d'activation", 
+		"1": "Running", 
+		"2": "Stopped", 
+		"129": "Activation interrompue", 
+		"130": "Activation disponible", 
+		"17": "Activation arr\u00eat\u00e9e"
+	}
+	}, 
+	"Producer ECM Compter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"RoutineEntryOption": {
+	"lists": {
+		"0": "Perform routine requested", 
+		"1": "status request"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Systeme Serveur": {
+	"lists": {
+		"2": "Pluto C05 SR2 : BB28031", 
+		"3": "Pluto C05 SR3 : BB28409", 
+		"4": "A d\u00e9finir", 
+		"5": "Pluto C05 SR5 : BB29140 1_1", 
+		"19": "Mars F10 SR1 : BB28234", 
+		"20": "Mars F10 SRx : BB28848 1_1"
+	}
+	}, 
+	"DriverBrake": {
+	"lists": {
+		"0": "not used", 
+		"1": "Driver Not Braking", 
+		"2": "Driver Braking", 
+		"3": "Unavailable"
+	}
+	}, 
+	"Compteur": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Dead Zone angle values for each vehicle speed (1-28) \u00a4C_Fwd_DeadZone_Vector_deg]": {
+	"bytescount": 28, 
+	"byte": true, 
+	"bitscount": 224
+	}, 
+	"C_Bus Off Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Mute != 255", 
+		"1": "C_Mute = 255"
+	}
+	}, 
+	"Calibration of progressivity between SWA and static RWA index (1-28) \u00a4C_Fwd_Slope]": {
+	"bytescount": 28, 
+	"byte": true, 
+	"bitscount": 224
+	}, 
+	"Max RWA value at high speed for Static FFD \u00a4C_HighSpeed_Max_SFF_Angle]": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0"
+	}, 
+	"Vehicle Speed Sign": {
+	"lists": {
+		"0": "Vehicle not moving", 
+		"1": "Vehicle Running forward", 
+		"2": "Vehicle Running backward", 
+		"3": "unavailable"
+	}
+	}, 
+	"VehicleSpeed Filter Time Constant \u00a4C_TimeConstant_VehicleSpeed_Filter]": {
+	"scaled": true, 
+	"step": 0.0004, 
+	"offset": 0.003
+	}, 
+	"Diag Mux On State": {
+	"lists": {
+		"0": "counting and storage of mute/ absent failure masked", 
+		"1": "counting and storage of mute/ absent failure not masked"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Identificateur de Diagnostic": {
+	"lists": {
+		"8": "Syt\u00e8me ESP F10", 
+		"9": "Syt\u00e8me ESP F05", 
+		"12": "Syst\u00e8me ABS F10", 
+		"13": "Syst\u00e8me ABS F05"
+	}
+	}, 
+	"Code ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"SWA Status initialisation flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not initialised", 
+		"1": "initialised"
+	}
+	}, 
+	"MoreDTC": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Matrix gain for forward pole placement index (19-27) \u00a4C_Kcech_19_27]": {
+	"bytescount": 18, 
+	"byte": true, 
+	"bitscount": 144
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"Rear Wheel Angle Saturation table (1-6) \u00a4C_RWS_Sat_Value]": {
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}, 
+	"VehicleSpeed": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"Algorithme Serveur Version Number": {
+	"scaled": true
+	}, 
+	"Max number of tolerated overgap between RWAOpenLoopRequest sent to ESP and ESP_RWASeen \u00a4T_RWAGap_NumberOf_IV_BeforeDM]": {
+	"scaled": true
+	}, 
+	"Dynamic gain saturation index (1-4) \u00a4C_Dff_limitation_Coeff]": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Producer BCM Status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Present", 
+		"1": "Absent"
+	}
+	}, 
+	"Speed of actuator for oscillation routine": {
+	"lists": {
+		"0": "0 deg/s", 
+		"131": "10,5", 
+		"6": "0,5", 
+		"138": "11", 
+		"13": "1", 
+		"144": "11,5", 
+		"19": "1,5", 
+		"150": "12", 
+		"25": "2", 
+		"156": "12,5", 
+		"31": "2,5", 
+		"163": "13", 
+		"38": "3", 
+		"169": "13,5", 
+		"44": "3,5", 
+		"175": "14", 
+		"50": "4", 
+		"181": "14,5", 
+		"56": "4,5", 
+		"188": "15", 
+		"63": "5", 
+		"69": "5,5", 
+		"75": "6", 
+		"81": "6,5", 
+		"88": "7", 
+		"94": "7,5", 
+		"100": "8", 
+		"106": "8,5", 
+		"113": "9", 
+		"119": "9,5", 
+		"125": "10"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Max Value for actuator oscillation (while in start routine)": {
+	"lists": {
+		"0": "0.5\u00b0", 
+		"1": "1\u00b0", 
+		"2": "1.5\u00b0", 
+		"3": "2\u00b0", 
+		"4": "2.5\u00b0", 
+		"5": "3\u00b0", 
+		"6": "3.5\u00b0"
+	}
+	}, 
+	"Vertical Inertia \u00a4C_Iz]": {
+	"scaled": true, 
+	"step": 20.0, 
+	"offset": 500.0
+	}, 
+	"RWS Status": {
+	"lists": {
+		"0": "No fault", 
+		"1": "Return to zero position", 
+		"2": "Locked in position"
+	}
+	}, 
+	"Producer ABS/ESP C_absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Absent = 255", 
+		"1": "C_Absent != 255"
+	}
+	}, 
+	"ESP RWA Request Type": {
+	"lists": {
+		"0": "No request from ESP", 
+		"1": "Positive request from ESP", 
+		"2": "Negative request from ESP", 
+		"3": "Not used"
+	}
+	}, 
+	"SFFD Limitation table - Vehicle speed vector (1-5) \u00a4C_SFF_Limitation_U_kmh]": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Lamp Activation Request.Value": {
+	"lists": {
+		"0": "No fault", 
+		"1": "Orange Warning Lamp ON", 
+		"2": "Red STOP Lamp ON"
+	}
+	}, 
+	"Code MPR": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"BCM absence flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "BCM system present", 
+		"1": "BCM system absent"
+	}
+	}, 
+	"Actuator Test pattern": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"415746": "Fast test", 
+		"404484": "slow test"
+	}
+	}, 
+	"ESP RWA Request": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"Messagerie CAN": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Code VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"ESP absence flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ESP present", 
+		"1": "ESP absent"
+	}
+	}, 
+	"Producer ECM Status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Present", 
+		"1": "Absent"
+	}
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Module Mute Statut Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Mute", 
+		"1": "Mute"
+	}
+	}, 
+	"Bus Off Compter Parameter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Dynamic FFD RWA Request": {
+	"scaled": true, 
+	"step": 0.03, 
+	"format": "0.00", 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"Matrix gain for forward pole placement index (1-9) \u00a4C_Kcech_1_9]": {
+	"bytescount": 18, 
+	"byte": true, 
+	"bitscount": 144
+	}, 
+	"C_Mute Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Mute != 255", 
+		"1": "C_Mute = 255"
+	}
+	}, 
+	"Max difference between RWAOpenLoopRequest sent to ESP and ESP_RWASeen \u00a4T_RWAMaxGapSeenSent_deg]": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0"
+	}, 
+	"Vehicle Weight \u00a4C_M]": {
+	"scaled": true, 
+	"step": 10.0, 
+	"format": "0000", 
+	"unit": "Kg", 
+	"offset": 500.0
+	}, 
+	"GenericApplicativeDiagEnable": {
+	"lists": {
+		"0": "Only faults reports and alerts that must remain active during cranking or sleeping periods are enabled", 
+		"1": "all faults reports and alerts not related to APC power level are enabled", 
+		"2": "all faults reports and alerts are enabled", 
+		"3": "Reserved"
+	}
+	}, 
+	"Enable/ disable static or dynamic functions \u00a4C_Functions_Enable_Disable]": {
+	"lists": {
+		"0": "Static & Dynamic disabled", 
+		"1": "Static Only Enabled", 
+		"2": "Dynamic only Enabled", 
+		"3": "Static & Dynamic Enabled"
+	}
+	}, 
+	"Producer ABS/ESP Compter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Rear Wheel Angle Position": {
+	"scaled": true, 
+	"step": 0.03, 
+	"format": "0.00", 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"ABSMalfunction": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ABS OK", 
+		"1": "ABS not OK"
+	}
+	}, 
+	"Producer BCM Compter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"1": "Fuel Volume Regulator Control Circuit/Open", 
+		"2": "Fuel Volume Regulator Control Circuit Range/Performance", 
+		"3": "Fuel Volume Regulator Control Circuit Low", 
+		"4": "Fuel Volume Regulator Control Circuit High", 
+		"5": "Fuel Shutoff Valve \"A\" Control Circuit/Open", 
+		"6": "Fuel Shutoff Valve \"A\" Control Circuit Low", 
+		"7": "Fuel Shutoff Valve \"A\" Control Circuit High", 
+		"8": "Engine Position System Performance Bank 1", 
+		"9": "Engine Position System Performance Bank 2", 
+		"10": "\"A\" Camshaft Position Slow Response Bank 1", 
+		"11": "\"B\" Camshaft Position Slow Response Bank 1", 
+		"12": "\"A\" Camshaft Position Slow Response Bank 2"
+	}
+	}, 
+	"IO_ControlStatus": {
+	"lists": {
+		"1": "Control In Progress (1h)", 
+		"2": "Control complete and Ok (2h)", 
+		"17": "Control stoppped by tool (11h)"
+	}
+	}, 
+	"Actuator to wheel ratio \u00a4T_ActToWheelRatio]": {
+	"scaled": true, 
+	"step": 0.02, 
+	"unit": "mm/\u00b0", 
+	"offset": 3.0
+	}, 
+	"AYCInRegulation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "AYC Not in Regulation", 
+		"1": "AYC in regulation"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"Algorithme Serveur Version Number 3et4": {
+	"scaled": true, 
+	"format": "00"
+	}, 
+	"Ignition Signal": {
+	"lists": {
+		"0": "not present", 
+		"1": "present"
+	}
+	}, 
+	"Rear Wheel Angle Speed": {
+	"scaled": true, 
+	"step": 0.15, 
+	"format": "00.00", 
+	"unit": "\u00b0/s", 
+	"offset": -19.05
+	}, 
+	"Dist_RearAxle_COG \u00a4C_L2]": {
+	"scaled": true, 
+	"step": 0.01, 
+	"unit": "m", 
+	"offset": 0.5
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Matrix gain for forward pole placement index (10-18) \u00a4C_Kcech_10_18]": {
+	"bytescount": 18, 
+	"byte": true, 
+	"bitscount": 144
+	}, 
+	"Failure Lamp State": {
+	"lists": {
+		"0": "No warning lamp", 
+		"1": "Orange warning lamp", 
+		"2": "Red warning lamp"
+	}
+	}, 
+	"Vehicle Speed sign failure flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no vehicle speed sign failure detected", 
+		"1": "Vehicle speed sign failure detected"
+	}
+	}, 
+	"Calibration of desired static gain index (1-28) \u00a4C_Fwd_Average_Tgs]": {
+	"bytescount": 56, 
+	"byte": true, 
+	"bitscount": 448
+	}, 
+	"RWA under which system is considered to be in position 0 \u00a4T_RWAToAllowPowerOff]": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0"
+	}, 
+	"AYCMalfunction": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ESP OK", 
+		"1": "ESP not OK"
+	}
+	}, 
+	"Bus Off Status Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Bus On", 
+		"1": "Bus Off"
+	}
+	}, 
+	"Vehicle Speed under which Forward Dynamic FFD angle equals 0 \u00a4C_VspeedLim_kmh]": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"Producer ABS/ESP Status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Present", 
+		"1": "Absent"
+	}
+	}, 
+	"Code constructeur": {
+	"lists": {
+		"0": "Renault"
+	}
+	}, 
+	"Ann\u00e9e de production du bloc": {
+	"lists": {
+		"0": "2000", 
+		"1": "2001", 
+		"2": "2002", 
+		"3": "2003", 
+		"4": "2004", 
+		"5": "2005", 
+		"6": "2006", 
+		"7": "2007", 
+		"8": "2008", 
+		"9": "2009", 
+		"10": "2010", 
+		"11": "2011", 
+		"12": "2012", 
+		"13": "2013", 
+		"14": "2014", 
+		"15": "2015", 
+		"16": "2016", 
+		"17": "2017", 
+		"18": "2018", 
+		"19": "2019", 
+		"20": "2020", 
+		"21": "2021", 
+		"22": "2022", 
+		"23": "2023", 
+		"24": "2024", 
+		"25": "2025", 
+		"26": "2026", 
+		"27": "2027", 
+		"28": "2028", 
+		"29": "2029", 
+		"30": "2030", 
+		"31": "2031", 
+		"32": "2032", 
+		"33": "2033", 
+		"34": "2034", 
+		"35": "2035", 
+		"36": "2036", 
+		"37": "2037", 
+		"38": "2038", 
+		"39": "2039", 
+		"40": "2040", 
+		"41": "2041", 
+		"42": "2042", 
+		"43": "2043", 
+		"44": "2044", 
+		"45": "2045", 
+		"46": "2046", 
+		"47": "2047", 
+		"48": "2048", 
+		"49": "2049", 
+		"50": "2050"
+	}
+	}, 
+	"Rear Wheel Angle Position Request.Value": {
+	"lists": {
+		"131": "0.1", 
+		"135": "0.2", 
+		"138": "0.3", 
+		"11": "-3.5", 
+		"141": "0.4", 
+		"15": "-3.4", 
+		"145": "0.5", 
+		"18": "-3.3", 
+		"148": "0.6", 
+		"21": "-3.2", 
+		"151": "0.7", 
+		"25": "-3.1", 
+		"155": "0.8", 
+		"28": "-3", 
+		"158": "0.9", 
+		"31": "-2.9", 
+		"161": "1", 
+		"35": "-2.8", 
+		"165": "1.1", 
+		"38": "-2.7", 
+		"168": "1.2", 
+		"41": "-2.6", 
+		"171": "1.3", 
+		"45": "-2.5", 
+		"175": "1.4", 
+		"48": "-2.4", 
+		"178": "1.5", 
+		"51": "-2.3", 
+		"181": "1.6", 
+		"55": "-2.2", 
+		"185": "1.7", 
+		"58": "-2.1", 
+		"188": "1.8", 
+		"61": "-2", 
+		"191": "1.9", 
+		"65": "-1.9", 
+		"195": "2", 
+		"68": "-1.8", 
+		"198": "2.1", 
+		"71": "-1.7", 
+		"201": "2.2", 
+		"75": "-1.6", 
+		"205": "2.3", 
+		"78": "-1.5", 
+		"208": "2.4", 
+		"81": "-1.4", 
+		"211": "2.5", 
+		"85": "-1.3", 
+		"215": "2.6", 
+		"88": "-1.2", 
+		"218": "2.7", 
+		"91": "-1.1", 
+		"221": "2.8", 
+		"95": "-1", 
+		"225": "2.9", 
+		"98": "-0.9", 
+		"228": "3", 
+		"101": "-0.8", 
+		"231": "3.1", 
+		"105": "-0.7", 
+		"235": "3.2", 
+		"108": "-0.6", 
+		"238": "3.3", 
+		"111": "-0.5", 
+		"241": "3.4", 
+		"115": "-0.4", 
+		"244": "3.5", 
+		"118": "-0.3", 
+		"121": "-0.2", 
+		"125": "-0.1", 
+		"127": "0"
+	}, 
+	"signed": true
+	}, 
+	"Enable/ disable development frames": {
+	"lists": {
+		"0": "Development frames Enabled", 
+		"3": "Development frames Disabled"
+	}
+	}, 
+	"Producer ECM C_absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Absent = 255", 
+		"1": "C_Absent != 255"
+	}
+	}, 
+	"Rear Wheel Angle Position Request.Value_": {
+	"lists": {
+		"160": "1", 
+		"194": "2", 
+		"227": "3", 
+		"10": "-3,5", 
+		"44": "-2,5", 
+		"77": "-1,5", 
+		"110": "-0,5", 
+		"144": "0,5", 
+		"177": "1,5", 
+		"210": "2,5", 
+		"244": "3,5", 
+		"27": "-3", 
+		"60": "-2", 
+		"94": "-1", 
+		"127": "0"
+	}
+	}, 
+	"ESP_RWAPositionSeen": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Specific Default 0", 
+		"1": "Specific Default 1", 
+		"2": "Specific Default 2", 
+		"3": "Specific Default 3", 
+		"8": "Mon defaut \u00e0 moi"
+	}
+	}, 
+	"bootSoftwareIdentification": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Vehicle Speed Saturation Table (1-6) \u00a4C_RWS_Sat_U]": {
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}, 
+	"Crc": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Max V Speed saturation for models \u00a4T_U_ms_model_max]": {
+	"scaled": true, 
+	"unit": "m/s"
+	}, 
+	"RoutineEntryStatus": {
+	"lists": {
+		"1": "Routine in progress", 
+		"2": "Routine completed and Ok", 
+		"3": "Routine completed and Nok"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Motor Measured current": {
+	"scaled": true, 
+	"unit": "A", 
+	"offset": -127.0
+	}, 
+	"ECM absence flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "4WS system present", 
+		"1": "4WS system absent"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Absolute sensor position": {
+	"scaled": true, 
+	"step": 0.03, 
+	"format": "0.00", 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"ABSInRegulation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ABS Not in Regulation", 
+		"1": "ABS in regulation"
+	}
+	}, 
+	"Semaine de production du bloc": {
+	"scaled": true
+	}, 
+	"ECU Measured temperature": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"offset": -100.0
+	}, 
+	"SWA Calibration flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not calibrated", 
+		"1": "calibrated"
+	}
+	}, 
+	"Rear Wheel Angle Position Request (Short List)": {
+	"lists": {
+		"160": "1", 
+		"194": "2", 
+		"227": "3", 
+		"10": "-3,5", 
+		"44": "-2,5", 
+		"77": "-1,5", 
+		"110": "-0,5", 
+		"144": "0,5", 
+		"177": "1,5", 
+		"210": "2,5", 
+		"244": "3,5", 
+		"27": "-3", 
+		"60": "-2", 
+		"94": "-1", 
+		"127": "0"
+	}
+	}, 
+	"Enable / disable mu split function \u00a4C_MuSplit_Enable_Disable]": {
+	"lists": {
+		"0": "function disabled", 
+		"1": "function enabled"
+	}
+	}, 
+	"Algorithme Serveur Version Number 2": {
+	"scaled": true
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"Rear Wheel Angle Position Request (Long List)": {
+	"lists": {
+		"131": "0.1", 
+		"135": "0.2", 
+		"138": "0.3", 
+		"11": "-3.5", 
+		"141": "0.4", 
+		"15": "-3.4", 
+		"145": "0.5", 
+		"18": "-3.3", 
+		"148": "0.6", 
+		"21": "-3.2", 
+		"151": "0.7", 
+		"25": "-3.1", 
+		"155": "0.8", 
+		"28": "-3", 
+		"158": "0.9", 
+		"31": "-2.9", 
+		"161": "1", 
+		"35": "-2.8", 
+		"165": "1.1", 
+		"38": "-2.7", 
+		"168": "1.2", 
+		"41": "-2.6", 
+		"171": "1.3", 
+		"45": "-2.5", 
+		"175": "1.4", 
+		"48": "-2.4", 
+		"178": "1.5", 
+		"51": "-2.3", 
+		"181": "1.6", 
+		"55": "-2.2", 
+		"185": "1.7", 
+		"58": "-2.1", 
+		"188": "1.8", 
+		"61": "-2", 
+		"191": "1.9", 
+		"65": "-1.9", 
+		"195": "2", 
+		"68": "-1.8", 
+		"198": "2.1", 
+		"71": "-1.7", 
+		"201": "2.2", 
+		"75": "-1.6", 
+		"205": "2.3", 
+		"78": "-1.5", 
+		"208": "2.4", 
+		"81": "-1.4", 
+		"211": "2.5", 
+		"85": "-1.3", 
+		"215": "2.6", 
+		"88": "-1.2", 
+		"218": "2.7", 
+		"91": "-1.1", 
+		"221": "2.8", 
+		"95": "-1", 
+		"225": "2.9", 
+		"98": "-0.9", 
+		"228": "3", 
+		"101": "-0.8", 
+		"231": "3.1", 
+		"105": "-0.7", 
+		"235": "3.2", 
+		"108": "-0.6", 
+		"238": "3.3", 
+		"111": "-0.5", 
+		"241": "3.4", 
+		"115": "-0.4", 
+		"244": "3.5", 
+		"118": "-0.3", 
+		"121": "-0.2", 
+		"125": "-0.1", 
+		"127": "0"
+	}
+	}, 
+	"RoutineExitStatus": {
+	"lists": {
+		"1": "Routine in progress", 
+		"2": "Routine completed and Ok", 
+		"3": "Routine completed and Nok"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"Reverse Calibration of progressivity between SWA and static RWA index (1-28) \u00a4C_Rev_Slope]": {
+	"bytescount": 28, 
+	"byte": true, 
+	"bitscount": 224
+	}, 
+	"RearWheelAnglePosition status frame": {
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"Max Rear Wheel Angle \u00a4C_MaximumRWA_deg]": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0"
+	}, 
+	"Front Cornering Stiffness \u00a4C_D1]": {
+	"scaled": true, 
+	"step": 1000.0, 
+	"offset": 50000.0
+	}, 
+	"SWA Gradient failure flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no SWA gradient failure detected", 
+		"1": "SWA gradient failure detected"
+	}
+	}, 
+	"Engine Status": {
+	"lists": {
+		"0": "engine stopped", 
+		"1": "Reserved", 
+		"2": "independant engine running", 
+		"3": "running engine driven"
+	}
+	}, 
+	"Reverse Dead Zone angle values for each vehicle speed (1-28) \u00a4C_Rev_DeadZone_Vector_deg]": {
+	"bytescount": 28, 
+	"byte": true, 
+	"bitscount": 224
+	}, 
+	"SWA Status failure flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no failure", 
+		"1": "failure"
+	}
+	}, 
+	"Maximum locked angle where driving of the car is authorized \u00a4C_MaxLockRWAForDriving]": {
+	"scaled": true, 
+	"step": 0.03, 
+	"unit": "\u00b0"
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Num\u00e9ro du bloc  : 0 265": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Dist_FrontAxle_COG \u00a4C_L1]": {
+	"scaled": true, 
+	"step": 0.01, 
+	"unit": "m", 
+	"offset": 0.5
+	}, 
+	"Rear Cornering Stiffness \u00a4C_D2]": {
+	"scaled": true, 
+	"step": 1000.0, 
+	"offset": 50000.0
+	}, 
+	"Steering Wheel Angle Calculated Offset": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "\u00b0", 
+	"offset": -63.5
+	}, 
+	"VehicleSpeed_status_frame": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"Actuator Dynamic \u00a4C_tau_actuator_model]": {
+	"scaled": true, 
+	"step": 0.0008, 
+	"offset": 0.01
+	}, 
+	"Static FFD RWA Request": {
+	"scaled": true, 
+	"step": 0.03, 
+	"format": "0.00", 
+	"unit": "\u00b0", 
+	"offset": -3.81
+	}, 
+	"Front Steering Gear Ratio \u00a4C_Dem]": {
+	"scaled": true, 
+	"step": 0.04, 
+	"offset": 10.0
+	}, 
+	"Session Name": {
+	"lists": {
+		"192": "Session apr\u00e8s Vente", 
+		"129": "Session par d\u00e9faut - Stop Diag"
+	}
+	}, 
+	"Output Permanent Control List": {
+	"lists": {
+		"1": "Rear Wheel Angle Position Request", 
+		"2": "Lamp Activation Request"
+	}
+	}, 
+	"Forward Dynamic FFD activation vehicle speed threshold \u00a4C_MediumVehicleSpeedOverThrs]": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Steering Wheel Angle": {
+	"bitscount": 16, 
+	"format": "0000.0", 
+	"scaled": true, 
+	"step": 0.1, 
+	"bytescount": 2, 
+	"offset": -3276.7, 
+	"unit": "\u00b0"
+	}, 
+	"Vehicle Speed Gradient failure flag": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no vehicle speed gradient failure detected", 
+		"1": "Vehicle speed gradient failure detected"
+	}
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Open circuit", 
+		"2": "Short circuit to ground", 
+		"3": "Short circuit at battery +", 
+		"4": "Parameter at min limit", 
+		"5": "Parameter at max limit", 
+		"6": "Incoherency, not plausible", 
+		"7": "No signal", 
+		"8": "Below min. threshold", 
+		"9": "Above max. threshold", 
+		"10": "Permanent Low Level", 
+		"11": "Permanent High Level", 
+		"12": "Lines short-circuited", 
+		"13": "Internal electronic anomaly", 
+		"14": "Network default", 
+		"15": "Remote diagnostic", 
+		"16": "Disturbed communication", 
+		"17": "Microcuts", 
+		"18": "Abnormal voltage", 
+		"19": "Value out of range", 
+		"20": "Open circuit or Short circuit to ground", 
+		"21": "Open circuit or Short circuit to battery", 
+		"22": "Initialization / configuration not valid"
+	}
+	}, 
+	"Producer BCM C_absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Absent = 255", 
+		"1": "C_Absent != 255"
+	}
+	}, 
+	"Min V Speed saturation for models \u00a4T_U_ms_model_min]": {
+	"scaled": true, 
+	"unit": "m/s"
+	}
+}
+}

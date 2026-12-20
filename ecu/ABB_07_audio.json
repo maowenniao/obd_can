@@ -1,0 +1,919 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "732", 
+	"funcname": "Audio", 
+	"funcaddr": "13", 
+	"send_id": "712"
+}, 
+"devices": [
+	{
+	"dtc": 39438, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "DVD-ROM response error"
+	}, 
+	{
+	"dtc": 39428, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "GPS RTC internel electronic abnormality"
+	}, 
+	{
+	"dtc": 39431, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Flash ROM error of control unit"
+	}, 
+	{
+	"dtc": 39426, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "GPS ROM internel electronic abnormality"
+	}, 
+	{
+	"dtc": 39430, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front display error"
+	}, 
+	{
+	"dtc": 39432, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Gyro open circuit"
+	}, 
+	{
+	"dtc": 49920, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Incorrect settings"
+	}, 
+	{
+	"dtc": 53249, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "MM CAN controller problem"
+	}, 
+	{
+	"dtc": 39427, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "GPS RAM internel electronic abnormality"
+	}, 
+	{
+	"dtc": 39437, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "DVD-ROM read error"
+	}, 
+	{
+	"dtc": 49493, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "dashboard cluster connection problem"
+	}, 
+	{
+	"dtc": 49542, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Audio unit connection problem"
+	}, 
+	{
+	"dtc": 39425, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "GPS disturbed communication"
+	}, 
+	{
+	"dtc": 49544, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "UCD connection problem"
+	}, 
+	{
+	"dtc": 39424, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "GPS antenna open circuit"
+	}, 
+	{
+	"dtc": 49507, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "keyboard connection problem"
+	}, 
+	{
+	"dtc": 39435, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "no DVD-ROM"
+	}, 
+	{
+	"dtc": 39436, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "invalid DVD-ROM"
+	}, 
+	{
+	"dtc": 39434, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "DVD-ROM disturbed communication"
+	}, 
+	{
+	"dtc": 49543, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CD changer connection problem"
+	}, 
+	{
+	"dtc": 53248, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Vehicle CAN controller problem"
+	}
+], 
+"ecuname": "ABB V0.7", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "000", 
+	"version": "0002", 
+	"soft": "0020"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Front left boomer start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120010309"
+	}, 
+	{
+	"name": "Identification", 
+	"replybytes": "6180", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"Ident Software": {
+		"ref": true, 
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"Ident Navigation": {
+		"ref": true, 
+		"firstbyte": 23, 
+		"endian": "Little"
+		}, 
+		"Ident Hardware": {
+		"ref": true, 
+		"firstbyte": 12, 
+		"endian": "Little"
+		}, 
+		"Ident car maker": {
+		"ref": true, 
+		"firstbyte": 26, 
+		"endian": "Little"
+		}, 
+		"Ident supplier": {
+		"ref": true, 
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"Ident DIAGNOSIS": {
+		"ref": true, 
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"Ident release": {
+		"ref": true, 
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"Ident PART": {
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "Front right boomer start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120020309"
+	}, 
+	{
+	"name": "System parameter FM", 
+	"replybytes": "6142", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"param: Radio frequency FM": {
+		"firstbyte": 4
+		}, 
+		"param: Radio reception range": {
+		"firstbyte": 3
+		}, 
+		"param: Radio min field": {
+		"firstbyte": 6
+		}, 
+		"param: Radio mean field": {
+		"firstbyte": 7
+		}, 
+		"param: Radio max field": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2142"
+	}, 
+	{
+	"name": "Rear left boomer start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120040A09"
+	}, 
+	{
+	"name": "Front right boomer stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111020309"
+	}, 
+	{
+	"name": "TesterPresent", 
+	"replybytes": "7E", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"sendbyte_dataitems": {
+		"Response tester": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "ECU log", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ECU Log number response": {
+		"firstbyte": 2
+		}, 
+		"ECU Log text": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"ECU Log number request": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F0"
+	}, 
+	{
+	"name": "Rear left tweeter stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111043209"
+	}, 
+	{
+	"name": "Rear right tweeter stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111033209"
+	}, 
+	{
+	"name": "System parameter MW", 
+	"replybytes": "6142", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"param: Radio mean field": {
+		"firstbyte": 7
+		}, 
+		"param: Radio min field": {
+		"firstbyte": 6
+		}, 
+		"param: Radio reception range": {
+		"firstbyte": 3
+		}, 
+		"param: Radio max field": {
+		"firstbyte": 8
+		}, 
+		"param: Radio frequency MW": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2142"
+	}, 
+	{
+	"name": "Start default", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 2, 
+	"sentbytes": "1081", 
+	"replybytes": "5081"
+	}, 
+	{
+	"name": "Front left boomer stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111010309"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"replybytes": "5700", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}, 
+		"Standard Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "Front right tweeter stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111021E09"
+	}, 
+	{
+	"name": "Rear right tweeter start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120033209"
+	}, 
+	{
+	"name": "Rear left tweeter start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120043209"
+	}, 
+	{
+	"name": "Front left tweeter stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111011E09"
+	}, 
+	{
+	"name": "Rear right boomer stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111030A09"
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "Rear right boomer start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120030A09"
+	}, 
+	{
+	"name": "Front left tweeter start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120011E09"
+	}, 
+	{
+	"name": "Loudspeaker test", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"IOC: tone level": {
+		"firstbyte": 6
+		}, 
+		"IOC: tone frequency": {
+		"firstbyte": 5
+		}, 
+		"IOC: loudspeaker number": {
+		"firstbyte": 4
+		}, 
+		"IOC: test control": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120010410"
+	}, 
+	{
+	"name": "Rear left boomer stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111040A09"
+	}, 
+	{
+	"name": "System parameter LW", 
+	"replybytes": "6142", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"param: Radio mean field": {
+		"firstbyte": 7
+		}, 
+		"param: Radio reception range": {
+		"firstbyte": 3
+		}, 
+		"param: Radio min field": {
+		"firstbyte": 6
+		}, 
+		"param: Radio max field": {
+		"firstbyte": 8
+		}, 
+		"param: Radio frequency LW": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2142"
+	}, 
+	{
+	"name": "Start reprog", 
+	"replybytes": "5085", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1085"
+	}, 
+	{
+	"name": "Front right tweeter start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"IOC: control status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120021E09"
+	}, 
+	{
+	"name": "Start diag", 
+	"replybytes": "50C0", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}
+], 
+"data": {
+	"Response tester": {
+	"comment": "tester present response query", 
+	"lists": {
+		"1": "reponse waited", 
+		"2": "No response waited"
+	}
+	}, 
+	"Ident Hardware": {
+	"comment": "B.C.D coded hardware identification number", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Ident DIAGNOSIS": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"param: Radio frequency LW": {
+	"comment": "radio current reception frequency tune", 
+	"bitscount": 16, 
+	"format": "000", 
+	"scaled": true, 
+	"step": 3.0, 
+	"bytescount": 2, 
+	"unit": "kHz"
+	}, 
+	"Session Name": {
+	"lists": {
+		"160": "Enginering", 
+		"192": "After sale"
+	}
+	}, 
+	"IOC: tone level": {
+	"scaled": true, 
+	"comment": "tone level", 
+	"unit": "/32"
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Ident supplier": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "supplier ITG Number (ASCII)"
+	}, 
+	"param: Radio frequency FM": {
+	"comment": "radio current reception frequency tune", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"format": "000.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "MHz"
+	}, 
+	"Ident Software": {
+	"comment": "Hexa coded software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ident Navigation": {
+	"comment": "navigation DVD-ROM release number", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"ECU Log number request": {
+	"comment": "ECU log zone", 
+	"lists": {
+		"240": "zone F0", 
+		"241": "zone F1", 
+		"242": "zone F2", 
+		"243": "zone F3", 
+		"244": "zone F4", 
+		"245": "zone F5", 
+		"246": "zone F6", 
+		"247": "zone F7", 
+		"248": "zone F8", 
+		"249": "zone F9", 
+		"250": "zone FA", 
+		"251": "zone FB", 
+		"252": "zone FC", 
+		"253": "zone FD", 
+		"254": "zone FE", 
+		"255": "zone FF"
+	}
+	}, 
+	"IOC: tone frequency": {
+	"scaled": true, 
+	"comment": "tone frequency", 
+	"unit": "X100Hz"
+	}, 
+	"IOC: test control": {
+	"comment": "test control", 
+	"lists": {
+		"32": "Start test", 
+		"1": "Status request", 
+		"17": "Stop test"
+	}
+	}, 
+	"param: Radio mean field": {
+	"scaled": true, 
+	"divideby": 2.55, 
+	"comment": "radio current reception mean field level", 
+	"unit": "dBuV", 
+	"format": "0.00"
+	}, 
+	"ECU Log text": {
+	"comment": "ECU log zone", 
+	"bytescount": 24, 
+	"byte": true, 
+	"bitscount": 192
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"39424": "GPS antenna open circuit", 
+		"39425": "GPS disturbed communication", 
+		"39426": "GPS ROM internel electronic abnormality", 
+		"39427": "GPS RAM internel electronic abnormality", 
+		"39428": "GPS RTC internel electronic abnormality", 
+		"39430": "Front display error", 
+		"49542": "Audio unit connection problem", 
+		"39431": "Flash ROM error of control unit", 
+		"39432": "Gyro open circuit", 
+		"53249": "MM CAN controller problem", 
+		"39434": "DVD-ROM disturbed communication", 
+		"39435": "no DVD-ROM", 
+		"39436": "invalid DVD-ROM", 
+		"39437": "DVD-ROM read error", 
+		"39438": "DVD-ROM response error", 
+		"49544": "UCD connection problem", 
+		"49507": "keyboard connection problem", 
+		"49493": "dashboard cluster connection problem", 
+		"49543": "CD changer connection problem", 
+		"49920": "Incorrect settings", 
+		"53248": "Vehicle CAN controller problem"
+	}
+	}, 
+	"param: Radio max field": {
+	"scaled": true, 
+	"divideby": 2.55, 
+	"comment": "radio current reception maximum field level", 
+	"unit": "dBuV", 
+	"format": "0.00"
+	}, 
+	"Ident release": {
+	"comment": "software release", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"param: Radio frequency MW": {
+	"comment": "radio current reception frequency tune", 
+	"bitscount": 16, 
+	"format": "000", 
+	"scaled": true, 
+	"step": 9.0, 
+	"bytescount": 2, 
+	"unit": "kHz"
+	}, 
+	"Ident PART": {
+	"comment": "ECU reference (hard + soft + calib)", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"param: Radio min field": {
+	"scaled": true, 
+	"divideby": 2.55, 
+	"comment": "radio current reception minimum field level", 
+	"unit": "dBuV", 
+	"format": "0.00"
+	}, 
+	"IOC: control status": {
+	"comment": "control status", 
+	"lists": {
+		"1": "Test in progress", 
+		"2": "Test completed"
+	}
+	}, 
+	"param: Radio reception range": {
+	"comment": "radio current reception frequency range", 
+	"lists": {
+		"1": "FM", 
+		"2": "MW", 
+		"3": "LW"
+	}
+	}, 
+	"Ident car maker": {
+	"comment": "car maker Identification", 
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"ECU Log number response": {
+	"comment": "ECU log zone", 
+	"lists": {
+		"240": "zone F0", 
+		"241": "zone F1", 
+		"242": "zone F2", 
+		"243": "zone F3", 
+		"244": "zone F4", 
+		"245": "zone F5", 
+		"246": "zone F6", 
+		"247": "zone F7", 
+		"248": "zone F8", 
+		"249": "zone F9", 
+		"250": "zone FA", 
+		"251": "zone FB", 
+		"252": "zone FC", 
+		"253": "zone FD", 
+		"254": "zone FE", 
+		"255": "zone FF"
+	}
+	}, 
+	"IOC: loudspeaker number": {
+	"comment": "loudspeaker line", 
+	"lists": {
+		"1": "front left loudspeaker line", 
+		"2": "front right loudspeaker line", 
+		"3": "rear right loudspeaker line", 
+		"4": "rear left loudspeaker line"
+	}
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Open circuit", 
+		"2": "Short circuit to ground", 
+		"3": "Short circuit at battery +", 
+		"4": "Parameter at min limit", 
+		"5": "Parameter at max limit", 
+		"6": "Incoherency, not plausible", 
+		"7": "No signal", 
+		"8": "Below min. threshold", 
+		"9": "Above max. threshold", 
+		"10": "Permanent Low Level", 
+		"11": "Permanent High Level", 
+		"12": "Lines short-circuited", 
+		"13": "Internal electronic anomaly", 
+		"14": "Network default", 
+		"15": "Remote diagnostic", 
+		"16": "Disturbed communication", 
+		"17": "Microcuts", 
+		"18": "Abnormal voltage", 
+		"19": "Value out of range", 
+		"20": "Open circuit or Short circuit to ground", 
+		"21": "Open circuit or Short circuit to battery", 
+		"22": "Initialization / configuration not valid"
+	}
+	}
+}
+}

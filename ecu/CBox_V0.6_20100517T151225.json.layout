@@ -1,0 +1,659 @@
+{
+ "screens": {
+  "Configuration": {
+   "inputs": [
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "ECUSystem", 
+     "request": "DataWrite.ECUSystem", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "USBSpeed", 
+     "request": "DataWrite.USBSpeed", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "AudioOutputLevel", 
+     "request": "DataWrite.AudioOutputLevel", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "LID: VIN: V.I.N.", 
+     "request": "WriteDataByLocalId.VIN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "LID: VIN: C.R.C.", 
+     "request": "WriteDataByLocalId.VIN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "LastAfterSalesOperationDate.LastAfterSaleOperationDay", 
+     "request": "DataWrite.LastAfterSalesOperationDate", 
+     "width": 3305, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "LastAfterSalesOperationDate.LastAfterSaleOperationMonth", 
+     "request": "DataWrite.LastAfterSalesOperationDate", 
+     "width": 3305, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "LastAfterSalesOperationDate.LastAfterSaleOperationYear", 
+     "request": "DataWrite.LastAfterSalesOperationDate", 
+     "width": 3305, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 120
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [], 
+   "presend": [], 
+   "height": 7620, 
+   "buttons": [
+    {
+     "text": "Ecrire config", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "40", 
+       "RequestName": "APVSession"
+      }, 
+      {
+       "Delay": "40", 
+       "RequestName": "DataWrite.ECUSystem"
+      }, 
+      {
+       "Delay": "40", 
+       "RequestName": "DataWrite.USBSpeed"
+      }, 
+      {
+       "Delay": "40", 
+       "RequestName": "DataWrite.AudioOutputLevel"
+      }, 
+      {
+       "Delay": "40", 
+       "RequestName": "ECUReset.Soft"
+      }
+     ], 
+     "uniquename": "Ecrire config_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 1320, 
+      "height": 960, 
+      "left": 4560
+     }
+    }, 
+    {
+     "text": "Ecrire VIN", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "APVSession"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "WriteDataByLocalId.VIN"
+      }
+     ], 
+     "uniquename": "Ecrire VIN_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 3120, 
+      "height": 600, 
+      "left": 4560
+     }
+    }, 
+    {
+     "text": "Ecrire last after sales operation date", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "APVSession"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataWrite.LastAfterSalesOperationDate"
+      }
+     ], 
+     "uniquename": "Ecrire last after sales operation date_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2760, 
+      "top": 4920, 
+      "height": 1020, 
+      "left": 5880
+     }
+    }
+   ], 
+   "width": 9780, 
+   "displays": [
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "ECUSystem", 
+     "request": "DataRead.ECUSystem", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "USBSpeed", 
+     "request": "DataRead.USBSpeed", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 600, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "AudioOutputLevel", 
+     "request": "DataRead.AudioOutputLevel", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 960, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LID: VIN: V.I.N.", 
+     "request": "ReadDataByLocalIdentifier: VIN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LID: VIN: C.R.C.", 
+     "request": "ReadDataByLocalIdentifier: VIN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LastAfterSalesOperationDate.LastAfterSaleOperationDay", 
+     "request": "DataRead.LastAfterSalesOperationDate", 
+     "width": 3320, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LastAfterSalesOperationDate.LastAfterSaleOperationMonth", 
+     "request": "DataRead.LastAfterSalesOperationDate", 
+     "width": 3320, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LastAfterSalesOperationDate.LastAfterSaleOperationYear", 
+     "request": "DataRead.LastAfterSalesOperationDate", 
+     "width": 3320, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 120
+     }
+    }
+   ]
+  }, 
+  "Reading": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [], 
+   "presend": [], 
+   "height": 7380, 
+   "buttons": [], 
+   "width": 9780, 
+   "displays": [
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LIN_IN.AudioAnalogJack", 
+     "request": "DataRead.LIN_IN", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 240, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "LIN_IN.USB device", 
+     "request": "DataRead.LIN_IN", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 600, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "AudioInputLevel.AudioLevelRight", 
+     "request": "DataRead.AudioInputLevel", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 960, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "AudioInputLevel.AudioLevelLeft", 
+     "request": "DataRead.AudioInputLevel", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "MMPartVersion", 
+     "request": "DataRead.MMPartVersion", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "AppleVersion", 
+     "request": "DataRead.AppleVersion", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "PartReference", 
+     "request": "DataRead.PartReference", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 240
+     }
+    }
+   ]
+  }, 
+  "Actions": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,255)", 
+     "text": "IOC Audio", 
+     "bbox": {
+      "width": 2760, 
+      "top": 240, 
+      "height": 300, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "Start test tone", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "APVSession"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "OutputControl.StartAudioTone"
+      }
+     ], 
+     "uniquename": "Start test tone_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1665, 
+      "top": 1800, 
+      "height": 1155, 
+      "left": 2040
+     }
+    }, 
+    {
+     "text": "Stop test tone", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "APVSession"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "OutputControl.StopAudioTone"
+      }
+     ], 
+     "uniquename": "Stop test tone_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1680, 
+      "top": 1800, 
+      "height": 1110, 
+      "left": 4800
+     }
+    }
+   ], 
+   "width": 9000, 
+   "displays": []
+  }
+ }, 
+ "categories": {
+  "Screens": [
+   "Configuration", 
+   "Reading", 
+   "Actions"
+  ]
+ }
+}

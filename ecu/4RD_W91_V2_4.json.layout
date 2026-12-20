@@ -1,0 +1,948 @@
+{
+ "screens": {
+  "Ecriture ref calibration": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Code VIN", 
+     "request": "RW-WDBLI - VIN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 960, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "limit\u00e9 \u00e0 17 caract\u00e8res", 
+     "bbox": {
+      "width": 8760, 
+      "top": 720, 
+      "height": 360, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "lecture du nom de calibration en m\u00e9moire", 
+     "bbox": {
+      "width": 8760, 
+      "top": 1680, 
+      "height": 1200, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ecriture nom de la calibration en m\u00e9moire", 
+     "bbox": {
+      "width": 8760, 
+      "top": 480, 
+      "height": 1080, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 3420, 
+   "buttons": [
+    {
+     "text": "Ecrire le nom en memoire", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RW-WDBLI - VIN"
+      }
+     ], 
+     "uniquename": "Ecrire le nom en memoire_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3240, 
+      "top": 960, 
+      "height": 240, 
+      "left": 5880
+     }
+    }
+   ], 
+   "width": 9540, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Code VIN", 
+     "request": "RDBLId - VIN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ]
+  }, 
+  "Read - intersystem DATA": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "data emitted by 4WS", 
+     "bbox": {
+      "width": 8040, 
+      "top": 4560, 
+      "height": 1680, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "inputs from ESP", 
+     "bbox": {
+      "width": 8040, 
+      "top": 120, 
+      "height": 2880, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "inputs from BCM", 
+     "bbox": {
+      "width": 8040, 
+      "top": 3120, 
+      "height": 1200, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6540, 
+   "buttons": [], 
+   "width": 8460, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ESP_RWAPositionSeen", 
+     "request": "DataRead.ESP RWA Position Seen", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Angle", 
+     "request": "DataRead.Steering Wheel Angle", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VehicleSpeed", 
+     "request": "DataRead.VehicleSpeed", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Vehicle Speed Sign", 
+     "request": "DataRead.VehicleSpeed Sign", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 720, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "SWA Status failure flag", 
+     "request": "DataRead.Steering Wheel Angle Status", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 1440, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "AYCMalfunction", 
+     "request": "DataRead.Brake Status", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "GenericApplicativeDiagEnable", 
+     "request": "DataRead.GenericApplicativeDiagEnable", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 3600, 
+      "height": 480, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position (CAN)", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5520, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Failure Lamp State", 
+     "request": "DataRead.Failure Lamp State", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5520, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RWS Status", 
+     "request": "DataRead.RWS Status", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5520, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 840
+     }
+    }
+   ]
+  }, 
+  "Routine - Actuator testing - Scenario error": {
+   "inputs": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Actuator Test pattern", 
+     "request": "StartRoutine - Actuator testing", 
+     "width": 3140, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5520, 
+      "top": 2370, 
+      "height": 300, 
+      "left": 1245
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RoutineEntryOption", 
+     "request": "StartRoutine - Actuator testing", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5520, 
+      "top": 2730, 
+      "height": 300, 
+      "left": 1245
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "", 
+     "bbox": {
+      "width": 9000, 
+      "top": 1980, 
+      "height": 5160, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "IMPORTANT !!", 
+     "bbox": {
+      "width": 9000, 
+      "top": 615, 
+      "height": 360, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "s\u00e9lectionner la vitesse de l'actionneur (slow ou fast)", 
+     "bbox": {
+      "width": 9000, 
+      "top": 1650, 
+      "height": 480, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Procedure de test actionneur", 
+     "bbox": {
+      "width": 9000, 
+      "top": 120, 
+      "height": 555, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "appuyer sur la fleche \"play\" pour raffraichir les infos et rendre le pilotage possible", 
+     "bbox": {
+      "width": 9000, 
+      "top": 1305, 
+      "height": 360, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Avant de lancer la routine (bouton start), il faut placer le v\u00e9hicule sur un pont roues arri\u00e8res pendantes", 
+     "bbox": {
+      "width": 9000, 
+      "top": 960, 
+      "height": 360, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 7380, 
+   "buttons": [
+    {
+     "text": "Start", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartRoutine - OscillationOfActuator"
+      }
+     ], 
+     "uniquename": "Start_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "text": "Stop", 
+     "messages": [
+      "Attention !!!"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StopRoutine - OscillationOfActuator"
+      }
+     ], 
+     "uniquename": "Stop_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 4380, 
+      "height": 300, 
+      "left": 480
+     }
+    }
+   ], 
+   "width": 9540, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RoutineExitStatus", 
+     "request": "StopRoutine - OscillationOfActuator", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 4860, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RoutineEntryStatus", 
+     "request": "StatusRoutine - OscillationOfActuator", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 3900, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position (CAN)", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 5640, 
+      "height": 330, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Speed", 
+     "request": "DataRead.Rear Wheel Angle Speed", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4335, 
+      "top": 6405, 
+      "height": 330, 
+      "left": 375
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Battery Voltage", 
+     "request": "DataRead.Battery Voltage", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 5640, 
+      "height": 345, 
+      "left": 4920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Measured temperature", 
+     "request": "DataRead.ECU Temperature", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 6465, 
+      "height": 300, 
+      "left": 4920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Motor Measured current", 
+     "request": "DataRead.Motor Current", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 6075, 
+      "height": 300, 
+      "left": 4920
+     }
+    }
+   ]
+  }, 
+  "Read - System Status frame": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Informations 4RD", 
+     "bbox": {
+      "width": 6960, 
+      "top": 120, 
+      "height": 4320, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 5220, 
+   "buttons": [], 
+   "width": 7260, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Static FFD RWA Request", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3515, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 1320, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Dynamic FFD RWA Request", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3515, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 1680, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Mu split RWA Request", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2040, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Absolute sensor position", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2400, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RearWheelAnglePosition (CAN copy)", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3545, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2760, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Motor Measured current", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3120, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Battery Voltage", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3480, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RWS Status", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3575, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3840, 
+      "height": 240, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Angle", 
+     "request": "RDBLId - System Status Frame", 
+     "width": 3500, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 600, 
+      "height": 240, 
+      "left": 240
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "Ecran 4RD": [
+   "Read - System Status frame", 
+   "Ecriture ref calibration", 
+   "Read - intersystem DATA", 
+   "Routine - Actuator testing - Scenario error"
+  ]
+ }
+}

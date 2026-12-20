@@ -1,0 +1,1986 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "764", 
+	"funcname": "HVAC_Manual", 
+	"funcaddr": "29", 
+	"send_id": "744"
+}, 
+"devices": [
+	{
+	"dtc": 57678, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[U214E](TBD)CAN communication error (Cluster/CLUS.) ch1"
+	}, 
+	{
+	"dtc": 57664, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[U2140](TBD)CAN communication error (ECM) ch1"
+	}, 
+	{
+	"dtc": 42169, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24B9]MODE DOOR MOTOR"
+	}, 
+	{
+	"dtc": 42160, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24B0](TBD)Heat Seat Front Left High Relay"
+	}, 
+	{
+	"dtc": 42182, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24C6]BLOWER MOTOR CONTROL"
+	}, 
+	{
+	"dtc": 42171, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24BB]LEFT AIR MIX DOOR MOTOR"
+	}, 
+	{
+	"dtc": 42172, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24BC](TBD)Heat Seat Front Right High Relay"
+	}, 
+	{
+	"dtc": 57691, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[U215B](TBD)CAN communication error (USM) ch1"
+	}, 
+	{
+	"dtc": 42159, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24AF](TBD)Heat Seat Front Left Low Relay"
+	}, 
+	{
+	"dtc": 42146, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24A2]A/C auto AMP."
+	}, 
+	{
+	"dtc": 42167, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24B7]INTAKE DOOR MOTOR"
+	}, 
+	{
+	"dtc": 42145, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24A1]A/C AUTO AMP. POWER SUPPLY"
+	}, 
+	{
+	"dtc": 42150, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24A6]IN-VEHICLE SENSOR"
+	}, 
+	{
+	"dtc": 42173, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24BD]Right side air mix door motor"
+	}, 
+	{
+	"dtc": 42170, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24BA](TBD)Heat Seat Front Right Low Relay"
+	}, 
+	{
+	"dtc": 57679, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[U214F](TBD)CAN communication error (BCM) ch1"
+	}, 
+	{
+	"dtc": 42164, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24B4]A/C CONTROL"
+	}, 
+	{
+	"dtc": 42148, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "[B24A4]INTAKE SENSOR"
+	}
+], 
+"ecuname": "N_P13A_HVAC(Manual)_UDS_EIPF2_20190108", 
+"autoidents": [
+	{
+	"diagversion": "115", 
+	"supplier": "1111", 
+	"version": "11111111111111111111111111111111", 
+	"soft": "11111111111111111111111111111111"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead_$40B7", 
+	"replybytes": "6240B700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$40B7_#004_bit7_AIR INLET CHANGE SETTING": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2240B7"
+	}, 
+	{
+	"name": "DataRead_$402F", 
+	"replybytes": "62402F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$402F_#004_bit0_Target evapo temp upper limit": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22402F"
+	}, 
+	{
+	"name": "DataRead_$402A", 
+	"replybytes": "62402A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$402A_#004_bit7_REC memory set": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22402A"
+	}, 
+	{
+	"name": "DataRead_$402B", 
+	"replybytes": "62402B00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$402B_#004_bit7_FRE memory set": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22402B"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber_N", 
+	"replybytes": "62F1A100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber_N": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A1"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C0000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead_$425A", 
+	"replybytes": "62425A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$425A_#004_bit7_OH_RearDefrostRequest": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22425A"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataRead_$400F", 
+	"replybytes": "62400F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$400F_#004_bit0_Intake temperature sensor calculated value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22400F"
+	}, 
+	{
+	"name": "DataWrite_$402A", 
+	"replybytes": "6E402A", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DataWrite.WS_$402A_#004_bit7_REC memory set": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E402A00"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1000"
+	}, 
+	{
+	"name": "DataRead_$400D", 
+	"replybytes": "62400D00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$400D_#004_bit0_In-vehicle temperature sensor calculated value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22400D"
+	}, 
+	{
+	"name": "DataRead_$D003", 
+	"replybytes": "62D00300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$D003_#004_bit0_VehicleSpeed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22D003"
+	}, 
+	{
+	"name": "DataRead_$D002", 
+	"replybytes": "62D00200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$D002_#004_bit0_DTC frequencly counter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22D002"
+	}, 
+	{
+	"name": "DataRead_$D001", 
+	"replybytes": "62D00100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$D001_#004_bit0_BatteryVoltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22D001"
+	}, 
+	{
+	"name": "DataWrite_$402F", 
+	"replybytes": "6E402F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DataWrite.WS_$402F_#004_bit0_Target evapo temp upper limit": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E402F00"
+	}, 
+	{
+	"name": "DataRead_$F467", 
+	"replybytes": "62F46700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$F467_#004_bit0_Engine coolant temperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F467"
+	}, 
+	{
+	"name": "DataRead.OperationnalReference", 
+	"replybytes": "62F01200000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OperationnalReference": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F012"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "DataWrite_$4031", 
+	"replybytes": "6E4031", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DataWrite.WS_$4031_#004_bit7_A/C Active test for line": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E403100"
+	}, 
+	{
+	"name": "DataRead_$400C", 
+	"replybytes": "62400C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$400C_#004_bit0_Ambient temperature sensor calculated value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22400C"
+	}, 
+	{
+	"name": "DataRead_$425E", 
+	"replybytes": "62425E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$425E_#004_bit7_OH_FrontDefrostRequest": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22425E"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F18800000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead_$4266", 
+	"replybytes": "62426600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4266_#004_bit6_IH_EcoModeRequest": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224266"
+	}, 
+	{
+	"name": "DataRead_$425F", 
+	"replybytes": "62425F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$425F_#004_bit0_OH_MinimumVoltagebyAC": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22425F"
+	}, 
+	{
+	"name": "DataRead_$400B", 
+	"replybytes": "62400B00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$400B_#004_bit0_Sunload sensor value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22400B"
+	}, 
+	{
+	"name": "DataRead_$4010", 
+	"replybytes": "62401000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4010_#004_bit0_Sunload sensor calculated value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224010"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F18700000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead_$4012", 
+	"replybytes": "62401200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4012_#004_bit0_Target air temperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224012"
+	}, 
+	{
+	"name": "DataRead_$4013", 
+	"replybytes": "62401300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4013_#004_bit7_Fan req sig": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224013"
+	}, 
+	{
+	"name": "DataRead_$4014", 
+	"replybytes": "62401400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4014_#004_bit1_Blower fan duty": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224014"
+	}, 
+	{
+	"name": "DataRead_$400A", 
+	"replybytes": "62400A0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$400A_#004_bit0_Intake temperature sensor": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22400A"
+	}, 
+	{
+	"name": "DataRead_$4016", 
+	"replybytes": "62401600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4016_#004_bit1_COMP ECV DUTY": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224016"
+	}, 
+	{
+	"name": "DataRead_$4246", 
+	"replybytes": "62424600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4246_#004_bit7_IH_CompValveDefault": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224246"
+	}, 
+	{
+	"name": "DataRead_$4018", 
+	"replybytes": "62401800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4018_#004_bit7_A/C comp clutch default": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224018"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F1940000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataRead_$4015", 
+	"replybytes": "62401500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4015_#004_bit7_Comp req sig": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224015"
+	}, 
+	{
+	"name": "DataRead_$F40C", 
+	"replybytes": "62F40C0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$F40C_#004_bit0_Engine RPM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F40C"
+	}, 
+	{
+	"name": "DataWrite_$40B7", 
+	"replybytes": "6E40B7", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DataWrite.WS_$40B7_#004_bit7_AIR INLET CHANGE SETTING": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E40B700"
+	}, 
+	{
+	"name": "DataRead_$4247", 
+	"replybytes": "62424700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4247_#004_bit0_IH_ACCompValveCurrent": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224247"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F19100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "DataRead_$424F", 
+	"replybytes": "62424F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$424F_#004_bit7_(TBD)OH_ACCompRequest": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22424F"
+	}, 
+	{
+	"name": "DataRead_$4031", 
+	"replybytes": "62403100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4031_#004_bit7_A/C Active test for line": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224031"
+	}, 
+	{
+	"name": "DataRead_$4017", 
+	"replybytes": "62401700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4017_#004_bit7_A/C comp clutch status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224017"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F1950000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "DataRead_$428E", 
+	"replybytes": "62428E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$428E_#004_bit7_OH_HeatSeatFrontRightLowReq": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22428E"
+	}, 
+	{
+	"name": "DataRead_$428D", 
+	"replybytes": "62428D00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$428D_#004_bit7_OH_HeatSeatFrontRightHighReq": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22428D"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F1900000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead_$428C", 
+	"replybytes": "62428C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$428C_#004_bit7_OH_HeatSeatFrontLeftLowReq": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22428C"
+	}, 
+	{
+	"name": "DataRead_$428B", 
+	"replybytes": "62428B00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$428B_#004_bit7_OH_HeatSeatFrontLeftHighReq": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22428B"
+	}, 
+	{
+	"name": "DataRead_$426C", 
+	"replybytes": "62426C0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$426C_#004_bit0_IH_ACHighPressureSensor": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22426C"
+	}, 
+	{
+	"name": "DataRead_$426A", 
+	"replybytes": "62426A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$426A_#004_bit0_IH_NightRheostatedLightMaxPercent": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22426A"
+	}, 
+	{
+	"name": "DataRead_$426F", 
+	"replybytes": "62426F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$426F_#004_bit5_IH_EngineStopOrigine": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22426F"
+	}, 
+	{
+	"name": "StartDiagnosticSession.DefaultSession", 
+	"replybytes": "500100000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"SessionParameterRecord#1[P2max]": {
+		"firstbyte": 3
+		}, 
+		"SessionParameterRecord#2[P2*max]": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagSession", 
+	"replybytes": "500300000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"SessionParameterRecord#1[P2max]": {
+		"firstbyte": 3
+		}, 
+		"SessionParameterRecord#2[P2*max]": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead_$4009", 
+	"replybytes": "6240090000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4009_#004_bit0_In-vehicle temperature sensor value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "224009"
+	}, 
+	{
+	"name": "DataRead_$4008", 
+	"replybytes": "62400800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4008_#004_bit0_Ambient temperature sensor value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224008"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902AF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead_$4006", 
+	"replybytes": "62400600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4006_#004_bit0_Preset blower fan": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224006"
+	}, 
+	{
+	"name": "DataRead_$4005", 
+	"replybytes": "62400500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4005_#004_bit0_Mode switch": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224005"
+	}, 
+	{
+	"name": "DataRead_$4004", 
+	"replybytes": "62400400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4004_#004_bit0_Temperature display": {
+		"firstbyte": 4
+		}, 
+		"DataRead.FFD_$4004_#004_bit0_Temperature display(List)": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224004"
+	}, 
+	{
+	"name": "DataRead_$4003", 
+	"replybytes": "62400300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4003_#004_bit7_Igniton SW from IPDM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224003"
+	}, 
+	{
+	"name": "DataRead_$4002", 
+	"replybytes": "62400200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4002_#004_bit7_Diagnosis status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224002"
+	}, 
+	{
+	"name": "DataRead_$4001", 
+	"replybytes": "62400100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4001_#004_bit7_Day night status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224001"
+	}, 
+	{
+	"name": "DataRead_$4252", 
+	"replybytes": "62425200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4252_#004_bit6_OH_AC_StopAutoForbidden": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224252"
+	}, 
+	{
+	"name": "DataRead_$4007", 
+	"replybytes": "624007000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4007_#004_bit0_(TBD)OLB_FP_LEDH_Indic": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"DataRead.FFD_$4007_#004_bit3_A/C indicator": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"DataRead.FFD_$4007_#004_bit1_Rear defogger indicator": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"DataRead.FFD_$4007_#004_bit6_(TBD)OLB_FP_LEDB_Indic": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"DataRead.FFD_$4007_#005_bit6_Recirculation indicator": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"DataRead.FFD_$4007_#006_bit3_(TBD)OLB_FP_LEDU_Indic": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DataRead.FFD_$4007_#004_bit4_(TBD)OLB_FP_LEDD_Indic": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"DataRead.FFD_$4007_#004_bit2_(TBD)OLB_FP_LEDF_Indic": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "224007"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ReprogrammingSession", 
+	"replybytes": "500200000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"SessionParameterRecord#1[P2max]": {
+		"firstbyte": 3
+		}, 
+		"SessionParameterRecord#2[P2*max]": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E00"
+	}, 
+	{
+	"name": "DataRead_$4256", 
+	"replybytes": "62425600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4256_#004_bit7_OH_CoolerHilimitRequestForCVT": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224256"
+	}, 
+	{
+	"name": "DataRead_$4020", 
+	"replybytes": "6240200000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$4020_#004_bit0_ECU internal error": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "224020"
+	}, 
+	{
+	"name": "OutputControl.start_$2F", 
+	"replybytes": "6F00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"HVAC TEST.param": {
+		"firstbyte": 5
+		}, 
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F00000300"
+	}, 
+	{
+	"name": "DataRead_$4255", 
+	"replybytes": "62425500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4255_#004_bit0_OH_ACMinEngineIdleSpeedRequest": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224255"
+	}, 
+	{
+	"name": "DataWrite_$402B", 
+	"replybytes": "6E402B", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DataWrite.WS_$402B_#004_bit7_FRE memory set": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E402B00"
+	}, 
+	{
+	"name": "DataRead_$F0D0", 
+	"replybytes": "62F0D0000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead.FFD_$F0D0_#004_bit0_ODO/TRIP METER": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F0D0"
+	}, 
+	{
+	"name": "DataRead_$4258", 
+	"replybytes": "62425800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4258_#004_bit0_OH_EngineFanSpeedRequestPWM_AC": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224258"
+	}, 
+	{
+	"name": "DataRead_$4259", 
+	"replybytes": "62425900", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4259_#004_bit0_PTC operate stage REQ": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224259"
+	}, 
+	{
+	"name": "DataRead_$4235", 
+	"replybytes": "62423500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead_$4235_#004_bit0_CONTROL RECY (INTAKE) STEPPER ACTUATOR": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224235"
+	}
+], 
+"data": {
+	"DataRead_$4031_#004_bit7_A/C Active test for line": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "A/C ACTIVE Operation for LINE:OFF(0h)", 
+		"1": "A/C ACTIVE Operation for LINE:ON(1h)"
+	}
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "Active Test", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"16943": "HVAC TEST(422Fh)", 
+		"16944": "HVAC TEST(4230h)", 
+		"16945": "HVAC TEST(4231h)", 
+		"16946": "HVAC TEST(4232h)", 
+		"16947": "HVAC TEST(4233h)", 
+		"16406": "HVAC TEST(4016h)", 
+		"16985": "HVAC TEST(4259h)", 
+		"16975": "HVAC TEST(424Fh)"
+	}
+	}, 
+	"DataRead_$4235_#004_bit0_CONTROL RECY (INTAKE) STEPPER ACTUATOR": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"vehicleManufacturerSparePartNumber_N": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DataRead.FFD_$4001_#004_bit7_Day night status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Day(0h)", 
+		"1": "Night(1h)"
+	}
+	}, 
+	"DataRead_$4247_#004_bit0_IH_ACCompValveCurrent": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "A"
+	}, 
+	"DataRead.FFD_$400B_#004_bit0_Sunload sensor value": {
+	"scaled": true, 
+	"step": 5.0, 
+	"unit": "W/m^2"
+	}, 
+	"DataRead.FFD_$400C_#004_bit0_Ambient temperature sensor calculated value": {
+	"scaled": true, 
+	"unit": "degC", 
+	"offset": -40.0
+	}, 
+	"DataRead_$425E_#004_bit7_OH_FrontDefrostRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No HFS requested(0h)", 
+		"1": "HFS requested(1h)"
+	}
+	}, 
+	"DataWrite.WS_$40B7_#004_bit7_AIR INLET CHANGE SETTING": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Permission(0h)", 
+		"1": "Prohibition(1h)"
+	}
+	}, 
+	"HVAC TEST.param": {
+	"lists": {
+		"0": "Off", 
+		"1": "MODE1", 
+		"2": "MODE2", 
+		"3": "MODE3", 
+		"4": "MODE4", 
+		"5": "MODE5", 
+		"6": "MODE6", 
+		"7": "MODE7"
+	}
+	}, 
+	"DataWrite.WS_$402F_#004_bit0_Target evapo temp upper limit": {
+	"lists": {
+		"0": "default(0h)", 
+		"1": "3degC(1h)", 
+		"2": "5degC(2h)", 
+		"3": "7degC(3h)"
+	}
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"57664": "[U2140](TBD)CAN communication error (ECM) ch1", 
+		"42145": "[B24A1]A/C AUTO AMP. POWER SUPPLY", 
+		"42146": "[B24A2]A/C auto AMP.", 
+		"42171": "[B24BB]LEFT AIR MIX DOOR MOTOR", 
+		"42148": "[B24A4]INTAKE SENSOR", 
+		"42150": "[B24A6]IN-VEHICLE SENSOR", 
+		"42182": "[B24C6]BLOWER MOTOR CONTROL", 
+		"57678": "[U214E](TBD)CAN communication error (Cluster/CLUS.) ch1", 
+		"42159": "[B24AF](TBD)Heat Seat Front Left Low Relay", 
+		"42160": "[B24B0](TBD)Heat Seat Front Left High Relay", 
+		"57679": "[U214F](TBD)CAN communication error (BCM) ch1", 
+		"42164": "[B24B4]A/C CONTROL", 
+		"42167": "[B24B7]INTAKE DOOR MOTOR", 
+		"42169": "[B24B9]MODE DOOR MOTOR", 
+		"42170": "[B24BA](TBD)Heat Seat Front Right Low Relay", 
+		"57691": "[U215B](TBD)CAN communication error (USM) ch1", 
+		"42172": "[B24BC](TBD)Heat Seat Front Right High Relay", 
+		"42173": "[B24BD]Right side air mix door motor"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"comment": "TFSLC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead.FFD_$D001_#004_bit0_BatteryVoltage": {
+	"scaled": true, 
+	"divideby": 10.0
+	}, 
+	"DataRead_$4256_#004_bit7_OH_CoolerHilimitRequestForCVT": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Cooler Hilimit not requested(0h)", 
+		"1": "Cooler Hilimit requested(1h)"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"comment": "TNCSLC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead.FFD_$4003_#004_bit7_Igniton SW from IPDM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "beofore ignition (off or AUTO ACC])(0h)", 
+		"1": "Ignition HFS Left OFF(1h)"
+	}
+	}, 
+	"DataRead_$4016_#004_bit1_COMP ECV DUTY": {
+	"scaled": true, 
+	"bitscount": 7, 
+	"unit": "%"
+	}, 
+	"DataRead_$4255_#004_bit0_OH_ACMinEngineIdleSpeedRequest": {
+	"scaled": true, 
+	"step": 50.0, 
+	"unit": "rpm"
+	}, 
+	"DataRead.FFD_$4005_#004_bit0_Mode switch": {
+	"lists": {
+		"0": "No display(00h)", 
+		"1": "Foot(01h)", 
+		"2": "Vent(02h)", 
+		"3": "Foot + Vent(03h)", 
+		"4": "Upvent(04h)", 
+		"5": "Foot + Upvent(05h)", 
+		"6": "Upvent + Foot(06h)", 
+		"7": "Foot + Vent + Upvent(07h)", 
+		"8": "Defroster(08h)", 
+		"9": "Foot + Defroster(09h)", 
+		"10": "Vent + Defroster(0Ah)", 
+		"11": "Foot + Vent + Defroster(0Bh)", 
+		"12": "Upvent + Defroster(0Ch)", 
+		"13": "Foot + Upvent + Defroster(0Dh)", 
+		"14": "Vent + Upvent + Defroster(0Eh)", 
+		"15": "Foot + Vent + Upvent + Defroster(0Fh)"
+	}
+	}, 
+	"DataRead_$428C_#004_bit7_OH_HeatSeatFrontLeftLowReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LED on(0h)", 
+		"1": "LED off(1h)"
+	}
+	}, 
+	"SessionName": {
+	"comment": "for Start diagnostic session", 
+	"lists": {
+		"192": "ExtendedDiagSession", 
+		"129": "DefaultSession"
+	}
+	}, 
+	"DataRead_$426A_#004_bit0_IH_NightRheostatedLightMaxPercent": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"step": 4.0, 
+	"unit": "%"
+	}, 
+	"DataRead.FFD_$4004_#004_bit0_Temperature display": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"step": 5.0
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"comment": "WIR", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead_$426F_#004_bit5_IH_EngineStopOrigine": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No engine stop request(0h)", 
+		"1": "Engine stopped by other cause(1h)", 
+		"2": "Engine stopped by normal system request(2h)", 
+		"3": "Engine stopped by other cause OR Engine stopped by normal system request(3h)", 
+		"4": "Engine stopped by normal driver request(4h)", 
+		"5": "Engine stopped by emergency request(5h)"
+	}
+	}, 
+	"DataRead_$428B_#004_bit7_OH_HeatSeatFrontLeftHighReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LED on(0h)", 
+		"1": "LED off(1h)"
+	}
+	}, 
+	"DataRead.FFD_$4007_#004_bit1_Rear defogger indicator": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true, 
+	"comment": "DTCSAM"
+	}, 
+	"DataRead.FFD_$4007_#006_bit3_(TBD)OLB_FP_LEDU_Indic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"DataRead.FFD_$4015_#004_bit7_Comp req sig": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(00h)", 
+		"1": "ON(01h)"
+	}
+	}, 
+	"DataRead.FFD_$4018_#004_bit7_A/C comp clutch default": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No default(00h)", 
+		"1": "default(01h)"
+	}
+	}, 
+	"DTCRecord": {
+	"comment": "DTCASR_DTC", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DataRead_$426C_#004_bit0_IH_ACHighPressureSensor": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "Bar"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"comment": "TNCTMC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead.FFD_$4004_#004_bit0_Temperature display(List)": {
+	"lists": {
+		"0": "no display(00h)", 
+		"1": "Unused(01h)", 
+		"2": "Show All Items(02h)", 
+		"3": "Unused(03h)", 
+		"4": "0F(04h)", 
+		"5": "Unused(05h)", 
+		"6": "--(06h)", 
+		"7": "Unused(07h)", 
+		"8": "LO(08h)", 
+		"9": "Unused(09h)", 
+		"10": "HI(0Ah)", 
+		"11": "Unused(0Bh)", 
+		"12": "Unused(0Ch)", 
+		"13": "Unused(0Dh)", 
+		"14": "Unused(0Eh)", 
+		"15": "Unused(0Fh)", 
+		"16": "Unused(10h)", 
+		"17": "Unused(11h)", 
+		"18": "Unused(12h)", 
+		"19": "Unused(13h)"
+	}
+	}, 
+	"DataRead.FFD_$4014_#004_bit1_Blower fan duty": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"DataRead.FFD_$4007_#004_bit4_(TBD)OLB_FP_LEDD_Indic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"DataRead.FFD_$4006_#004_bit0_Preset blower fan": {
+	"lists": {
+		"0": "No display(00h)", 
+		"1": "Air volume 1(01h)", 
+		"2": "Air volume 2(02h)", 
+		"3": "Air volume 3(03h)", 
+		"4": "Air volume 4(04h)", 
+		"5": "Air volume 5(05h)", 
+		"6": "Air volume 6(06h)", 
+		"7": "Air volume 7(07h)", 
+		"8": "Air volume 8(08h)", 
+		"9": "Air volume 9(09h)", 
+		"10": "Air volume 10(0Ah)", 
+		"11": "Air volume 11(0Bh)", 
+		"12": "Air volume 12(0Ch)", 
+		"13": "Air volume 13(0Dh)", 
+		"14": "Air volume 14(0Eh)", 
+		"15": "Fan req sig(0Fh)"
+	}
+	}, 
+	"DataRead.FFD_$4020_#004_bit0_ECU internal error": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"8192": "(TBD)RAM diagnosis A(2000h)", 
+		"8193": "(TBD)EEPROM diagnosis A(2001h)", 
+		"29186": "(TBD)Failure of CRC or check sum(7202h)", 
+		"8196": "(TBD)Microcontroller peripheral circuits(2004h)", 
+		"8198": "(TBD)WDT diagnosis A(2006h)", 
+		"29185": "(TBD)invalid serial data received(7201h)", 
+		"29184": "(TBD)Missing message(7200h)"
+	}
+	}, 
+	"DataRead_$402B_#004_bit7_FRE memory set": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "use(0h)", 
+		"1": "Unused(1h)"
+	}
+	}, 
+	"DataWrite.WS_$402A_#004_bit7_REC memory set": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "use(0h)", 
+		"1": "Unused(1h)"
+	}
+	}, 
+	"DataRead_$4258_#004_bit0_OH_EngineFanSpeedRequestPWM_AC": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"DataRead_$4259_#004_bit0_PTC operate stage REQ": {
+	"lists": {
+		"0": "Off(0h)", 
+		"1": "St 1(1h)", 
+		"2": "St 2(2h)", 
+		"3": "St 3(3h)", 
+		"4": "St 4(4h)", 
+		"5": "St 5(5h)"
+	}
+	}, 
+	"DataRead.FFD_$400A_#004_bit0_Intake temperature sensor": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -40.0, 
+	"unit": "degC"
+	}, 
+	"DataRead_$402F_#004_bit0_Target evapo temp upper limit": {
+	"lists": {
+		"0": "default(0h)", 
+		"1": "3degC(1h)", 
+		"2": "5degC(2h)", 
+		"3": "7degC(3h)"
+	}
+	}, 
+	"SessionParameterRecord#1[P2max]": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "ms"
+	}, 
+	"DataRead.FFD_$F40C_#004_bit0_Engine RPM": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"DataRead_$4252_#004_bit6_OH_AC_StopAutoForbidden": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not used(0h)", 
+		"1": "Auto Stop forbidden(1h)", 
+		"2": "Auto stop authorized(2h)", 
+		"3": "Not used(3h)"
+	}
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DataRead.FFD_$4010_#004_bit0_Sunload sensor calculated value": {
+	"scaled": true, 
+	"step": 5.0, 
+	"unit": "W/m^2"
+	}, 
+	"DataRead.FFD_$4007_#004_bit3_A/C indicator": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"DataRead.FFD_$F0D0_#004_bit0_ODO/TRIP METER": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"unit": "Km"
+	}, 
+	"DataRead.FFD_$4008_#004_bit0_Ambient temperature sensor value": {
+	"scaled": true, 
+	"unit": "degC", 
+	"offset": -40.0
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DataRead.FFD_$4012_#004_bit0_Target air temperature": {
+	"scaled": true, 
+	"offset": -100.0
+	}, 
+	"DataRead.FFD_$4013_#004_bit7_Fan req sig": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(00h)", 
+		"1": "ON(01h)"
+	}
+	}, 
+	"DataRead_$402A_#004_bit7_REC memory set": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "use(0h)", 
+		"1": "Unused(1h)"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"comment": "PDTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead_$4266_#004_bit6_IH_EcoModeRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable(0h)", 
+		"1": "Eco mode requested(1h)", 
+		"2": "Eco mode not requested(2h)", 
+		"3": "Not used(3h)"
+	}
+	}, 
+	"DataRead.FFD_$4007_#004_bit2_(TBD)OLB_FP_LEDF_Indic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"diagnosticVersion": {
+	"byte": true
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DataRead.FFD_$400D_#004_bit0_In-vehicle temperature sensor calculated value": {
+	"scaled": true, 
+	"unit": "degC", 
+	"offset": -40.0
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"DataRead.FFD_$4002_#004_bit7_Diagnosis status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no clear diag(0h)", 
+		"1": "clear diag (1h)"
+	}
+	}, 
+	"DataRead.FFD_$D003_#004_bit0_VehicleSpeed": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "km/h"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"comment": "TFTMC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DataRead_$424F_#004_bit7_(TBD)OH_ACCompRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "(TBD)no ON requirement(0h)", 
+		"1": "(TBD)ON requirement(1h)"
+	}
+	}, 
+	"DataWrite.WS_$4031_#004_bit7_A/C Active test for line": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "A/C ACTIVE Operation for LINE:OFF(0h)", 
+		"1": "A/C ACTIVE Operation for LINE:ON(1h)"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"comment": "DTCMREC_DTC", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DataRead_$428E_#004_bit7_OH_HeatSeatFrontRightLowReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LED on(0h)", 
+		"1": "LED off(1h)"
+	}
+	}, 
+	"DataRead.FFD_$400F_#004_bit0_Intake temperature sensor calculated value": {
+	"scaled": true, 
+	"unit": "degC", 
+	"offset": -40.0
+	}, 
+	"SessionParameterRecord#2[P2*max]": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 10.0, 
+	"bitscount": 16, 
+	"unit": "ms"
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"OutputControlCommand": {
+	"lists": {
+		"0": "RoutineStart/Stop", 
+		"1": "RoutineStatus"
+	}
+	}, 
+	"DataRead.FFD_$F467_#004_bit0_Engine coolant temperature": {
+	"scaled": true, 
+	"unit": "degC", 
+	"offset": -40.0
+	}, 
+	"DTCFailureType": {
+	"comment": "Pending"
+	}, 
+	"StatusOfDTC": {
+	"scaled": true, 
+	"comment": "DTCASR_SODTC"
+	}, 
+	"DataRead.FFD_$D002_#004_bit0_DTC frequencly counter": {
+	"scaled": true
+	}, 
+	"DataRead_$425F_#004_bit0_OH_MinimumVoltagebyAC": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"step": 25.0, 
+	"unit": "V", 
+	"offset": 11.5
+	}, 
+	"OutputControlStatus": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Stopped by 'Stop Control'"
+	}
+	}, 
+	"DataRead.FFD_$4007_#004_bit0_(TBD)OLB_FP_LEDH_Indic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"DataRead.FFD_$4009_#004_bit0_In-vehicle temperature sensor value": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -40.0, 
+	"unit": "degC"
+	}, 
+	"DataRead.FFD_$4007_#004_bit6_(TBD)OLB_FP_LEDB_Indic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"DataRead.FFD_$4007_#005_bit6_Recirculation indicator": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(0h)", 
+		"1": "ON(1h)"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"comment": "CDTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead_$428D_#004_bit7_OH_HeatSeatFrontRightHighReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LED on(0h)", 
+		"1": "LED off(1h)"
+	}
+	}, 
+	"DataRead.FFD_$4017_#004_bit7_A/C comp clutch status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF(00h)", 
+		"1": "ON(01h)"
+	}
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "DTC count"
+	}, 
+	"OperationnalReference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DataWrite.WS_$402B_#004_bit7_FRE memory set": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "use(0h)", 
+		"1": "Unused(1h)"
+	}
+	}, 
+	"DataRead_$425A_#004_bit7_OH_RearDefrostRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No rear defrost requested(0h)", 
+		"1": "Rear defrost requested(1h)"
+	}
+	}, 
+	"DataRead_$40B7_#004_bit7_AIR INLET CHANGE SETTING": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Permission(0h)", 
+		"1": "Prohibition(1h)"
+	}
+	}, 
+	"DataRead_$4246_#004_bit7_IH_CompValveDefault": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No failure(0h)", 
+		"1": "Failure(1h)"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"comment": "TF", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

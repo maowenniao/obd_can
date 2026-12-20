@@ -1,0 +1,3620 @@
+{
+ "screens": {
+  "After G-Sensor Replacement": {
+   "inputs": [], 
+   "color": "rgb(255,255,128)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "After G-Sensor replacement, you need to initialize it to \"zero\" value", 
+     "bbox": {
+      "width": 9840, 
+      "top": 990, 
+      "height": 300, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Turn ignition switch ON, engine OFF, vehicle at standstill, shift lever in P, brake pedal pressed", 
+     "bbox": {
+      "width": 8675, 
+      "top": 1470, 
+      "height": 720, 
+      "left": 878
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "CAUTION : Never engine start", 
+     "bbox": {
+      "width": 3236, 
+      "top": 2070, 
+      "height": 300, 
+      "left": 3726
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(0,128,0)", 
+     "text": "CALIBRATE G SENSOR", 
+     "bbox": {
+      "width": 11880, 
+      "top": 0, 
+      "height": 600, 
+      "left": -720
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "SPBLIDPR.GSenor calibration Status"
+    }
+   ], 
+   "height": 4620, 
+   "buttons": [
+    {
+     "text": "Start G-Sensor 'Zero' learning", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "SPBLIDPR.GSenor calibratin"
+      }
+     ], 
+     "uniquename": "Start G-Sensor 'Zero' learning_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 3240
+     }
+    }
+   ], 
+   "width": 10500, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineEntryStatus", 
+     "request": "SPBLIDPR.GSenor calibration Status", 
+     "width": 2705, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6720, 
+      "top": 4050, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Grade", 
+     "request": "Read after sale frame A2", 
+     "width": 2690, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6720, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "G sensor calibration status", 
+     "request": "DataRead.DataMonitor", 
+     "width": 2675, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6720, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 2040
+     }
+    }
+   ]
+  }, 
+  "A2 : ATCU inputs/outputs management": {
+   "inputs": [], 
+   "color": "rgb(0,128,192)", 
+   "labels": [
+    {
+     "color": "rgb(0,128,192)", 
+     "text": "A2 : ATCU inputs/outputs management", 
+     "bbox": {
+      "width": 5640, 
+      "top": 240, 
+      "height": 300, 
+      "left": 2040
+     }, 
+     "fontcolor": "rgb(255,255,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Self-learning flag", 
+     "bbox": {
+      "width": 5520, 
+      "top": 5670, 
+      "height": 300, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 8700, 
+   "buttons": [], 
+   "width": 9540, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Target primary pressure", 
+     "request": "Read after sale frame A2", 
+     "width": 5480, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 990, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Target secondary pressure", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 1350, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Actual secondary pressure", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 1710, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Power battery voltage", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 2070, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock up solenoid current", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 2430, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Primary pressure solenoid current", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 2790, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Line pressure solenoid current", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 3150, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Shift vehicle speed", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 3510, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DILS activate", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 3870, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Oil temperature", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 4230, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Battery voltage", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 4590, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Secondary pulley speed", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 4950, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Throttle valve opening", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EEprom Flag", 
+     "request": "Read after sale frame A2", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 5670, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Secondary pressure solenoid current", 
+     "request": "Read after sale frame A2", 
+     "width": 5495, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 6030, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SLCT pressure solenoid current", 
+     "request": "Read after sale frame A2", 
+     "width": 5510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 6390, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Target lock-up pressure", 
+     "request": "Read after sale frame A2", 
+     "width": 5510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 6750, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle speed", 
+     "request": "Read after sale frame A2", 
+     "width": 5510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 7110, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Grade", 
+     "request": "Read after sale frame A2", 
+     "width": 5510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8400, 
+      "top": 7470, 
+      "height": 300, 
+      "left": 600
+     }
+    }
+   ]
+  }, 
+  "A1 : Gear shifts management": {
+   "inputs": [], 
+   "color": "rgb(0,128,192)", 
+   "labels": [
+    {
+     "color": "rgb(0,128,192)", 
+     "text": "A1 : Gear shifts management", 
+     "bbox": {
+      "width": 4440, 
+      "top": 240, 
+      "height": 300, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(255,255,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 8220, 
+   "buttons": [], 
+   "width": 9660, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Shift mode", 
+     "request": "Read after sale frame A1", 
+     "width": 5315, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 1140, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Gearbox pattern", 
+     "request": "Read after sale frame A1", 
+     "width": 5315, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 1620, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Gear engaged _manual mode", 
+     "request": "Read after sale frame A1", 
+     "width": 5330, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 2100, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock up inhibition 1", 
+     "request": "Read after sale frame A1", 
+     "width": 5330, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock up inhibition 2", 
+     "request": "Read after sale frame A1", 
+     "width": 5360, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 3060, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Gear Ratio", 
+     "request": "Read after sale frame A1", 
+     "width": 5360, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 3540, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BrakeInfoStatus (CAN)", 
+     "request": "Read after sale frame A1", 
+     "width": 5360, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CrankingAuthorization_AT_CAN", 
+     "request": "Read after sale frame A1", 
+     "width": 5375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 4500, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock up area", 
+     "request": "Read after sale frame A1", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 4980, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock up pattern", 
+     "request": "Read after sale frame A1", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 5460, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Desired revolution", 
+     "request": "Read after sale frame A1", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 5940, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Manual mode _tip up", 
+     "request": "Read after sale frame A1", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 6420, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Manual mode_tip down", 
+     "request": "Read after sale frame A1", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 6900, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Gear lever position", 
+     "request": "Read after sale frame A1", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 7380, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ]
+  }, 
+  "Multiplex network diagnostic": {
+   "inputs": [], 
+   "color": "rgb(255,255,128)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Multiplex network diagnostic", 
+     "bbox": {
+      "width": 6240, 
+      "top": -105, 
+      "height": 495, 
+      "left": 1995
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "@Arial Unicode MS", 
+      "italic": "1", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "StartDiagnosticSession.DevelopmentSession"
+    }, 
+    {
+     "Delay": "1", 
+     "RequestName": "Monitor MUX_ID"
+    }
+   ], 
+   "height": 11460, 
+   "buttons": [
+    {
+     "text": "Clear all failure groups", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Start Diagnostic Session"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ClearDiagnosticInformation.All"
+      }
+     ], 
+     "uniquename": "Clear all failure groups_0", 
+     "font": {
+      "bold": "1", 
+      "name": "@Arial Unicode MS", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 3600, 
+      "top": 480, 
+      "height": 390, 
+      "left": 3060
+     }
+    }
+   ], 
+   "width": 10140, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BUS OFF parameter-Current Falilure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BUS OFF parameter-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 1455, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BUS OFF Parameter-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 1830, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mute Module parameter-Current Failure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mute Module parameter-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 2955, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mute Module Parameter-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 3330, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECM Absent-Current Falilure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 4080, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECM Absent-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 4455, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECM Absent-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 4830, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VDC Absent-Current Falilure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 5580, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VDC Absent-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 5955, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VDC Absent-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 6330, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BCM Absent-Current Falilure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 7080, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BCM Absent-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 7455, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "BCM Absent-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 7830, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "USM Absent-Current Falilure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 8580, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "USM Absent-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5435, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 8955, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "USM Absent-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5420, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 9330, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ETS Absent-Current Falilure(Short period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5435, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 10065, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ETS Absent-Current Failure(Long period)", 
+     "request": "Monitor MUX_ID", 
+     "width": 5450, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 10455, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ETS Absent-Previous failure", 
+     "request": "Monitor MUX_ID", 
+     "width": 5465, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7350, 
+      "top": 10830, 
+      "height": 300, 
+      "left": 1170
+     }
+    }
+   ]
+  }, 
+  "A0 : Torque management": {
+   "inputs": [], 
+   "color": "rgb(0,128,0)", 
+   "labels": [
+    {
+     "color": "rgb(0,128,0)", 
+     "text": "A0 : Torque management", 
+     "bbox": {
+      "width": 9000, 
+      "top": 240, 
+      "height": 360, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 8220, 
+   "buttons": [], 
+   "width": 9660, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Output Shaft Speed", 
+     "request": "Read after sale frame A0", 
+     "width": 4895, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 1740, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Raw Pedal _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4910, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Cruise Control Status _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4910, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 2700, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "AT_TorqueControlType _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4910, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 3180, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "FastTorqueRequest _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 3660, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Limit_SlowTorqueRequest _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4955, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 4140, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MeanEffectiveTorque _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4970, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EngineTorque_WithoutGBRequest _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4985, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 5100, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "TorqueRequestStatus _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4985, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 5580, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "AT_MinimumIdleSpeedRequest_CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4985, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 6060, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EngineRPM _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 4985, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 6540, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PowerTrainSetPoint _CAN", 
+     "request": "Read after sale frame A0", 
+     "width": 5015, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8160, 
+      "top": 7020, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ]
+  }, 
+  "A3 : ATCU failure management": {
+   "inputs": [], 
+   "color": "rgb(0,128,192)", 
+   "labels": [
+    {
+     "color": "rgb(0,128,192)", 
+     "text": "A3 : ATCU failure management", 
+     "bbox": {
+      "width": 4920, 
+      "top": 240, 
+      "height": 300, 
+      "left": 2040
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 8340, 
+   "buttons": [], 
+   "width": 9660, 
+   "displays": [
+    {
+     "color": "rgb(239,239,239)", 
+     "text": "OBD memorized failures 4", 
+     "request": "Read after sale frame A3", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6240, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 2", 
+     "request": "Read after sale frame A3", 
+     "width": 2150, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 960, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 1", 
+     "request": "Read after sale frame A3", 
+     "width": 2150, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 600, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 3", 
+     "request": "Read after sale frame A3", 
+     "width": 2150, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 4", 
+     "request": "Read after sale frame A3", 
+     "width": 2165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 1", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 2", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 3", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 4", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 1", 
+     "request": "Read after sale frame A3", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 2", 
+     "request": "Read after sale frame A3", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 3", 
+     "request": "Read after sale frame A3", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 5", 
+     "request": "Read after sale frame A3", 
+     "width": 2165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 6", 
+     "request": "Read after sale frame A3", 
+     "width": 2165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 7", 
+     "request": "Read after sale frame A3", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 600, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 8", 
+     "request": "Read after sale frame A3", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 960, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 9", 
+     "request": "Read after sale frame A3", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 10", 
+     "request": "Read after sale frame A3", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 11", 
+     "request": "Read after sale frame A3", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Confirmed failures 12", 
+     "request": "Read after sale frame A3", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 5", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 6", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 7", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 8", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 9", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 10", 
+     "request": "Read after sale frame A3", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 11", 
+     "request": "Read after sale frame A3", 
+     "width": 2390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD pending failures 12", 
+     "request": "Read after sale frame A3", 
+     "width": 2390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 5", 
+     "request": "Read after sale frame A3", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6600, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 6", 
+     "request": "Read after sale frame A3", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 7", 
+     "request": "Read after sale frame A3", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 8", 
+     "request": "Read after sale frame A3", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 9", 
+     "request": "Read after sale frame A3", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 10", 
+     "request": "Read after sale frame A3", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6240, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 11", 
+     "request": "Read after sale frame A3", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6600, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "OBD memorized failures 12", 
+     "request": "Read after sale frame A3", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 4800
+     }
+    }
+   ]
+  }, 
+  "Identification": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Identification Number", 
+     "request": "Write VIN", 
+     "width": 3080, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 6480, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CRC", 
+     "request": "Write VIN", 
+     "width": 605, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 8040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CRC", 
+     "request": "Write VIN", 
+     "width": 710, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 6480, 
+      "height": 300, 
+      "left": 8040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Identification Number", 
+     "request": "Write VIN", 
+     "width": 3050, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 240
+     }
+    }
+   ], 
+   "color": "rgb(255,255,128)", 
+   "labels": [
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "Writing", 
+     "bbox": {
+      "width": 11760, 
+      "top": 6000, 
+      "height": 1560, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "Reading", 
+     "bbox": {
+      "width": 11760, 
+      "top": 4920, 
+      "height": 1080, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "Identification", 
+     "bbox": {
+      "width": 11760, 
+      "top": 0, 
+      "height": 360, 
+      "left": -240
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Times New Roman", 
+      "italic": "1", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 7500, 
+   "buttons": [
+    {
+     "text": "Write", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Write VIN"
+      }
+     ], 
+     "uniquename": "Write_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 6960, 
+      "height": 360, 
+      "left": 4800
+     }
+    }
+   ], 
+   "width": 11580, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ManufacturerIdentificationCode", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3170, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 840, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PartNumber.LowerPart", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3200, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DiagnosticIdentificationCode", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 2960, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SupplierNumber.ITG", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 2945, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 840, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "HardwareNumber.LowerPart", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SoftwareNumber", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3155, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EditionNumber", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3185, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CalibrationNumber", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3185, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PartNumber.BasicPartList", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3200, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "HardwareNumber.BasicPartList", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ApprovalNumber.BasicPartList", 
+     "request": "DataRead.Identification.RenaultR2", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Supplier production line", 
+     "request": "DataRead.TraceabilityInformation", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Date of production", 
+     "request": "DataRead.TraceabilityInformation", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Production Number", 
+     "request": "DataRead.TraceabilityInformation", 
+     "width": 2990, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MUX messaging reference._vcan", 
+     "request": "Monitor MUX_ID", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Approval number _21FF", 
+     "request": "DataRead.Identification.F", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 6120
+     }
+    }
+   ]
+  }, 
+  "Dynamo bench 2WD - Scenario error": {
+   "inputs": [], 
+   "color": "rgb(128,255,128)", 
+   "labels": [
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "This screen allow to ignore ABS malfunction due to run on dynamo bench with rear wheels fixed", 
+     "bbox": {
+      "width": 8640, 
+      "top": 240, 
+      "height": 720, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "If the screen isn't displayed in real time, you can use manual reporting request", 
+     "bbox": {
+      "width": 5880, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "Don't forget to initialize screen with green button then start reading", 
+     "bbox": {
+      "width": 7080, 
+      "top": 960, 
+      "height": 300, 
+      "left": 2040
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Current situation", 
+     "bbox": {
+      "width": 2040, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 4740, 
+   "buttons": [
+    {
+     "text": "To ignore ABS malfunction, to get normal lock-up behavior", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "10", 
+       "RequestName": "Active bench mode control"
+      }
+     ], 
+     "uniquename": "To ignore ABS malfunction, to get normal lock-up behavior_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 1830, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "text": "To come back to complete diagnostic (normal status)", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "10", 
+       "RequestName": "Inactive bench mode control"
+      }
+     ], 
+     "uniquename": "To come back to complete diagnostic (normal status)_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 2310, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "text": "Read current situation", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 2040, 
+      "top": 3870, 
+      "height": 420, 
+      "left": 6120
+     }, 
+     "uniquename": "Read current situation_2"
+    }
+   ], 
+   "width": 9300, 
+   "displays": [
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "State of LUInhibition by ABSMalf", 
+     "request": "Operating bench mode control", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2400, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 4320
+     }
+    }
+   ]
+  }, 
+  "Clear QR code and learning data": {
+   "inputs": [], 
+   "color": "rgb(191,255,191)", 
+   "labels": [
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "Clear QR code and Learning data", 
+     "bbox": {
+      "width": 9720, 
+      "top": 240, 
+      "height": 600, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ATCU is replaced by new one >> Please use manual request function", 
+     "bbox": {
+      "width": 10680, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "1. Extract QR code from old ATCU using Service $2104", 
+     "bbox": {
+      "width": 6840, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "2. Replace New one, write QR code using service $3B04+QR code from old ATCU", 
+     "bbox": {
+      "width": 6840, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "3. Ignition OFF and wait  about 3 seconds", 
+     "bbox": {
+      "width": 6840, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT is replaced by new one", 
+     "bbox": {
+      "width": 10200, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "1. Prepare QR code(The package of CVT includes CD-ROM)", 
+     "bbox": {
+      "width": 6840, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "2. Erase QR code ($11FF) in below condition", 
+     "bbox": {
+      "width": 4080, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "R range, Vehicle stopped, Engine stopped, Ignition ON, Accelerator pedal ON", 
+     "bbox": {
+      "width": 6840, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT INFORMATION ON PRODUCTION No.1", 
+     "bbox": {
+      "width": 4200, 
+      "top": 7440, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT INFORMATION ON PRODUCTION No.2", 
+     "bbox": {
+      "width": 4200, 
+      "top": 7740, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT INFORMATION ON PRODUCTION No.3", 
+     "bbox": {
+      "width": 4200, 
+      "top": 8040, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT Control Valve Information No.1", 
+     "bbox": {
+      "width": 4200, 
+      "top": 8340, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT Control Valve Information No.2", 
+     "bbox": {
+      "width": 4200, 
+      "top": 8640, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CVT Control Valve Information No.3", 
+     "bbox": {
+      "width": 4200, 
+      "top": 8940, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "3. Write QR code from CD-ROM using $3B04+QR code (use manual request)", 
+     "bbox": {
+      "width": 6600, 
+      "top": 9480, 
+      "height": 300, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "Then you can see that 6 monitoring values in the list below are immediately changed to \"0\"", 
+     "bbox": {
+      "width": 9000, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "4. Ignition OFF and wait 3 seconds", 
+     "bbox": {
+      "width": 6600, 
+      "top": 9840, 
+      "height": 300, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "5. Replace the CVT, and make ignition ON", 
+     "bbox": {
+      "width": 6600, 
+      "top": 10200, 
+      "height": 300, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Self-learning flag", 
+     "bbox": {
+      "width": 4200, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(191,255,191)", 
+     "text": "If QR code is not in EEPRON, self learning flag is displayed as \"self learning NOK\"", 
+     "bbox": {
+      "width": 8760, 
+      "top": 6480, 
+      "height": 300, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 10860, 
+   "buttons": [
+    {
+     "text": "$11FF (QR code) Delete", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ECU reset.Clear Sonenoid Calibration Data"
+      }
+     ], 
+     "uniquename": "$11FF (QR code) Delete_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 3120
+     }
+    }, 
+    {
+     "text": "$3103 (Learning data) Delete", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "SPBLIDPR.Clear Learning Data"
+      }
+     ], 
+     "uniquename": "$3103 (Learning data) Delete_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 3120
+     }
+    }, 
+    {
+     "text": "$3104 (QR code + Learning data) Delete", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Erasing Memory data (except Move data)"
+      }
+     ], 
+     "uniquename": "$3104 (QR code + Learning data) Delete_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 3120
+     }
+    }
+   ], 
+   "width": 10260, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DataRead_PRODUCT_INFO_HI", 
+     "request": "DataRead.Monitor Calibration Data", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 7440, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DataRead_PRODUCT_INFO_MID", 
+     "request": "DataRead.Monitor Calibration Data", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 7740, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DataRead_PRODUCT_INFO_LOW", 
+     "request": "DataRead.Monitor Calibration Data", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 8040, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DataRead_CV_ACTUAL_HI", 
+     "request": "DataRead.Monitor Calibration Data", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 8340, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DataRead_CV_ACTUAL_MID", 
+     "request": "DataRead.Monitor Calibration Data", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 8640, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DataRead_CV_ACTUAL_LOW", 
+     "request": "DataRead.Monitor Calibration Data", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 8940, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EEprom Flag", 
+     "request": "Read after sale frame A2", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 5040
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "Development": [
+   "A0 : Torque management", 
+   "A1 : Gear shifts management", 
+   "A2 : ATCU inputs/outputs management", 
+   "A3 : ATCU failure management", 
+   "Dynamo bench 2WD - Scenario error", 
+   "Clear QR code and learning data", 
+   "After G-Sensor Replacement"
+  ], 
+  "After-sales/ Plants": [
+   "Identification", 
+   "Multiplex network diagnostic"
+  ]
+ }
+}

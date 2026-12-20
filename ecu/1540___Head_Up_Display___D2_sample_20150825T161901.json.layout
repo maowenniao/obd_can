@@ -1,0 +1,957 @@
+{
+ "screens": {
+  "Data HMD State": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_CombinerAngleDefaultValue", 
+     "request": "DataWrite.Config General_CombinerAngleDefaultValue", 
+     "width": 3440, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 450
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_DayLuminosityDefaultValue", 
+     "request": "DataWrite.Config General_DayLuminosityDefaultValue", 
+     "width": 3440, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 450
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_NightLuminosityDefaultValue", 
+     "request": "DataWrite.Config General_NightLuminosityDefaultValue", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 450
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_HMDVehiclePreset", 
+     "request": "DataWrite.Config General_HMDVehiclePreset", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 450
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Data HMD State", 
+     "bbox": {
+      "width": 5760, 
+      "top": 120, 
+      "height": 480, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(0,255,0)", 
+     "text": "LECTURE", 
+     "bbox": {
+      "width": 8640, 
+      "top": 600, 
+      "height": 2520, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,128,0)", 
+     "text": "ECRITURE", 
+     "bbox": {
+      "width": 8640, 
+      "top": 3360, 
+      "height": 2520, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "Read", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.Config General_CombinerAngleDefaultValue"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.Config General_DayLuminosityDefaultValue"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.Config General_NightLuminosityDefaultValue"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.Config General_HMDVehiclePreset"
+      }
+     ], 
+     "uniquename": "Read_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1875, 
+      "top": 1680, 
+      "height": 480, 
+      "left": 6600
+     }
+    }, 
+    {
+     "text": "Write", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Config General_CombinerAngleDefaultValue"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Config General_DayLuminosityDefaultValue"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Config General_NightLuminosityDefaultValue"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Config General_HMDVehiclePreset"
+      }
+     ], 
+     "uniquename": "Write_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1875, 
+      "top": 3960, 
+      "height": 480, 
+      "left": 6600
+     }
+    }, 
+    {
+     "text": "Prise en compte", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Commande reset soft"
+      }
+     ], 
+     "uniquename": "Prise en compte_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1875, 
+      "top": 4800, 
+      "height": 480, 
+      "left": 6600
+     }
+    }
+   ], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_CombinerAngleDefaultValue", 
+     "request": "DataRead.Config General_CombinerAngleDefaultValue", 
+     "width": 3435, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 450
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_DayLuminosityDefaultValue", 
+     "request": "DataRead.Config General_DayLuminosityDefaultValue", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 450
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_NightLuminosityDefaultValue", 
+     "request": "DataRead.Config General_NightLuminosityDefaultValue", 
+     "width": 3470, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 450
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config General_HMDVehiclePreset", 
+     "request": "DataRead.Config General_HMDVehiclePreset", 
+     "width": 3500, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 450
+     }
+    }
+   ]
+  }, 
+  "Identification": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Identification", 
+     "bbox": {
+      "width": 3720, 
+      "top": 240, 
+      "height": 600, 
+      "left": 2640
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "Read All", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.ECUSerialNumber"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.systemSupplierIdentifier"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.diagnosticVersion"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.systemSupplierECUSoftwareNumber"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.systemSupplierECUSoftwareVersionNumber"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.VIN"
+      }
+     ], 
+     "uniquename": "Read All_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Comic Sans MS", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 3960, 
+      "height": 360, 
+      "left": 7200
+     }
+    }
+   ], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "VIN", 
+     "request": "DataRead.VIN", 
+     "width": 570, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 960, 
+      "height": 360, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "ECUSerialNumber", 
+     "request": "DataRead.ECUSerialNumber", 
+     "width": 1455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 1440, 
+      "height": 360, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "systemSupplierIdentifier", 
+     "request": "DataRead.systemSupplierIdentifier", 
+     "width": 1935, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 1920, 
+      "height": 360, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "diagnosticVersion", 
+     "request": "DataRead.diagnosticVersion", 
+     "width": 1665, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 2400, 
+      "height": 360, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "systemSupplierECUSoftwareNumber", 
+     "request": "DataRead.systemSupplierECUSoftwareNumber", 
+     "width": 2985, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 2880, 
+      "height": 360, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "systemSupplierECUSoftwareVersionNumber", 
+     "request": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 3360, 
+      "height": 360, 
+      "left": 360
+     }
+    }
+   ]
+  }, 
+  "Commande pilotage": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Option Record Retraction", 
+     "request": "CommandeCombiner Retraction", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 2040, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Retraction Control_Control status", 
+     "request": "CommandeCombiner Retraction", 
+     "width": 3080, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 2520, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Option Record", 
+     "request": "CommandeDisplay Control", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 3240, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Display Control_Control state", 
+     "request": "CommandeDisplay Control", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 3720, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Option Record", 
+     "request": "CommandeBacklight Control", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 4440, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Backlight Control_Control state", 
+     "request": "CommandeBacklight Control", 
+     "width": 4055, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 4920, 
+      "height": 360, 
+      "left": 240
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Commande Pilotage", 
+     "bbox": {
+      "width": 5760, 
+      "top": 720, 
+      "height": 600, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "Pilotage combiner angle", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "CommandeCombiner Retraction"
+      }
+     ], 
+     "uniquename": "Pilotage combiner angle_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 2040, 
+      "height": 360, 
+      "left": 7200
+     }
+    }, 
+    {
+     "text": "Pilotage combiner angle Stop", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "CommandeCombiner Retraction Stop"
+      }
+     ], 
+     "uniquename": "Pilotage combiner angle Stop_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 2520, 
+      "height": 360, 
+      "left": 7200
+     }
+    }, 
+    {
+     "text": "Pilotage Display", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "CommandeDisplay Control"
+      }
+     ], 
+     "uniquename": "Pilotage Display_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 3240, 
+      "height": 360, 
+      "left": 7200
+     }
+    }, 
+    {
+     "text": "Pilotage Display Stop", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "CommandeDisplay Stop"
+      }
+     ], 
+     "uniquename": "Pilotage Display Stop_3", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 3720, 
+      "height": 360, 
+      "left": 7200
+     }
+    }, 
+    {
+     "text": "Pilotage Backlight", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "CommandeBacklight Control"
+      }
+     ], 
+     "uniquename": "Pilotage Backlight_4", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 4440, 
+      "height": 360, 
+      "left": 7200
+     }
+    }, 
+    {
+     "text": "Pilotage Backlight Stop", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "CommandeBacklight Stop"
+      }
+     ], 
+     "uniquename": "Pilotage Backlight Stop_5", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 4920, 
+      "height": 360, 
+      "left": 7200
+     }
+    }
+   ], 
+   "width": 9540, 
+   "displays": []
+  }, 
+  "Diagnostic session": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Diagnostic session", 
+     "bbox": {
+      "width": 5760, 
+      "top": 360, 
+      "height": 600, 
+      "left": 1680
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "Default Session", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "Default Session_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Comic Sans MS", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4725, 
+      "top": 1560, 
+      "height": 960, 
+      "left": 1920
+     }
+    }, 
+    {
+     "text": "ECU Reprogramming Session", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Programming"
+      }
+     ], 
+     "uniquename": "ECU Reprogramming Session_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Comic Sans MS", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4725, 
+      "top": 2640, 
+      "height": 960, 
+      "left": 1920
+     }
+    }, 
+    {
+     "text": "Extended Diagnostic Session", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }
+     ], 
+     "uniquename": "Extended Diagnostic Session_2", 
+     "font": {
+      "bold": "0", 
+      "name": "Comic Sans MS", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4725, 
+      "top": 3720, 
+      "height": 960, 
+      "left": 1920
+     }
+    }
+   ], 
+   "width": 9000, 
+   "displays": []
+  }
+ }, 
+ "categories": {
+  "Lecture/Ecriture": [
+   "Data HMD State"
+  ], 
+  "Commande": [
+   "Commande pilotage"
+  ], 
+  "ECU configuration": [
+   "Identification", 
+   "Diagnostic session"
+  ]
+ }
+}

@@ -1,0 +1,1132 @@
+{
+"obd": {
+	"baudrate": 125000, 
+	"protocol": "CAN", 
+	"recv_id": "76B", 
+	"funcname": "Pilotage capote", 
+	"funcaddr": "1C", 
+	"send_id": "74B"
+}, 
+"devices": [
+	{
+	"dtc": 49472, 
+	"devicedata": {
+		"CAN_GADE": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "Lost communication with BCM"
+	}, 
+	{
+	"dtc": 43776, 
+	"devicedata": {
+		"Digital Command Status": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Digital Command Not Connected"
+	}, 
+	{
+	"dtc": 43810, 
+	"devicedata": {
+		"Data Anti Pinch": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Pinch Event Detection"
+	}, 
+	{
+	"dtc": 43808, 
+	"devicedata": {
+		"SunRoof position": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Electronic or Motor Failure"
+	}, 
+	{
+	"dtc": 61443, 
+	"devicedata": {
+		"ECU Input Voltage": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Supply Voltage Out Of Limit"
+	}, 
+	{
+	"dtc": 43777, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Digital Command in Failure"
+	}, 
+	{
+	"dtc": 43809, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Thermal Protection"
+	}, 
+	{
+	"dtc": 43840, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Initialization Failure"
+	}
+], 
+"ecuname": "Sunroof_x95_PSP", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "220", 
+	"version": "0110", 
+	"soft": "0106"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Start Routine High Effort Detection", 
+	"replybytes": "710300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310300"
+	}, 
+	{
+	"name": "Stop Routine High Effort Detection", 
+	"replybytes": "720300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineExitStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3203"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "DataRead.Identification.RenaultR2"
+	}, 
+	{
+	"name": "IOCBLID", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"ID $01-20": {
+		"firstbyte": 3
+		}, 
+		"IOCBLID implemented": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3000"
+	}, 
+	{
+	"name": "Received CAN parameters", 
+	"replybytes": "610200000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_WakeUpSleepCommand": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CAN_AllWindowsLiftActionEnable": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CAN_VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CAN_VehicleOutsideLockedState": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CAN_GADE": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CAN_RemoteSRClosingRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CAN_DistanceTotalizer": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "2102"
+	}, 
+	{
+	"name": "Stop Routine Init", 
+	"replybytes": "720100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineExitStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3201"
+	}, 
+	{
+	"name": "SRBLID", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"ID $01-20": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3100"
+	}, 
+	{
+	"name": "DATA Blockage", 
+	"replybytes": "610400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Data Anti Pinch": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2104"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "High Effort Detection", 
+	"replybytes": "610500000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"High Effort Value": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"High Effort Position": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2105"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "I/O Parameter Status", 
+	"replybytes": "610100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Digital Command Status": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SunRoof position": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECU Input Voltage": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "Roof Cycle Counter", 
+	"replybytes": "610600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Slide Cycle Counter": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Tilt Cycle Counter": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2106"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "Lecture du VIN"
+	}, 
+	{
+	"name": "Output Control Move Sunroof AP", 
+	"replybytes": "700200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"OutputOptionalParameter_AP": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30020000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Tracability": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "2184", 
+	"name": "Lecture de la tra\u00e7abilit\u00e9 du calculateur"
+	}, 
+	{
+	"name": "Transmitted CAN parameters", 
+	"replybytes": "610300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_RefuseToSleep": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2103"
+	}, 
+	{
+	"name": "Output Control Move Sunroof", 
+	"replybytes": "700100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"OutputOptionalParameter_SR": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30010000"
+	}, 
+	{
+	"name": "Start Routine", 
+	"replybytes": "710000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Routine LID SR List": {
+		"firstbyte": 2
+		}, 
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310000"
+	}, 
+	{
+	"name": "ECUReset", 
+	"replybytes": "5100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset Type": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "Start Routine Init and Self Learning", 
+	"replybytes": "710200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310200"
+	}, 
+	{
+	"name": "Output Control", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"OutputOptionalParameter": {
+		"firstbyte": 4
+		}, 
+		"OutputTemporaryControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "Stop Routine Init and Self Learning", 
+	"replybytes": "720200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineExitStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3202"
+	}, 
+	{
+	"name": "Start Routine Init", 
+	"replybytes": "710100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310100"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"name": "TesterPresent.WithResponse"
+	}, 
+	{
+	"name": "Ecriture VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"code VIN": {
+		"firstbyte": 3
+		}, 
+		"checksum VIN": {
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}
+], 
+"data": {
+	"Routine LID SR List": {
+	"comment": "Start Routine Local Id List", 
+	"lists": {
+		"1": "INIT", 
+		"2": "INIT_SELF", 
+		"3": "High Effort Detection"
+	}
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"ID $01-20": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"OutputControlCommand": {
+	"comment": "Testing output : Command enumeration", 
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"OutputOptionalParameter": {
+	"comment": "Optional paramaeter for I/O Control Sunroof"
+	}, 
+	"OutputTemporaryControlList": {
+	"comment": "List I/O Control Temporary", 
+	"lists": {
+		"1": "Move SunRoof", 
+		"2": "Move SunRoof to Pinch event"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"1": "General Electric Failure", 
+		"135": "Missing Message", 
+		"85": "Not configured", 
+		"150": "Component Internal Failure", 
+		"119": "Commanded Position not Reachable", 
+		"120": "Alignement or Adjustment Incorrect", 
+		"28": "Circuit Voltage out of Range", 
+		"149": "Incorrect Assembly"
+	}
+	}, 
+	"CAN_RefuseToSleep": {
+	"scaled": true, 
+	"comment": "CAN Param RefuseToSleep"
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"2": "91350"
+	}
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"SessionName": {
+	"comment": "Choix du type de diagnostic", 
+	"lists": {
+		"192": "Extended diagnostic", 
+		"129": "Default Session", 
+		"134": "Development Mode"
+	}
+	}, 
+	"RoutineExitStatus": {
+	"comment": "RoutineEntryOption", 
+	"lists": {
+		"0": "Not Allowed", 
+		"1": "Routine in progress", 
+		"2": "Routine icompleted and OK", 
+		"3": "Routine icompleted and NOT OK"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Slide Cycle Counter": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Slide Cycle Counter"
+	}, 
+	"OutputControlStatus": {
+	"lists": {
+		"0": "Not Allowed", 
+		"1": "Running", 
+		"2": "Finished", 
+		"17": "Stopped"
+	}
+	}, 
+	"Reset Type": {
+	"comment": "Reset Type", 
+	"lists": {
+		"1": "hardReset"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "HARDW"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"CAN_AllWindowsLiftActionEnable": {
+	"scaled": true, 
+	"comment": "CAN Param AllWindowsLiftActionEnable"
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"OutputOptionalParameter_AP": {
+	"comment": "Optional paramaeter for I/O Control Sunroof", 
+	"lists": {
+		"0": "tilt position pinch event", 
+		"1": "slide position pinch event"
+	}
+	}, 
+	"Effacement": {
+	"comment": "Effacement de l'initialisation", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "D\u00e9buter", 
+		"1": "Demande de statut"
+	}
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"ECU Input Voltage": {
+	"scaled": true, 
+	"comment": "ECU Input Voltage", 
+	"step": 0.0706, 
+	"unit": "Volt"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"code VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Code VIN en ASCII"
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CAN_RemoteSRClosingRequest": {
+	"scaled": true, 
+	"comment": "CAN Param RemoteSRClosingRequest"
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"High Effort Position": {
+	"comment": "High Effort Position", 
+	"divideby": 2.702702, 
+	"bitscount": 16, 
+	"format": "#0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -2000.0, 
+	"unit": "mm"
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"StatusOfDTC": {
+	"lists": {
+		"16": "Effac\u00e9 en attente de validation", 
+		"43": "Pr\u00e9sent et m\u00e9moris\u00e9", 
+		"40": "M\u00e9moris\u00e9 au cycle pr\u00e9c\u00e9dent", 
+		"42": "M\u00e9moris\u00e9", 
+		"171": "Pr\u00e9sent et m\u00e9moris\u00e9 + Alerte IHM pr\u00e9sente", 
+		"80": "Non valid\u00e9 en attente de r\u00e9f\u00e9rencement", 
+		"168": "M\u00e9moris\u00e9 au cycle pr\u00e9c\u00e9dent  + Alerte IHM disparue", 
+		"170": "M\u00e9moris\u00e9 + Alerte IHM disparue"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Tilt Cycle Counter": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Tilt Cycle Counter"
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"CAN_GADE": {
+	"scaled": true, 
+	"comment": "CAN Param GADE"
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"CAN_WakeUpSleepCommand": {
+	"scaled": true, 
+	"comment": "CAN Param WakeUpSleepCommand"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RoutineEntryStatus": {
+	"comment": "RoutineEntryOption", 
+	"lists": {
+		"0": "Not Allowed", 
+		"1": "Routine in progress", 
+		"2": "Routine completed and OK", 
+		"3": "Routine completed and NOT OK"
+	}
+	}, 
+	"Data Anti Pinch": {
+	"comment": "Data Anti Pinch", 
+	"lists": {
+		"0": "No AP failure", 
+		"1": "1 (one) AP failure", 
+		"2": "2 (two) AP Failure", 
+		"3": "3 (three) AP Failure", 
+		"4": "4 (four) AP Failure", 
+		"5": "5 (five) AP Failure", 
+		"6": "6 (six) AP Failure", 
+		"7": "7 (seven) AP Failure", 
+		"8": "more than 7 AP Failure"
+	}
+	}, 
+	"IOCBLID implemented": {
+	"byte": true
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"43776": "Digital Command Not Connected", 
+		"43777": "Digital Command in Failure", 
+		"43810": "Pinch Event Detection", 
+		"61443": "Supply Voltage Out Of Limit", 
+		"43809": "Thermal Protection", 
+		"43840": "Initialization Failure", 
+		"49472": "Lost communication with BCM", 
+		"43808": "Electronic or Motor Failure"
+	}
+	}, 
+	"DTCStatusMask": {
+	"byte": true
+	}, 
+	"CAN_VehicleOutsideLockedState": {
+	"scaled": true, 
+	"comment": "CAN Param VehicleOutsideLockedState"
+	}, 
+	"SunRoof position": {
+	"scaled": true, 
+	"divideby": 256.0, 
+	"step": 100.0, 
+	"comment": "SunRoof position", 
+	"unit": "%"
+	}, 
+	"CRC": {
+	"comment": "Lecture du VIN", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"CAN_VehicleSpeed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "CAN Param VehicleSpeed"
+	}, 
+	"Tracability": {
+	"bytesascii": true, 
+	"bytescount": 9, 
+	"byte": true, 
+	"bitscount": 72, 
+	"comment": "Weabasto ref for tracability"
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Identification du v\u00e9hicule"
+	}, 
+	"RoutineEntryOption": {
+	"comment": "RoutineEntryOption", 
+	"lists": {
+		"0": "Perform routine requested", 
+		"1": "Status request"
+	}
+	}, 
+	"OutputOptionalParameter_SR": {
+	"comment": "Optional paramaeter for I/O Control Sunroof", 
+	"lists": {
+		"0": "close", 
+		"1": "tilt 1", 
+		"2": "slide 1", 
+		"3": "slide 2", 
+		"4": "slide 3", 
+		"5": "not used"
+	}
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CAN_DistanceTotalizer": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"comment": "CAN Param DistanceTotalizer"
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"Digital Command Status": {
+	"comment": "Digital Command Input Status", 
+	"lists": {
+		"0": "S/R closed.", 
+		"1": "Tilt position 1", 
+		"2": "Slide position 1", 
+		"3": "Slide position 2", 
+		"4": "Slide position 3", 
+		"5": "Not used", 
+		"253": "Not used too", 
+		"254": "sunroof switch not connected", 
+		"255": "sunroof switch error"
+	}
+	}, 
+	"High Effort Value": {
+	"scaled": true, 
+	"comment": "Max effort value during High Effort Detection routine", 
+	"unit": "%", 
+	"format": "#0,0"
+	}, 
+	"checksum VIN": {
+	"comment": "Checksum du code VIN", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}
+}
+}

@@ -1,0 +1,3485 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "BVA", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "6E"
+}, 
+"devices": [], 
+"ecuname": "BVR-X06-D7F", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "M15", 
+	"version": "500A", 
+	"soft": "5300"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"receivebyte_dataitems": {
+		"Rapport 2 sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Etat du syst\u00e8me BVR pour APV5": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Neutre sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Rapport 3 sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Rapport 5 sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Rapport R sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Rapport 4 sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Rapport 1 sur ligne d engagement": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "21C5", 
+	"name": "trame APV N\u00b005"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "140001", 
+	"name": "Init kiss point"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C913", 
+	"name": "Config boite courte"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30822000", 
+	"name": "Pilotage pompe"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30821100", 
+	"name": "Fin pilotage pompe"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "32C000", 
+	"name": "ArretProcedures"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30870020", 
+	"name": "Test Buzzer"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FF00", 
+	"name": "EffaceDefauts"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C700", 
+	"name": "Engagement MAR"
+	}, 
+	{
+	"name": "Identification Calculateur", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"No Hardware": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"No de Strategie 2": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"No de Strategie 1": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"No Version 2": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"No de Calibration 1": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"No de pi\u00e9ce Renault": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"No de Calibration 2": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"reserve 1": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Code ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Code Identification Diagnostic": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"No de Famille T.A.": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"No Version 1": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"reserve 2": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"reserve 3": {
+		"ref": true, 
+		"firstbyte": 26
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"  copie de Contacteur Frein": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"T\u00e9moin d Alerte": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"  copie de Capteur position Embrayage": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"  copie de Capteur position Engagement": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Contacteur levier": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Asservisst Embrayage": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Capteur de Pression": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Asservissement Boite": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"  copie de Relais D\u00e9mareur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Relais D\u00e9mareur": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"  copie de Asservissement Embrayage": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Afficheur": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut CAN": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Capteur position Engagt": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"  copie de Capteur Vitesse Boite": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"EV 4": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"EV 1": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"  copie de D\u00e9faut CAN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"EV 3": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"EV 2": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"  copie de EV 4": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Capteur position S\u00e9lect.": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"  copie de EV 1": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"  copie de Capteur position S\u00e9lection": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"  copie de EV 3": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"  copie de Capteur de Pression": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Asservisst Hydraulique": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"Capteur position Embray.": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"  copie de Calculateur": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"  copie de Relais Pompe": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"  copie de Avertisseur Sonore ": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Relais Pompe": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"  copie de Asservissement Hydraulique": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"  copie de Contacteur levier": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"  copie de Asservissement Boite": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EV 0": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"  copie de T\u00e9moin d Alerte": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Capteur Vitesse Boite": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Capt. Vit. V\u00e9hic.": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"  copie de Capt. Vit. V\u00e9hic.": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"  copie de Tension batterie": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"  copie de Afficheur": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Avertisseur Sonore ": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Calculateur": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"  copie de EV 0": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Contacteur Frein": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Tension batterie": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"  copie de EV 2": {
+		"ref": true, 
+		"firstbyte": 19
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "21C2", 
+	"name": "trame APV N\u00b002 - controle fonctionnement d"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Compteur INJ Absent": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Compteur MUTE": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Flags Applicatifs CAN ": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Flags validit\u00e9 variables CAN 2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Compteur TxNOK": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Compteur Time Out INJ": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat du syst\u00e8me BVR copie trame ET15": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Compteur Initialisation Network Management": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Flags validit\u00e9 variables CAN 1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Compteur BUS OFF": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Source_status CAN": {
+		"ref": true, 
+		"firstbyte": 14
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 14, 
+	"sentbytes": "21AF", 
+	"name": "trame \u00e9tude N\u00b015 - Trame d\u00e9fauts CAN"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C500", 
+	"name": "Deuxieme phase du cycle de purge d embrayage"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"K15": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"R\u00e9gime moteur": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"EV2 Engage": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Capteur S\u00e9lection": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Vitesse v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Valeur envoy\u00e9 \u00e0 afficheur": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Cranking": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"R\u00e9gime primaire": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Commande voyant d\u00e9faut, Buzzer, Relais": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Capteur Pression": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Commande des EV": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"EV3 Selection": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Hydraulic pump": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"EV Clutch": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Autoswitch": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"EV4 Selection": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"HandBrake": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Starter": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Buzzer": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Capteur Engagement": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Position du s\u00e9lecteur de vitesse": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"DoorOpen": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Capteur Embrayage": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Etat des contacts": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Tension batterie lue par le calculateur": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Brake": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Etat du syst\u00e8me BVR": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"EV1 Engage": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 24, 
+	"sentbytes": "21A1", 
+	"name": "trame \u00e9tude N\u00b001 - controle fonctionnement UCE"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Vitesse v\u00e9hicule copie trame ET12": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Position p\u00e9dale": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat du syst\u00e8me BVR copie trame ET12": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Corrections dynamiques des lois LAA copie trame ET12": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Programme de loi de passage choisi copie trame ET12": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 9, 
+	"sentbytes": "21AC", 
+	"name": "trame \u00e9tude N\u00b012 - fonctionnement graphique outil "
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"R\u00e9f\u00e9rence version messagerie": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Param\u00e8tre Bus Off": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Param\u00e8tre Mode Muet": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Producteur 2 absent": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Producteur 1 absent": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Valeurs r\u00e9serv\u00e9e": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Producteur 3 absent": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 10, 
+	"sentbytes": "2182", 
+	"name": "Compteurs de d\u00e9fauts CAN"
+	}, 
+	{
+	"name": "Lecture M\u00e9moire", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Code lecture": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Octets Lus en ASCII 20": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Octets Lus en ASCII 21": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Octets Lus en ASCII 22": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Octets Lus en ASCII 23": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Octets Lus en ASCII 9": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Octets Lus en ASCII 8": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Octets Lus en ASCII 3": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Octets Lus en ASCII 2": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Octets Lus en ASCII 5": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Octets Lus en ASCII 4": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Octets Lus en ASCII 7": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Octets Lus en ASCII 6": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Octets Lus en ASCII 11": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Octets Lus en ASCII 10": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Octets Lus en ASCII 13": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Octets Lus en ASCII 12": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Octets Lus en ASCII 15": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Octets Lus en ASCII 14": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Octets Lus en ASCII 17": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Octets Lus en ASCII 16": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Octets Lus en ASCII 19": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Octets Lus en ASCII 18": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		" ASCII ": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		" Octets Lus en Hexa": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Repere_logique": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Poids_Fort": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Code_Read_Memory": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Nombre_D_octets_a_Lire": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Adresse": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 24, 
+	"sentbytes": "230000000018"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Consigne de couple": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Changement de rapport en cours": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Consigne Couple Lent": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Rapport objectif": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Couple moteur hors T.A.": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Consigne Ralenti": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"DiagMuxOn": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Etat  du sytst\u00e8me BVR copie trame ET14": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Couple moteur copie trame ET14": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Couple Anticip\u00e9": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Volont\u00e9 conducteur": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Temp\u00e9rature eau": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"R\u00e9gime moteur copie trame ET14": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Panne Majeur BVR": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Embray\u00e9 - D\u00e9bray\u00e9": {
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 18, 
+	"sentbytes": "21AE", 
+	"name": "trame \u00e9tude N\u00b014 - Trame CAN"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Couple moteur": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Param\u00e8tre de charge": {
+		"ref": true, 
+		"firstbyte": 31
+		}, 
+		"R\u00e9gime arbre primaire": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"D\u00e9riv\u00e9e moyenne de la position p\u00e9dale": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Frein": {
+		"ref": true, 
+		"firstbyte": 35
+		}, 
+		"Corrections dynamiques des lois LAA": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Acc\u00e9leration v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Programme de loi de passage choisi": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Position p\u00e9dale instantann\u00e9e": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Temp\u00e9rature eau moteur": {
+		"ref": true, 
+		"firstbyte": 27
+		}, 
+		"Rapport demand\u00e9 par les jeux de lois": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Vitesse v\u00e9hicule copie trame ET6": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Rapport demand\u00e9 par les LAA": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Programme de charge": {
+		"ref": true, 
+		"firstbyte": 37
+		}, 
+		"D\u00e9riv\u00e9e instantann\u00e9e de la position p\u00e9dale \u00e0 20 ms": {
+		"ref": true, 
+		"firstbyte": 33
+		}, 
+		"Etat du syst\u00e8me BVR copie trame ET6": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"R\u00e9gime moteur copie trame ET6": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Moyenne de la position p\u00e9dale": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Programme conducteur": {
+		"ref": true, 
+		"firstbyte": 36
+		}, 
+		"Position du s\u00e9lecteur de vitesse copie trame ET6": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Param\u00e8tre  de conduite": {
+		"ref": true, 
+		"firstbyte": 29
+		}, 
+		"D\u00e9riv\u00e9e instantann\u00e9e de la position p\u00e9dale \u00e0 80 ms": {
+		"ref": true, 
+		"firstbyte": 25
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 37, 
+	"sentbytes": "21A6", 
+	"name": "trame \u00e9tude N\u00b006 - reconnaissance du conducteur"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30820001", 
+	"name": "Activation relais pompe"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "3B81F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1", 
+	"name": "VIN \u00e9criture"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ShMapBreakAx": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IndexMapDown": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"GasPedalPosition": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"UpRequest": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"GearEngaged": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"DownRequest": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"IndexMapUp": {
+		"ref": true, 
+		"firstbyte": 14
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "21AB", 
+	"name": "trame \u00e9tude N\u00b011 - adresses de courbe de passages"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Contact frein \u00e0 main": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Libre 9 APV_1": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Kiss point fait": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Libre 10 APV_1": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"Contact levier 2": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Contact levier 1": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Contact levier 0": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Vitesse vehicule vue": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Vitesse V\u00e9hicule APV_1": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Zones fait": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Libre 5 APV_1": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Libre 2 APV_1": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Contact frein": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Contact Auto": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Portes": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Correction Dynamique": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Zones bon": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Rapport engag\u00e9": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Libre 1 APV_1": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Contact levier 3": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"EV4": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PF": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Libre 6 APV_1": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"LOI Choisie": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Non utilis\u00e9 n\u00b05": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Non utilis\u00e9 n\u00b04": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Non utilis\u00e9 n\u00b07": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Non utilis\u00e9 n\u00b06": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Non utilis\u00e9 n\u00b01": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PL": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Non utilis\u00e9 n\u00b02": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Libre 4 APV_1": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Tension Batterie vue du Calculateur": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Relais du d\u00e9mareur": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Mode Auto": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Frein au pied": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IO fait": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Voyant d\u00e9faut": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Progressivit\u00e9 fait": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Frein \u00e0 main": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"EV3": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Boite": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Contact porte": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Avertiseur sonore": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Octet envoy\u00e9 \u00e0 l afficheur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Relais de la pompe": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Libre 8 APV_1": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Libre 7 APV_1": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Position s\u00e9lecteur": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Libre 3 APV_1": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Non utilis\u00e9 n\u00b03": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"EV0": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"EV1": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"EV2": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Embrayage ferm\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Position pied \u00e0 fond": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Position pied lev\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "21B1", 
+	"name": "trame APV N\u00b001 - configuration du calculateur"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30810001", 
+	"name": "Activation voyant d\u00e9faut"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat de l arret de la pompe hydraulique": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "31C200", 
+	"name": "Arret pompe hydraulique"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C912", 
+	"name": "Config boite longue"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Status de la proc\u00e9dure": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "31C101", 
+	"name": "Status de la proc\u00e9dure demand\u00e9e"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C400", 
+	"name": "Depart cycle de purge d embrayage"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30860010", 
+	"name": "Test EVs S\u00e9lection"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "140002", 
+	"name": "Init Apprentissage"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat de la fin d arret de la pompe hydraulique": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "31C300", 
+	"name": "Fin d arret de la pompe hydraulique"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30822000", 
+	"name": "Activation Pompe"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30850005", 
+	"name": "Test EVs engagement"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Pression hydraulique": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"Couple moteur hors transmission Auto CAN": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Vitesse v\u00e9hicule copie trame APV4": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Valeur capteur position embrayage": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Valeur capteur position engagement": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Couple moteur anticip\u00e9 CAN": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Couple moteur th\u00e9orique CAN": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Etat du syst\u00e8me BVR copie trame APV4": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Valeur capteur position selection": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Vitesse primaire": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Volont\u00e9 conducteur APV4": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Temp\u00e9rature eau moteur copie trame APV4": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"R\u00e9gime moteur vu par injection ": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "21C4", 
+	"name": "trame APV N\u00b004 - controle dynamique des diverses f"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "21A9", 
+	"name": "trame \u00e9tude A9"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat du syst\u00e8me BVR APV3": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Temp\u00e9rature embrayage": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Usure Embrayage": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Information r\u00e9gime moteur sans avoir d\u00e9tect\u00e9 le d\u00e9mareur": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 24, 
+	"sentbytes": "21C3", 
+	"name": "trame APV N\u00b003 - contole des sorties du calculateu"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat de l activation des sorties calculo": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "31C000", 
+	"name": "Activation des sorties"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat de la proc\u00e9dure d apprentissage": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "31C100", 
+	"name": "Apprentissage"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Embrayage ferm\u00e9 pour APV6": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Ligne 5-R min": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Point de l\u00e9chage d Embrayage": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Etat du syst\u00e8me BVR pour APV6": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Ligne 3-4 max": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Courant IO d Embrayage": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Ligne 3-4 min": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Ligne 1-2 min": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Ligne 1-2 max": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Ligne 5-R max": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Progr\u00e9ssivit\u00e9 embrayage": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "21C6", 
+	"name": "trame APV N\u00b006"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C800", 
+	"name": "Retour au neutre"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "32C600", 
+	"name": "Arr\u00eat de la purge circuit hydraulique"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "32C400", 
+	"name": "Arr\u00eat de la purge d embrayage phase 1"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C600", 
+	"name": "Depart cycle de purge du groupe de pression hydrau"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "32C500", 
+	"name": "Arr\u00eat de la purge d embrayage phase 2"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30830001", 
+	"name": "Activation relais anti demarage"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30840005", 
+	"name": "Test embrayage"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VIN-CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "VIN lecture"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30880002", 
+	"name": "Test Afficheur"
+	}
+], 
+"data": {
+	"Consigne de couple": {
+	"scaled": true
+	}, 
+	"R\u00e9f\u00e9rence version messagerie": {
+	"byte": true
+	}, 
+	"Point de l\u00e9chage d Embrayage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"Param\u00e8tre de charge": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Service": {
+	"byte": true
+	}, 
+	"Contact levier 3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Contact levier 2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Contact levier 1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Contact levier 0": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Rapport 5 sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"UpRequest": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Vitesse v\u00e9hicule copie trame ET12": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Rapport objectif": {
+	"scaled": true
+	}, 
+	"Afficheur": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 "
+	}
+	}, 
+	"R\u00e9gime primaire": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Portes": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Programme de loi de passage choisi": {
+	"scaled": true
+	}, 
+	"Courant IO d Embrayage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"GasPedalPosition": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DiagMuxOn": {
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Octets Lus en ASCII 20": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 21": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 22": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Cranking": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Octets Lus en ASCII 9": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"D\u00e9riv\u00e9e moyenne de la position p\u00e9dale": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0", 
+	"signed": true
+	}, 
+	"  copie de Tension batterie": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Libre 6 APV_1": {
+	"byte": true
+	}, 
+	"Relais de la pompe": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Octets Lus en ASCII 3": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 2": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Flags validit\u00e9 variables CAN 2": {
+	"scaled": true
+	}, 
+	"HandBrake": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Octets Lus en ASCII 7": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 6": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Libre 4 APV_1": {
+	"byte": true
+	}, 
+	"No Version 1": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Rapport demand\u00e9 par les LAA": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Progressivit\u00e9 fait": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Couple moteur hors T.A.": {
+	"scaled": true, 
+	"unit": "Nm"
+	}, 
+	"ShMapBreakAx": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Programme de charge": {
+	"lists": {
+		"0": "No Load", 
+		"1": "Down Slope", 
+		"2": "Up Slope 1", 
+		"3": "Up Slope 2", 
+		"4": "Up Slope 3"
+	}
+	}, 
+	"Autoswitch": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"IndexMapDown": {
+	"byte": true
+	}, 
+	"Voyant d\u00e9faut": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Capteur Pression": {
+	"divideby": 255.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"bytescount": 2, 
+	"unit": "bar"
+	}, 
+	"Etat du syst\u00e8me BVR copie trame ET6": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"No Version 2": {
+	"scaled": true, 
+	"format": "00"
+	}, 
+	"R\u00e9gime moteur copie trame ET6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Temp\u00e9rature embrayage": {
+	"scaled": true, 
+	"step": 2.0, 
+	"unit": "\u00b0C", 
+	"offset": -30.0
+	}, 
+	"Capteur Vitesse Boite": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"6": "Incoh\u00e9rence, non plausible", 
+		"7": "Pas de signal"
+	}
+	}, 
+	"Hydraulic pump": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Capteur position S\u00e9lect.": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"2": "CC \u00e0 la masse", 
+		"3": "CC au plus Bat"
+	}
+	}, 
+	"Compteur INJ Absent": {
+	"scaled": true
+	}, 
+	"Programme de loi de passage choisi copie trame ET12": {
+	"scaled": true
+	}, 
+	"Boite": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Longue", 
+		"1": "Courte"
+	}
+	}, 
+	"DownRequest": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"EV4 Selection": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Producteur 1 absent": {
+	"scaled": true
+	}, 
+	"Valeur capteur position engagement": {
+	"divideby": 47.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"VIN": {
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"Code ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Libre 7 APV_1": {
+	"byte": true
+	}, 
+	"Ligne 3-4 max": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"D\u00e9faut CAN": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"18": "Param\u00e8tre re\u00e7u erron\u00e9", 
+		"7": "Pas de signal"
+	}
+	}, 
+	"Libre 3 APV_1": {
+	"byte": true
+	}, 
+	" Octets Lus en Hexa": {
+	"bytescount": 23, 
+	"byte": true, 
+	"bitscount": 184
+	}, 
+	"VIN-CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Vitesse primaire": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"GearEngaged": {
+	"lists": {
+		"1": "1ere", 
+		"2": "2eme", 
+		"3": "3eme", 
+		"4": "4eme", 
+		"5": "5eme", 
+		"6": "MAR"
+	}
+	}, 
+	"R\u00e9gime moteur copie trame ET14": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"No de Famille T.A.": {
+	"byte": true
+	}, 
+	"Ligne 3-4 min": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"  copie de Contacteur Frein": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"R\u00e9gime arbre primaire": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"  copie de Capteur position Embrayage": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Correction Dynamique": {
+	"lists": {
+		"0": "Release shift map", 
+		"1": "Dyn. Deceleration", 
+		"2": "Dyn. Fast off", 
+		"3": "Dyn. up shift delay", 
+		"4": "Dyn. plaus. map up", 
+		"5": "Dyn fast on", 
+		"6": "Dyn down shift delay", 
+		"7": "Dyn. plaus. map dw", 
+		"8": "Brake assistance", 
+		"9": "Kick activated"
+	}
+	}, 
+	"Compteur MUTE": {
+	"scaled": true
+	}, 
+	"Kiss point fait": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Libre 8 APV_1": {
+	"byte": true
+	}, 
+	"EV2 Engage": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Code Identification Diagnostic": {
+	"byte": true
+	}, 
+	"Capteur S\u00e9lection": {
+	"divideby": 42.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"Vitesse vehicule vue": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"Status de la proc\u00e9dure": {
+	"lists": {
+		"1": "En cours", 
+		"2": "OK", 
+		"4": "Non OK"
+	}
+	}, 
+	"Etat du syst\u00e8me BVR APV3": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3nd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Libre 2 APV_1": {
+	"byte": true
+	}, 
+	"Corrections dynamiques des lois LAA": {
+	"lists": {
+		"0": "Release shift map", 
+		"1": "Dyn. deceleration", 
+		"2": "Dyn. fast off", 
+		"3": "Dyn. up shift delay", 
+		"4": "Dyn. plaus. map up", 
+		"5": "Dyn fast on", 
+		"6": "Dyn down shift delay", 
+		"7": "Dyn. plaus. map dw", 
+		"8": "Brake assistance", 
+		"9": "Kick activated"
+	}
+	}, 
+	"Compteur Time Out INJ": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Couple moteur copie trame ET14": {
+	"scaled": true, 
+	"unit": "Nm"
+	}, 
+	"Acc\u00e9leration v\u00e9hicule": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rad/s\u00b2", 
+	"signed": true
+	}, 
+	"EV 0": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"1": "Circuit ouvert", 
+		"2": "CC \u00e0 la masse"
+	}
+	}, 
+	"Position p\u00e9dale instantann\u00e9e": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0"
+	}, 
+	"Couple moteur hors transmission Auto CAN": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Nm", 
+	"signed": true
+	}, 
+	"Valeur capteur position embrayage": {
+	"divideby": 16.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"Octets Lus en ASCII 4": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Position p\u00e9dale": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0"
+	}, 
+	"Couple moteur th\u00e9orique CAN": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Nm", 
+	"signed": true
+	}, 
+	"PF": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"  copie de D\u00e9faut CAN": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Relais Pompe": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"21": "Relais coll\u00e9"
+	}
+	}, 
+	"Non utilis\u00e9 n\u00b05": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Non utilis\u00e9 n\u00b04": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Non utilis\u00e9 n\u00b07": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Non utilis\u00e9 n\u00b06": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Non utilis\u00e9 n\u00b01": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"  copie de Capteur position S\u00e9lection": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"PL": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"Non utilis\u00e9 n\u00b02": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Asservisst Hydraulique": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"8": "En dessous du seuil min.", 
+		"14": "Pompe en d\u00e9faut", 
+		"15": "Gradient lent", 
+		"16": "Perte d azote", 
+		"17": "Gradient rapide"
+	}
+	}, 
+	"Pression hydraulique": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"step": 100.0, 
+	"unit": "bar", 
+	"format": "0.00"
+	}, 
+	"Asservissement Boite": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"22": "D\u00e9faut LAA", 
+		"23": "Anomalie m\u00e9canique"
+	}
+	}, 
+	"Position du s\u00e9lecteur de vitesse": {
+	"lists": {
+		"9": "N", 
+		"3": "R", 
+		"12": "UP", 
+		"5": "DW", 
+		"15": "STB"
+	}
+	}, 
+	"Vitesse v\u00e9hicule copie trame APV4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Repere_logique": {
+	"scaled": true
+	}, 
+	"Mode Auto": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"D\u00e9riv\u00e9e instantann\u00e9e de la position p\u00e9dale \u00e0 20 ms": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0", 
+	"signed": true
+	}, 
+	"Frein au pied": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Non utilis\u00e9 n\u00b03": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"  copie de Asservissement Boite": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"No de Calibration 1": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Etat de la fin d arret de la pompe hydraulique": {
+	"byte": true
+	}, 
+	"Capteur Embrayage": {
+	"divideby": 16.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"Capt. Vit. V\u00e9hic.": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"6": "Incoh\u00e9rence, non plausible", 
+		"7": "Pas de signal"
+	}
+	}, 
+	"Source_status CAN": {
+	"lists": {
+		"0": "Pas muet", 
+		"1": "Muet", 
+		"2": "Muet confirm\u00e9", 
+		"3": "Absent", 
+		"4": "Absent confirm\u00e9"
+	}
+	}, 
+	"Avertiseur sonore": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Moyenne de la position p\u00e9dale": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0"
+	}, 
+	"Poids_Fort": {
+	"scaled": true
+	}, 
+	" ASCII ": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Embray\u00e9 - D\u00e9bray\u00e9": {
+	"scaled": true
+	}, 
+	"Etat de l arret de la pompe hydraulique": {
+	"byte": true
+	}, 
+	"Vitesse v\u00e9hicule": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Rapport 2 sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"EV0": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"EV1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"EV2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"EV3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"EV4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Consigne Ralenti": {
+	"scaled": true, 
+	"unit": "rpm"
+	}, 
+	"D\u00e9riv\u00e9e instantann\u00e9e de la position p\u00e9dale \u00e0 80 ms": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0", 
+	"signed": true
+	}, 
+	"Frein \u00e0 main": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Frein": {
+	"scaled": true
+	}, 
+	"Etat de l activation des sorties calculo": {
+	"scaled": true
+	}, 
+	"K15": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Couple moteur": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Nm"
+	}, 
+	"Code lecture": {
+	"byte": true
+	}, 
+	"Valeurs r\u00e9serv\u00e9e": {
+	"scaled": true
+	}, 
+	"Etat du syst\u00e8me BVR copie trame APV4": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Contacteur levier": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"2": "CC \u00e0 la masse"
+	}
+	}, 
+	"Starter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Zones fait": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Ligne 1-2 min": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"Valeur envoy\u00e9 \u00e0 afficheur": {
+	"lists": {
+		"116": "2 clignotant", 
+		"132": "3 clignotant", 
+		"164": "4 clignotant", 
+		"68": "1 clignotant", 
+		"228": "4", 
+		"196": "5 clignotant", 
+		"180": "R clignotant", 
+		"84": "2", 
+		"212": "3", 
+		"100": "1", 
+		"244": "5", 
+		"52": "A", 
+		"20": "R", 
+		"36": "N"
+	}
+	}, 
+	"EV3 Selection": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"No de Strategie 2": {
+	"scaled": true
+	}, 
+	"Libre 9 APV_1": {
+	"byte": true
+	}, 
+	"Etat  du sytst\u00e8me BVR copie trame ET14": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"No de Strategie 1": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Param\u00e8tre Bus Off": {
+	"scaled": true
+	}, 
+	"Etat du syst\u00e8me BVR pour APV5": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Etat du syst\u00e8me BVR pour APV6": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"No de Calibration 2": {
+	"scaled": true, 
+	"format": "00"
+	}, 
+	"Position pied lev\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"  copie de Capteur Vitesse Boite": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Adresse": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Couple moteur anticip\u00e9 CAN": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Nm", 
+	"signed": true
+	}, 
+	"Libre 1 APV_1": {
+	"byte": true
+	}, 
+	"Zones bon": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat du syst\u00e8me BVR copie trame ET12": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Etat du syst\u00e8me BVR copie trame ET15": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Temp\u00e9rature eau moteur": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0C", 
+	"signed": true
+	}, 
+	"Rapport 1 sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"  copie de Capteur position Engagement": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"  copie de EV 4": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"  copie de EV 1": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"  copie de EV 0": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"  copie de EV 3": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"  copie de Capteur de Pression": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"No Hardware": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Buzzer": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Ligne 5-R min": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"Capteur Engagement": {
+	"divideby": 47.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"Octets Lus en ASCII 8": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"  copie de Relais Pompe": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Octets Lus en ASCII 23": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Calculateur": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"20": "Relais statique", 
+		"13": "Anomalie \u00e9lectronique interne"
+	}
+	}, 
+	"Code_Read_Memory": {
+	"scaled": true
+	}, 
+	"Octets Lus en ASCII 13": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Relais du d\u00e9mareur": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"  copie de Contacteur levier": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Consigne Couple Lent": {
+	"scaled": true
+	}, 
+	"Temp\u00e9rature eau": {
+	"scaled": true, 
+	"unit": "\u00b0C"
+	}, 
+	"Position s\u00e9lecteur": {
+	"lists": {
+		"9": "N", 
+		"3": "R", 
+		"12": "UP", 
+		"5": "DW", 
+		"15": "STB"
+	}
+	}, 
+	"Vitesse v\u00e9hicule copie trame ET6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Nombre_D_octets_a_Lire": {
+	"lists": {
+		"1": "1", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20"
+	}
+	}, 
+	"Avertisseur Sonore ": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"3": "CC au plus Bat"
+	}
+	}, 
+	"Temp\u00e9rature eau moteur copie trame APV4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0C", 
+	"signed": true
+	}, 
+	"Rapport 4 sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"  copie de Capt. Vit. V\u00e9hic.": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"reserve 1": {
+	"byte": true
+	}, 
+	"Asservisst Embrayage": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"19": "Surchauffe embrayage"
+	}
+	}, 
+	"reserve 3": {
+	"byte": true
+	}, 
+	"reserve 2": {
+	"byte": true
+	}, 
+	"Producteur 3 absent": {
+	"scaled": true
+	}, 
+	"No de pi\u00e9ce Renault": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Vitesse V\u00e9hicule APV_1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "tr/min"
+	}, 
+	"Octets Lus en ASCII 5": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octet envoy\u00e9 \u00e0 l afficheur": {
+	"lists": {
+		"116": "2 clignotant", 
+		"132": "3 clignotant", 
+		"164": "4 clignotant", 
+		"68": "1 clignotant", 
+		"228": "4", 
+		"196": "5 clignotant", 
+		"180": "R clignotant", 
+		"84": "2", 
+		"212": "3", 
+		"100": "1", 
+		"244": "5", 
+		"52": "A", 
+		"20": "R", 
+		"36": "N"
+	}
+	}, 
+	"Contact porte": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"Programme conducteur": {
+	"lists": {
+		"0": "Economic Map", 
+		"1": "Medium Map", 
+		"2": "Sport Map"
+	}
+	}, 
+	"Rapport demand\u00e9 par les jeux de lois": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Commande voyant d\u00e9faut, Buzzer, Relais": {
+	"scaled": true
+	}, 
+	"Brake": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Volont\u00e9 conducteur": {
+	"scaled": true
+	}, 
+	"Octets Lus en ASCII 18": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"  copie de Relais D\u00e9mareur": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Tension batterie": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"8": "En dessous du seuil min."
+	}
+	}, 
+	"  copie de EV 2": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Ligne 5-R max": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"EV1 Engage": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Neutre sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"T\u00e9moin d Alerte": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 "
+	}
+	}, 
+	"Contact frein \u00e0 main": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"Param\u00e8tre Mode Muet": {
+	"scaled": true
+	}, 
+	"Libre 10 APV_1": {
+	"byte": true
+	}, 
+	"LOI Choisie": {
+	"scaled": true
+	}, 
+	"R\u00e9gime moteur": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Panne Majeur BVR": {
+	"scaled": true
+	}, 
+	"Capteur de Pression": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"2": "CC \u00e0 la masse", 
+		"3": "CC au plus Batt.", 
+		"6": "Incoh\u00e9rence, non plausible"
+	}
+	}, 
+	"Capteur position Embray.": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9", 
+		"2": "CC \u00e0 la masse", 
+		"3": "CC au plus Bat", 
+		"6": "Incoh\u00e9rence, non plausible"
+	}
+	}, 
+	"Contacteur Frein": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 "
+	}
+	}, 
+	"Libre 5 APV_1": {
+	"byte": true
+	}, 
+	"Flags validit\u00e9 variables CAN 1": {
+	"scaled": true
+	}, 
+	"Information r\u00e9gime moteur sans avoir d\u00e9tect\u00e9 le d\u00e9mareur": {
+	"scaled": true
+	}, 
+	"Relais D\u00e9mareur": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 "
+	}
+	}, 
+	"  copie de Asservissement Embrayage": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Changement de rapport en cours": {
+	"scaled": true
+	}, 
+	"Corrections dynamiques des lois LAA copie trame ET12": {
+	"lists": {
+		"0": "Release shift map", 
+		"1": "Dyn. deceleration", 
+		"2": "Dyn. fast off", 
+		"3": "Dyn. up shift delay", 
+		"4": "Dyn. plaus. map up", 
+		"5": "Dyn fast on", 
+		"6": "Dyn down shift delay", 
+		"7": "Dyn. plaus. map dw", 
+		"8": "Brake assistance", 
+		"9": "Kick activated"
+	}
+	}, 
+	"Compteur TxNOK": {
+	"scaled": true
+	}, 
+	"Compteur BUS OFF": {
+	"scaled": true
+	}, 
+	"Commande des EV": {
+	"scaled": true
+	}, 
+	"Flags Applicatifs CAN ": {
+	"scaled": true
+	}, 
+	"Rapport engag\u00e9": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"EV 4": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"2": "CC \u00e0 la masse"
+	}
+	}, 
+	"Couple Anticip\u00e9": {
+	"scaled": true, 
+	"unit": "Nm"
+	}, 
+	"Valeur capteur position selection": {
+	"divideby": 42.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"EV 1": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"1": "Circuit ouvert", 
+		"2": "CC \u00e0 la masse"
+	}
+	}, 
+	"EV Clutch": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"EV 3": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"2": "CC \u00e0 la masse"
+	}
+	}, 
+	"EV 2": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"1": "Circuit ouvert", 
+		"2": "CC \u00e0 la masse"
+	}
+	}, 
+	"IndexMapUp": {
+	"byte": true
+	}, 
+	"  copie de Afficheur": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Compteur Initialisation Network Management": {
+	"scaled": true
+	}, 
+	"Progr\u00e9ssivit\u00e9 embrayage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits", 
+	"signed": true
+	}, 
+	"Embrayage ferm\u00e9 pour APV6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"Rapport R sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"  copie de Calculateur": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Octets Lus en ASCII 16": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"  copie de Avertisseur Sonore ": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Rapport 3 sur ligne d engagement": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"Usure Embrayage": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"unit": "%"
+	}, 
+	"  copie de Asservissement Hydraulique": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"IO fait": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DoorOpen": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Etat de la proc\u00e9dure d apprentissage": {
+	"scaled": true
+	}, 
+	"Volont\u00e9 conducteur APV4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "\u00b0/\u00b0\u00b0"
+	}, 
+	"  copie de T\u00e9moin d Alerte": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Pas de panne", 
+		"1": "Panne pr\u00e9sente", 
+		"2": "Panne m\u00e9moris\u00e9e", 
+		"3": "Panne pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"4": "Pas de panne sp\u00e9cifique", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"VehicleSpeed": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Octets Lus en ASCII 11": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 10": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Etat des contacts": {
+	"scaled": true
+	}, 
+	"Octets Lus en ASCII 12": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 15": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 14": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Octets Lus en ASCII 17": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Producteur 2 absent": {
+	"scaled": true
+	}, 
+	"Octets Lus en ASCII 19": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Position pied \u00e0 fond": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Param\u00e8tre  de conduite": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Contact Auto": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"Tension batterie lue par le calculateur": {
+	"divideby": 1000.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"step": 28.1, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Capteur position Engagt": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Non utilis\u00e9 ", 
+		"2": "CC \u00e0 la masse", 
+		"3": "CC au plus Bat"
+	}
+	}, 
+	"Contact frein": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Pas vu", 
+		"1": "Vu"
+	}
+	}, 
+	"Ligne 1-2 max": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Bits"
+	}, 
+	"Etat du syst\u00e8me BVR": {
+	"lists": {
+		"0": "N", 
+		"1": "1st", 
+		"2": "2nd", 
+		"3": "3rd", 
+		"4": "4th", 
+		"5": "5th", 
+		"6": "REV"
+	}
+	}, 
+	"Tension Batterie vue du Calculateur": {
+	"divideby": 1000.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"step": 28.1, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"R\u00e9gime moteur vu par injection ": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"Position du s\u00e9lecteur de vitesse copie trame ET6": {
+	"lists": {
+		"9": "N", 
+		"3": "R", 
+		"12": "UP", 
+		"5": "DW", 
+		"15": "STB"
+	}
+	}, 
+	"Embrayage ferm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}
+}
+}

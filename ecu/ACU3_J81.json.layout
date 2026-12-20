@@ -1,0 +1,6349 @@
+{
+ "screens": {
+  "Etat Post Crash": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SessionDiag", 
+     "request": "StartDiagnosticSession", 
+     "width": 2580, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 5700, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Adresse de depart du champ a lire", 
+     "request": "ReadMemoryByAddress", 
+     "width": 2580, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Type m\u00e9moire", 
+     "request": "ReadMemoryByAddress", 
+     "width": 2580, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 6300, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nombre octets \u00e0 lire", 
+     "request": "ReadMemoryByAddress", 
+     "width": 2580, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 6600, 
+      "height": 300, 
+      "left": 60
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Etat calculateur", 
+     "bbox": {
+      "width": 5220, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "LECTURE MEMOIRE", 
+     "bbox": {
+      "width": 6240, 
+      "top": 5340, 
+      "height": 300, 
+      "left": 60
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Lignes de Mises \u00e0 Feu Command\u00e9es", 
+     "bbox": {
+      "width": 7320, 
+      "top": 60, 
+      "height": 300, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "LectureMemoire", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ReadMemoryByAddress"
+      }
+     ], 
+     "uniquename": "LectureMemoire_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 6000, 
+      "height": 900, 
+      "left": 4980
+     }
+    }, 
+    {
+     "text": "StartSession", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }
+     ], 
+     "uniquename": "StartSession_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 5640, 
+      "height": 360, 
+      "left": 4980
+     }
+    }
+   ], 
+   "width": 12120, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "", 
+     "request": "ReadMemoryByAddress", 
+     "width": 2580, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 8520, 
+      "top": 6900, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF PPBs avant en s\u00e9rie", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 360, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF PPV conducteur", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 660, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABF CDC Niveau 1", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 960, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABF CDC Niveau 2", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 1260, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABLAT THORAX CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF AB RIDEAU CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 1860, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF RIDEAU CDC 3e rang", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABLAT Thorax AR C\u00f4t\u00e9 CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 2460, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Allumeurs d\u00e9j\u00e0 mis \u00e0 feu_partie basse", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3825, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "calculateur \u00e0 changer", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Crash non confirm\u00e9 sur choc frontal", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Crash non confirm\u00e9 sur choc lateral", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Safing ferm\u00e9 en roulage", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nb de RAZ EEPROM", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4560, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension batterie Hors Gamme*", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2205, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF LIGNE 4 Asic 1", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 360, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF PPV passager", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 660, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABF PSG Niveau 1", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 960, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABF PSG Niveau 2", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 1260, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABLAT THORAX PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF AB RIDEAU PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 1860, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF RIDEAU PSG 3e rang", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF ABLAT Thorax AR c\u00f4t\u00e9 PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 2460, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Allumeurs d\u00e9j\u00e0 mis \u00e0 feu_partie haute", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2730, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3360, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 4080
+     }
+    }
+   ]
+  }, 
+  "LectureDTC": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Parametre de pilotage High G", 
+     "request": "Pilotage Fonction High G X73", 
+     "width": 2085, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 5760, 
+      "height": 300, 
+      "left": 1440
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DISPONIBLE UNIQUEMENT EN X73", 
+     "bbox": {
+      "width": 4800, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(15,15,15)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Fiche About pour \u00e9l\u00e9ments avec *", 
+     "bbox": {
+      "width": 3300, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 6960
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PRESENT  FUGITIF", 
+     "bbox": {
+      "width": 1395, 
+      "top": 435, 
+      "height": 300, 
+      "left": 3420
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PRESENT  FUGITIF", 
+     "bbox": {
+      "width": 1440, 
+      "top": 435, 
+      "height": 300, 
+      "left": 9135
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6330, 
+   "buttons": [
+    {
+     "text": "AccelDiag", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Acc\u00e9l\u00e9ration autodiag"
+      }
+     ], 
+     "uniquename": "AccelDiag_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 1500, 
+      "top": 4380, 
+      "height": 420, 
+      "left": 0
+     }
+    }, 
+    {
+     "text": "ClearDiag", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ClearDiagInformation"
+      }
+     ], 
+     "uniquename": "ClearDiag_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 0, 
+      "height": 420, 
+      "left": 4920
+     }
+    }, 
+    {
+     "text": "Piloter BIS", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Pilotage Fonction High G X73"
+      }
+     ], 
+     "uniquename": "Piloter BIS_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1500, 
+      "top": 5685, 
+      "height": 435, 
+      "left": -105
+     }
+    }, 
+    {
+     "text": "ReadDTC", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ReadStatusDTC"
+      }
+     ], 
+     "uniquename": "ReadDTC_3", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 390, 
+      "height": 360, 
+      "left": 930
+     }
+    }, 
+    {
+     "text": "ReadDTCSuivants", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ReadStatusDTCSuivants"
+      }
+     ], 
+     "uniquename": "ReadDTCSuivants_4", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 390, 
+      "height": 360, 
+      "left": 6615
+     }
+    }
+   ], 
+   "width": 11730, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "", 
+     "request": "ReadStatusDTC", 
+     "width": 3660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 11400, 
+      "top": 3195, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 3660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 11400, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nb de d\u00e9fauts pr\u00e9sents enregistr\u00e9s en RAM", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4380, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nb de d\u00e9fauts fugitifs enregistr\u00e9s en RAM", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 4380, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 4140, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC01*", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 780, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC02", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC03", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC04", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC05", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3465, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC06", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3465, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC07", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3465, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC08", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3465, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 15
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nbre de DTC", 
+     "request": "ReadStatusDTC", 
+     "width": 1830, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2700, 
+      "top": 60, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autodiagnostic acc\u00e9l\u00e9r\u00e9", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat du t\u00e9moin defaut airbag", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2820, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 4740, 
+      "height": 360, 
+      "left": 1560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC01 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 780, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC02 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC03 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC04 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC05 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC06 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC07 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC08 pr\u00e9sent", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 405, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 3615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC01 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 780, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC02 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC03 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC04 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC05 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC06 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC07 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC08 fugitif", 
+     "request": "ReadStatusDTC", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 4080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT01*", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 780, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT02", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT03", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT04", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT05", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT06", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT07", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT08", 
+     "request": "ReadStatusDTC", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC09", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 795, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC10", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 1095, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC11", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 1395, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC12", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 1695, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC13", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 1995, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC14", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 2295, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC15", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 2595, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC16", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 3460, 
+      "top": 2895, 
+      "height": 300, 
+      "left": 5790
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension batterie Hors Gamme*", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2295, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 60, 
+      "height": 300, 
+      "left": 6480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N\u00b0 logiciel", 
+     "request": "Identification UCE centrale", 
+     "width": 1200, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 3840, 
+      "height": 360, 
+      "left": 8760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC09 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 780, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC10 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC11 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC12 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC13 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC14 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC15 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC16 pr\u00e9sent", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 9300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC09 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 780, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC10 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC11 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC12 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC13 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC14 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC15 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DTC16 fugitif", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 480, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 9840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT09", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 780, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT10", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT11", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT12", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT13", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT14", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT15", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 10320
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "STAT16", 
+     "request": "ReadStatusDTCSuivants", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 7.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 10320
+     }
+    }
+   ]
+  }, 
+  "Reseau CAN": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(15,15,15)", 
+     "text": "ACU3", 
+     "bbox": {
+      "width": 7680, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 60
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "SYNTHESE DEFAUTS CAN DANS TRAME DIAG MUX $21/$82", 
+     "bbox": {
+      "width": 7755, 
+      "top": 0, 
+      "height": 420, 
+      "left": -15
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,128,64)", 
+     "text": "Trame ABS Freins_Base_Lente Ident 741Hex", 
+     "bbox": {
+      "width": 3900, 
+      "top": 420, 
+      "height": 300, 
+      "left": 3840
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "Trame TDB_Base Ident 711Hex", 
+     "bbox": {
+      "width": 3840, 
+      "top": 420, 
+      "height": 300, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 4500, 
+   "buttons": [], 
+   "width": 8520, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Parametre TDB absent", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 780, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Statut presence TDB", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "C_Absent a 255 pour TDB", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Compteur M_Absent pour TDB", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Param\u00e8tre Module muet", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3780, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Statut Muet", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3780, 
+      "top": 2700, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "C_Mute a 255", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3780, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Compteur M_Mute", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3780, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Parametre ABS absent", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 780, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Statut presence ABS", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "C_Absent a 255 pour ABS", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Compteur M_Absent pour ABS", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Param\u00e8tre BUS OFF", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Statut BusOFF", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 2700, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "C_BusOFF a 255", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Compteur M_BusOFF", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "R\u00e9f\u00e9rence messagerie MUX", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2175, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 3720, 
+      "height": 360, 
+      "left": 3900
+     }
+    }
+   ]
+  }, 
+  "Inhibition passager": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration inhibition PSG", 
+     "request": "Configuration Inhibition Airbags Passagers", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7015, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Inhibition AB_PSG en APV", 
+     "request": "Inhibition APV", 
+     "width": 2450, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7000, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 240
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "INHIBITION AIRBAGS PASSAGERS", 
+     "bbox": {
+      "width": 8700, 
+      "top": 120, 
+      "height": 420, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 13.5
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 4125, 
+   "buttons": [
+    {
+     "text": "Appliquer inhib ", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Configuration Inhibition Airbags Passagers"
+      }
+     ], 
+     "uniquename": "Appliquer inhib _0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1575, 
+      "top": 1680, 
+      "height": 330, 
+      "left": 7320
+     }
+    }, 
+    {
+     "text": "Inhib APV", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Inhibition APV"
+      }
+     ], 
+     "uniquename": "Inhib APV_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 1980, 
+      "height": 330, 
+      "left": 7350
+     }
+    }
+   ], 
+   "width": 11175, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Config inhibition PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8610, 
+      "top": 660, 
+      "height": 300, 
+      "left": 285
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat Instantann\u00e9 d'inhibition des ABPSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8610, 
+      "top": 960, 
+      "height": 300, 
+      "left": 285
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat inhibition ABPSG par APV", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8610, 
+      "top": 1260, 
+      "height": 300, 
+      "left": 285
+     }
+    }
+   ]
+  }, 
+  "Synthese infos UCE": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Verrouillage_D\u00e9verrouillage", 
+     "request": "Verrouillage D\u00e9verrouillage", 
+     "width": 1995, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3750, 
+      "top": 8760, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Parametre pilotage t\u00e9moins", 
+     "request": "Pilotage t\u00e9moins via CAN", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 7245, 
+      "height": 240, 
+      "left": 4530
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat demand\u00e9 sur les t\u00e9moins", 
+     "request": "Pilotage t\u00e9moins via CAN", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 7545, 
+      "height": 240, 
+      "left": 4530
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SessionDiag", 
+     "request": "StartDiagnosticSession", 
+     "width": 1950, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3705, 
+      "top": 9135, 
+      "height": 300, 
+      "left": 4545
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Type de date a lire", 
+     "request": "Lecture des dates", 
+     "width": 1440, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 6645, 
+      "height": 240, 
+      "left": 5370
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Diagnostic r\u00e9seau MUX", 
+     "bbox": {
+      "width": 4320, 
+      "top": 2400, 
+      "height": 240, 
+      "left": 4500
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "E/S disponibles", 
+     "bbox": {
+      "width": 3690, 
+      "top": 7995, 
+      "height": 240, 
+      "left": 15
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Etat du syst\u00e8me", 
+     "bbox": {
+      "width": 4320, 
+      "top": 3240, 
+      "height": 240, 
+      "left": 60
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Fonctions diverses", 
+     "bbox": {
+      "width": 5280, 
+      "top": 8490, 
+      "height": 240, 
+      "left": 4515
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Identification calculateur", 
+     "bbox": {
+      "width": 4320, 
+      "top": 15, 
+      "height": 240, 
+      "left": 15
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Lecture date fab/intervention APV", 
+     "bbox": {
+      "width": 4320, 
+      "top": 6165, 
+      "height": 240, 
+      "left": 4530
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Lecture VIN", 
+     "bbox": {
+      "width": 4320, 
+      "top": 0, 
+      "height": 240, 
+      "left": 4500
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Pilotage t\u00e9moins via CAN", 
+     "bbox": {
+      "width": 5280, 
+      "top": 6945, 
+      "height": 240, 
+      "left": 4530
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Synth\u00e8se infos capteurs", 
+     "bbox": {
+      "width": 4320, 
+      "top": 3840, 
+      "height": 240, 
+      "left": 4500
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Tra\u00e7abilit\u00e9 calculateur", 
+     "bbox": {
+      "width": 4320, 
+      "top": 480, 
+      "height": 240, 
+      "left": 4500
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 10380, 
+   "buttons": [
+    {
+     "text": "Appliquer Mode", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }
+     ], 
+     "uniquename": "Appliquer Mode_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1485, 
+      "top": 9105, 
+      "height": 330, 
+      "left": 8265
+     }
+    }, 
+    {
+     "text": "Lire date", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture des dates"
+      }
+     ], 
+     "uniquename": "Lire date_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 6405, 
+      "height": 480, 
+      "left": 4530
+     }
+    }, 
+    {
+     "text": "Piloter", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Pilotage t\u00e9moins via CAN"
+      }
+     ], 
+     "uniquename": "Piloter_2", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2970, 
+      "top": 8100, 
+      "height": 375, 
+      "left": 6825
+     }
+    }, 
+    {
+     "text": "Verrouille_Deverrouille M\u00e0F", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Verrouillage D\u00e9verrouillage"
+      }
+     ], 
+     "uniquename": "Verrouille_Deverrouille M\u00e0F_3", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1530, 
+      "top": 8760, 
+      "height": 330, 
+      "left": 8235
+     }
+    }
+   ], 
+   "width": 10290, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Satellite Conducteur", 
+     "request": "Identification UCE centrale", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 8265, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Satellite Passager", 
+     "request": "Identification UCE centrale", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 8550, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Position si\u00e8ge conducteur", 
+     "request": "Identification UCE centrale", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 8850, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Position si\u00e8ge passager", 
+     "request": "Identification UCE centrale", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 9150, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ISOFIX/CLE inhibition", 
+     "request": "Identification UCE centrale", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 9450, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Fonction High-G", 
+     "request": "Identification UCE centrale", 
+     "width": 2180, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 9750, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MAF tous allumeurs", 
+     "request": "Etat D\u00e9clenchement Allumeurs", 
+     "width": 2235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4335, 
+      "top": 7560, 
+      "height": 240, 
+      "left": 45
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N\u00b0 8200...", 
+     "request": "Identification UCE centrale", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 240, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Indice piece", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 480, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Code identification diagnostic", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 720, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Code ITG N\u00b0 fournisseur", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 960, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N\u00b0 Hardware", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1200, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N\u00b0 version", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1440, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N\u00b0 calibration", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1680, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Type v\u00e9hicule hote", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1920, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Version logiciel MCU safing", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2160, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nbre maxi de voies ASIC", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2400, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N\u00b0 logiciel", 
+     "request": "Identification UCE centrale", 
+     "width": 3060, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2640, 
+      "height": 360, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nb de d\u00e9fauts pr\u00e9sents enregistr\u00e9s en RAM", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3480, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nb de d\u00e9fauts fugitifs enregistr\u00e9s en RAM", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3720, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Voyant defaut command\u00e9 suite \u00e0 crash", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3960, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Boitier verrouill\u00e9 par diagnostic", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4200, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Boitier configur\u00e9 par diagnostic", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4440, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat du t\u00e9moin defaut airbag", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4680, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat t\u00e9moin AB_OFF", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4920, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "calculateur \u00e0 changer", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 5160, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autodiagnostic acc\u00e9l\u00e9r\u00e9", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 5400, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Allumeurs d\u00e9j\u00e0 mis \u00e0 feu_partie basse", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 5640, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Allumeurs d\u00e9j\u00e0 mis \u00e0 feu_partie haute", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 5880, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Seuils alerte imp\u00e9dance modifi\u00e9s", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6120, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Crash non confirm\u00e9 sur choc frontal", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6360, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Crash non confirm\u00e9 sur choc lateral", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6600, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Safing ferm\u00e9 en roulage", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6840, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nb de RAZ EEPROM", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3300, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 7080, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension batterie Hors Gamme*", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 2220, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 7320, 
+      "height": 240, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ES disponibles", 
+     "request": "Identification UCE centrale", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 600, 
+      "top": 8010, 
+      "height": 240, 
+      "left": 3720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VIN lu", 
+     "request": "Lecture VIN", 
+     "width": 600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 240, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Annee fab", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 735, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "quantieme fab", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 975, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N individuel", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1200, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CKS ROM", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1440, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CKS E2P zone protegee totale", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1680, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CKS E2P zone protegee crash", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1920, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "N version E2P", 
+     "request": "Trame de tra\u00e7abilit\u00e9", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2160, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "R\u00e9f\u00e9rence messagerie MUX", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2640, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Param\u00e8tre BUS OFF", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2880, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Param\u00e8tre Module muet", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3120, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Parametre TDB absent", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3360, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Parametre ABS absent", 
+     "request": "Diagnostic r\u00e9seau MUX", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3600, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat position siege conducteur", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4155, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat ISOFIX A / CLE", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4395, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat ISOFIX B", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 4635, 
+      "height": 240, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat ISOFIX B", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 4635, 
+      "height": 285, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "TDB_BASE CAN", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4315, 
+      "top": 5175, 
+      "height": 270, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse ABS CAN", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2270, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4300, 
+      "top": 4905, 
+      "height": 270, 
+      "left": 4515
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status pilotage t\u00e9moin", 
+     "request": "Pilotage t\u00e9moins via CAN", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 7845, 
+      "height": 240, 
+      "left": 4530
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ann\u00e9e-Mois-Jour", 
+     "request": "Lecture des dates", 
+     "width": 1440, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 6405, 
+      "height": 240, 
+      "left": 5370
+     }
+    }
+   ]
+  }, 
+  "Imped et etats capteurs": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[1,8 - 4]", 
+     "bbox": {
+      "width": 975, 
+      "top": 750, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[1,8 - 4]", 
+     "bbox": {
+      "width": 975, 
+      "top": 1350, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[1,8 - 4]", 
+     "bbox": {
+      "width": 975, 
+      "top": 2550, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[1,8 - 4]", 
+     "bbox": {
+      "width": 975, 
+      "top": 1650, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[1,8 - 4]", 
+     "bbox": {
+      "width": 975, 
+      "top": 1050, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[1,8 - 4]", 
+     "bbox": {
+      "width": 975, 
+      "top": 1950, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[2,9 - 6,2]", 
+     "bbox": {
+      "width": 975, 
+      "top": 450, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "[3,6 - 6,2]", 
+     "bbox": {
+      "width": 975, 
+      "top": 2250, 
+      "height": 300, 
+      "left": 9240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Autres Infos", 
+     "bbox": {
+      "width": 6195, 
+      "top": 4860, 
+      "height": 420, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 13.5
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Capteurs (Ohm)", 
+     "bbox": {
+      "width": 10065, 
+      "top": 3060, 
+      "height": 420, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 13.5
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ISOFIX non disponible", 
+     "bbox": {
+      "width": 1916, 
+      "top": 4800, 
+      "height": 240, 
+      "left": 8066
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,128)", 
+     "text": "Lignes de mise \u00e0 feu (Ohm)", 
+     "bbox": {
+      "width": 8820, 
+      "top": 0, 
+      "height": 420, 
+      "left": 60
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Validite", 
+     "bbox": {
+      "width": 720, 
+      "top": 75, 
+      "height": 300, 
+      "left": 9210
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6990, 
+   "buttons": [], 
+   "width": 11505, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance capteur position siege conducteur", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 4740, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 3540, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance cl\u00e9 ou ISOFIX A", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 4740, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 4140, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance capteur ISOFIX B", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 4740, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_CDC_NIV1 As 2-07", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 420, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_PSG_NIV1 As 2-05", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 720, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU CDC As 3-09", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 1020, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU CDC 3e rang As 4-13", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT Thorax AR c\u00f4t\u00e9 CDC", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4380, 
+      "top": 1620, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance PPV conducteur As 1-01", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance PPBs avant en s\u00e9rie As 1-03", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4380, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT_CDC As 3-11", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Nbre maxi de voies ASIC", 
+     "request": "Identification UCE centrale", 
+     "width": 4740, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 5340, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ligne As 1-04", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 4725, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6108, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension mesuree sur  entree High G pour X73", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 4740, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 5940, 
+      "height": 300, 
+      "left": 60
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_CDC_NIV2 As 2-08", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 420, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_PSG_NIV2 As 2-06", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 720, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU PSG As 3-10", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 1020, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU PSG 3e rang As 4-14", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4383, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT Thorax AR c\u00f4t\u00e9 PSG", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4380, 
+      "top": 1620, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance PPV passager As 1-02", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3510, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4380, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT_PSG As 3-12", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3450, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat position siege conducteur", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 2745, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3930, 
+      "top": 3540, 
+      "height": 300, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat ISOFIX A / CLE", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 1965, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 4140, 
+      "height": 300, 
+      "left": 6150
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat ISOFIX B", 
+     "request": "Synth\u00e8se infos capteurs", 
+     "width": 1965, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 6150
+     }
+    }
+   ]
+  }, 
+  "Configurations": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser High G pour X73", 
+     "request": "Configuration ES", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 7965, 
+      "height": 300, 
+      "left": -45
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser PPV conducteur", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 840, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser PPV passager", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 1140, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser PPB avant en s\u00e9rie", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 1440, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser ligne 04 Asic 1", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 1740, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB CDC Niveau 1", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB CDC Niveau 2", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 2340, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB PSG Niveau 1", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB PSG Niveau 2", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 2940, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser ABLAT Thorax CDC", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser ABLAT Thorax PSG", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 3540, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB RIDEAU CDC", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB RIDEAU PSG", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 4140, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser ABLAT Thorax AR CDC", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser ABLAT Thorax AR PSG", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 4740, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB RIDEAU CDC 3e rang\u00e9e", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser AB RIDEAU PSG 3e rang\u00e9e", 
+     "request": "Configuration MAF", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 5340, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser capteur posit. siege CDC", 
+     "request": "Configuration ES", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 6060, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Autoriser CLE INHIBITION", 
+     "request": "Configuration ES", 
+     "width": 3110, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4420, 
+      "top": 6660, 
+      "height": 300, 
+      "left": 15
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Actuellt pris en compte", 
+     "bbox": {
+      "width": 1020, 
+      "top": 360, 
+      "height": 420, 
+      "left": 5760
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,255,128)", 
+     "text": "CONFIG E/S", 
+     "bbox": {
+      "width": 5655, 
+      "top": 5760, 
+      "height": 345, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 13.5
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,128,128)", 
+     "text": "CONFIG LIGNES DE MISE A FEU", 
+     "bbox": {
+      "width": 5700, 
+      "top": 420, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RESERVE X73", 
+     "bbox": {
+      "width": 3300, 
+      "top": 7545, 
+      "height": 300, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(15,15,15)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8565, 
+   "buttons": [
+    {
+     "text": "APPLIQUER CONFIG E/S", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Configuration ES"
+      }
+     ], 
+     "uniquename": "APPLIQUER CONFIG E/S_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 6120, 
+      "height": 840, 
+      "left": 4440
+     }
+    }, 
+    {
+     "text": "APPLIQUER CONFIG MISE A FEU", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Configuration MAF"
+      }
+     ], 
+     "uniquename": "APPLIQUER CONFIG MISE A FEU_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1260, 
+      "top": 960, 
+      "height": 1800, 
+      "left": 4440
+     }
+    }, 
+    {
+     "text": "RETOUR CONFIG CAPTEURS PAR DEFAUT", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Retour Configuration ES par defaut"
+      }
+     ], 
+     "uniquename": "RETOUR CONFIG CAPTEURS PAR DEFAUT_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 7095, 
+      "height": 1080, 
+      "left": 4425
+     }
+    }, 
+    {
+     "text": "RETOUR CONFIG MAF PAR DEFAUT", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Retour Configuration MAF par defaut"
+      }
+     ], 
+     "uniquename": "RETOUR CONFIG MAF PAR DEFAUT_3", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1260, 
+      "top": 4440, 
+      "height": 1140, 
+      "left": 4440
+     }
+    }
+   ], 
+   "width": 12120, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Voyant defaut command\u00e9 suite \u00e0 crash", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 3120, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 60, 
+      "height": 300, 
+      "left": 0
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration HighG pour X73", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 7965, 
+      "height": 300, 
+      "left": 5730
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration capteur posit. siege CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 6060, 
+      "height": 300, 
+      "left": 5745
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration ISOFIX", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 6660, 
+      "height": 300, 
+      "left": 5745
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration PPV conducteur", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 840, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration PPV passager", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration PPBs avant en s\u00e9rie", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 1380, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration ligne 04 Asic 1", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration AB CDC Niveau 1", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration AB CDC Niveau 2", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration AB PSG Niveau 1", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration AB PSG Niveau 2", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration ABLAT THORAX CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 3180, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration ABLAT THORAX PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration RIDEAU CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 3780, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration RIDEAU PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 4080, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration ABLAT Thorax AR c\u00f4t\u00e9 CDC", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 4380, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration ABLAT Thorax AR c\u00f4t\u00e9 PSG", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration RIDEAU CDC 3e rang", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 4980, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Configuration RIDEAU PSG 3e rang", 
+     "request": "Etat du syst\u00e8me", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 825, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension mesuree sur  entree High G pour X73", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4795, 
+      "top": 7995, 
+      "height": 300, 
+      "left": 6690
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance PPV conducteur As 1-01", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 840, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance PPV passager As 1-02", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1140, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance PPBs avant en s\u00e9rie As 1-03", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3815, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4815, 
+      "top": 1440, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ligne As 1-04", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1740, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_CDC_NIV1 As 2-07", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_CDC_NIV2 As 2-08", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2340, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_PSG_NIV1 As 2-05", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABF_PSG_NIV2 As 2-06", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2940, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT_CDC As 3-11", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 3240, 
+      "height": 322, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT_PSG As 3-12", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 3562, 
+      "height": 322, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU CDC As 3-09", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 3884, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU PSG As 3-10", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 4184, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU CDC 3e rang As 4-13", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 4484, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance RIDEAU PSG 3e rang As 4-14", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 4784, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT Thorax AR c\u00f4t\u00e9 CDC", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 5084, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance ABLAT Thorax AR c\u00f4t\u00e9 PSG", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 5384, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance capteur position siege conducteur", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 6720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Imp\u00e9dance cl\u00e9 ou ISOFIX A", 
+     "request": "Lecture imp\u00e9dances lignes MAF et capteurs", 
+     "width": 3800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 6660, 
+      "height": 300, 
+      "left": 6720
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "DTC": [
+   "LectureDTC"
+  ], 
+  "Tout Usage": [
+   "Configurations", 
+   "Etat Post Crash", 
+   "Imped et etats capteurs", 
+   "Inhibition passager", 
+   "Reseau CAN", 
+   "Synthese infos UCE"
+  ]
+ }
+}

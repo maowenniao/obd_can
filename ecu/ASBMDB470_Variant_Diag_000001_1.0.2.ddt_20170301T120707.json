@@ -1,0 +1,513 @@
+{
+"obd": {
+	"baudrate": 250000, 
+	"protocol": "CAN", 
+	"recv_id": "69C", 
+	"funcname": "ASBMD", 
+	"funcaddr": "400", 
+	"send_id": "6BC"
+}, 
+"devices": [], 
+"ecuname": "ASBMDB470_470_1.0.2.ddt", 
+"autoidents": [
+	{
+	"diagversion": "000", 
+	"supplier": "1111", 
+	"version": "0000", 
+	"soft": "2222"
+	}, 
+	{
+	"diagversion": "001", 
+	"supplier": "1111", 
+	"version": "0000", 
+	"soft": "2222"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.Hardware Version Information Read", 
+	"replybytes": "62F150000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HW - patch level": {
+		"firstbyte": 6
+		}, 
+		"HW - week": {
+		"firstbyte": 5
+		}, 
+		"HW - year": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F150"
+	}, 
+	{
+	"name": "DataRead.ECU Serial Number Read", 
+	"replybytes": "62F18C00000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU Serial Number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.Active Diagnostic Information Read", 
+	"replybytes": "62F10000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Active Diagnostic Session": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"ECU Software Mode": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Identification": {
+		"firstbyte": 4
+		}, 
+		"Active Diagnostic Variant": {
+		"firstbyte": 5
+		}, 
+		"Active Diagnostic Version": {
+		"firstbyte": 6
+		}, 
+		"Gateway": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F100"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.Mercedes Car Group Hardware Part Number Read", 
+	"replybytes": "62F11100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Hardware Part Number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F111"
+	}, 
+	{
+	"name": "DataRead.Software Version Information Read", 
+	"replybytes": "62F151000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SW - week": {
+		"firstbyte": 5
+		}, 
+		"SW - year": {
+		"firstbyte": 4
+		}, 
+		"SW - patch level": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F151"
+	}
+], 
+"data": {
+	"ECU Serial Number": {
+	"bytesascii": true, 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"Active Diagnostic Version": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"CrcOfLogSave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB coding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"SW - year": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Identification": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"signed": true
+	}, 
+	"Active Diagnostic Variant": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"SessionName": {
+	"lists": {
+		"192": "ExtendedDiagnosticSession", 
+		"129": "DefaultSession", 
+		"133": "ProgrammingSession", 
+		"134": "DevelopmentSession"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"ProgrammingToolReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"SW - patch level": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"0": "Stop", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "Start Permanent"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Output Control Command.r": {
+	"lists": {
+		"0": "Stop", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "Start Permanent"
+	}
+	}, 
+	"Output Permanent Control List": {}, 
+	"TimeOfReprogramming": {
+	"comment": "Cod\u00e9 en BCD", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DateOfReprogramming": {
+	"comment": "Cod\u00e9 en BCD", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurrenceCounter (use by Failure Page to decode data)"
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"HW - week": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"ProgrammingSiteReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"HW - patch level": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"HW - year": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Hardware Part Number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VIN CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"SW - week": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Active Diagnostic Session": {
+	"bitscount": 7, 
+	"lists": {
+		"1": "Default", 
+		"2": "Programming", 
+		"3": "Extended", 
+		"4": "Safety System Diagnostic Session", 
+		"73": "StandBy"
+	}, 
+	"signed": true
+	}, 
+	"NumberOfReprogrammings": {
+	"byte": true
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "VIN lu dans la trameg\u00e9n\u00e9rique $2181"
+	}, 
+	"Gateway": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "false", 
+		"1": "true"
+	}, 
+	"signed": true
+	}, 
+	"Output Permanent Control List.r": {}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually stopped"
+	}
+	}, 
+	"ECU Software Mode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Running in Application", 
+		"1": "Running in Boot"
+	}, 
+	"signed": true
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"SaveMarking": {
+	"byte": true
+	}, 
+	"ApprovalNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

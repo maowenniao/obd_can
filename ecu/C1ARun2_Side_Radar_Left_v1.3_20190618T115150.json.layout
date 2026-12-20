@@ -1,0 +1,6700 @@
+{
+ "screens": {
+  "Auto_Alignment": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "overwrite_misalignement_angle", 
+     "request": "DataWrite.overwrite_misalignement_angle", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1990, 
+      "top": 7215, 
+      "height": 300, 
+      "left": 7890
+     }
+    }
+   ], 
+   "color": "rgb(0,128,0)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Angle stored", 
+     "bbox": {
+      "width": 9105, 
+      "top": 1125, 
+      "height": 2385, 
+      "left": 1335
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "--> DEV : Overwrite Azimuth Alignement", 
+     "bbox": {
+      "width": 9060, 
+      "top": 6540, 
+      "height": 1305, 
+      "left": 1350
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(148,148,148)", 
+     "text": "Auto Alignement", 
+     "bbox": {
+      "width": 10695, 
+      "top": 180, 
+      "height": 630, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Routine status", 
+     "bbox": {
+      "width": 9060, 
+      "top": 3690, 
+      "height": 2670, 
+      "left": 1350
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Reset ECU", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset.HW"
+      }
+     ], 
+     "uniquename": "Reset ECU_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1215, 
+      "top": 270, 
+      "height": 450, 
+      "left": 8055
+     }
+    }, 
+    {
+     "text": "Read Angle", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.prm.AUTO_ALIGNMENT_STATUS"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.auto_Alignment"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.overwrite_misalignement_angle"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "Read Angle_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 270, 
+      "height": 450, 
+      "left": 6150
+     }
+    }, 
+    {
+     "text": "WRITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.overwrite_misalignement_angle"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "DataRead.overwrite_misalignement_angle"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.prm.AUTO_ALIGNMENT_STATUS"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.auto_Alignment"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "WRITE_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 6720, 
+      "height": 375, 
+      "left": 8205
+     }
+    }
+   ], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "prm.AUTO_ALIGNMENT_STATUS.NVM_offset_Azimuth", 
+     "request": "DataRead.prm.AUTO_ALIGNMENT_STATUS", 
+     "width": 4790, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7990, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 1845
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "prm.AUTO_ALIGNMENT_STATUS.NVM_offset_Vertical", 
+     "request": "DataRead.prm.AUTO_ALIGNMENT_STATUS", 
+     "width": 4790, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7990, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 1845
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "prm.AUTO_ALIGNMENT_STATUS.NVM_number_of_write_since_last_initial_calibrations", 
+     "request": "DataRead.prm.AUTO_ALIGNMENT_STATUS", 
+     "width": 4790, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7990, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 1845
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "prm.AUTO_ALIGNMENT_STATUS.Alignment_Auto_QF_Status_NVM_Azimuth", 
+     "request": "DataRead.prm.AUTO_ALIGNMENT_STATUS", 
+     "width": 4790, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7990, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 1845
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "prm.AUTO_ALIGNMENT_STATUS.Alignment_Auto_QF_Status_NVM_Vertical", 
+     "request": "DataRead.prm.AUTO_ALIGNMENT_STATUS", 
+     "width": 4790, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7990, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 1845
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "auto_Alignment.state", 
+     "request": "DataRead.auto_Alignment", 
+     "width": 4640, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7907, 
+      "top": 4230, 
+      "height": 300, 
+      "left": 2004
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "auto_Alignment.converged_confirmed", 
+     "request": "DataRead.auto_Alignment", 
+     "width": 4640, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7907, 
+      "top": 4530, 
+      "height": 300, 
+      "left": 2004
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "auto_Alignment.algo_Azimuth_Estimated", 
+     "request": "DataRead.auto_Alignment", 
+     "width": 4640, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7907, 
+      "top": 4830, 
+      "height": 300, 
+      "left": 2004
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "auto_Alignment.status", 
+     "request": "DataRead.auto_Alignment", 
+     "width": 4640, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7907, 
+      "top": 5130, 
+      "height": 300, 
+      "left": 2004
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "auto_Alignment.misaligned_error", 
+     "request": "DataRead.auto_Alignment", 
+     "width": 4640, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7907, 
+      "top": 5430, 
+      "height": 300, 
+      "left": 2004
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "auto_Alignment.angle_ref", 
+     "request": "DataRead.auto_Alignment", 
+     "width": 4640, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7907, 
+      "top": 5730, 
+      "height": 300, 
+      "left": 2004
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "overwrite_misalignement_angle", 
+     "request": "DataRead.overwrite_misalignement_angle", 
+     "width": 3635, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5620, 
+      "top": 7215, 
+      "height": 300, 
+      "left": 2085
+     }
+    }
+   ]
+  }, 
+  "LED": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.DayBlinkLuminance", 
+     "request": "DataWrite.LED_Luminance", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 2565, 
+      "height": 300, 
+      "left": 8400
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.NightBlinkLuminance", 
+     "request": "DataWrite.LED_Luminance", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 2865, 
+      "height": 300, 
+      "left": 8400
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.DayContiniousOnLuminance", 
+     "request": "DataWrite.LED_Luminance", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 3165, 
+      "height": 300, 
+      "left": 8400
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.NightContiniousOnLuminance", 
+     "request": "DataWrite.LED_Luminance", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 3465, 
+      "height": 300, 
+      "left": 8400
+     }
+    }
+   ], 
+   "color": "rgb(174,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "LED Configuration", 
+     "bbox": {
+      "width": 2700, 
+      "top": 645, 
+      "height": 630, 
+      "left": 585
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 23.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(174,0,0)", 
+     "text": "Condition to turn on LED : IGN ON", 
+     "bbox": {
+      "width": 11248, 
+      "top": 4395, 
+      "height": 210, 
+      "left": 450
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "", 
+     "bbox": {
+      "width": 11325, 
+      "top": 390, 
+      "height": 1110, 
+      "left": 375
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "", 
+     "bbox": {
+      "width": 11248, 
+      "top": 1950, 
+      "height": 2130, 
+      "left": 420
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 5460, 
+   "buttons": [
+    {
+     "text": "Write LED", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.LED_Luminance"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.LED_Luminance"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "Write LED_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 2070, 
+      "height": 360, 
+      "left": 8445
+     }
+    }, 
+    {
+     "text": "Reset ECU", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset.HW"
+      }
+     ], 
+     "uniquename": "Reset ECU_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 721, 
+      "height": 480, 
+      "left": 4035
+     }
+    }, 
+    {
+     "text": "Read LED", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.LED_Luminance"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "Read LED_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1680, 
+      "top": 2070, 
+      "height": 360, 
+      "left": 5805
+     }
+    }, 
+    {
+     "text": "Turn ON Blink", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "IO_Control_Blink"
+      }
+     ], 
+     "uniquename": "Turn ON Blink_3", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 705, 
+      "height": 480, 
+      "left": 7815
+     }
+    }, 
+    {
+     "text": "Turn OFF", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "IO_ReturnControl"
+      }
+     ], 
+     "uniquename": "Turn OFF_4", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 705, 
+      "height": 480, 
+      "left": 9660
+     }
+    }, 
+    {
+     "text": "Turn ON Continous", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "IO_Control_Continious"
+      }
+     ], 
+     "uniquename": "Turn ON Continous_5", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 720, 
+      "height": 480, 
+      "left": 5910
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.DayBlinkLuminance", 
+     "request": "DataRead.LED_Luminance", 
+     "width": 4535, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6280, 
+      "top": 2565, 
+      "height": 300, 
+      "left": 1245
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.NightBlinkLuminance", 
+     "request": "DataRead.LED_Luminance", 
+     "width": 4535, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6280, 
+      "top": 2850, 
+      "height": 300, 
+      "left": 1245
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.DayContiniousOnLuminance", 
+     "request": "DataRead.LED_Luminance", 
+     "width": 4535, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6280, 
+      "top": 3150, 
+      "height": 300, 
+      "left": 1245
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED_Luminance.NightContiniousOnLuminance", 
+     "request": "DataRead.LED_Luminance", 
+     "width": 4535, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6280, 
+      "top": 3450, 
+      "height": 300, 
+      "left": 1245
+     }
+    }
+   ]
+  }, 
+  "CFG.VEHICLE": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.4WS", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SelfSteerGradient", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SteeringRatio", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 2820, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WheelBase.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.CenterGravityHeight", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.LongPosToCoG", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.AxisLoadRatioDistr", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VehicleWidth", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VehicleLength", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VehicleWeight", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WhlLoadDepFrontAxle", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 5220, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WhlLoadDepRearAxle", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WheelCircumference", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 5820, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WhlTcksPerRev", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.LatPos.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 6420, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.LongPos.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VertPos.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 7020, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.Architecture_Type", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 7320, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.Engine_Type", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 7620, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.Gearbox_Type", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.longitude_Offset_VCS.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 8220, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.latitude_Offset_VCS.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 8520, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_long", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 8820, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_lat", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 9120, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_heigth.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 9420, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_angle_azimuth", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 9720, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_angle_elevation.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1650, 
+      "top": 10020, 
+      "height": 300, 
+      "left": 5550
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_angle_roll.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_polarity.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_long", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 2820, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_lat", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_heigth.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_angle_azimuth", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_angle_elevation.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_angle_roll.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_polarity.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_long", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_lat", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 5220, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_heigth.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_angle_azimuth", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 5820, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_angle_elevation.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_angle_roll.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 6420, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_polarity.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_long", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 7020, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_lat", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 7320, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_heigth.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 7620, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_angle_azimuth", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_angle_elevation.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 8220, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_angle_roll.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 8520, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_polarity.NotUsed", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 8820, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.RearAxleDistance", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 9120, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.FrontAxleDistance", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 9420, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.MPUSelection", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 9720, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.ADAS_ECU_Present", 
+     "request": "DataWrite.cfg.VEHICLE_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 10020, 
+      "height": 300, 
+      "left": 12600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_TYPE.Vehicle_Type", 
+     "request": "DataWrite.cfg.VEHICLE_TYPE", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1630, 
+      "top": 10725, 
+      "height": 300, 
+      "left": 6765
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_TYPE.Variant_Type", 
+     "request": "DataWrite.cfg.VEHICLE_TYPE", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1630, 
+      "top": 11025, 
+      "height": 300, 
+      "left": 6765
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_TYPE.threshold", 
+     "request": "DataWrite.cfg.VEHICLE_TYPE", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1630, 
+      "top": 11325, 
+      "height": 300, 
+      "left": 6765
+     }
+    }
+   ], 
+   "color": "rgb(255,204,0)", 
+   "labels": [
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "VEHICLE CONFIG", 
+     "bbox": {
+      "width": 5160, 
+      "top": 480, 
+      "height": 600, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 23.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DID 2003", 
+     "bbox": {
+      "width": 8070, 
+      "top": 10530, 
+      "height": 1215, 
+      "left": 750
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 14.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "READ", 
+     "bbox": {
+      "width": 1500, 
+      "top": 1680, 
+      "height": 390, 
+      "left": 10680
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "READ", 
+     "bbox": {
+      "width": 1560, 
+      "top": 1680, 
+      "height": 390, 
+      "left": 3600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "WRITE", 
+     "bbox": {
+      "width": 1500, 
+      "top": 1680, 
+      "height": 390, 
+      "left": 12600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "WRITE", 
+     "bbox": {
+      "width": 1500, 
+      "top": 1680, 
+      "height": 390, 
+      "left": 5640
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "", 
+     "bbox": {
+      "width": 13800, 
+      "top": 255, 
+      "height": 1065, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "DID 2000", 
+     "bbox": {
+      "width": 13800, 
+      "top": 1560, 
+      "height": 8880, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 14.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 11940, 
+   "buttons": [
+    {
+     "text": "WRITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.cfg.VEHICLE_CONF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.cfg.VEHICLE_TYPE"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.VEHICLE_CONF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.VEHICLE_TYPE"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "WRITE_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2400, 
+      "top": 480, 
+      "height": 600, 
+      "left": 11610
+     }
+    }, 
+    {
+     "text": "READ", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.VEHICLE_CONF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.VEHICLE_TYPE"
+      }
+     ], 
+     "uniquename": "READ_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2400, 
+      "top": 480, 
+      "height": 600, 
+      "left": 8880
+     }
+    }, 
+    {
+     "text": "RESET", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset.HW"
+      }
+     ], 
+     "uniquename": "RESET_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2265, 
+      "top": 480, 
+      "height": 600, 
+      "left": 6240
+     }
+    }
+   ], 
+   "width": 15300, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.4WS", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SelfSteerGradient", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SteeringRatio", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 2820, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WheelBase.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(143,143,143)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.CenterGravityHeight", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.LongPosToCoG", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.AxisLoadRatioDistr", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VehicleWidth", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VehicleLength", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VehicleWeight", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WhlLoadDepFrontAxle", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 5220, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WhlLoadDepRearAxle", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WheelCircumference", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 5820, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.WhlTcksPerRev", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.LatPos.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 6420, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.LongPos.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.VertPos.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 7020, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.Architecture_Type", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 7320, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.Engine_Type", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 7620, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.Gearbox_Type", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.longitude_Offset_VCS.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 8220, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.latitude_Offset_VCS.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 8520, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_long", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 8820, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_lat", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 9120, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_heigth.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 9420, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_angle_azimuth", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2615, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 9720, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_angle_elevation.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2610, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4290, 
+      "top": 10020, 
+      "height": 300, 
+      "left": 960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_angle_roll.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFL_polarity.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_long", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 2820, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_lat", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_heigth.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_angle_azimuth", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_angle_elevation.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_angle_roll.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODFR_polarity.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_long", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_lat", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 5220, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_heigth.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_angle_azimuth", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 5820, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_angle_elevation.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_angle_roll.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 6420, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRL_polarity.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_long", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 7020, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_lat", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 7320, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_heigth.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 7620, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_angle_azimuth", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_angle_elevation.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 8220, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_angle_roll.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 8520, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.SODRR_polarity.NotUsed", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2760, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 8820, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.RearAxleDistance", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 9120, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.FrontAxleDistance", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 9420, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.MPUSelection", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 9720, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_CONF.ADAS_ECU_Present", 
+     "request": "DataRead.cfg.VEHICLE_CONF", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4350, 
+      "top": 10020, 
+      "height": 300, 
+      "left": 7920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_TYPE.Vehicle_Type", 
+     "request": "DataRead.cfg.VEHICLE_TYPE", 
+     "width": 2555, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4240, 
+      "top": 10725, 
+      "height": 300, 
+      "left": 2205
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_TYPE.Variant_Type", 
+     "request": "DataRead.cfg.VEHICLE_TYPE", 
+     "width": 2555, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4240, 
+      "top": 11025, 
+      "height": 300, 
+      "left": 2205
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.VEHICLE_TYPE.threshold", 
+     "request": "DataRead.cfg.VEHICLE_TYPE", 
+     "width": 2555, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4240, 
+      "top": 11325, 
+      "height": 300, 
+      "left": 2205
+     }
+    }
+   ]
+  }, 
+  "EOL_Alignment": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Doppler_azimuth_angle", 
+     "request": "DataWrite.EOL_Alignment", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2057, 
+      "top": 2580, 
+      "height": 300, 
+      "left": 7905
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Doppler_range", 
+     "request": "DataWrite.EOL_Alignment", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2057, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 7905
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Doppler_range_rate", 
+     "request": "DataWrite.EOL_Alignment", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2057, 
+      "top": 3180, 
+      "height": 300, 
+      "left": 7905
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Stationary_alignment_updates_needed", 
+     "request": "DataWrite.EOL_Alignment", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2057, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 7905
+     }
+    }
+   ], 
+   "color": "rgb(9,0,174)", 
+   "labels": [
+    {
+     "color": "rgb(148,148,148)", 
+     "text": "EOL Alignement", 
+     "bbox": {
+      "width": 10695, 
+      "top": 180, 
+      "height": 630, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Routine Status", 
+     "bbox": {
+      "width": 9570, 
+      "top": 4755, 
+      "height": 2760, 
+      "left": 1065
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Target Position", 
+     "bbox": {
+      "width": 9660, 
+      "top": 1185, 
+      "height": 3390, 
+      "left": 1035
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Start", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "RoutineControl.Routine Alignment Factory.Start"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "RoutineControl.Routine Alignment Factory.RequestRoutineResults"
+      }
+     ], 
+     "uniquename": "Start_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 300, 
+      "height": 450, 
+      "left": 6510
+     }
+    }, 
+    {
+     "text": "WRITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.EOL_Alignment"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.EOL_Alignment"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "WRITE_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 1830, 
+      "height": 450, 
+      "left": 8145
+     }
+    }, 
+    {
+     "text": "READ", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.EOL_Alignment"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "READ_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 1830, 
+      "height": 450, 
+      "left": 5970
+     }
+    }, 
+    {
+     "text": "Stop", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RoutineControl.Routine Alignment Factory.Stop"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "RoutineControl.Routine Alignment Factory.RequestRoutineResults"
+      }
+     ], 
+     "uniquename": "Stop_3", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 300, 
+      "height": 450, 
+      "left": 8100
+     }
+    }, 
+    {
+     "text": "Status", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RoutineControl.Routine Alignment Factory.RequestRoutineResults"
+      }
+     ], 
+     "uniquename": "Status_4", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 285, 
+      "height": 450, 
+      "left": 9705
+     }
+    }
+   ], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineStatusRecord.FactoryRoutineInfo", 
+     "request": "RoutineControl.Routine Alignment Factory.RequestRoutineResults", 
+     "width": 5000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8189, 
+      "top": 5265, 
+      "height": 300, 
+      "left": 1755
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineStatusRecord.FactoryRoutineProgress", 
+     "request": "RoutineControl.Routine Alignment Factory.RequestRoutineResults", 
+     "width": 5000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8189, 
+      "top": 5565, 
+      "height": 300, 
+      "left": 1771
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineStatusRecord.FactoryNbrUpdates", 
+     "request": "RoutineControl.Routine Alignment Factory.RequestRoutineResults", 
+     "width": 5000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8189, 
+      "top": 5865, 
+      "height": 300, 
+      "left": 1771
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineStatusRecord.FactoryAlignmentStatus", 
+     "request": "RoutineControl.Routine Alignment Factory.RequestRoutineResults", 
+     "width": 5000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8189, 
+      "top": 6165, 
+      "height": 300, 
+      "left": 1771
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineStatusRecord.FactoryFailureReason", 
+     "request": "RoutineControl.Routine Alignment Factory.RequestRoutineResults", 
+     "width": 5000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8189, 
+      "top": 6465, 
+      "height": 300, 
+      "left": 1771
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineStatusRecord.FactoryMisalignementAngle", 
+     "request": "RoutineControl.Routine Alignment Factory.RequestRoutineResults", 
+     "width": 5000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8189, 
+      "top": 6765, 
+      "height": 300, 
+      "left": 1771
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Doppler_azimuth_angle", 
+     "request": "DataRead.EOL_Alignment", 
+     "width": 4040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5958, 
+      "top": 2565, 
+      "height": 300, 
+      "left": 1680
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Doppler_range", 
+     "request": "DataRead.EOL_Alignment", 
+     "width": 4040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5958, 
+      "top": 2865, 
+      "height": 300, 
+      "left": 1680
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Doppler_range_rate", 
+     "request": "DataRead.EOL_Alignment", 
+     "width": 4040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5958, 
+      "top": 3165, 
+      "height": 300, 
+      "left": 1680
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOL_Alignment.Stationary_alignment_updates_needed", 
+     "request": "DataRead.EOL_Alignment", 
+     "width": 4040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5958, 
+      "top": 3465, 
+      "height": 300, 
+      "left": 1680
+     }
+    }
+   ]
+  }, 
+  "After_Sales_Alignment": {
+   "inputs": [], 
+   "color": "rgb(255,128,64)", 
+   "labels": [
+    {
+     "color": "rgb(148,148,148)", 
+     "text": "After Sales Alignement", 
+     "bbox": {
+      "width": 10695, 
+      "top": 180, 
+      "height": 630, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Routine Status", 
+     "bbox": {
+      "width": 9570, 
+      "top": 1170, 
+      "height": 4605, 
+      "left": 1065
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Start", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "RoutineControl.Routine Alignment After Sales.Start"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults"
+      }
+     ], 
+     "uniquename": "Start_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 285, 
+      "height": 450, 
+      "left": 6510
+     }
+    }, 
+    {
+     "text": "Stop", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RoutineControl.Routine Alignment After Sales.Stop"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults"
+      }
+     ], 
+     "uniquename": "Stop_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 285, 
+      "height": 450, 
+      "left": 8100
+     }
+    }, 
+    {
+     "text": "Status", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults"
+      }
+     ], 
+     "uniquename": "Status_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1470, 
+      "top": 270, 
+      "height": 450, 
+      "left": 9705
+     }
+    }
+   ], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.RoutineInfo", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 1785, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.MisalignementAngle", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 2085, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.AdviceToDriver", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 2385, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.RoutineProgress", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 2685, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.NbrUpdates", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 2985, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.ActiveTime_min", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 3285, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.ActiveTime_sec", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 3585, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.TotalTime_min", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 3885, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.TotalTime_sec", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 4185, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.CalibrationStatus", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 4485, 
+      "height": 300, 
+      "left": 1890
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "RoutineAlignementAfterSales.RoutineAbortedReason", 
+     "request": "RoutineControl.Routine Alignment After Sales.RequestRoutineResults", 
+     "width": 5165, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8080, 
+      "top": 4785, 
+      "height": 300, 
+      "left": 1890
+     }
+    }
+   ]
+  }, 
+  "BSW/LCW": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LCW_OPERATIONAL_SPEED_MIN", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_RELATIVE_SPEED_MIN_MAY_WARN", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_SOT_DELAY", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_X0", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_X_LENGTH", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Y0", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Y_WIDTH", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 5220, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_TTC", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y0", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 5820, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y_WIDTH0", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_X_LENGTH0", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 6420, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y1", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_X_LENGTH1", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 7020, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y_WIDTH1", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 7320, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LCW_Default", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 7620, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_SWA_inhibition", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1840, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 6990
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED1", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 3195, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED2", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 3495, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED3", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 3795, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED4", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 4095, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED5", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 4395, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED6", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 4695, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length1", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 4995, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length2", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 5295, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length3", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 5580, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length4", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length5", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 6180, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length6", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1810, 
+      "top": 6480, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Activation", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1798, 
+      "top": 6765, 
+      "height": 300, 
+      "left": 14595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.LSS_TRIGGER.SideRadarFunctionBSWactivation", 
+     "request": "DataWrite.cfg.LSS_TRIGGER", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1828, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 7002
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.LSS_TRIGGER.SideRadarFunctionLCWactivation", 
+     "request": "DataWrite.cfg.LSS_TRIGGER", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1819, 
+      "top": 2925, 
+      "height": 300, 
+      "left": 7011
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Sound_Activation", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1785, 
+      "top": 2655, 
+      "height": 300, 
+      "left": 14610
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LED_night_brigthness.NotUsed", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1735, 
+      "top": 7260, 
+      "height": 300, 
+      "left": 14640
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LED_day_brigthness.NotUsed", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1735, 
+      "top": 7560, 
+      "height": 300, 
+      "left": 14640
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.MPUSelection.NotUsed", 
+     "request": "DataWrite.ptng.LSS_CONF", 
+     "width": 0, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1740, 
+      "top": 7860, 
+      "height": 315, 
+      "left": 14640
+     }
+    }
+   ], 
+   "color": "rgb(0,64,128)", 
+   "labels": [
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "BSW-LCW", 
+     "bbox": {
+      "width": 2460, 
+      "top": 720, 
+      "height": 555, 
+      "left": 1530
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 23.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "", 
+     "bbox": {
+      "width": 16575, 
+      "top": 465, 
+      "height": 1065, 
+      "left": 195
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "", 
+     "bbox": {
+      "width": 16605, 
+      "top": 1860, 
+      "height": 6660, 
+      "left": 165
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "READ", 
+     "bbox": {
+      "width": 1560, 
+      "top": 2100, 
+      "height": 390, 
+      "left": 5145
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "WRITE", 
+     "bbox": {
+      "width": 1500, 
+      "top": 2100, 
+      "height": 390, 
+      "left": 7185
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "READ", 
+     "bbox": {
+      "width": 1500, 
+      "top": 2145, 
+      "height": 390, 
+      "left": 12795
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "WRITE", 
+     "bbox": {
+      "width": 1500, 
+      "top": 2145, 
+      "height": 390, 
+      "left": 14730
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9300, 
+   "buttons": [
+    {
+     "text": "READ", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.LSS_TRIGGER"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.ptng.LSS_CONF"
+      }
+     ], 
+     "uniquename": "READ_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2115, 
+      "top": 660, 
+      "height": 705, 
+      "left": 8295
+     }
+    }, 
+    {
+     "text": "WRITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.ptng.LSS_CONF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.cfg.LSS_TRIGGER"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.ptng.LSS_CONF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.LSS_TRIGGER"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "WRITE_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2220, 
+      "top": 660, 
+      "height": 705, 
+      "left": 10860
+     }
+    }, 
+    {
+     "text": "RESET", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset.HW"
+      }
+     ], 
+     "uniquename": "RESET_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2265, 
+      "top": 660, 
+      "height": 675, 
+      "left": 5640
+     }
+    }
+   ], 
+   "width": 17100, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LCW_OPERATIONAL_SPEED_MIN", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 3435, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_RELATIVE_SPEED_MIN_MAY_WARN", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 3735, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_SOT_DELAY", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 4035, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_X0", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 4335, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_X_LENGTH", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 4635, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Y0", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 4935, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Y_WIDTH", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 5235, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_TTC", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6526, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 344
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y0", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 5805, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y_WIDTH0", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 6105, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_X_LENGTH0", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 6405, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y1", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 6705, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_X_LENGTH1", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 7005, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.LCW_Y_WIDTH1", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 7305, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LCW_Default", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 7605, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_SWA_inhibition", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 7905, 
+      "height": 300, 
+      "left": 345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED1", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 3195, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED2", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 3495, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED3", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 3795, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED4", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 4095, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED5", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 4395, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length_SPEED6", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 4695, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length1", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 4995, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length2", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 5295, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length3", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 5580, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length4", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length5", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 6180, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Length6", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 6480, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Variable_Zone_Activation", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3455, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5275, 
+      "top": 6780, 
+      "height": 300, 
+      "left": 9210
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.LSS_TRIGGER.SideRadarFunctionBSWactivation", 
+     "request": "DataRead.cfg.LSS_TRIGGER", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 2625, 
+      "height": 300, 
+      "left": 330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.LSS_TRIGGER.SideRadarFunctionLCWactivation", 
+     "request": "DataRead.cfg.LSS_TRIGGER", 
+     "width": 4715, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6522, 
+      "top": 2925, 
+      "height": 300, 
+      "left": 330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_Sound_Activation", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3470, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5220, 
+      "top": 2655, 
+      "height": 300, 
+      "left": 9195
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LED_night_brigthness.NotUsed", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3485, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5245, 
+      "top": 7260, 
+      "height": 300, 
+      "left": 9225
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.BSW_LED_day_brigthness.NotUsed", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3485, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5245, 
+      "top": 7560, 
+      "height": 300, 
+      "left": 9225
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.LSS_CONF.MPUSelection.NotUsed", 
+     "request": "DataRead.ptng.LSS_CONF", 
+     "width": 3480, 
+     "fontcolor": "rgb(127,127,127)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5245, 
+      "top": 7860, 
+      "height": 300, 
+      "left": 9225
+     }
+    }
+   ]
+  }, 
+  "RCTA": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_TTC_NOM", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 8385, 
+      "height": 270, 
+      "left": 8610
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.DETECTION_ZONE_REAR", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.DETECTION_ZONE_SIDE", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MAX_deactivation", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MIN_deactivation", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 3900, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MAX_re-activation", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MIN_re-activation", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 4500, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_TARGET_SPEED_MIN", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_TARGET_SPEED_MAX", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 5100, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_ANGLE_MIN", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_ANGLE_MAX", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 5700, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.TempoWhenRearGearTransitions", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTASoundActivationAlert1", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 6300, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.ResetRCTAState", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 6600, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTASoundActivationAlert2", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 6900, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTAledManagement", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 7200, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTAledSolidBlinking", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 7500, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_AutoReactivation", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 7800, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTAdelayLED_ON", 
+     "request": "DataWrite.ptng.RCTA_DEV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1830, 
+      "top": 8100, 
+      "height": 300, 
+      "left": 8595
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation", 
+     "request": "DataWrite.cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 2445, 
+      "height": 300, 
+      "left": 8565
+     }
+    }
+   ], 
+   "color": "rgb(255,128,0)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "", 
+     "bbox": {
+      "width": 10755, 
+      "top": 1785, 
+      "height": 7095, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "RCTA", 
+     "bbox": {
+      "width": 2850, 
+      "top": 765, 
+      "height": 510, 
+      "left": 750
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 23.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(127,127,127)", 
+     "text": "", 
+     "bbox": {
+      "width": 10785, 
+      "top": 465, 
+      "height": 1110, 
+      "left": 465
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "READ", 
+     "bbox": {
+      "width": 1560, 
+      "top": 1905, 
+      "height": 390, 
+      "left": 6555
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "WRITE", 
+     "bbox": {
+      "width": 1500, 
+      "top": 1905, 
+      "height": 390, 
+      "left": 8730
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9420, 
+   "buttons": [
+    {
+     "text": "READ", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.ptng.RCTA_DEV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "READ_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 795, 
+      "height": 510, 
+      "left": 6405
+     }
+    }, 
+    {
+     "text": "WRITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.ptng.RCTA_DEV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.ptng.RCTA_DEV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "WRITE_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 795, 
+      "height": 510, 
+      "left": 8580
+     }
+    }, 
+    {
+     "text": "RESET", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset.HW"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.Default"
+      }
+     ], 
+     "uniquename": "RESET_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 795, 
+      "height": 510, 
+      "left": 4200
+     }
+    }
+   ], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_TTC_NOM", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4850, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6791, 
+      "top": 8355, 
+      "height": 300, 
+      "left": 1485
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.DETECTION_ZONE_REAR", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 2970, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.DETECTION_ZONE_SIDE", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 3270, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MAX_deactivation", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 3570, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MIN_deactivation", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 3870, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MAX_re-activation", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 4170, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_EGO_SPEED_MIN_re-activation", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 4470, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_TARGET_SPEED_MIN", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 4770, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_TARGET_SPEED_MAX", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 5070, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_ANGLE_MIN", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 5370, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_ANGLE_MAX", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 5670, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.TempoWhenRearGearTransitions", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 5970, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTASoundActivationAlert1", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 6270, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.ResetRCTAState", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 6570, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTASoundActivationAlert2", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 6870, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTAledManagement", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 7170, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTAledSolidBlinking", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 7470, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTA_AutoReactivation", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 7770, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ptng.RCTA_DEV.RCTAdelayLED_ON", 
+     "request": "DataRead.ptng.RCTA_DEV", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6806, 
+      "top": 8070, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation", 
+     "request": "DataRead.cfg.RCTA_TRIGGER.SideRadarFunctionRCTAactivation", 
+     "width": 4865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6810, 
+      "top": 2445, 
+      "height": 300, 
+      "left": 1470
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "Side Radar Configuration": [
+   "CFG.VEHICLE", 
+   "Auto_Alignment", 
+   "After_Sales_Alignment", 
+   "EOL_Alignment", 
+   "LED"
+  ], 
+  "System Configuration": [
+   "BSW/LCW", 
+   "RCTA"
+  ]
+ }
+}

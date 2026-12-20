@@ -1,0 +1,2072 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "771", 
+	"funcname": "Lampes \u00e0 d\u00e9charge", 
+	"funcaddr": "07", 
+	"send_id": "751"
+}, 
+"devices": [
+	{
+	"dtc": 39945, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Alimentation lampes"
+	}, 
+	{
+	"dtc": 39942, 
+	"devicedata": {
+		"FBL Right Temporisation State": "0", 
+		"FBL Right State": "0", 
+		"Cyclic Ratio for Right Light": "0"
+	}, 
+	"dtctype": 3, 
+	"name": "FBL droit"
+	}, 
+	{
+	"dtc": 39941, 
+	"devicedata": {
+		"Traceability Day": "0", 
+		"FBL RMS Voltage": "0", 
+		"Traceability Day Number": "0", 
+		"UCE RMS Voltage": "0", 
+		"Traceability Year": "0"
+	}, 
+	"dtctype": 2, 
+	"name": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)"
+	}, 
+	{
+	"dtc": 39943, 
+	"devicedata": {
+		"FBL Left Temporisation State": "0", 
+		"FBL Left State": "0", 
+		"Cyclic Ratio for Left Light": "0"
+	}, 
+	"dtctype": 3, 
+	"name": "FBL gauche"
+	}, 
+	{
+	"dtc": 53760, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN - Vitesse v\u00e9hicule"
+	}, 
+	{
+	"dtc": 56325, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN - Angle volant"
+	}, 
+	{
+	"dtc": 39944, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Alimentation FBL"
+	}
+], 
+"ecuname": "FBL_X62_APVU_V-1-2", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "T93", 
+	"version": "0000", 
+	"soft": "2206"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "T93", 
+	"version": "0000", 
+	"soft": "0300"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead Network Diagnostic", 
+	"replybytes": "6182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"USM Default State": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ESP Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ESP Default State": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ECM Default State": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"BCM Default State": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"BCM Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"BCM Default": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ECM Default": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ESP Default": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ECM Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"USM Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"HLS Default State": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 35
+		}, 
+		"Ref Msg": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"HLS Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 35
+		}, 
+		"HLS Default": {
+		"ref": true, 
+		"firstbyte": 35
+		}, 
+		"USM Default": {
+		"ref": true, 
+		"firstbyte": 26
+		}
+	}, 
+	"minbytes": 62, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "DataWrite VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8111111111111111111111111111111111111111"
+	}, 
+	{
+	"name": "DataRead FBL State", 
+	"replybytes": "6107", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FBL Right Temporisation State": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FBL Right State": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"FBL Left Temporisation State": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FBL Left State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2107"
+	}, 
+	{
+	"name": "DataRead FBL Configuration Parameters", 
+	"replybytes": "61AA", 
+	"deny_sds": [
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"FBL Activation": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Speed min for detecting DTC": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Thermal waiting activation": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Filtering Coefficient for steering scale": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Taking -Flashing indicator- information": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FBL Steering Angle Deactivation": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"FBL Steering Angle Activation": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Threshold Speed for reactivation after temporization end.": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Light RMS voltage for alpha-min": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Vmin to deactivate FBL": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Vmin to activate FBL": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Speed max for activation FBL": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Coefficient for steering scale": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Lighting Temporisation (Vehicle stop)": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Gradient for Light Progressive Lighting/Decay": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Light RMS voltage for alpha-max": {
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "21AA"
+	}, 
+	{
+	"name": "DataRead UCE Inventory Date", 
+	"replybytes": "61B0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Manufacture Year": {
+		"firstbyte": 3
+		}, 
+		"Manufacture Month": {
+		"firstbyte": 4
+		}, 
+		"Manufacture Day": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "21B0"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "DataRead.Identification.RenaultR2"
+	}, 
+	{
+	"name": "DataWrite FBL Configuration Parameters", 
+	"replybytes": "7BAA", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"FBL Activation": {
+		"firstbyte": 3
+		}, 
+		"Speed min for detecting DTC": {
+		"firstbyte": 18
+		}, 
+		"Thermal waiting activation": {
+		"firstbyte": 4
+		}, 
+		"Filtering Coefficient for steering scale": {
+		"firstbyte": 21
+		}, 
+		"Taking -Flashing indicator- information": {
+		"firstbyte": 5
+		}, 
+		"FBL Steering Angle Deactivation": {
+		"firstbyte": 11
+		}, 
+		"FBL Steering Angle Activation": {
+		"firstbyte": 12
+		}, 
+		"Threshold Speed for reactivation after temporization end.": {
+		"firstbyte": 19
+		}, 
+		"Light RMS voltage for alpha-min": {
+		"firstbyte": 8
+		}, 
+		"Vmin to deactivate FBL": {
+		"firstbyte": 6
+		}, 
+		"Vmin to activate FBL": {
+		"firstbyte": 7
+		}, 
+		"Speed max for activation FBL": {
+		"firstbyte": 15
+		}, 
+		"Coefficient for steering scale": {
+		"firstbyte": 20
+		}, 
+		"Lighting Temporisation (Vehicle stop)": {
+		"firstbyte": 17
+		}, 
+		"Gradient for Light Progressive Lighting/Decay": {
+		"firstbyte": 16
+		}, 
+		"Light RMS voltage for alpha-max": {
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BAA11111111111111111111111111111111111111111111"
+	}, 
+	{
+	"name": "OutputControlTemprary_FBL_Drive", 
+	"replybytes": "7004", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Driving State": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Light choice": {
+		"firstbyte": 4
+		}, 
+		"Cyclic Ratio for Light": {
+		"firstbyte": 5
+		}, 
+		"Command": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300400000000"
+	}, 
+	{
+	"name": "DataRead FBLSystem Variables", 
+	"replybytes": "6106", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FBL RMS Voltage": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Vehicle Speed": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Cyclic Ratio for Right Light": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"High Beam (route)": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Steering Wheel Angle": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Flashing Indicator Status - Left": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Engine Status": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Low Beam (code)": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Rear Gear Engaged": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"UCE RMS Voltage": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Flashing Indicator Status - Right": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Cyclic Ratio for Left Light": {
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "2106"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Type Of Fault": {
+		"firstbyte": 5
+		}, 
+		"Standard Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}, 
+		"Specific Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"MoreDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "ClearDiagnosticInformation", 
+	"replybytes": "54FF00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"name": "DataRead UCE Manufacture Date", 
+	"replybytes": "6101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Manufacture Year": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Manufacture Month": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Manufacture Day": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "DataRead CAN Data", 
+	"replybytes": "6190", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN Engine Status": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"CAN DiagMuxOn BCM": {
+		"bitoffset": 7, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"CAN Low Beam": {
+		"bitoffset": 1, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"CAN DiagMuxOn ECM": {
+		"bitoffset": 6, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"CAN Rear Gear": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"CAN Flashing State": {
+		"firstbyte": 9
+		}, 
+		"CAN High Beam": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"CAN Steering Wheel Angle": {
+		"firstbyte": 7
+		}, 
+		"CAN Vehicle Speed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "2190"
+	}, 
+	{
+	"name": "DataWrite ROM-EEPROM Transfer", 
+	"replybytes": "7B9F", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B9F"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "ReadStatusOfDiagnosticTroubleCodes", 
+	"replybytes": "57", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTC 7": {
+		"firstbyte": 21
+		}, 
+		"DTC 4": {
+		"firstbyte": 12
+		}, 
+		"DTC 6": {
+		"firstbyte": 18
+		}, 
+		"Flag 1": {
+		"firstbyte": 5
+		}, 
+		"Flag 2": {
+		"firstbyte": 8
+		}, 
+		"DTC 5": {
+		"firstbyte": 15
+		}, 
+		"DTC 2": {
+		"firstbyte": 6
+		}, 
+		"DTC 3": {
+		"firstbyte": 9
+		}, 
+		"Flag 6": {
+		"firstbyte": 20
+		}, 
+		"DTC 1": {
+		"firstbyte": 3
+		}, 
+		"Flag 4": {
+		"firstbyte": 14
+		}, 
+		"Flag 5": {
+		"firstbyte": 17
+		}, 
+		"Flag 3": {
+		"firstbyte": 11
+		}, 
+		"Flag 7": {
+		"firstbyte": 23
+		}, 
+		"Panne4": {
+		"firstbyte": 14
+		}, 
+		"Panne5": {
+		"firstbyte": 17
+		}, 
+		"Panne6": {
+		"firstbyte": 20
+		}, 
+		"Panne7": {
+		"firstbyte": 23
+		}, 
+		"Panne1": {
+		"firstbyte": 5
+		}, 
+		"Panne2": {
+		"firstbyte": 8
+		}, 
+		"Panne3": {
+		"firstbyte": 11
+		}, 
+		"Default Number": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 21
+	}, 
+	{
+	"name": "DataRead Calculator Traceability", 
+	"replybytes": "618400000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Traceability Day": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Traceability Day Number": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Traceability Year": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataWrite Inventory Date", 
+	"replybytes": "7BB0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Manufacture Year": {
+		"firstbyte": 3
+		}, 
+		"Manufacture Month": {
+		"firstbyte": 4
+		}, 
+		"Manufacture Day": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB0000000"
+	}, 
+	{
+	"name": "DataRead VIN", 
+	"replybytes": "6181", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}
+], 
+"data": {
+	"Manufacturer Identification Code": {
+	"comment": "Renault code identification", 
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"USM Default State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non m\u00e9moris\u00e9", 
+		"1": "M\u00e9moris\u00e9"
+	}
+	}, 
+	"Diagnostic Identification Code": {
+	"comment": "Diag evolution number", 
+	"lists": {
+		"4": "FBL Diagnostic"
+	}
+	}, 
+	"Part Number BasicPartList": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"65536": "Application 5 Digits"
+	}
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "28580"
+	}
+	}, 
+	"Gradient for Light Progressive Lighting/Decay": {
+	"scaled": true, 
+	"comment": "(Pente_FBL)", 
+	"step": 0.2, 
+	"unit": "s", 
+	"format": "#0.000"
+	}, 
+	"Manufacture Month": {
+	"comment": "Month of manufacture calculator.", 
+	"lists": {
+		"1": "Janvier", 
+		"2": "F\u00e9vrier", 
+		"3": "Mars", 
+		"4": "Avril", 
+		"5": "Mai", 
+		"6": "Juin", 
+		"7": "Juillet", 
+		"8": "Ao\u00fbt", 
+		"9": "Septembre", 
+		"16": "Octobre", 
+		"17": "Novembre", 
+		"18": "D\u00e9cembre", 
+		"255": "Non document\u00e9"
+	}
+	}, 
+	"USM Default": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "00000"
+	}
+	}, 
+	"Manufacture Year": {
+	"comment": "Year of manufacture calculator.", 
+	"lists": {
+		"7": "2007", 
+		"8": "2008", 
+		"9": "2009", 
+		"16": "2010", 
+		"17": "2011", 
+		"18": "2012", 
+		"19": "2013", 
+		"20": "2014", 
+		"21": "2015", 
+		"22": "2016", 
+		"255": "Non document\u00e9"
+	}
+	}, 
+	"Thermal waiting activation": {
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"255": "Activ\u00e9"
+	}
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Light RMS voltage for alpha-min": {
+	"scaled": true, 
+	"divideby": 12.75, 
+	"comment": "(Vmin)", 
+	"unit": "V", 
+	"format": "#0.000"
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Low Beam (code)": {
+	"comment": "(Low Beam -code-)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Eteints", 
+		"1": "Allum\u00e9s"
+	}
+	}, 
+	"Traceability Day Number": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Light RMS voltage for alpha-max": {
+	"scaled": true, 
+	"divideby": 12.75, 
+	"comment": "(Vmax)", 
+	"unit": "V", 
+	"format": "#0.000"
+	}, 
+	"FBL Activation": {
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"255": "Activ\u00e9"
+	}
+	}, 
+	"ESP Counter": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"Speed min for detecting DTC": {
+	"scaled": true, 
+	"comment": "(Vitesse_Seuil_DTC)", 
+	"unit": "Km/h", 
+	"format": "#0.000"
+	}, 
+	"FBL RMS Voltage": {
+	"comment": "(FBL RMS Voltage)", 
+	"divideby": 63.744, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 5.0, 
+	"unit": "V"
+	}, 
+	"BCM Default": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"Coefficient for steering scale": {
+	"comment": "(K)", 
+	"divideby": 3600.0, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 256.0, 
+	"offset": 32768.0
+	}, 
+	"Cyclic Ratio for Left Light": {
+	"comment": "(Cyclic Ratio for Left Light)", 
+	"divideby": 14286.0, 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 100.0, 
+	"bytescount": 2, 
+	"unit": "%"
+	}, 
+	"CAN Engine Status": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Arr\u00eat (Stopped)", 
+		"1": "Mont\u00e9 (Stalled)", 
+		"2": "Tournant (Running)", 
+		"3": "Demarrage (Cranking)"
+	}
+	}, 
+	"Rear Gear Engaged": {
+	"comment": "(Rear Gear Engaged)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non enclench\u00e9e", 
+		"1": "Enclench\u00e9e"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number"
+	}, 
+	"HLS Counter": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"CAN Flashing State": {
+	"lists": {
+		"0": "Gauche OFF; Droite OFF", 
+		"1": "Gauche ON; Droite OFF", 
+		"2": "Gauche OFF; Droite ON", 
+		"3": "Gauche ON; Droite ON", 
+		"7": "Invalide"
+	}
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Open circuit", 
+		"2": "Short circuit to ground", 
+		"3": "Short circuit at battery +", 
+		"4": "Parameter at min limit", 
+		"5": "Parameter at max limit", 
+		"6": "Incoherency, not plausible", 
+		"7": "No signal", 
+		"8": "Below min. threshold", 
+		"9": "Above max. threshold", 
+		"10": "Permanent Low Level", 
+		"11": "Permanent High Level", 
+		"12": "Lines short-circuited", 
+		"13": "Internal electronic anomaly", 
+		"14": "Network default", 
+		"15": "Remote diagnostic", 
+		"16": "Disturbed communication", 
+		"17": "Microcuts", 
+		"18": "Abnormal voltage", 
+		"19": "Value out of range", 
+		"20": "Open circuit or Short circuit to ground", 
+		"21": "Open circuit or Short circuit to battery", 
+		"22": "Initialization / configuration not valid"
+	}
+	}, 
+	"BCM Default State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non m\u00e9moris\u00e9", 
+		"1": "M\u00e9moris\u00e9"
+	}
+	}, 
+	"FBL Left State": {
+	"comment": "State of left FBL.", 
+	"lists": {
+		"0": "Activ\u00e9", 
+		"1": "D\u00e9sactiv\u00e9"
+	}
+	}, 
+	"Filtering Coefficient for steering scale": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"comment": "(Aanlge_volant)", 
+	"format": "#0.000"
+	}, 
+	"BCM Counter": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"ECM Counter": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"CRC": {
+	"comment": "CRC for Vehicle Identification Number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"FBL Left Temporisation State": {
+	"comment": "Left FBL temporisation state", 
+	"lists": {
+		"0": "Non \u00e9coul\u00e9e", 
+		"1": "Ecoul\u00e9e - Demande d'extinction"
+	}
+	}, 
+	"Software Number": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Vehicle Speed": {
+	"comment": "(Vehicle Speed)", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "Km/h"
+	}, 
+	"Session Name": {
+	"comment": "Choix du type de diagnostic", 
+	"lists": {
+		"192": "S\u00e9rie", 
+		"129": "Par d\u00e9faut", 
+		"250": "Fournisseur", 
+		"204": "Eclairage", 
+		"134": "Etude"
+	}
+	}, 
+	"CAN Low Beam": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"HLS Default State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non m\u00e9moris\u00e9", 
+		"1": "M\u00e9moris\u00e9"
+	}
+	}, 
+	"Flashing Indicator Status - Right": {
+	"comment": "Flashing Indicator Status (Right)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non enclench\u00e9", 
+		"1": "Enclench\u00e9"
+	}
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Part Number LowerPart": {
+	"comment": "Serial number", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Specific Fault": {
+	"bitscount": 5
+	}, 
+	"ESP Default State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non m\u00e9moris\u00e9", 
+		"1": "M\u00e9moris\u00e9"
+	}
+	}, 
+	"Command": {
+	"comment": "Drive state", 
+	"lists": {
+		"0": "D\u00e9marrage", 
+		"1": "Demande de status", 
+		"17": "Arr\u00eat"
+	}
+	}, 
+	"FirstDTC": {
+	"comment": "DDT2000", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle volant"
+	}
+	}, 
+	"Panne4": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Panne5": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Panne6": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Panne7": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Lighting Temporisation (Vehicle stop)": {
+	"scaled": true, 
+	"comment": "T_allumage)", 
+	"unit": "min", 
+	"format": "#0.000"
+	}, 
+	"Panne1": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Panne2": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Panne3": {
+	"comment": "Panne", 
+	"lists": {
+		"0": "En d\u00e9faillance", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse ou entre fils", 
+		"3": "Court circuit au + 12 V", 
+		"6": "Information non plausible", 
+		"8": "Information hors limite inf\u00e9rieure", 
+		"9": "Information hors limite sup\u00e9rieure", 
+		"12": "Court circuit entre phases", 
+		"13": "D\u00e9faillance \u00e9lectronique interne", 
+		"15": "Valeur invalide", 
+		"19": "Valeur hors plage", 
+		"20": "Circuit ouvert ou court circuit \u00e0 la masse", 
+		"32": "En d\u00e9faillance P", 
+		"33": "Circuit ouvert P", 
+		"34": "Court circuit \u00e0 la masse ou entre fils P", 
+		"35": "Court circuit au + 12 V P", 
+		"38": "Information non plausible P", 
+		"40": "Information hors limite inf\u00e9rieure P", 
+		"41": "Information hors limite sup\u00e9rieure P", 
+		"44": "Court circuit entre phases P", 
+		"45": "D\u00e9faillance \u00e9lectronique interne P", 
+		"47": "Valeur invalide P", 
+		"51": "Valeur hors plage P", 
+		"52": "Circuit ouvert ou court circuit \u00e0 la masse P", 
+		"64": "En d\u00e9faillance M", 
+		"65": "Circuit ouvert M", 
+		"66": "Court circuit \u00e0 la masse ou entre fils M", 
+		"67": "Court circuit au + 12 V M", 
+		"70": "Information non plausible M", 
+		"72": "Information hors limite inf\u00e9rieure M", 
+		"73": "Information hors limite sup\u00e9rieure M", 
+		"76": "Court circuit entre phase M", 
+		"77": "D\u00e9faillance \u00e9lectronique interne M", 
+		"79": "Valeur invalide M", 
+		"83": "Valeur hors plage M", 
+		"84": "Circuit ouvert ou court circuit \u00e0 la masse M", 
+		"96": "En d\u00e9faillance PM", 
+		"97": "Circuit ouvert PM", 
+		"98": "Court circuit \u00e0 la masse ou entre fils PM", 
+		"99": "Court circuit au + 12 V PM", 
+		"102": "Information non plausible PM", 
+		"104": "Information hors limite inf\u00e9rieure PM", 
+		"105": "Information hors limite sup\u00e9rieure PM", 
+		"108": "Court circuit entre phases PM", 
+		"109": "D\u00e9faillance \u00e9lectronique interne PM", 
+		"111": "Valeur invalide PM", 
+		"115": "Valeur hors plage PM", 
+		"116": "Circuit ouvert ou court circuit \u00e0 la masse PM"
+	}
+	}, 
+	"Type Of Fault": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Standard", 
+		"1": "Specific"
+	}
+	}, 
+	"Cyclic Ratio for Right Light": {
+	"comment": "(Cyclic Ratio for Right Light)", 
+	"divideby": 14286.0, 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 100.0, 
+	"bytescount": 2, 
+	"unit": "%"
+	}, 
+	"FBL Steering Angle Activation": {
+	"scaled": true, 
+	"comment": "(AlphaminH)", 
+	"unit": "\u00b0", 
+	"format": "#0.000"
+	}, 
+	"UCE RMS Voltage": {
+	"comment": "(UCE RMS Voltage)", 
+	"divideby": 63.744, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 5.0, 
+	"unit": "V"
+	}, 
+	"Default Number": {
+	"scaled": true, 
+	"comment": "DTC Number (detected and saved)"
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ESP Default": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"HardwareNumber": {
+	"comment": "Hardware Number", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Traceability Day": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Flag 1": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"High Beam (route)": {
+	"comment": "(High Beam - route-)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Eteints", 
+		"1": "Allum\u00e9s"
+	}
+	}, 
+	"DTC 4": {
+	"comment": "lieu de la panne n\u00b04", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"DTC 6": {
+	"comment": "lieu de la panne n\u00b06", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"DTC 7": {
+	"comment": "lieu de la panne n\u00b07", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"Flag 2": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Flag 3": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Flag 4": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"DTC 3": {
+	"comment": "lieu de la panne n\u00b03", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"Flag 6": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"DTC 1": {
+	"comment": "lieu de la panne n\u00b01", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"DTC 2": {
+	"comment": "lieu de la panne n\u00b02", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"Speed max for activation FBL": {
+	"scaled": true, 
+	"comment": "(VITFBL_max)", 
+	"unit": "Km/h", 
+	"format": "#0.000"
+	}, 
+	"Flag 5": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Flag 7": {
+	"comment": "Type de panne:               3bits de poids fort de l'octet STATUT", 
+	"bitscount": 3, 
+	"lists": {
+		"1": "Panne standard pr\u00e9sente", 
+		"2": "Panne standard m\u00e9moris\u00e9e", 
+		"3": "Panne standard pr\u00e9sente et m\u00e9moris\u00e9e", 
+		"5": "Panne sp\u00e9cifique pr\u00e9sente", 
+		"6": "Panne sp\u00e9cifique m\u00e9moris\u00e9e", 
+		"7": "Panne sp\u00e9cifique pr\u00e9sente et m\u00e9moris\u00e9e"
+	}
+	}, 
+	"Driving State": {
+	"comment": "Statut de pilotage", 
+	"lists": {
+		"1": "En cours", 
+		"2": "Termin\u00e9", 
+		"17": "Arr\u00eat\u00e9"
+	}
+	}, 
+	"Ref Msg": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Cyclic Ratio for Light": {
+	"comment": "Cyclic ratio", 
+	"divideby": 14286.0, 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"scaled": true, 
+	"step": 100.0, 
+	"bytescount": 2, 
+	"unit": "%"
+	}, 
+	"CAN DiagMuxOn ECM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"Traceability Year": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Flashing Indicator Status - Left": {
+	"comment": "Flashing Indicator Status (Left)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non enclench\u00e9", 
+		"1": "Enclench\u00e9"
+	}
+	}, 
+	"Edition Number": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MoreDTC": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"CAN Vehicle Speed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"format": "#0.00"
+	}, 
+	"FBL Steering Angle Deactivation": {
+	"scaled": true, 
+	"comment": "(AlphaminL)", 
+	"unit": "\u00b0", 
+	"format": "#0.000"
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"Manufacture Day": {
+	"comment": "Day of manufacture calculator.", 
+	"lists": {
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"16": "10", 
+		"17": "11", 
+		"18": "12", 
+		"19": "13", 
+		"20": "14", 
+		"21": "15", 
+		"22": "16", 
+		"23": "17", 
+		"24": "18", 
+		"25": "19", 
+		"32": "20", 
+		"33": "21", 
+		"34": "22", 
+		"35": "23", 
+		"36": "24", 
+		"37": "25", 
+		"38": "26", 
+		"39": "27", 
+		"40": "28", 
+		"41": "29", 
+		"48": "30", 
+		"49": "31", 
+		"255": "Non document\u00e9"
+	}
+	}, 
+	"FBL Right State": {
+	"comment": "State of right FBL", 
+	"lists": {
+		"0": "Activ\u00e9", 
+		"1": "D\u00e9sactiv\u00e9"
+	}
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"Vmin to activate FBL": {
+	"scaled": true, 
+	"divideby": 12.75, 
+	"comment": "(V_FBL_Min_H)", 
+	"unit": "V", 
+	"format": "#0.000"
+	}, 
+	"CAN High Beam": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"HLS Default": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"Threshold Speed for reactivation after temporization end.": {
+	"scaled": true, 
+	"comment": "(Vitesse_Seuil_Tempo)", 
+	"unit": "Km/h", 
+	"format": "#0.000"
+	}, 
+	"ECM Default State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non m\u00e9moris\u00e9", 
+		"1": "M\u00e9moris\u00e9"
+	}
+	}, 
+	"Steering Wheel Angle": {
+	"comment": "(Steering Wheel Angle)", 
+	"bitscount": 16, 
+	"format": "#0.000", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"USM Counter": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"Engine Status": {
+	"comment": "(Engine Status)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Arr\u00eat\u00e9", 
+		"1": "Tournant"
+	}
+	}, 
+	"FBL Right Temporisation State": {
+	"comment": "Right FBL temporisation state", 
+	"lists": {
+		"0": "Non \u00e9coul\u00e9e", 
+		"1": "Ecoul\u00e9e - Demande d'extinction"
+	}
+	}, 
+	"Supplier Number ITG": {
+	"comment": "Supplier ITG code", 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"5519667": "Valeo \"T93\""
+	}
+	}, 
+	"Light choice": {
+	"comment": "Light to command", 
+	"lists": {
+		"16": "Lampe gauche", 
+		"1": "Lampe droite"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTC 5": {
+	"comment": "lieu de la panne n\u00b05", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53760": "CAN - Vitesse v\u00e9hicule", 
+		"39941": "ECU (Erreur Cheksum EEPROM ou Corruption RAM)", 
+		"39942": "FBL droit", 
+		"39943": "FBL gauche", 
+		"39944": "Alimentation FBL", 
+		"39945": "Alimentation lampes", 
+		"56325": "CAN - Angle Volant"
+	}
+	}, 
+	"CAN Rear Gear": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Non engag\u00e9e", 
+		"1": "Engag\u00e9e", 
+		"2": "Non utilis\u00e9e", 
+		"3": "Invalide"
+	}
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"CAN DiagMuxOn BCM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"Taking -Flashing indicator- information": {
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9", 
+		"255": "Activ\u00e9"
+	}
+	}, 
+	"ECM Default": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"Vmin to deactivate FBL": {
+	"scaled": true, 
+	"divideby": 12.75, 
+	"comment": "(V_FBL_Min_L)", 
+	"unit": "V", 
+	"format": "#0.000"
+	}, 
+	"CAN Steering Wheel Angle": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"format": "#00.0", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -32767.0
+	}, 
+	"Calibration Number": {
+	"comment": "Calibration Number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}
+}
+}

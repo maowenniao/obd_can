@@ -1,0 +1,3928 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "Injection", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "7A"
+}, 
+"devices": [], 
+"ecuname": "MP7.0", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Status pilotage", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Status de la sortie": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 surveiller": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "308001"
+	}, 
+	{
+	"name": "Correction consignes", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Consigne": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Correction": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BD010"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"FLGPM6 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"FLGPP1 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"FLGPM10 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"FLGPP9 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"FLGPM4 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"FLGPM9 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"FLGPM5 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"FLGPM2 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FLGPM7 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"FLGPP2 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FLGPP3 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"FLGPM11 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"FLGPM8 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"FLGPP7 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"FLGPP12 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"FLGPP5 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"FLGPP6 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"FLGPP8 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"RDEF trame PROD0": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"FLGPM3 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"FLGPM1 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FLGPP10 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"FLGPP4 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"FLGPP11 trame PROD0": {
+		"ref": true, 
+		"firstbyte": 24
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21B0", 
+	"name": "PROD0"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Position papillon absolue mesur\u00e9e trame PROD1": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Temp\u00e9rature eau trame PROD1": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"FLGPP1 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Pression absolue collecteur admission mesur\u00e9e trame PROD1": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Tension de la sonde \u00e0 oxyg\u00e8ne amont mesur\u00e9e trame PROD1": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"R\u00e9serv\u00e9": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Bruit moteur moyen mesur\u00e9 aux fr\u00e9quences du cliquetis trame PROD1": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Vitesse v\u00e9hicule trame PROD1": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"FLGPP3 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ETALOG1 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FLGPP2 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Temp\u00e9rature air trame PROD1": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"FLGPP5 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Position papillon pied lev\u00e9 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"R\u00e9gime moteur trame PROD1": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"ETALOG2 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Pression atmosph\u00e9rique trame PROD1": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Valeur de r\u00e9gulation de richesse trame PROD1": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ETAIN2 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ETAIN1 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Tension batterie trame PROD1": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"FLGPP6 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"RDEF trame PROD1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"FLGPP4 trame PROD1": {
+		"ref": true, 
+		"firstbyte": 11
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21B1", 
+	"name": "PROD1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Charge moteur trame PROD2": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Valeur position papillon transmise vers la BVA trame PROD2": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"ETAOUT1 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FLGPP9 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Ouverture de la vanne RR trame PROD2": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"FLGPP12 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ETALOG1 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"R\u00e9gime moteur trame PROD2": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"ETALOG2 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Valeur de charge moteur transmise vers la BVA trame PROD2": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Temps de charge bobine calcul\u00e9 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Consommation instantan\u00e9e de carburant trame PROD2": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"FLGPP7 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Ouverture de la vanne de purge canister trame PROD2": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"FLGPP8 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Dur\u00e9e ouverture injecteur trame PROD2": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"RDEF trame PROD2": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Consigne de r\u00e9gime ralenti trame PROD2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Avance allumage trame PROD2": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"FLGPP10 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"FLGPP11 trame PROD2": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Adaptatif air trame PROD2": {
+		"ref": true, 
+		"firstbyte": 16
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 25, 
+	"sentbytes": "21B2", 
+	"name": "PROD2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"R\u00e9serve": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Consommation instantan\u00e9e de carburant trame PROD3": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Charge moteur trame PROD3": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Bruit moteur moyen mesur\u00e9 aux fr\u00e9quences du cliquetis trame PROD3": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Ouverture de la vanne RR trame PROD3": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Position papillon pied lev\u00e9 trame PROD3": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"R\u00e9gime moteur trame PROD3": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Temp\u00e9rature air trame PROD3": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Avance \u00e0 allumage trame PROD3": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Pression atmosph\u00e9rique trame PROD3": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Valeur de r\u00e9gulation de richesse trame PROD3": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Pression absolue collecteur admission mesur\u00e9 trame PROD3": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Temp\u00e9rature eau trame PROD3": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Adaptatif air trame PROD3": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Gain adaptatif pour correction de richesse trame PROD3": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Tension batterie trame PROD3": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RDEF trame PROD3": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Dur\u00e9e ouverture injecteur trame PROD3": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Consigne de r\u00e9gime ralenti trame PROD3": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Offset adaptatif pour correction de richesse trame PROD3": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Ouverture de la vanne de purge canister trame PROD3": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Temps de charge bobine calcul\u00e9 trame PROD3": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Temp\u00e9rature \u00e9chappement estim\u00e9": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21B3", 
+	"name": "PROD3"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ETALOG2 trame SAV2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"R\u00e9gime moteur trame SAV2": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"ETAIN1 trame SAV2": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ETAOUT1 trame SAV2": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Valeur de r\u00e9gulation de richesse": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"ETAIN2 trame SAV2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RDEF trame SAV2": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Correction de DWELL bobine B": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Correction de DWELL bobine C": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Correction de DWELL bobine A": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Offset adaptatif pour correction de richesse": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Avance \u00e0 allumage": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Gain adaptatif pour correction de richesse": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Tension batterie trame SAV2": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Pression absolue collecteur admission mesur\u00e9e trame SAV2": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Tension de la sonde \u00e0 oxyg\u00e8ne amont mesur\u00e9e": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ETALOG1 trame SAV2": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Bruit moteur moyen mesur\u00e9 aux fr\u00e9quences du cliquetis": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Temps de charge bobine calcul\u00e9": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Reserve": {
+		"ref": true, 
+		"firstbyte": 18
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21C2", 
+	"name": "SAV2"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Fonction \u00e0 arreter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "32A000", 
+	"name": "Arr\u00eat fonction"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PM Commande interdiction AC en CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PM Commande bobine B en CC Vbat": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PM D\u00e9faut capteur de cliquetis -signal hors domaine": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PP Potentiom\u00e8tre papillon -signal non plausible": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"PP capteur pression collecteur -pression mesur\u00e9e non plaus": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PM Commande bobine A en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PP Commande voyant d\u00e9faut en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PP D\u00e9faut capteur de cliquetis -signal hors domaine": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"PM Commande bobine C en CC masse ou CO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PM Signal cible moteur absent": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PP Commande de vanne de purge canister en CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"PM Tension batterie inf\u00e9rieur au min \u00e9lectrique": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PM capteur pression collecteur -sup\u00e9rieur au max \u00e9lectriq": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PM Capteur temp\u00e9rature eau -mesure non plausible": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PM Commande bobine B en CC masse ou CO": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PP Commande interdiction AC en CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PM Signal cible non interpr\u00e9table": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PM Signal vitesse v\u00e9hicule non plausible": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"PP Commande injecteur C en CO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PP Signal sonde \u00e0 oxyg\u00e8ne en CO": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"PP Commande de vanne de purge canister en CO": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"FLGPM9": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PP Capteur temp\u00e9rature air -CO ou CC Vbat": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PM Signal sonde \u00e0 oxyg\u00e8ne en CO": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Checksum m\u00e9moire EEPROM erron\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PP Commande injecteur A en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PM Commande ouverture vanne RR en CC masse": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"FLGPM5": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"PP Tension batterie inf\u00e9rieur au min \u00e9lectrique": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PM Commande ouverture vanne RR en CO": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"PM Commande injecteur C en CO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PP Bouclage de richesse d\u00e9fectueux -trop riche": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"FLGPP7": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PP Commande injecteur A en CO": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PM Commande fermeture vanne RR en CC Vbat": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"PP Capteur temp\u00e9rature eau -mesure non plausible": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PM capteur pression collecteur -pression mesur\u00e9e non plau": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PM Capteur temp\u00e9rature eau -CO ou CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PP Capteur temp\u00e9rature air -CC masse": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PP Commande voyant d\u00e9faut en CO ou CC masse": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PP Commande ouverture vanne RR en CO": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"PM Commande injecteur A en CC masse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Panne du circuit de calcul de temps de charge bobine": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PM Bouclage de richesse d\u00e9fectueux -trop pauvre": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"PP Commande injecteur C en CC Vbat": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PM Capteur temp\u00e9rature air -CC masse": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PM Commande bobine A en CC masse ou CO": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PP Bouclage de richesse d\u00e9fectueux -trop pauvre": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"FLGPP9": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"FLGPP8": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PM Commande fermeture vanne RR en CC masse": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"FLGPP1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"FLGPP3": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"FLGPP2": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FLGPP5": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"FLGPP4": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"PM Capteur temp\u00e9rature eau -CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FLGPP6": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"PM Commande interdiction AC en CO": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PP Commande injecteur B en CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PM Commande relais chauffage sonde en CC masse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"PP Liaison PBE en court-circuit Vbat": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"PP Capteur temp\u00e9rature eau -CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut de lecture-\u00e9criture en RAM": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PP Signal sonde \u00e0 oxyg\u00e8ne en CC masse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"PP Commande relais chauffage sonde en CC masse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"PM Liaison VERLOG hors service": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PP Commande relais chauffage sonde en CO": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"PM Commande injecteur B en CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PP Vieillissement sonde \u00e0 oxyg\u00e8ne": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"PP Commande injecteur B en CO": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PP Commande injecteur B en CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PM Commande voyant d\u00e9faut en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PP Tension batterie mesur\u00e9e non plausible": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PM Commande de vanne de purge canister en CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"PM Commande relais pompe en CC Vbat": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PP Commande de vanne de purge canister en CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"PM Potentiom\u00e8tre papillon -signal non plausible": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PM Signal sonde \u00e0 oxyg\u00e8ne en CC au Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"PP Tension batterie sup\u00e9rieur au max \u00e9lectrique": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PM Commande relais pompe en CO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PM Commande relais chauffage sonde en CO": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"PM Commande injecteur C en CC masse": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PP Commande relais pompe en CC masse": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"PP Commande ouverture vanne RR en CC masse": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"PP Commande bobine C en CC Vbat": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PM Commande bobine C en CC Vbat": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PP Commande interdiction AC en CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PP Capteur temp\u00e9rature eau -CO ou CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PP Signal cible non interpr\u00e9table": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PP Commande fermeture vanne RR en CO": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"PM Signal sonde \u00e0 oxyg\u00e8ne en CC masse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"PP Commande fermeture vanne RR en CC masse": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Checksum EEPROM antivol erron\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PM Commande ouverture vanne RR en CC Vbat": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"PP Commande bobine B en CC masse ou CO": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PP capteur pression collecteur -sup\u00e9rieur au max \u00e9lectriqu": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PP Signal sonde \u00e0 oxyg\u00e8ne en CC au Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"PP Liaison VERLOG hors service": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"PP Signal marche arri\u00e8re en court-circuit +12V": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PM Commande relais chauffage sonde en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"PM Commande relais pompe en CC masse": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"FLGPM10": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"FLGPM11": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"PP Commande relais pompe en CC Vbat": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PM Commande interdiction AC en CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PM Commande voyant d\u00e9faut en CO ou CC masse": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"PP Commande bobine C en CC masse ou CO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PP Commande injecteur C en CC masse": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PP Commande bobine A en CC masse ou CO": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PP Adaptatif de cliquetis en but\u00e9e maxi": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"PP D\u00e9faut du circuit admission air": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"PP Commande relais pompe en CO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PM Tension batterie mesur\u00e9e non plausible": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PM Commande injecteur A en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"FLGPP11": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"FLGPP10": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"FLGPP12": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PM Tension batterie sup\u00e9rieur au max \u00e9lectrique": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PM Commande de vanne de purge canister en CC masse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Perte de la zone m\u00e9moire sauvegard\u00e9e": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PP Commande bobine A en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PP Commande ouverture vanne RR en CC Vbat": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"PP Commande fermeture vanne RR en CC Vbat": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"PM Liaison PBE en court-circuit Vbat": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"PM Commande injecteur B en CO": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PM Vieillissement sonde \u00e0 oxyg\u00e8ne": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"PM Capteur temp\u00e9rature air -CO ou CC Vbat": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PP Commande relais chauffage sonde en CC Vbat": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"FLGPM8": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PM Bouclage de richesse d\u00e9fectueux -trop riche": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"FLGPM6": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"FLGPM7": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"FLGPM4": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut de lecture-\u00e9criture en EEPROM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"FLGPM2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FLGPM3": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"FLGPM1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PP capteur pression collecteur -inf\u00e9rieur au min \u00e9lectriqu": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Panne du circuit de traitement du signal cliquetis": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"PP Commande injecteur A en CC masse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"PM Commande de vanne de purge canister en CO": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"PP Commande interdiction AC en CO": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"PP Signal cible moteur absent": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PM Commande injecteur B en CC Vbat": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PM Commande injecteur C en CC Vbat": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PM capteur pression collecteur -inf\u00e9rieur au min \u00e9lectriq": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PM Commande fermeture vanne RR en CO": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"PP Commande bobine B en CC Vbat": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"PP Signal vitesse v\u00e9hicule non plausible": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"PM Commande injecteur A en CO": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PM Adaptatif de cliquetis en but\u00e9e maxi": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PM D\u00e9faut du circuit admission air": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PM Signal marche arri\u00e8re en court-circuit +12V": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"RDEF trame SAV0": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21C0", 
+	"name": "SAV0"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Coupure injection": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Signal dents en cours": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Mis en route du compresseur de clim interdite": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Sonde de richesse oscillante": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"R\u00e9gime moteur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"D\u00e9tection vitesse v\u00e9hicule sup\u00e9rieur \u00e0 30 km-h": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Consigne de r\u00e9gime ralenti": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Pression absolue collecteur admission mesur\u00e9e": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"ETALOG1": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Calculateur prot\u00e9g\u00e9 par verrou logiciel": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Demande de mise en route du compresseur de clim": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Relais de chauffage sonde \u00e0 oxyg\u00e8ne amont activ\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Dur\u00e9e ouverture injecteur": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Valeur de charge moteur transmise vers la BVA": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Adaptatif air": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"R\u00e9gulation ralenti active": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"R\u00e9gulation de richesse active": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Phase de purge canister en cours": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Estompage de couple sur rapport de boite montant ou descendant": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Pression atmosph\u00e9rique": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Valeur position papillon transmise vers la BVA": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"Position park ou neutre": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Apprentissage du mot antivol effectu\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ETALOG2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Charge moteur": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Temp\u00e9rature air": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Relais anti-percolation activ\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Voyant d\u00e9faut activ\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Pompe \u00e0 essence active": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Temp\u00e9rature eau": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Position papillon pied lev\u00e9 mesur\u00e9e": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ETAIN1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"S\u00e9lection pare brise \u00e9lectrique": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ETAIN2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Tension batterie mesur\u00e9e": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Ouverture de la vanne RR": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Ouverture de la vanne purge canister": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Position papillon pied lev\u00e9": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Demande de ralenti acc\u00e9l\u00e9r\u00e9 en provenance de la clim": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"+12V apr\u00e9s contact pr\u00e9sent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Consommation instantan\u00e9e de carburant": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Position papillon absolue mesur\u00e9e": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"ETAOUT1": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Position papillon plein gaz": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Remise \u00e0 zero des pannes m\u00e9moris\u00e9es effectu\u00e9e": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Vitesse du v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Pressostat de direction assist\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RDEF trame SAV1": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21C1", 
+	"name": "SAV1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Num\u00e9ro du fournisseur": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"RESER": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Num\u00e9ro de version logiciel": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Num\u00e9ro RENAULT du calculateur": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Num\u00e9ro calibration": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Num\u00e9ro Hardware": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"RDEF": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Num\u00e9ro du programme": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "Identification"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 arreter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "308011", 
+	"name": "Arr\u00eat pilotage"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Type de Diag": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "10C0", 
+	"name": "Mode Diag"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD120", 
+	"name": "D\u00e9cr ralenti"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Reinitialisation": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "11FF", 
+	"name": "Reinit apprentissages"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Reinit": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "14FF00", 
+	"name": "Reinit Flag de pannes"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD020", 
+	"name": "D\u00e9cr avance"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Fonction particuli\u00e8re": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "31A000", 
+	"name": "Fonctions particuli\u00e8res"
+	}, 
+	{
+	"name": "Requete generique", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Echo Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "21"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "21E0", 
+	"name": "Trame configurable"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Climatisation": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BE200", 
+	"name": "Config clim"
+	}, 
+	{
+	"name": "Status Fonction", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Status de la fonction": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Fonction \u00e0 surveiller": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "31A001"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD110", 
+	"name": "Incr ralenti"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD010", 
+	"name": "Incr avance"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Direction assist\u00e9e": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BE300", 
+	"name": "Config DA"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Boite de vitesse": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BE100", 
+	"name": "config BV"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Nombre de cycles de commandes": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Sortie \u00e0 piloter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "30800001", 
+	"name": "Pilotage des sorties"
+	}
+], 
+"data": {
+	"Calculateur prot\u00e9g\u00e9 par verrou logiciel": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Dur\u00e9e ouverture injecteur": {
+	"scaled": true, 
+	"step": 0.34048, 
+	"unit": "ms"
+	}, 
+	"FLGPP3 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP3 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"ETALOG1 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"ETALOG1 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande de vanne de purge canister en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM capteur pression collecteur -sup\u00e9rieur au max \u00e9lectriq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"ETALOG2 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"ETALOG2 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Ouverture de la vanne RR": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"Pression atmosph\u00e9rique trame PROD1": {
+	"scaled": true, 
+	"step": 8.0, 
+	"unit": "mB"
+	}, 
+	"PP Commande injecteur C en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Pression atmosph\u00e9rique trame PROD3": {
+	"scaled": true, 
+	"step": 8.0, 
+	"unit": "mB"
+	}, 
+	"Reinitialisation": {
+	"lists": {
+		"128": "apprentissage TI", 
+		"126": "apprentissage RR", 
+		"255": "tous les apprentissages"
+	}
+	}, 
+	"PM Signal sonde \u00e0 oxyg\u00e8ne en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Position papillon pied lev\u00e9": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"bitscount": 1, 
+	"unit": "mV"
+	}, 
+	"Adaptatif air trame PROD3": {
+	"scaled": true, 
+	"unit": "kg/h", 
+	"offset": -128.0
+	}, 
+	"Adaptatif air trame PROD2": {
+	"scaled": true, 
+	"unit": "kg/h", 
+	"offset": -128.0
+	}, 
+	"Position papillon plein gaz": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"bitscount": 1, 
+	"unit": "mV"
+	}, 
+	"PM Commande ouverture vanne RR en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Tension de la sonde \u00e0 oxyg\u00e8ne amont mesur\u00e9e": {
+	"scaled": true, 
+	"divideby": 202.542, 
+	"unit": "V"
+	}, 
+	"FLGPP6 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP6 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande ouverture vanne RR en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Bouclage de richesse d\u00e9fectueux -trop riche": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP7": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande injecteur A en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande fermeture vanne RR en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Type de Diag": {
+	"lists": {
+		"160": "Bureau Etude", 
+		"176": "Controle en chaine", 
+		"192": "Apr\u00e8s vente"
+	}
+	}, 
+	"Num\u00e9ro du fournisseur": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Consigne de r\u00e9gime ralenti trame PROD3": {
+	"scaled": true, 
+	"step": 10.0, 
+	"unit": "tr/mn"
+	}, 
+	"PP Capteur temp\u00e9rature air -CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Tension de la sonde \u00e0 oxyg\u00e8ne amont mesur\u00e9e trame PROD1": {
+	"scaled": true, 
+	"divideby": 202.542, 
+	"unit": "V"
+	}, 
+	"Position papillon pied lev\u00e9 trame PROD3": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"unit": "mV"
+	}, 
+	"Position papillon pied lev\u00e9 trame PROD1": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"unit": "mV"
+	}, 
+	"Fonction \u00e0 arreter": {
+	"lists": {
+		"160": "Inhibition injecteurs", 
+		"161": "Arr\u00eat power latch"
+	}
+	}, 
+	"Pression atmosph\u00e9rique": {
+	"scaled": true, 
+	"step": 8.0, 
+	"unit": "mB"
+	}, 
+	"Ouverture de la vanne RR trame PROD2": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"PM Capteur temp\u00e9rature eau -CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Consommation instantan\u00e9e de carburant trame PROD3": {
+	"scaled": true, 
+	"step": 0.392, 
+	"unit": "ml/s"
+	}, 
+	"Consommation instantan\u00e9e de carburant trame PROD2": {
+	"scaled": true, 
+	"step": 0.392, 
+	"unit": "ml/s"
+	}, 
+	"Charge moteur": {
+	"scaled": true, 
+	"step": 0.05, 
+	"unit": "ms/tr"
+	}, 
+	"Pression absolue collecteur admission mesur\u00e9 trame PROD3": {
+	"scaled": true, 
+	"step": 4.43, 
+	"unit": "mB"
+	}, 
+	"PM Signal cible moteur absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Capteur temp\u00e9rature eau -CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande fermeture vanne RR en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Correction": {
+	"lists": {
+		"16": "INCREMENTER", 
+		"32": "DECREMENTER"
+	}
+	}, 
+	"RDEF": {
+	"byte": true
+	}, 
+	"ETAIN1 trame SAV2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande injecteur C en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande relais pompe en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"ETAIN1 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP2 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP2 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM7 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Capteur temp\u00e9rature eau -CO ou CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Position park ou neutre": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Park", 
+		"1": "Neutre"
+	}
+	}, 
+	"Checksum EEPROM antivol erron\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Fonction \u00e0 surveiller": {
+	"lists": {
+		"160": "Inhibition injecteurs", 
+		"161": "Arr\u00eat power latch"
+	}
+	}, 
+	"PP Liaison VERLOG hors service": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Climatisation": {
+	"lists": {
+		"0": "Non", 
+		"1": "\u00e0 cylindr\u00e9e fixe", 
+		"2": "\u00e0 cylindr\u00e9e variable"
+	}
+	}, 
+	"FLGPM10": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM11": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande interdiction AC en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Valeur position papillon transmise vers la BVA": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"unit": "mV"
+	}, 
+	"Avance allumage trame PROD2": {
+	"scaled": true, 
+	"step": -0.75, 
+	"unit": "Degr\u00e9", 
+	"offset": 48.0
+	}, 
+	"Gain adaptatif pour correction de richesse trame PROD3": {
+	"scaled": true, 
+	"divideby": 128.0
+	}, 
+	"PP D\u00e9faut du circuit admission air": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPM10 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Tension batterie sup\u00e9rieur au max \u00e9lectrique": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande de vanne de purge canister en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande bobine A en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP12 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP12 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande injecteur B en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"R\u00e9gulation de richesse active": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Inactive", 
+		"1": "Active"
+	}
+	}, 
+	"Estompage de couple sur rapport de boite montant ou descendant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut de lecture-\u00e9criture en EEPROM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "D\u00e9faut"
+	}
+	}, 
+	"Boite de vitesse": {
+	"lists": {
+		"0": "Manuelle", 
+		"1": "Automatique"
+	}
+	}, 
+	"Panne du circuit de traitement du signal cliquetis": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande interdiction AC en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Offset adaptatif pour correction de richesse": {
+	"scaled": true, 
+	"step": 0.04992, 
+	"unit": "ms"
+	}, 
+	"PP Liaison PBE en court-circuit Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande bobine B en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"RDEF trame PROD3": {
+	"scaled": true
+	}, 
+	"RDEF trame PROD2": {
+	"scaled": true
+	}, 
+	"RDEF trame PROD1": {
+	"scaled": true
+	}, 
+	"RDEF trame PROD0": {
+	"scaled": true
+	}, 
+	"PM Commande injecteur A en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Adaptatif de cliquetis en but\u00e9e maxi": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Signal marche arri\u00e8re en court-circuit +12V": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"RESER": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Consigne": {
+	"lists": {
+		"208": "Valeur de l avance \u00e0 l allumage", 
+		"209": "Consigne r\u00e9gime de ralenti"
+	}
+	}, 
+	"Pression absolue collecteur admission mesur\u00e9e trame PROD1": {
+	"scaled": true, 
+	"step": 4.43, 
+	"unit": "mB"
+	}, 
+	"PM D\u00e9faut capteur de cliquetis -signal hors domaine": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Potentiom\u00e8tre papillon -signal non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"ETALOG1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"ETALOG2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP D\u00e9faut capteur de cliquetis -signal hors domaine": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Num\u00e9ro du programme": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"FLGPM2 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Tension batterie sup\u00e9rieur au max \u00e9lectrique": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Tension batterie mesur\u00e9e": {
+	"scaled": true, 
+	"step": 0.07, 
+	"unit": "V"
+	}, 
+	"Consigne de r\u00e9gime ralenti": {
+	"scaled": true, 
+	"step": 10.0, 
+	"unit": "tr/mn"
+	}, 
+	"PP Commande de vanne de purge canister en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande injecteur A en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Charge moteur trame PROD2": {
+	"scaled": true, 
+	"step": 0.05, 
+	"unit": "ms/tr"
+	}, 
+	"Position papillon pied lev\u00e9 mesur\u00e9e": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"unit": "mV"
+	}, 
+	"Vitesse du v\u00e9hicule": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"PM capteur pression collecteur -pression mesur\u00e9e non plau": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Position papillon absolue mesur\u00e9e trame PROD1": {
+	"scaled": true, 
+	"divideby": 256.0, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"Coupure injection": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Sortie \u00e0 surveiller": {
+	"lists": {
+		"128": "Relais pompe \u00e0 essence", 
+		"129": "Relais power latch", 
+		"130": "Sortie climatisation", 
+		"131": "Vanne RR", 
+		"132": "Vanne waste ga", 
+		"133": "Vanne EGR", 
+		"134": "Vanne purge canister", 
+		"135": "Pompe eau \u00e9lectrique et GMV", 
+		"136": "R\u00e9chauffage sonde O2 amont", 
+		"137": "Injecteur d\u00e9part \u00e0 froid", 
+		"138": "Injecteurs", 
+		"139": "Voyant d\u00e9faut", 
+		"140": "Relais pompe \u00e0 air", 
+		"141": "Electrovanne accord acoustique long", 
+		"142": "Electrovanne accord acoustique court", 
+		"143": "Commande arbre \u00e0 cames 1", 
+		"144": "Commande arbre \u00e0 cames 2", 
+		"145": "Electrovanne injection air \u00e9chappement", 
+		"146": "Commande LDP", 
+		"147": "Electrovanne assistance air injecteurs", 
+		"148": "Voyant MIL", 
+		"149": "Electrovanne bi mode", 
+		"150": "Electrovanne bypass air", 
+		"151": "Injecteur cylindre 1 groupe A cyl 1-5", 
+		"152": "Injecteur cylindre 2 groupe B cyl 2-6", 
+		"153": "Injecteur cylindre 3 groupe C cyl 3-4", 
+		"154": "Injecteur cylindre 4 groupe C cyl 3-4", 
+		"155": "Injecteur cylindre 5 groupe A cyl 1-5", 
+		"156": "Injecteur cylindre 6 groupe B cyl 2-6", 
+		"157": "Petite vitesse pompe", 
+		"158": "Voyant alerte temp\u00e9rature eau", 
+		"159": "GMV petite vitesse", 
+		"160": "GMV grande vitesse", 
+		"161": "Allumage cylindre 1 bobine A cyl 1-5", 
+		"162": "Allumage cylindre 2 bobine B cyl 2-6", 
+		"163": "Allumage cylindre 3 bobine C cyl 3-4", 
+		"164": "Allumage cylindre 4 bobine C cyl 3-4", 
+		"165": "Allumage cylindre 5 bobine A cyl 1-5", 
+		"166": "Allumage cylindre 6 bobine B cyl 2-6", 
+		"167": "R\u00e9chauffage sonde O2 aval"
+	}
+	}, 
+	"Num\u00e9ro RENAULT du calculateur": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"PM Commande injecteur A en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Panne du circuit de calcul de temps de charge bobine": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"R\u00e9gime moteur trame PROD2": {
+	"scaled": true, 
+	"step": 40.0, 
+	"unit": "tr/mn"
+	}, 
+	"R\u00e9gime moteur trame PROD3": {
+	"scaled": true, 
+	"step": 40.0, 
+	"unit": "tr/mn"
+	}, 
+	"R\u00e9gime moteur trame PROD1": {
+	"scaled": true, 
+	"step": 40.0, 
+	"unit": "tr/mn"
+	}, 
+	"Avance \u00e0 allumage trame PROD3": {
+	"scaled": true, 
+	"step": -0.75, 
+	"unit": "Degr\u00e9", 
+	"offset": 48.0
+	}, 
+	"PM Commande bobine A en CC masse ou CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP9": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande relais chauffage sonde en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Status de la fonction": {
+	"lists": {
+		"1": "Sp\u00e9cif par NR en cours", 
+		"2": "Sp\u00e9cif par NR termin\u00e9e"
+	}
+	}, 
+	"FLGPP1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP3": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP5": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP4": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Temps de charge bobine calcul\u00e9 trame PROD2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 1.3333, 
+	"bitscount": 16, 
+	"unit": "\u00b5s"
+	}, 
+	"FLGPP6": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Tension batterie trame SAV2": {
+	"scaled": true, 
+	"step": 0.07, 
+	"unit": "V"
+	}, 
+	"PP Signal sonde \u00e0 oxyg\u00e8ne en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP5 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Signal cible non interpr\u00e9table": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande relais chauffage sonde en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP4 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP4 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"+12V apr\u00e9s contact pr\u00e9sent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"PM Commande relais pompe en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Tension batterie inf\u00e9rieur au min \u00e9lectrique": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Valeur position papillon transmise vers la BVA trame PROD2": {
+	"scaled": true, 
+	"step": 19.6078, 
+	"unit": "mV"
+	}, 
+	"ETAOUT1 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande ouverture vanne RR en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPM4 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"ETAOUT1 trame SAV2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Bruit moteur moyen mesur\u00e9 aux fr\u00e9quences du cliquetis": {
+	"scaled": true, 
+	"step": 256.0, 
+	"unit": "mV"
+	}, 
+	"Valeur de r\u00e9gulation de richesse": {
+	"scaled": true, 
+	"divideby": 128.0
+	}, 
+	"PM Signal sonde \u00e0 oxyg\u00e8ne en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP capteur pression collecteur -sup\u00e9rieur au max \u00e9lectriqu": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Signal sonde \u00e0 oxyg\u00e8ne en CC au Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Correction de DWELL bobine B": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 1.3333, 
+	"bitscount": 16, 
+	"unit": "\u00b5s"
+	}, 
+	"Correction de DWELL bobine C": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 1.3333, 
+	"bitscount": 16, 
+	"unit": "\u00b5s"
+	}, 
+	"Correction de DWELL bobine A": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 1.3333, 
+	"bitscount": 16, 
+	"unit": "\u00b5s"
+	}, 
+	"Temp\u00e9rature eau": {
+	"scaled": true, 
+	"step": 0.75, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"Checksum m\u00e9moire EEPROM erron\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"FLGPM1 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Reinit": {
+	"scaled": true
+	}, 
+	"Consommation instantan\u00e9e de carburant": {
+	"scaled": true, 
+	"step": 0.392, 
+	"unit": "ml/s"
+	}, 
+	"FLGPP1 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP1 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande relais pompe en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande injecteur A en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP11": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP10": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP12": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Pression absolue collecteur admission mesur\u00e9e": {
+	"scaled": true, 
+	"step": 4.43, 
+	"unit": "mB"
+	}, 
+	"Num\u00e9ro calibration": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Perte de la zone m\u00e9moire sauvegard\u00e9e": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"PM Vieillissement sonde \u00e0 oxyg\u00e8ne": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Capteur temp\u00e9rature air -CO ou CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande de vanne de purge canister en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPM8 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande injecteur B en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"ETAIN1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande fermeture vanne RR en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"ETAIN2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Reserve": {
+	"scaled": true
+	}, 
+	"ETALOG2 trame SAV2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Signal vitesse v\u00e9hicule non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"RDEF trame SAV2": {
+	"scaled": true
+	}, 
+	"RDEF trame SAV1": {
+	"scaled": true
+	}, 
+	"RDEF trame SAV0": {
+	"scaled": true
+	}, 
+	"PM Commande bobine B en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "V"
+	}
+	}, 
+	"PP Signal sonde \u00e0 oxyg\u00e8ne en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP capteur pression collecteur -pression mesur\u00e9e non plaus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande voyant d\u00e9faut en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Ouverture de la vanne RR trame PROD3": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"FLGPM9 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"R\u00e9gime moteur trame SAV2": {
+	"scaled": true, 
+	"step": 40.0, 
+	"unit": "tr/mn"
+	}, 
+	"FLGPM5 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Temp\u00e9rature air trame PROD1": {
+	"scaled": true, 
+	"step": 0.75, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"Temp\u00e9rature air trame PROD3": {
+	"scaled": true, 
+	"step": 0.75, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"PM Capteur temp\u00e9rature eau -mesure non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande bobine B en CC masse ou CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande interdiction AC en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Signal cible non interpr\u00e9table": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Ouverture de la vanne de purge canister trame PROD3": {
+	"scaled": true, 
+	"step": 0.3921, 
+	"unit": "%"
+	}, 
+	"Ouverture de la vanne de purge canister trame PROD2": {
+	"scaled": true, 
+	"step": 0.3921, 
+	"unit": "%"
+	}, 
+	"Gain adaptatif pour correction de richesse": {
+	"scaled": true, 
+	"divideby": 128.0
+	}, 
+	"PP Tension batterie inf\u00e9rieur au min \u00e9lectrique": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Num\u00e9ro Hardware": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"PM Commande bobine A en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Temps de charge bobine calcul\u00e9": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 1.3333, 
+	"bitscount": 16, 
+	"unit": "\u00b5s"
+	}, 
+	"PP Commande voyant d\u00e9faut en CO ou CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande ouverture vanne RR en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande injecteur C en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP9 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Relais de chauffage sonde \u00e0 oxyg\u00e8ne amont activ\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non activ\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"FLGPP9 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Sortie \u00e0 piloter": {
+	"lists": {
+		"128": "Relais pompe \u00e0 essence", 
+		"129": "Relais power latch", 
+		"130": "Sortie climatisation", 
+		"131": "Vanne RR", 
+		"132": "Vanne waste gate", 
+		"133": "Vanne EGR", 
+		"134": "Vanne purge canister", 
+		"135": "Pompe eau \u00e9lectrique et GMV", 
+		"136": "R\u00e9chauffage sonde O2 amont", 
+		"137": "Injecteur d\u00e9part \u00e0 froid", 
+		"138": "Injecteurs", 
+		"139": "Voyant d\u00e9faut", 
+		"140": "Relais pompe \u00e0 air", 
+		"141": "Electrovanne accord acoustique long", 
+		"142": "Electrovanne accord acoustique court", 
+		"143": "Commande arbre \u00e0 cames 1", 
+		"144": "Commande arbre \u00e0 cames 2", 
+		"145": "Electrovanne injection air \u00e9chappement", 
+		"146": "Commande LDP", 
+		"147": "Electrovanne assistance air injecteurs", 
+		"148": "Voyant MIL", 
+		"149": "Electrovanne bi mode", 
+		"150": "Electrovanne bypass air", 
+		"151": "Injecteur cylindre 1 groupe A cyl 1-5", 
+		"152": "Injecteur cylindre 2 groupe B cyl 2-6", 
+		"153": "Injecteur cylindre 3 groupe C cyl 3-4", 
+		"154": "Injecteur cylindre 4 groupe C cyl 3-4", 
+		"155": "Injecteur cylindre 5 groupe A cyl 1-5", 
+		"156": "Injecteur cylindre 6 groupe B cyl 2-6", 
+		"157": "Petite vitesse pompe", 
+		"158": "Voyant alerte temp\u00e9rature eau", 
+		"159": "GMV petite vitesse", 
+		"160": "GMV grande vitesse", 
+		"161": "Allumage cylindre 1 bobine A cyl 1-5", 
+		"162": "Allumage cylindre 2 bobine B cyl 2-6", 
+		"163": "Allumage cylindre 3 bobine C cyl 3-4", 
+		"164": "Allumage cylindre 4 bobine C cyl 3-4", 
+		"165": "Allumage cylindre 5 bobine A cyl 1-5", 
+		"166": "Allumage cylindre 6 bobine B cyl 2-6", 
+		"167": "R\u00e9chauffage sonde O2 aval"
+	}
+	}, 
+	"Nombre de cycles de commandes": {
+	"scaled": true
+	}, 
+	"Valeur de r\u00e9gulation de richesse trame PROD1": {
+	"scaled": true, 
+	"divideby": 128.0
+	}, 
+	"Valeur de r\u00e9gulation de richesse trame PROD3": {
+	"scaled": true, 
+	"divideby": 128.0
+	}, 
+	"PM Commande interdiction AC en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPM11 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande injecteur B en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Temp\u00e9rature air": {
+	"scaled": true, 
+	"step": 0.75, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"PM Liaison VERLOG hors service": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Dur\u00e9e ouverture injecteur trame PROD2": {
+	"scaled": true, 
+	"step": 0.34048, 
+	"unit": "ms"
+	}, 
+	"Dur\u00e9e ouverture injecteur trame PROD3": {
+	"scaled": true, 
+	"step": 0.34048, 
+	"unit": "ms"
+	}, 
+	"PM Commande voyant d\u00e9faut en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP11 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP11 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande de vanne de purge canister en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Potentiom\u00e8tre papillon -signal non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Signal sonde \u00e0 oxyg\u00e8ne en CC au Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Num\u00e9ro de version logiciel": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"PM Commande relais pompe en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Phase de purge canister en cours": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Valeur de charge moteur transmise vers la BVA": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"step": 2.0, 
+	"unit": "N.m"
+	}, 
+	"Pression absolue collecteur admission mesur\u00e9e trame SAV2": {
+	"scaled": true, 
+	"step": 4.43, 
+	"unit": "mB"
+	}, 
+	"PP Commande fermeture vanne RR en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Voyant d\u00e9faut activ\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Inactiv\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"Pompe \u00e0 essence active": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Inactive", 
+		"1": "Active"
+	}
+	}, 
+	"Apprentissage du mot antivol effectu\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non effectu\u00e9", 
+		"1": "Effectu\u00e9"
+	}
+	}, 
+	"PP Commande injecteur B en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande bobine C en CC masse ou CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Consigne de r\u00e9gime ralenti trame PROD2": {
+	"scaled": true, 
+	"step": 10.0, 
+	"unit": "tr/mn"
+	}, 
+	"ETAOUT1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP10 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP10 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Commande bobine A en CC masse ou CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Temps de charge bobine calcul\u00e9 trame PROD3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 1.3333, 
+	"bitscount": 16, 
+	"unit": "\u00b5s"
+	}, 
+	"PP Adaptatif de cliquetis en but\u00e9e maxi": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande interdiction AC en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Tension batterie mesur\u00e9e non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande relais chauffage sonde en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPM8": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM9": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM6": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM7": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM4": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM5": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM3": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPM1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP capteur pression collecteur -inf\u00e9rieur au min \u00e9lectriqu": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande injecteur A en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Direction assist\u00e9e": {
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"PP Signal cible moteur absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Relais anti-percolation activ\u00e9": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non activ\u00e9", 
+		"1": "Activ\u00e9"
+	}
+	}, 
+	"FLGPP8 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP8 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Ouverture de la vanne purge canister": {
+	"scaled": true, 
+	"step": 0.3921, 
+	"unit": "%"
+	}, 
+	"FLGPM3 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Avance \u00e0 allumage": {
+	"scaled": true, 
+	"step": -0.75, 
+	"unit": "Degr\u00e9", 
+	"offset": 78.0
+	}, 
+	"Pressostat de direction assist\u00e9e": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"PM Commande interdiction AC en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Sortie \u00e0 arreter": {
+	"lists": {
+		"128": "Relais pompe \u00e0 essence", 
+		"129": "Relais power latch", 
+		"130": "Sortie climatisation", 
+		"131": "Vanne RR", 
+		"132": "Vanne waste gate", 
+		"133": "Vanne EGR", 
+		"134": "Vanne purge canister", 
+		"135": "Pompe eau \u00e9lectrique et GMV", 
+		"136": "R\u00e9chauffage sonde O2 amont", 
+		"137": "Injecteur d\u00e9part \u00e0 froid", 
+		"138": "Injecteurs", 
+		"139": "Voyant d\u00e9faut", 
+		"140": "Relais pompe \u00e0 air", 
+		"141": "Electrovanne accord acoustique long", 
+		"142": "Electrovanne accord acoustique court", 
+		"143": "Commande arbre \u00e0 cames 1", 
+		"144": "Commande arbre \u00e0 cames 2", 
+		"145": "Electrovanne injection air \u00e9chappement", 
+		"146": "Commande LDP", 
+		"147": "Electrovanne assistance air injecteurs", 
+		"148": "Voyant MIL", 
+		"149": "Electrovanne bi mode", 
+		"150": "Electrovanne bypass air", 
+		"151": "Injecteur cylindre 1 groupe A cyl 1-5", 
+		"152": "Injecteur cylindre 2 groupe B cyl 2-6", 
+		"153": "Injecteur cylindre 3 groupe C cyl 3-4", 
+		"154": "Injecteur cylindre 4 groupe C cyl 3-4", 
+		"155": "Injecteur cylindre 5 groupe A cyl 1-5", 
+		"156": "Injecteur cylindre 6 groupe B cyl 2-6", 
+		"157": "Petite vitesse pompe", 
+		"158": "Voyant alerte temp\u00e9rature eau", 
+		"159": "GMV petite vitesse", 
+		"160": "GMV grande vitesse", 
+		"161": "Allumage cylindre 1 bobine A cyl 1-5", 
+		"162": "Allumage cylindre 2 bobine B cyl 2-6", 
+		"163": "Allumage cylindre 3 bobine C cyl 3-4", 
+		"164": "Allumage cylindre 4 bobine C cyl 3-4", 
+		"165": "Allumage cylindre 5 bobine A cyl 1-5", 
+		"166": "Allumage cylindre 6 bobine B cyl 2-6", 
+		"167": "R\u00e9chauffage sonde O2 aval"
+	}
+	}, 
+	"Service": {
+	"byte": true
+	}, 
+	"Status de la sortie": {
+	"lists": {
+		"1": "Sortie NSP en cours", 
+		"2": "Sortie NSP termin\u00e9"
+	}
+	}, 
+	"Signal dents en cours": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"PM Commande bobine C en CC masse ou CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Signal vitesse v\u00e9hicule non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"ETAIN2 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PP Capteur temp\u00e9rature air -CO ou CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP7 trame PROD2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"FLGPP7 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"ETAIN2 trame SAV2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Position papillon absolue mesur\u00e9e": {
+	"scaled": true, 
+	"divideby": 256.0, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"PM Commande injecteur C en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Capteur temp\u00e9rature eau -mesure non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPM6 trame PROD0": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Capteur temp\u00e9rature eau -CO ou CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"D\u00e9tection vitesse v\u00e9hicule sup\u00e9rieur \u00e0 30 km-h": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Bruit moteur moyen mesur\u00e9 aux fr\u00e9quences du cliquetis trame PROD1": {
+	"scaled": true, 
+	"step": 256.0, 
+	"unit": "mV"
+	}, 
+	"Bruit moteur moyen mesur\u00e9 aux fr\u00e9quences du cliquetis trame PROD3": {
+	"scaled": true, 
+	"step": 256.0, 
+	"unit": "mV"
+	}, 
+	"Demande de mise en route du compresseur de clim": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non demand\u00e9", 
+		"1": "Demand\u00e9"
+	}
+	}, 
+	"ETALOG1 trame SAV2": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Bouclage de richesse d\u00e9fectueux -trop pauvre": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande injecteur C en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Capteur temp\u00e9rature air -CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande fermeture vanne RR en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Adaptatif air": {
+	"scaled": true, 
+	"unit": "kg/h", 
+	"offset": -128.0
+	}, 
+	"PM Commande relais chauffage sonde en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande bobine C en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"D\u00e9faut de lecture-\u00e9criture en RAM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "D\u00e9faut"
+	}
+	}, 
+	"S\u00e9lection pare brise \u00e9lectrique": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"PM Commande injecteur B en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Vieillissement sonde \u00e0 oxyg\u00e8ne": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande injecteur B en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Tension batterie mesur\u00e9e non plausible": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande de vanne de purge canister en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Offset adaptatif pour correction de richesse trame PROD3": {
+	"scaled": true, 
+	"step": 0.04992, 
+	"unit": "ms"
+	}, 
+	"Sonde de richesse oscillante": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Demande de ralenti acc\u00e9l\u00e9r\u00e9 en provenance de la clim": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non demand\u00e9", 
+		"1": "Demand\u00e9"
+	}
+	}, 
+	"Mis en route du compresseur de clim interdite": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Charge moteur trame PROD3": {
+	"scaled": true, 
+	"step": 0.05, 
+	"unit": "ms/tr"
+	}, 
+	"R\u00e9serv\u00e9": {
+	"scaled": true
+	}, 
+	"PM capteur pression collecteur -inf\u00e9rieur au min \u00e9lectriq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande relais chauffage sonde en CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Vitesse v\u00e9hicule trame PROD1": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"Tension batterie trame PROD3": {
+	"scaled": true, 
+	"step": 0.07, 
+	"unit": "V"
+	}, 
+	"PP Bouclage de richesse d\u00e9fectueux -trop pauvre": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande bobine C en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Tension batterie trame PROD1": {
+	"scaled": true, 
+	"step": 0.07, 
+	"unit": "V"
+	}, 
+	"R\u00e9gulation ralenti active": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Inactive", 
+		"1": "Active"
+	}
+	}, 
+	"FLGPP5 trame PROD1": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"Valeur de charge moteur transmise vers la BVA trame PROD2": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"step": 2.0, 
+	"unit": "N.m"
+	}, 
+	"PM Commande ouverture vanne RR en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande bobine B en CC masse ou CO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Echo Service": {
+	"scaled": true
+	}, 
+	"PP Signal marche arri\u00e8re en court-circuit +12V": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande relais chauffage sonde en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"FLGPP8": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"PM Commande relais pompe en CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande relais pompe en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande voyant d\u00e9faut en CO ou CC masse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Fonction particuli\u00e8re": {
+	"lists": {
+		"160": "Inhibition injecteurs", 
+		"161": "Arr\u00eat power latch"
+	}
+	}, 
+	"R\u00e9serve": {
+	"scaled": true
+	}, 
+	"R\u00e9gime moteur": {
+	"scaled": true, 
+	"step": 40.0, 
+	"unit": "tr/mn"
+	}, 
+	"Temp\u00e9rature eau trame PROD3": {
+	"scaled": true, 
+	"step": 0.75, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"Temp\u00e9rature eau trame PROD1": {
+	"scaled": true, 
+	"step": 0.75, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"Remise \u00e0 zero des pannes m\u00e9moris\u00e9es effectu\u00e9e": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non effectu\u00e9", 
+		"1": "Effectu\u00e9"
+	}
+	}, 
+	"PP Commande ouverture vanne RR en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PP Commande fermeture vanne RR en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Liaison PBE en court-circuit Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Bouclage de richesse d\u00e9fectueux -trop riche": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"PM Commande injecteur C en CC Vbat": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}, 
+	"Temp\u00e9rature \u00e9chappement estim\u00e9": {
+	"scaled": true, 
+	"step": 4.0, 
+	"unit": "\u00b0C", 
+	"offset": -48.0
+	}, 
+	"PM D\u00e9faut du circuit admission air": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "Panne"
+	}
+	}
+}
+}

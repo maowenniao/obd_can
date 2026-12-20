@@ -1,0 +1,8355 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "76E", 
+	"funcname": "RSNR", 
+	"funcaddr": "0E", 
+	"send_id": "74E"
+}, 
+"devices": [
+	{
+	"dtc": 42787, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Rear_right_external_sensor"
+	}, 
+	{
+	"dtc": 42794, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front_left_internal_sensor"
+	}, 
+	{
+	"dtc": 42797, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front_Buzzer"
+	}, 
+	{
+	"dtc": 42792, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Led"
+	}, 
+	{
+	"dtc": 42793, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front_left_external_sensor"
+	}, 
+	{
+	"dtc": 42785, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Rear_left_internal_sensor"
+	}, 
+	{
+	"dtc": 53264, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN CONTROL UNIT"
+	}, 
+	{
+	"dtc": 42789, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Rear_Buzzer"
+	}, 
+	{
+	"dtc": 42788, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ECU"
+	}, 
+	{
+	"dtc": 42791, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front_center_sensor(3sensors)"
+	}, 
+	{
+	"dtc": 42784, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Rear_left_external_sensor"
+	}, 
+	{
+	"dtc": 42790, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Rear_center_sensor(3sensors)"
+	}, 
+	{
+	"dtc": 42786, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Rear_right_internal_sensor"
+	}, 
+	{
+	"dtc": 53248, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN Communication Failure"
+	}, 
+	{
+	"dtc": 42795, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front_right_internal_sensor"
+	}, 
+	{
+	"dtc": 42796, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front_right_external_sensor"
+	}
+], 
+"ecuname": "N_H60A_RSNR_20170612", 
+"autoidents": [
+	{
+	"diagversion": "16", 
+	"supplier": "1111", 
+	"version": "0000", 
+	"soft": "2222"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.$203D_Read_Supplier_Data_Identification", 
+	"replybytes": "62203D0000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$203D_Supplier_data_Identification": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 17, 
+	"sentbytes": "22203D"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR1", 
+	"replybytes": "6180000000000000000000000000000000000000000000000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "DataRead.$1F PN after configuration", 
+	"replybytes": "611F000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"N.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"N.SparePartsNumberSuffix": {
+		"firstbyte": 8
+		}, 
+		"N3.SupplierNumber": {
+		"firstbyte": 9
+		}, 
+		"N1.SupplierNumber2": {
+		"firstbyte": 10
+		}, 
+		"N.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"N.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"N2.SupplierNumber": {
+		"firstbyte": 9
+		}, 
+		"N.OtherSystemFeatures": {
+		"firstbyte": 23
+		}, 
+		"N.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"N.SparePartsNumber": {
+		"firstbyte": 3
+		}, 
+		"N1.SupplierNumber1": {
+		"firstbyte": 9
+		}, 
+		"N.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"N.HardwareNumber": {
+		"firstbyte": 12
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "211F"
+	}, 
+	{
+	"name": "Supported Lid for RDBLID(00)", 
+	"replybytes": "610000000000", 
+	"deny_sds": [
+		"nosds", 
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"LID$14": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"LID$15": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"LID$16": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"LID$17": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"LID$10": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LID$11": {
+		"firstbyte": 5
+		}, 
+		"LID$12": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LID$13": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"LID$18": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"LID$19": {
+		"firstbyte": 6
+		}, 
+		"LID$0C": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"LID$0B": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"LID$0A": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"LID$0F": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"LID$0E": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"LID$0D": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"LID$03": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"LID$02": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"LID$01": {
+		"firstbyte": 3
+		}, 
+		"LID$07": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"LID$06": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"LID$05": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"LID$04": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"LID$09": {
+		"firstbyte": 4
+		}, 
+		"LID$08": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"LID$1D": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"LID$1E": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"LID$1F": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"LID$1A": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"LID$1B": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"LID$1C": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"LID$20": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2100"
+	}, 
+	{
+	"name": "DataWrite.CF_$2012", 
+	"replybytes": "6E2012", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2012_#004_Vehicle_Speed _Threshold_for_automatic_deactivation": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201200"
+	}, 
+	{
+	"name": "DataWrite.CF_$202F", 
+	"replybytes": "6E202F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$202F_#004_bit0_Plant Configuration": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E202F0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.$2030_vehicle_speed", 
+	"replybytes": "6220300000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2030_vehicle_speed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222030"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "618100000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF"
+	}, 
+	{
+	"name": "OutputControl.$03_LED", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"$03_LED.param": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30030000"
+	}, 
+	{
+	"name": "RoutineStart.$02_Bench_mode", 
+	"replybytes": "710200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Routine entry option": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310200"
+	}, 
+	{
+	"name": "Support_Check_DID(01-1F)", 
+	"replybytes": "62200000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID$2020": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DID$2007": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"DID$2006": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"DID$2005": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"DID$2004": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"DID$2003": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"DID$2002": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"DID$2001": {
+		"firstbyte": 4
+		}, 
+		"DID$2009": {
+		"firstbyte": 5
+		}, 
+		"DID$2008": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"DID$201D": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DID$201E": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DID$201F": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DID$201A": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DID$201B": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DID$201C": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DID$2014": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"DID$2015": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DID$2016": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"DID$2017": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"DID$2010": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"DID$2011": {
+		"firstbyte": 6
+		}, 
+		"DID$2012": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"DID$2013": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"DID$2018": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"DID$2019": {
+		"firstbyte": 7
+		}, 
+		"DID$200F": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"DID$200E": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"DID$200D": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"DID$200C": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"DID$200B": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"DID$200A": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222000"
+	}, 
+	{
+	"name": "StartDiagnosticSession.DefaultSession", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "DataWrite.CF_$2021", 
+	"replybytes": "6E2021", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2021_#004_GearMode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E202100"
+	}, 
+	{
+	"name": "DataWrite.CF_$2023", 
+	"replybytes": "6E2023", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2023_#004_bit1_Distance_display_Request": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit4_Meter_Setting_request": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit6_IT-M_adaptation": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit3_Centre_Display_Request": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit2_Display_Request_(Meter)": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_BCP_(3CA)": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E202300"
+	}, 
+	{
+	"name": "DataWrite.CF_$2022", 
+	"replybytes": "6E2022", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2022_#004_bit3_System_Power": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2022_#004_Switch_short_push": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2022_#004_bit2_Vehicle_speed": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2022_#004_bit1_Reverse_gear": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E202200"
+	}, 
+	{
+	"name": "OutputControl.$01_Rear_Buzzer", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"$01_Rear_Buzzer.param": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30010000"
+	}, 
+	{
+	"name": "DataWrite.CF_$200B", 
+	"replybytes": "6E200B", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$200B_#007_front_buzzer_volume": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$200B_#008_front_buzzer_volume": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$200B_#010_front_buzzer_volume": {
+		"firstbyte": 10
+		}, 
+		"Config.Data_$200B_#006_front_buzzer_volume": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$200B_#005_front_buzzer_volume": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200B_#009_front_buzzer_volume": {
+		"firstbyte": 9
+		}, 
+		"Config.Data_$200B_#004_front_buzzer_volume": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200B00000000000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$200A", 
+	"replybytes": "6E200A", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$200A_#004_Rear_Detection_Frequency": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200A_#006_Roger_Beep_Frequency": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$200A_#005_Front_Detection_Frequency": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200A_#007_Error_Beep_Frequenc": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200A00000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$200F", 
+	"replybytes": "6E200F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$200F_#005_bit3_Front_Inner_Right_Sensor": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#005_bit1_Front_Side_Right_Sensor": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#005_bit5_Front_Inner_Left_Sensor": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#005_bit2_Front_Outer_Right_Sensor": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit4_Rear_Center_Sensor": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_bit6_Front_Outer_Left_Sensor": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit6_Rear_Outer_Left_Sensor": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_bit7_Front_Side_Left_Sensor": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit7_Rear_Side_Left_Sensor": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_Front_Reserved": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit3_Rear_Inner_Right_Sensor": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_bit4_Front_Center_Sensor": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit1_Rear_Side_Right_Sensor": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#004_bit5_Rear_Inner_Left_Sensor": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#004_Rear_Reserved": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#004_bit2_Rear_Outer_Right_Sensor": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200F0000"
+	}, 
+	{
+	"name": "DataRead.$2036_Read_front_calculated_distances", 
+	"replybytes": "62203600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2036_Front_Calculated_Distance": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222036"
+	}, 
+	{
+	"name": "DataWrite.CF_$200D", 
+	"replybytes": "6E200D", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$200D_#004_TrailerHookDetectionZone": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200D00"
+	}, 
+	{
+	"name": "DataRead.CF_$2021", 
+	"replybytes": "62202100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2021_#004_GearMode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222021"
+	}, 
+	{
+	"name": "OutputControl.$07_Rear_Sensor_simulation", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"$07_Rear_Sensor_simulation.#09_Rear Inner Right -> Rear Inner Left.param": {
+		"firstbyte": 9
+		}, 
+		"$07_Rear_Sensor_simulation.#13_Rear Outer Right.param": {
+		"firstbyte": 13
+		}, 
+		"$07_Rear_Sensor_simulation.#11_Rear Inner Right/Centre -> Rear Outer Right.param": {
+		"firstbyte": 11
+		}, 
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"$07_Rear_Sensor_simulation.#04_Rear_Outer_Left.param": {
+		"firstbyte": 4
+		}, 
+		"$07_Rear_Sensor_simulation.#05_Rear Outer Left -> Rear Inner Left/Centre.param": {
+		"firstbyte": 5
+		}, 
+		"$07_Rear_Sensor_simulation.#10_Rear Inner Right.param": {
+		"firstbyte": 10
+		}, 
+		"$07_Rear_Sensor_simulation.#07_Rear_Inner Left/Centre.param": {
+		"firstbyte": 7
+		}, 
+		"$07_Rear_Sensor_simulation.#12_Rear Outer Right -> Rear Inner Right/Centre.param": {
+		"firstbyte": 12
+		}, 
+		"$07_Rear_Sensor_simulation.#06_Rear Inner Left/Centre -> Rear Outer Left.param": {
+		"firstbyte": 6
+		}, 
+		"$07_Rear_Sensor_simulation.#08_Rear Inner Left -> Rear Inner Right.param": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30070000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.CF_$2023", 
+	"replybytes": "62202300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2023_#004_bit1_Distance_display_Request": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit4_Meter_Setting_request": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit6_IT-M_adaptation": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit3_Centre_Display_Request": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_bit2_Display_Request_(Meter)": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2023_#004_BCP_(3CA)": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222023"
+	}, 
+	{
+	"name": "DataRead.CF_$2022", 
+	"replybytes": "62202200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2022_#004_bit3_System_Power": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2022_#004_Switch_short_push": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2022_#004_bit2_Vehicle_speed": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2022_#004_bit1_Reverse_gear": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222022"
+	}, 
+	{
+	"name": "DataRead.$2037_Read_rear_distance_measurements", 
+	"replybytes": "62203700000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2037_#08_Rear_Inner_Left->Rear_Inner_Right": {
+		"firstbyte": 8
+		}, 
+		"$2037_#09_Rear_Inner_Right->_Rear_Inner_Left": {
+		"firstbyte": 9
+		}, 
+		"$2037_#04_Rear_Outer_Left": {
+		"firstbyte": 4
+		}, 
+		"$2037_#06_Rear_Inner_Left/Centre->Rear_Outer_Left": {
+		"firstbyte": 6
+		}, 
+		"$2037_#13_Rear_Outer_Right": {
+		"firstbyte": 13
+		}, 
+		"$2037_#12_Rear_Outer_Right->Rear_Inner_Right/Centre": {
+		"firstbyte": 12
+		}, 
+		"$2037_#05_ Rear Outer Left -> Rear Inner Left/Centre": {
+		"firstbyte": 5
+		}, 
+		"$2037_#07_Rear_Inner_Left/Centre": {
+		"firstbyte": 7
+		}, 
+		"$2037_#10_Rear_Inner_Right": {
+		"firstbyte": 10
+		}, 
+		"$2037_#11_Rear_Inner_Right/Centre->Rear_Outer_Right": {
+		"firstbyte": 11
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "222037"
+	}, 
+	{
+	"name": "CAN DIAG SUPPORT MNTR.can", 
+	"replybytes": "6182000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ITM.n.CRRNT.vcan": {
+		"firstbyte": 16
+		}, 
+		"OBC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 82
+		}, 
+		"ARS.r.CRRNT.vcan": {
+		"firstbyte": 28
+		}, 
+		"GW.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 52
+		}, 
+		"SOWLeft.n.CRRNT.vcan": {
+		"firstbyte": 71
+		}, 
+		"I-KEY.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 38
+		}, 
+		"BCU.n.CRRNT.vcan": {
+		"firstbyte": 50
+		}, 
+		"ONDULEUR.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 22
+		}, 
+		"ICC SENSOR.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 37
+		}, 
+		"DISPLAY.n.CRRNT.vcan": {
+		"firstbyte": 39
+		}, 
+		"ECM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"GW.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 52
+		}, 
+		"SOWRight.n.CRRNT.vcan": {
+		"firstbyte": 76
+		}, 
+		"HLS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 35
+		}, 
+		"ODS.n.CRRNT.vcan": {
+		"firstbyte": 68
+		}, 
+		"STRG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 20
+		}, 
+		"BCM/SEC.n.CRRNT.vcan": {
+		"firstbyte": 10
+		}, 
+		"STRG.n.CRRNT.vcan": {
+		"firstbyte": 20
+		}, 
+		"ETC.r.CRRNT.vcan": {
+		"firstbyte": 29
+		}, 
+		"DLOCK.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 45
+		}, 
+		"PBD.n.CRRNT.vcan": {
+		"firstbyte": 56
+		}, 
+		"S-ABS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 60
+		}, 
+		"YAW.n.CRRNT.vcan": {
+		"firstbyte": 34
+		}, 
+		"PRS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 73
+		}, 
+		"MB-KEY.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 69
+		}, 
+		"PTC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 78
+		}, 
+		"PSB.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 42
+		}, 
+		"EPS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 24
+		}, 
+		"LPG.r.CRRNT.vcan": {
+		"firstbyte": 18
+		}, 
+		"E-Latch.n.CRRNT.vcan": {
+		"firstbyte": 59
+		}, 
+		"PTC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 78
+		}, 
+		"ISG.r.CRRNT.vcan": {
+		"firstbyte": 23
+		}, 
+		"PBD.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 56
+		}, 
+		"ISCM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 79
+		}, 
+		"BCM/SEC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 10
+		}, 
+		"BBW.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 70
+		}, 
+		"METER/M&A.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 9
+		}, 
+		"AB-SRS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 11
+		}, 
+		"BCM/SEC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 10
+		}, 
+		"E-Latch.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 59
+		}, 
+		"VCM/HCM/EVC.n.CRRNT.vcan": {
+		"firstbyte": 54
+		}, 
+		"ETC.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 29
+		}, 
+		"DPC.n.CRRNT.vcan": {
+		"firstbyte": 43
+		}, 
+		"DSU.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 33
+		}, 
+		"AutoTrunk.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 75
+		}, 
+		"4WD.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 44
+		}, 
+		"e4WD.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 36
+		}, 
+		"SSCU.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 81
+		}, 
+		"HSPL.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 67
+		}, 
+		"LPG.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 18
+		}, 
+		"EPS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 24
+		}, 
+		"PPS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 55
+		}, 
+		"AT/CVT DISP.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 32
+		}, 
+		"SYP.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 17
+		}, 
+		"SSCU.n.CRRNT.vcan": {
+		"firstbyte": 81
+		}, 
+		"I-CON.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 74
+		}, 
+		"AFS.n.CRRNT.vcan": {
+		"firstbyte": 49
+		}, 
+		"OBC.n.CRRNT.vcan": {
+		"firstbyte": 82
+		}, 
+		"SubOP.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 80
+		}, 
+		"ITM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 16
+		}, 
+		"TIRE-P.n.CRRNT.vcan": {
+		"firstbyte": 27
+		}, 
+		"TRANSMIT DIAG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"ICC SENSOR.n.CRRNT.vcan": {
+		"firstbyte": 37
+		}, 
+		"EPS.n.CRRNT.vcan": {
+		"firstbyte": 24
+		}, 
+		"HVAC.n.CRRNT.vcan": {
+		"firstbyte": 14
+		}, 
+		"TIRE-P DISP.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 30
+		}, 
+		"4WD.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 44
+		}, 
+		"PRS.n.CRRNT.vcan": {
+		"firstbyte": 73
+		}, 
+		"E-Latch.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 59
+		}, 
+		"UPA.n.CRRNT.vcan": {
+		"firstbyte": 47
+		}, 
+		"BCU.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 50
+		}, 
+		"VDC/TCS/ABS.n.CRRNT.vcan": {
+		"firstbyte": 8
+		}, 
+		"SCU.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 25
+		}, 
+		"LK.n.CRRNT.vcan": {
+		"firstbyte": 48
+		}, 
+		"AT/CVT.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 15
+		}, 
+		"4WAS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 58
+		}, 
+		"ONDULEUR.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 22
+		}, 
+		"TCU.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 31
+		}, 
+		"MUX messaging reference.-.-.vcan": {
+		"firstbyte": 3
+		}, 
+		"DCM.n.CRRNT.vcan": {
+		"firstbyte": 83
+		}, 
+		"ISG.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 23
+		}, 
+		"BUSOFF DIAG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"YAW.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 34
+		}, 
+		"LBC.n.CRRNT.vcan": {
+		"firstbyte": 63
+		}, 
+		"IPDM E/R.n.CRRNT.vcan": {
+		"firstbyte": 26
+		}, 
+		"LBC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 63
+		}, 
+		"HCM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 21
+		}, 
+		"LPG.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 18
+		}, 
+		"VCM/HCM/EVC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 54
+		}, 
+		"SYP.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 17
+		}, 
+		"e4WD.n.CRRNT.vcan": {
+		"firstbyte": 36
+		}, 
+		"BUSOFF DIAG.n.CRRNT.vcan": {
+		"firstbyte": 5
+		}, 
+		"SCR-DCU.n.CRRNT.vcan": {
+		"firstbyte": 77
+		}, 
+		"HCM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 21
+		}, 
+		"SCU.r.CRRNT.vcan": {
+		"firstbyte": 25
+		}, 
+		"SCAM.n.CRRNT.vcan": {
+		"firstbyte": 64
+		}, 
+		"MB.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 62
+		}, 
+		"TIRE-P.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 27
+		}, 
+		"ARS.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 28
+		}, 
+		"ITM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 16
+		}, 
+		"AFS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 49
+		}, 
+		"RCAM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 61
+		}, 
+		"S-ABS.n.CRRNT.vcan": {
+		"firstbyte": 60
+		}, 
+		"IPDM E/R.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 26
+		}, 
+		"Traker/SVT.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 87
+		}, 
+		"HCM.n.CRRNT.vcan": {
+		"firstbyte": 21
+		}, 
+		"HLS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 35
+		}, 
+		"BBW.n.CRRNT.vcan": {
+		"firstbyte": 70
+		}, 
+		"STRG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 20
+		}, 
+		"DISPLAY.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 39
+		}, 
+		"BUSOFF DIAG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"DDR.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 57
+		}, 
+		"ASDR.n.CRRNT.vcan": {
+		"firstbyte": 51
+		}, 
+		"ENG-ST.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 40
+		}, 
+		"SSCU.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 81
+		}, 
+		"TIRE-P DISP.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 30
+		}, 
+		"ASD.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 41
+		}, 
+		"HVAC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 14
+		}, 
+		"ASD.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 41
+		}, 
+		"APB.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 19
+		}, 
+		"SMTENT.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 66
+		}, 
+		"4WS.n.CRRNT.vcan": {
+		"firstbyte": 46
+		}, 
+		"I-KEY.n.CRRNT.vcan": {
+		"firstbyte": 38
+		}, 
+		"HVAC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 14
+		}, 
+		"S-ABS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 60
+		}, 
+		"APB.r.CRRNT.vcan": {
+		"firstbyte": 19
+		}, 
+		"LK.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 48
+		}, 
+		"VDC/TCS/ABS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 8
+		}, 
+		"PPS.n.CRRNT.vcan": {
+		"firstbyte": 55
+		}, 
+		"Traker/SVT.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 87
+		}, 
+		"TRANSMIT DIAG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"SMTENT.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 66
+		}, 
+		"IPA.n.CRRNT.vcan": {
+		"firstbyte": 72
+		}, 
+		"DCM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 83
+		}, 
+		"OBC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 82
+		}, 
+		"BBW.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 70
+		}, 
+		"APB.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 19
+		}, 
+		"4WS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 46
+		}, 
+		"SCAM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 64
+		}, 
+		"MB-KEY.n.CRRNT.vcan": {
+		"firstbyte": 69
+		}, 
+		"PSB.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 42
+		}, 
+		"AT/CVT.n.CRRNT.vcan": {
+		"firstbyte": 15
+		}, 
+		"MAT.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 65
+		}, 
+		"LK.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 48
+		}, 
+		"AT/CVT DISP.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 32
+		}, 
+		"AFS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 49
+		}, 
+		"SCR-DCU.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 77
+		}, 
+		"VCM/HCM/EVC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 54
+		}, 
+		"DSU.r.CRRNT.vcan": {
+		"firstbyte": 33
+		}, 
+		"DPC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 43
+		}, 
+		"MAT.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 65
+		}, 
+		"PSB.n.CRRNT.vcan": {
+		"firstbyte": 42
+		}, 
+		"ODS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 68
+		}, 
+		"ASD.n.CRRNT.vcan": {
+		"firstbyte": 41
+		}, 
+		"IPDM E/R.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 26
+		}, 
+		"SOWLeft.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 71
+		}, 
+		"PPS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 55
+		}, 
+		"ESCL.r.CRRNT.vcan": {
+		"firstbyte": 12
+		}, 
+		"DLOCK.n.CRRNT.vcan": {
+		"firstbyte": 45
+		}, 
+		"ISCM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 79
+		}, 
+		"4WAS.n.CRRNT.vcan": {
+		"firstbyte": 58
+		}, 
+		"PRS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 73
+		}, 
+		"SOWRight.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 76
+		}, 
+		"SCR-DCU.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 77
+		}, 
+		"HLS.n.CRRNT.vcan": {
+		"firstbyte": 35
+		}, 
+		"AT/CVT.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 15
+		}, 
+		"SYP.r.CRRNT.vcan": {
+		"firstbyte": 17
+		}, 
+		"DPC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 43
+		}, 
+		"ISG.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 23
+		}, 
+		"ISCM.n.CRRNT.vcan": {
+		"firstbyte": 79
+		}, 
+		"I-CON.n.CRRNT.vcan": {
+		"firstbyte": 74
+		}, 
+		"ONDULEUR.n.CRRNT.vcan": {
+		"firstbyte": 22
+		}, 
+		"UPA.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 47
+		}, 
+		"IPA.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 72
+		}, 
+		"ACC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 13
+		}, 
+		"TRANSMIT DIAG.n.CRRNT.vcan": {
+		"firstbyte": 6
+		}, 
+		"VDC/TCS/ABS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 8
+		}, 
+		"TIRE-P.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 27
+		}, 
+		"4WD.n.CRRNT.vcan": {
+		"firstbyte": 44
+		}, 
+		"PBD.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 56
+		}, 
+		"4WAS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 58
+		}, 
+		"SMTENT.n.CRRNT.vcan": {
+		"firstbyte": 66
+		}, 
+		"TIRE-P DISP.r.CRRNT.vcan": {
+		"firstbyte": 30
+		}, 
+		"4WS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 46
+		}, 
+		"ICC SENSOR.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 37
+		}, 
+		"ASDR.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 51
+		}, 
+		"ODS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 68
+		}, 
+		"PTC.n.CRRNT.vcan": {
+		"firstbyte": 78
+		}, 
+		"MB.n.CRRNT.vcan": {
+		"firstbyte": 62
+		}, 
+		"ASDR.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 51
+		}, 
+		"MB-KEY.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 69
+		}, 
+		"ENG-ST.n.CRRNT.vcan": {
+		"firstbyte": 40
+		}, 
+		"UPA.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 47
+		}, 
+		"METER/M&A.n.CRRNT.vcan": {
+		"firstbyte": 9
+		}, 
+		"BCU.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 50
+		}, 
+		"e4WD.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 36
+		}, 
+		"DISPLAY.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 39
+		}, 
+		"ACC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 13
+		}, 
+		"SCU.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 25
+		}, 
+		"ENG-ST.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 40
+		}, 
+		"ESCL.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 12
+		}, 
+		"GW.n.CRRNT.vcan": {
+		"firstbyte": 52
+		}, 
+		"I-KEY.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 38
+		}, 
+		"SOWRight.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 76
+		}, 
+		"Traker/SVT.n.CRRNT.vcan": {
+		"firstbyte": 87
+		}, 
+		"AutoTrunk.n.CRRNT.vcan": {
+		"firstbyte": 75
+		}, 
+		"DCM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 83
+		}, 
+		"SCAM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 64
+		}, 
+		"ESCL.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 12
+		}, 
+		"AB-SRS.n.CRRNT.vcan": {
+		"firstbyte": 11
+		}, 
+		"DDR.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 57
+		}, 
+		"HSPL.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 67
+		}, 
+		"SubOP.n.CRRNT.vcan": {
+		"firstbyte": 80
+		}, 
+		"DSU.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 33
+		}, 
+		"RCAM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 61
+		}, 
+		"ECM.n.CRRNT.vcan": {
+		"firstbyte": 7
+		}, 
+		"ETC.r.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 29
+		}, 
+		"AutoTrunk.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 75
+		}, 
+		"HSPL.n.CRRNT.vcan": {
+		"firstbyte": 67
+		}, 
+		"AB-SRS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 11
+		}, 
+		"SubOP.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 80
+		}, 
+		"RCAM.n.CRRNT.vcan": {
+		"firstbyte": 61
+		}, 
+		"METER/M&A.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 9
+		}, 
+		"AT/CVT DISP.r.CRRNT.vcan": {
+		"firstbyte": 32
+		}, 
+		"MB.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 62
+		}, 
+		"LBC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 63
+		}, 
+		"TCU.r.CRRNT.vcan": {
+		"firstbyte": 31
+		}, 
+		"IPA.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 72
+		}, 
+		"SOWLeft.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 71
+		}, 
+		"TCU.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 31
+		}, 
+		"YAW.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 34
+		}, 
+		"I-CON.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 74
+		}, 
+		"MAT.n.CRRNT.vcan": {
+		"firstbyte": 65
+		}, 
+		"ACC.n.CRRNT.vcan": {
+		"firstbyte": 13
+		}, 
+		"ARS.r.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 28
+		}, 
+		"DDR.n.CRRNT.vcan": {
+		"firstbyte": 57
+		}, 
+		"DLOCK.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 45
+		}, 
+		"ECM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 89, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "RoutineStart.$01_Buzzer_Deactivation", 
+	"replybytes": "710100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Routine entry option": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310100"
+	}, 
+	{
+	"name": "DataWrite.CF_$2018", 
+	"replybytes": "6E2018", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2018_#007_Offset central sensors": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$2018_#004_Distance_between_external_and_central_sensors": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2018_#006_Offset_external_sensors": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$2018_#005_Distance_between_central_sensors": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201800000000"
+	}, 
+	{
+	"name": "Support_Check_WDBID_DID(21-3F)", 
+	"replybytes": "6E202000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID$2029": {
+		"firstbyte": 5
+		}, 
+		"DID$2028": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"DID$2025": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"DID$2024": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"DID$2027": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"DID$2026": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"DID$2021": {
+		"firstbyte": 4
+		}, 
+		"DID$2023": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"DID$2022": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"DID$2040": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DID$203B": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DID$203C": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DID$203A": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DID$203F": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DID$203D": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DID$203E": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DID$2038": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"DID$2039": {
+		"firstbyte": 7
+		}, 
+		"DID$2032": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"DID$2033": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"DID$2030": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"DID$2031": {
+		"firstbyte": 6
+		}, 
+		"DID$2036": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"DID$2037": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"DID$2034": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"DID$2035": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DID$202E": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"DID$202D": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"DID$202F": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"DID$202A": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"DID$202C": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"DID$202B": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "2E2020"
+	}, 
+	{
+	"name": "DataWrite.CF_$2014", 
+	"replybytes": "6E2014", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2014_#004_Tempo_for_Display_Car_disappear_after_obstacle_disappear": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201400"
+	}, 
+	{
+	"name": "DataWrite.CF_$2015", 
+	"replybytes": "6E2015", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2015_#004_Tempo_for_transition_between_different_types3of_Display_Cars": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201500"
+	}, 
+	{
+	"name": "DataWrite.CF_$2016", 
+	"replybytes": "6E2016", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2016_#004_Hysteresis_for_transition_between_different_color_squares": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201600"
+	}, 
+	{
+	"name": "DataWrite.CF_$2017", 
+	"replybytes": "6E2017", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2017_#004_Distance_between_external_and_central_sensors": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2017_#006_Offset_external_sensors": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$2017_#005_Distance_between_central_sensors": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$2017_#007_Offset central sensors": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201700000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$2010", 
+	"replybytes": "6E2010", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2010_#004_Tempo-Value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201000"
+	}, 
+	{
+	"name": "DataWrite.CF_$2011", 
+	"replybytes": "6E2011", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2011_#004_Vehicle_Speed _Threshold_for_automatic_activation": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201100"
+	}, 
+	{
+	"name": "OutputControl.$04_Display", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"$04_Display.param": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3004000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$2013", 
+	"replybytes": "6E2013", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2013_#004_Tempo_when_Rear Gear _s_engaged": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201300"
+	}, 
+	{
+	"name": "DataWrite.$1F PN after configuration", 
+	"replybytes": "7B1F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"N.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"N3.SupplierNumber": {
+		"firstbyte": 9
+		}, 
+		"N.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"N.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"N.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"N2.SupplierNumber": {
+		"firstbyte": 9
+		}, 
+		"N.OtherSystemFeatures": {
+		"firstbyte": 23
+		}, 
+		"N.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"N.SparePartsNumber": {
+		"firstbyte": 3
+		}, 
+		"N.HardwareNumber": {
+		"firstbyte": 12
+		}, 
+		"N1.SupplierNumber2": {
+		"firstbyte": 10
+		}, 
+		"N1.SupplierNumber1": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1F000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.TraceAbility", 
+	"replybytes": "61840000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"TraceAbility_Part Code": {
+		"firstbyte": 3
+		}, 
+		"TraceAbility_Production Line": {
+		"firstbyte": 7
+		}, 
+		"TraceAbility_Production Month": {
+		"firstbyte": 10
+		}, 
+		"TraceAbility_Production Year": {
+		"firstbyte": 8
+		}, 
+		"TraceAbility_Data": {
+		"firstbyte": 3
+		}, 
+		"TraceAbility_Serial Number": {
+		"firstbyte": 11
+		}, 
+		"TraceAbility_Factory Code": {
+		"firstbyte": 6
+		}, 
+		"TraceAbility_Reserve": {
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataWrite.CF_$201D", 
+	"replybytes": "6E201D", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$201D_#004_CalibrationNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201D0000"
+	}, 
+	{
+	"name": "DataWrite.CF_$201E", 
+	"replybytes": "6E201E", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$201E_#007_Visual_Detection_start_range_of_rear_central_sensors": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$201E_#005_Acoustic_Detection_range_of_rear_central_sensors_for_discontinuous_tone": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$201E_#004_Detection_range_of_rear_sensors_for_continuous_tone": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$201E_#010_BCP_Detection_start_range_of_rear_external_sensors": {
+		"firstbyte": 10
+		}, 
+		"Config.Data_$201E_#006_Acoustic_Detection_range_of_rear_external_sensors_for_discontinuous_tone": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$201E_#008_Visual_Detection_start_range_of_rear_external_sensors": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$201E_#009_BCP_Detection_start_range_of_rear_central_sensors": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201E00000000000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$201F", 
+	"replybytes": "6E201F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$201F_#004_Detection_range_of_front_sensors_for_continuous_tone": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$201F_#006_Detection_range_of_front_external_sensors_for_discontinuous_tone": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$201F_#008_Visual_Detection_start_range_of_front_external_sensors": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$201F_#005_Detection_range_of_front_central_sensors_for_discontinuous_tone": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$201F_#007_Visual_Detection_start_range_of_front_central_sensors": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201F0000000000"
+	}, 
+	{
+	"name": "Support_WDBID_Check_DID(01-1F)", 
+	"replybytes": "6E200000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID$2020": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DID$2007": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"DID$2006": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"DID$2005": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"DID$2004": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"DID$2003": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"DID$2002": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"DID$2001": {
+		"firstbyte": 4
+		}, 
+		"DID$2009": {
+		"firstbyte": 5
+		}, 
+		"DID$2008": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"DID$201D": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DID$201E": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DID$201F": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DID$201A": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DID$201B": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DID$201C": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DID$2014": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"DID$2015": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DID$2016": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"DID$2017": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"DID$2010": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"DID$2011": {
+		"firstbyte": 6
+		}, 
+		"DID$2012": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"DID$2013": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"DID$2018": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"DID$2019": {
+		"firstbyte": 7
+		}, 
+		"DID$200F": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"DID$200E": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"DID$200D": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"DID$200C": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"DID$200B": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"DID$200A": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "2E2000"
+	}, 
+	{
+	"name": "DataWrite.CF_$201B", 
+	"replybytes": "6E201B", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$201B_#004_Front_central_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201B00000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$201C", 
+	"replybytes": "6E201C", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$201C_#004_Front_external_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201C00000000000000000000000000"
+	}, 
+	{
+	"name": "Supported Lid for WDBLID(00)", 
+	"replybytes": "7B0000000000", 
+	"deny_sds": [
+		"nosds", 
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"LID$14": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"LID$15": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"LID$16": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"LID$17": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"LID$10": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LID$11": {
+		"firstbyte": 5
+		}, 
+		"LID$12": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LID$13": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"LID$18": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"LID$19": {
+		"firstbyte": 6
+		}, 
+		"LID$0C": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"LID$0B": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"LID$0A": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"LID$0F": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"LID$0E": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"LID$0D": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"LID$03": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"LID$02": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"LID$01": {
+		"firstbyte": 3
+		}, 
+		"LID$07": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"LID$06": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"LID$05": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"LID$04": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"LID$09": {
+		"firstbyte": 4
+		}, 
+		"LID$08": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"LID$1D": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"LID$1E": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"LID$1F": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"LID$1A": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"LID$1B": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"LID$1C": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"LID$20": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3B00"
+	}, 
+	{
+	"name": "DataWrite.CF_$2003", 
+	"replybytes": "6E2003", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2003_#004_Front_detection_state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200300"
+	}, 
+	{
+	"name": "DataWrite.CF_$2002", 
+	"replybytes": "6E2002", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2002_#004_Rear_detection_state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200200"
+	}, 
+	{
+	"name": "DataWrite.CF_$2001", 
+	"replybytes": "6E2001", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2001_#004_vehicle_shape_configuration": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200100"
+	}, 
+	{
+	"name": "DataRead.$203B_Read_Traceability_Data1", 
+	"replybytes": "62203B0000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$203B_#06_not_used": {
+		"firstbyte": 6
+		}, 
+		"$203B_#19_Produced_piece_number_during_the_ongoing_production_day5": {
+		"firstbyte": 19
+		}, 
+		"$203B_#16_Day3": {
+		"firstbyte": 16
+		}, 
+		"$203B_#17_Day2": {
+		"firstbyte": 17
+		}, 
+		"$203B_#04_not_used": {
+		"firstbyte": 4
+		}, 
+		"$203B_#18_Day1": {
+		"firstbyte": 18
+		}, 
+		"$203B_#23_Produced_piece_number_during_the_ongoing_production_day1": {
+		"firstbyte": 23
+		}, 
+		"$203B_#08_ZUS-D_serial_number5": {
+		"firstbyte": 8
+		}, 
+		"$203B_#14_Year2": {
+		"firstbyte": 14
+		}, 
+		"$203B_#12_ZUS-D_serial_number1": {
+		"firstbyte": 12
+		}, 
+		"$203B_#22_Produced_piece_number_during_the_ongoing_production_day2": {
+		"firstbyte": 22
+		}, 
+		"$203B_#21_Produced_piece_number_during_the_ongoing_production_day3": {
+		"firstbyte": 21
+		}, 
+		"$203B_#20_Produced_piece_number_during_the_ongoing_production_day4": {
+		"firstbyte": 20
+		}, 
+		"$203B_#13_Assembly_line": {
+		"firstbyte": 13
+		}, 
+		"$203B_#11_ZUS-D_serial_number2": {
+		"firstbyte": 11
+		}, 
+		"$203B_#05_not_used": {
+		"firstbyte": 5
+		}, 
+		"$203B_#07_ZUS-D_serial_number6": {
+		"firstbyte": 7
+		}, 
+		"$203B_#10_ZUS-D_serial_number3": {
+		"firstbyte": 10
+		}, 
+		"$203B_#15_Year1": {
+		"firstbyte": 15
+		}, 
+		"$203B_#09_ZUS-D_serial_number4": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22203B"
+	}, 
+	{
+	"name": "DataWrite.CF_$2006", 
+	"replybytes": "6E2006", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2006_#004_bit6_Error_Beep_Count": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit4_Roger_Beep": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit3_Error_Beep": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_Rear Buzzer": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit1_Front_Buzzer": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit5_External_Beep_Request": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit7_Continuous_tone": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit2_Detection_Beep": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200600"
+	}, 
+	{
+	"name": "DataWrite.CF_$2005", 
+	"replybytes": "6E2005", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2005_#004_bit1_NoBlinkWhenError": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2005_#004_LEDMode": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200500"
+	}, 
+	{
+	"name": "DataWrite.CF_$2004", 
+	"replybytes": "6E2004", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2004_#004_switchMode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200400"
+	}, 
+	{
+	"name": "OutputControl.Status", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"OutputTemporaryControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300001"
+	}, 
+	{
+	"name": "DataWrite.CF_$2008", 
+	"replybytes": "6E2008", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2008_#004_Buzzer_Volume_index": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200800"
+	}, 
+	{
+	"name": "DataRead.$2034_UPA_status", 
+	"replybytes": "62203400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2034#04_bit3_Neutral/Parking": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit7_reserved": {
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit6_PushTrace": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit0_Reverse": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit1_Trailer_Tow": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit2_LED": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit4_Long_ON/OFF_mode": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"$2034#04_bit5_Short_ON/OFF_mode": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222034"
+	}, 
+	{
+	"name": "RoutineStop.$02_Bench_mode", 
+	"replybytes": "720200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3202"
+	}, 
+	{
+	"name": "OutputControl.$06_Front_Sensor_simulation", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"$06_Front_Sensor_simulation.#05_Front Outer Left -> Front Inner Left/Centre.param": {
+		"firstbyte": 5
+		}, 
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"$06_Front_Sensor_simulation.#08_Front Inner Left -> Front Inner Right.param": {
+		"firstbyte": 8
+		}, 
+		"$06_Front_Sensor_simulation.#12_Front Outer Right -> Front Inner Right/Centre.param": {
+		"firstbyte": 12
+		}, 
+		"$06_Front_Sensor_simulation.#06_Front Inner Left/Centre -> Front Outer Left.param": {
+		"firstbyte": 6
+		}, 
+		"$06_Front_Sensor_simulation.#10_Front Inner Right.param": {
+		"firstbyte": 10
+		}, 
+		"$06_Front_Sensor_simulation.#11_Front Inner Right/Centre -> Front Outer Right.param": {
+		"firstbyte": 11
+		}, 
+		"$06_Front_Sensor_simulation.#09_Front Inner Right -> Front Inner Left.param": {
+		"firstbyte": 9
+		}, 
+		"$06_Front_Sensor_simulation.#04_Front_Outer_Left.param": {
+		"firstbyte": 4
+		}, 
+		"$06_Front_Sensor_simulation.#07_Front Inner Left/Centre.param": {
+		"firstbyte": 7
+		}, 
+		"$06_Front_Sensor_simulation.#13_Front Outer Right.param": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30060000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.CF_$202F", 
+	"replybytes": "62202F000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$202F_#004_bit0_Plant Configuration": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 131, 
+	"sentbytes": "22202F"
+	}, 
+	{
+	"name": "DataRead.CF_$2009", 
+	"replybytes": "62200900000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2009_#006_rear_buzzer_volume": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$2009_#008_rear_buzzer_volume": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$2009_#007_rear_buzzer_volume": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$2009_#009_rear_buzzer_volume": {
+		"firstbyte": 9
+		}, 
+		"Config.Data_$2009_#005_rear_buzzer_volume": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$2009_#004_rear_buzzer_volume": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2009_#010_rear_buzzer_volume": {
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "222009"
+	}, 
+	{
+	"name": "DataRead.CF_$2008", 
+	"replybytes": "62200800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2008_#004_Buzzer_Volume_index": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222008"
+	}, 
+	{
+	"name": "DataRead.CF_$2007", 
+	"replybytes": "62200700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2007_#004_bit3_Rear_Obstacle_Detection": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2007_#004_bit2_Depart_switch_off_function": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2007_#004_bit1_Corner_switch_off_function": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222007"
+	}, 
+	{
+	"name": "DataRead.CF_$2006", 
+	"replybytes": "62200600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2006_#004_bit6_Error_Beep_Count": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit4_Roger_Beep": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit3_Error_Beep": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_Rear Buzzer": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit1_Front_Buzzer": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit5_External_Beep_Request": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit7_Continuous_tone": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2006_#004_bit2_Detection_Beep": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222006"
+	}, 
+	{
+	"name": "DataRead.CF_$2005", 
+	"replybytes": "62200500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2005_#004_bit1_NoBlinkWhenError": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2005_#004_LEDMode": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222005"
+	}, 
+	{
+	"name": "DataRead.CF_$2004", 
+	"replybytes": "62200400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2004_#004_switchMode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222004"
+	}, 
+	{
+	"name": "DataRead.CF_$2003", 
+	"replybytes": "62200300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2003_#004_Front_detection_state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222003"
+	}, 
+	{
+	"name": "DataRead.CF_$2002", 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "222002", 
+	"replybytes": "62200200"
+	}, 
+	{
+	"name": "DataRead.CF_$2001", 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "222001", 
+	"replybytes": "62200100"
+	}, 
+	{
+	"name": "DataRead.$2033_UPA_mode", 
+	"replybytes": "62203300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2033_UPA_mode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222033"
+	}, 
+	{
+	"name": "DataRead.CF_$201A", 
+	"replybytes": "62201A00000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$201A_#004_Rear_external_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 16, 
+	"sentbytes": "22201A"
+	}, 
+	{
+	"name": "DataRead.CF_$201B", 
+	"replybytes": "62201B00000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$201B_#004_Front_central_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 16, 
+	"sentbytes": "22201B"
+	}, 
+	{
+	"name": "DataRead.CF_$201C", 
+	"replybytes": "62201C00000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$201C_#004_Front_external_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 16, 
+	"sentbytes": "22201C"
+	}, 
+	{
+	"name": "DataRead.CF_$201D", 
+	"replybytes": "62201D0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$201D_#004_CalibrationNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22201D"
+	}, 
+	{
+	"name": "DataRead.CF_$201E", 
+	"replybytes": "62201E00000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$201E_#007_Visual_Detection_start_range_of_rear_central_sensors": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$201E_#005_Acoustic_Detection_range_of_rear_central_sensors_for_discontinuous_tone": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$201E_#004_Detection_range_of_rear_sensors_for_continuous_tone": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$201E_#010_BCP_Detection_start_range_of_rear_external_sensors": {
+		"firstbyte": 10
+		}, 
+		"Config.Data_$201E_#006_Acoustic_Detection_range_of_rear_external_sensors_for_discontinuous_tone": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$201E_#008_Visual_Detection_start_range_of_rear_external_sensors": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$201E_#009_BCP_Detection_start_range_of_rear_central_sensors": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "22201E"
+	}, 
+	{
+	"name": "DataRead.CF_$201F", 
+	"replybytes": "62201F0000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$201F_#004_Detection_range_of_front_sensors_for_continuous_tone": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$201F_#006_Detection_range_of_front_external_sensors_for_discontinuous_tone": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$201F_#008_Visual_Detection_start_range_of_front_external_sensors": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$201F_#005_Detection_range_of_front_central_sensors_for_discontinuous_tone": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$201F_#007_Visual_Detection_start_range_of_front_central_sensors": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "22201F"
+	}, 
+	{
+	"name": "DataWrite.CF_$201A", 
+	"replybytes": "6E201A", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$201A_#004_Rear_external_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201A00000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "RoutineStop.$01_Buzzer_Deactivation", 
+	"replybytes": "720100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3201"
+	}, 
+	{
+	"name": "DataRead.CF_$2010", 
+	"replybytes": "62201000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2010_#004_Tempo-Value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222010"
+	}, 
+	{
+	"name": "DataRead.CF_$2011", 
+	"replybytes": "62201100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2011_#004_Vehicle_Speed _Threshold_for_automatic_activation": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222011"
+	}, 
+	{
+	"name": "DataRead.CF_$2012", 
+	"replybytes": "62201200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2012_#004_Vehicle_Speed _Threshold_for_automatic_deactivation": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222012"
+	}, 
+	{
+	"name": "DataRead.CF_$2013", 
+	"replybytes": "62201300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2013_#004_Tempo_when_Rear Gear _s_engaged": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222013"
+	}, 
+	{
+	"name": "DataRead.$203A_Read_front_attenuation_time", 
+	"replybytes": "62203A00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$203A_#05_Attenuation_Time_sensor_FOR": {
+		"firstbyte": 5
+		}, 
+		"$203A_#06_Attenuation_Time_sensor_FIL": {
+		"firstbyte": 6
+		}, 
+		"$203A_#07_Attenuation_Time_sensor_FIR": {
+		"firstbyte": 7
+		}, 
+		"$203A_#04_Attenuation_Time_sensor_FOL": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22203A"
+	}, 
+	{
+	"name": "DataRead.CF_$2015", 
+	"replybytes": "62201500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2015_#004_Tempo_for_transition_between_different_types3of_Display_Cars": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222015"
+	}, 
+	{
+	"name": "DataRead.CF_$2016", 
+	"replybytes": "62201600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2016_#004_Hysteresis_for_transition_between_different_color_squares": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222016"
+	}, 
+	{
+	"name": "DataRead.CF_$2017", 
+	"replybytes": "62201700000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2017_#004_Distance_between_external_and_central_sensors": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2017_#006_Offset_external_sensors": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$2017_#005_Distance_between_central_sensors": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$2017_#007_Offset central sensors": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222017"
+	}, 
+	{
+	"name": "DataRead.CF_$2018", 
+	"replybytes": "62201800000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2018_#007_Offset central sensors": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$2018_#004_Distance_between_external_and_central_sensors": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2018_#006_Offset_external_sensors": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$2018_#005_Distance_between_central_sensors": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222018"
+	}, 
+	{
+	"name": "DataRead.CF_$2019", 
+	"replybytes": "62201900000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2019_#004_rear_central_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 16, 
+	"sentbytes": "222019"
+	}, 
+	{
+	"name": "DataRead.$2039_Read_Rear_attenuation_time", 
+	"replybytes": "62203900000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2039_#05_Attenuation_Time_sensor_ROR": {
+		"firstbyte": 5
+		}, 
+		"$2039_#07_Attenuation_Time_sensor_RIR": {
+		"firstbyte": 7
+		}, 
+		"$2039_#04_Attenuation_Time_sensor_ROL": {
+		"firstbyte": 4
+		}, 
+		"$2039_#06_Attenuation_Time_sensor_RIL": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222039"
+	}, 
+	{
+	"name": "DataWrite.CF_$001F", 
+	"replybytes": "6E001F", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$001F_#004_System Identification Nissan (After configuration)": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E001F0000000000"
+	}, 
+	{
+	"name": "OutputControl.Stop", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"OutputTemporaryControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300011"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "DataRead.CF_$200F", 
+	"replybytes": "62200F0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$200F_#005_bit3_Front_Inner_Right_Sensor": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#005_bit1_Front_Side_Right_Sensor": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#005_bit5_Front_Inner_Left_Sensor": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#005_bit2_Front_Outer_Right_Sensor": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit4_Rear_Center_Sensor": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_bit6_Front_Outer_Left_Sensor": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit6_Rear_Outer_Left_Sensor": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_bit7_Front_Side_Left_Sensor": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit7_Rear_Side_Left_Sensor": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_Front_Reserved": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit3_Rear_Inner_Right_Sensor": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#005_bit4_Front_Center_Sensor": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200F_#004_bit1_Rear_Side_Right_Sensor": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#004_bit5_Rear_Inner_Left_Sensor": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#004_Rear_Reserved": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200F_#004_bit2_Rear_Outer_Right_Sensor": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22200F"
+	}, 
+	{
+	"name": "DataRead.CF_$200E", 
+	"replybytes": "62200E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$200E_#004_UPASystemType": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22200E"
+	}, 
+	{
+	"name": "DataRead.CF_$200D", 
+	"replybytes": "62200D00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$200D_#004_TrailerHookDetectionZone": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22200D"
+	}, 
+	{
+	"name": "DataRead.CF_$200B", 
+	"replybytes": "62200B00000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$200B_#007_front_buzzer_volume": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$200B_#008_front_buzzer_volume": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$200B_#010_front_buzzer_volume": {
+		"firstbyte": 10
+		}, 
+		"Config.Data_$200B_#006_front_buzzer_volume": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$200B_#005_front_buzzer_volume": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200B_#009_front_buzzer_volume": {
+		"firstbyte": 9
+		}, 
+		"Config.Data_$200B_#004_front_buzzer_volume": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "22200B"
+	}, 
+	{
+	"name": "DataRead.CF_$200A", 
+	"replybytes": "62200A00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$200A_#004_Rear_Detection_Frequency": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$200A_#006_Roger_Beep_Frequency": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$200A_#005_Front_Detection_Frequency": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$200A_#007_Error_Beep_Frequenc": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22200A"
+	}, 
+	{
+	"name": "DataWrite.CF_$200E", 
+	"replybytes": "6E200E", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$200E_#004_UPASystemType": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200E00"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"BuzzerControl.param": {
+		"firstbyte": 4
+		}, 
+		"PSMSenserControl.param": {
+		"firstbyte": 4
+		}, 
+		"OutputTemporaryControlList": {
+		"firstbyte": 2
+		}, 
+		"DisplayRequesyControl.param": {
+		"firstbyte": 4
+		}, 
+		"LEDControl.param": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"SensorControl.param": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30000000"
+	}, 
+	{
+	"name": "DataRead.$203C_Read_Traceability_Data2", 
+	"replybytes": "62203C00000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$203C_#10_not_used": {
+		"firstbyte": 10
+		}, 
+		"$203C_#07_test_ok_or_not_ok": {
+		"firstbyte": 7
+		}, 
+		"$203C_#04_date": {
+		"firstbyte": 4
+		}, 
+		"$203C_#12_not_used": {
+		"firstbyte": 12
+		}, 
+		"$203C_#11_not_used": {
+		"firstbyte": 11
+		}, 
+		"$203C_#08_test_equipment": {
+		"firstbyte": 8
+		}, 
+		"$203C_#09_kind_of_test": {
+		"firstbyte": 9
+		}, 
+		"$203C_#13_not_used": {
+		"firstbyte": 13
+		}, 
+		"$203C_#06_year": {
+		"firstbyte": 6
+		}, 
+		"$203C_#05_month": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22203C"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1000"
+	}, 
+	{
+	"name": "DataRead.$2031_ECU_voltage", 
+	"replybytes": "62203100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2031_ECU_voltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222031"
+	}, 
+	{
+	"name": "Supported Lid for IOCBLID(00)", 
+	"replybytes": "700000000000", 
+	"deny_sds": [
+		"nosds", 
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"LID$14": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"LID$15": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"LID$16": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"LID$17": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"LID$10": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LID$11": {
+		"firstbyte": 5
+		}, 
+		"LID$12": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LID$13": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"LID$18": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"LID$19": {
+		"firstbyte": 6
+		}, 
+		"LID$0C": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"LID$0B": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"LID$0A": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"LID$0F": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"LID$0E": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"LID$0D": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"LID$03": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"LID$02": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"LID$01": {
+		"firstbyte": 3
+		}, 
+		"LID$07": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"LID$06": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"LID$05": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"LID$04": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"LID$09": {
+		"firstbyte": 4
+		}, 
+		"LID$08": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"LID$1D": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"LID$1E": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"LID$1F": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"LID$1A": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"LID$1B": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"LID$1C": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"LID$20": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "59060000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "OutputControl.$05_Sound", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"$05_Sound.param": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3005000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$2007", 
+	"replybytes": "6E2007", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2007_#004_bit3_Rear_Obstacle_Detection": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2007_#004_bit2_Depart_switch_off_function": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2007_#004_bit1_Corner_switch_off_function": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200700"
+	}, 
+	{
+	"name": "DataRead.$2038_Read_front_distance_measurements", 
+	"replybytes": "62203800000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2038_#12_Front_Outer_Right->Front_Inner_Right/Centre": {
+		"firstbyte": 12
+		}, 
+		"$2038_#10_Front_Inner_Right": {
+		"firstbyte": 10
+		}, 
+		"$2038_#07_Front_Inner_Left/Centre": {
+		"firstbyte": 7
+		}, 
+		"$2038_#08_Front_Inner_Left->Front_Inner_Right": {
+		"firstbyte": 8
+		}, 
+		"$2038_#09_Front_Inner_Right->Front_Inner_Left": {
+		"firstbyte": 9
+		}, 
+		"$2038_#05_Front_Outer_Left->Front_Inner_Left/Centre": {
+		"firstbyte": 5
+		}, 
+		"$2038_#04_Front_Outer_Left": {
+		"firstbyte": 4
+		}, 
+		"$2038_#11_Front_Inner_Right/Centre->Front_Outer_Right": {
+		"firstbyte": 11
+		}, 
+		"$2038_#06_Front_Inner_Left/Centre->Front_Outer_Left": {
+		"firstbyte": 6
+		}, 
+		"$2038_#13_Front_Outer_Right": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "222038"
+	}, 
+	{
+	"name": "Support_Check_DID(21-3F)", 
+	"replybytes": "62202000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID$2029": {
+		"firstbyte": 5
+		}, 
+		"DID$2028": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"DID$2025": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"DID$2024": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"DID$2027": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"DID$2026": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"DID$2021": {
+		"firstbyte": 4
+		}, 
+		"DID$2023": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"DID$2022": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"DID$2040": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DID$203B": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DID$203C": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DID$203A": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DID$203F": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DID$203D": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DID$203E": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DID$2038": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"DID$2039": {
+		"firstbyte": 7
+		}, 
+		"DID$2032": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"DID$2033": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"DID$2030": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"DID$2031": {
+		"firstbyte": 6
+		}, 
+		"DID$2036": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"DID$2037": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"DID$2034": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"DID$2035": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DID$202E": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"DID$202D": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"DID$202F": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"DID$202A": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"DID$202C": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"DID$202B": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222020"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "NissanIdentification", 
+	"replybytes": "6183000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"N.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"N.SparePartsNumberSuffix": {
+		"firstbyte": 8
+		}, 
+		"N3.SupplierNumber": {
+		"firstbyte": 9
+		}, 
+		"N1.SupplierNumber2": {
+		"firstbyte": 10
+		}, 
+		"N.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"N.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"N.SparePartsNumber": {
+		"firstbyte": 3
+		}, 
+		"N.OtherSystemFeatures": {
+		"firstbyte": 23
+		}, 
+		"N.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"N2.SupplierNumber": {
+		"firstbyte": 9
+		}, 
+		"N1.SupplierNumber1": {
+		"firstbyte": 9
+		}, 
+		"N.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"N.HardwareNumber": {
+		"firstbyte": 12
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2183"
+	}, 
+	{
+	"name": "DataRead.$2032_Sensor_voltage", 
+	"replybytes": "62203200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2032_Sensor_voltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222032"
+	}, 
+	{
+	"name": "DataWrite.CF_$2009", 
+	"replybytes": "6E2009", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2009_#006_rear_buzzer_volume": {
+		"firstbyte": 6
+		}, 
+		"Config.Data_$2009_#008_rear_buzzer_volume": {
+		"firstbyte": 8
+		}, 
+		"Config.Data_$2009_#007_rear_buzzer_volume": {
+		"firstbyte": 7
+		}, 
+		"Config.Data_$2009_#009_rear_buzzer_volume": {
+		"firstbyte": 9
+		}, 
+		"Config.Data_$2009_#005_rear_buzzer_volume": {
+		"firstbyte": 5
+		}, 
+		"Config.Data_$2009_#004_rear_buzzer_volume": {
+		"firstbyte": 4
+		}, 
+		"Config.Data_$2009_#010_rear_buzzer_volume": {
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200900000000000000"
+	}, 
+	{
+	"name": "DataWrite.CF_$2019", 
+	"replybytes": "6E2019", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Config.Data_$2019_#004_rear_central_sensor_threshold": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201900000000000000000000000000"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.$2035_Read_rear_calculated_distances", 
+	"replybytes": "62203500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"$2035_rear_calculated_distances": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222035"
+	}, 
+	{
+	"name": "DataRead.CF_$2014", 
+	"replybytes": "62201400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Config.Data_$2014_#004_Tempo_for_Display_Car_disappear_after_obstacle_disappear": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222014"
+	}, 
+	{
+	"name": "OutputControl.$02_Front_Buzzer", 
+	"replybytes": "700200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"$02_Front_Buzzer.param": {
+		"firstbyte": 4
+		}, 
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30020000"
+	}
+], 
+"data": {
+	"$2034#04_bit6_PushTrace": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "button_has_not_been_pushed_yet", 
+		"1": "button_was_pushed_at_least_one_time"
+	}
+	}, 
+	"TraceAbility_Serial Number": {
+	"bytesascii": true, 
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48, 
+	"comment": "TraceAbility"
+	}, 
+	"ONDULEUR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"MAT.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DISPLAY.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$201E_#010_BCP_Detection_start_range_of_rear_external_sensors": {
+	"scaled": true
+	}, 
+	"GW.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2037_#07_Rear_Inner_Left/Centre": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$06_Front_Sensor_simulation.#09_Front Inner Right -> Front Inner Left.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"LID$0C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$200F_#004_bit2_Rear_Outer_Right_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"PTC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"EPS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ICC SENSOR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"4WAS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ISCM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"LID$03": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$02": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$01": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"I-CON.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"LID$07": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$06": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$05": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"BCM/SEC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"LID$09": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$08": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"VCM/HCM/EVC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DSU.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203B_#19_Produced_piece_number_during_the_ongoing_production_day5": {
+	"byte": true
+	}, 
+	"e4WD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2009_#007_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$2012_#004_Vehicle_Speed _Threshold_for_automatic_deactivation": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"EPS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"4WD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2021_#004_GearMode": {
+	"lists": {
+		"1": "MT(CAN)", 
+		"2": "AT(CAN)"
+	}
+	}, 
+	"Config.Data_$2023_#004_bit1_Distance_display_Request": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"$203B_#04_not_used": {
+	"byte": true
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"OutputTemporaryControlList": {
+	"comment": "Active Test"
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"comment": "WIR", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Config.Data_$2023_#004_BCP_(3CA)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"VDC/TCS/ABS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LK.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$02_Front_Buzzer.param": {
+	"lists": {
+		"0": "Buzzer_OFF", 
+		"1": "Buzzer_ON"
+	}
+	}, 
+	"$2038_#04_Front_Outer_Left": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"$203C_#05_month": {
+	"byte": true
+	}, 
+	"BUSOFF DIAG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"YAW.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SCU.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"IPDM E/R.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LBC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SYP.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"AFS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BuzzerControl.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "ON(Rear)"
+	}
+	}, 
+	"$2037_#04_Rear_Outer_Left": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$07_Rear_Sensor_simulation.#10_Rear Inner Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2017_#007_Offset central sensors": {
+	"scaled": true, 
+	"unit": "mm"
+	}, 
+	"Config.Data_$200F_#005_bit5_Front_Inner_Left_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"ESCL.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"HCM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BBW.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DDR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ASDR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ASD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HVAC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"APB.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203B_#08_ZUS-D_serial_number5": {
+	"byte": true
+	}, 
+	"$2037_#06_Rear_Inner_Left/Centre->Rear_Outer_Left": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"SMTENT.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"4WS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BCU.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"APB.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LK.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DID$2008": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"PPS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"TRANSMIT DIAG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SMTENT.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203A_#06_Attenuation_Time_sensor_FIL": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"N.SparePartsNumber": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"$203C_#06_year": {
+	"byte": true
+	}, 
+	"Config.Data_$2017_#004_Distance_between_external_and_central_sensors": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"SOWLeft.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2017_#005_Distance_between_central_sensors": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"PSB.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200F_#005_bit2_Front_Outer_Right_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"MB.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"VCM/HCM/EVC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$07_Rear_Sensor_simulation.#04_Rear_Outer_Left.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"DSU.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ODS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"IPDM E/R.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BUSOFF DIAG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DID$200B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$2019_#004_rear_central_sensor_threshold": {
+	"bytescount": 13, 
+	"byte": true, 
+	"bitscount": 104
+	}, 
+	"Config.Data_$2008_#004_Buzzer_Volume_index": {
+	"lists": {
+		"1": "Vol index 1", 
+		"2": "Vol index 2", 
+		"3": "Vol index 3", 
+		"4": "Vol index 4", 
+		"5": "Vol index 5", 
+		"6": "Vol index 6", 
+		"7": "No sound"
+	}
+	}, 
+	"4WAS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCR-DCU.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"AT/CVT.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ISCM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200B_#009_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"OutputControlCommand": {
+	"comment": "Active Test", 
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"DTCFailureType": {
+	"comment": "Pending", 
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety ?C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"PBD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"TIRE-P DISP.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true, 
+	"comment": "DTCASR_SODTC"
+	}, 
+	"$07_Rear_Sensor_simulation.#11_Rear Inner Right/Centre -> Rear Outer Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"I-KEY.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ASDR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2007_#004_bit1_Corner_switch_off_function": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"ENG-ST.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"UPA.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BCU.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2038_#13_Front_Outer_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"e4WD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DID$203B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$203C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"ENG-ST.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DID$203A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$203F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$2018_#004_Distance_between_external_and_central_sensors": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"GW.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DID$203E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2038": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2039": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"$2035_rear_calculated_distances": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DID$2032": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2033": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2030": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2031": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2036": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DDR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DID$2034": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"$203B_#14_Year2": {
+	"byte": true
+	}, 
+	"DSU.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"RCAM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203B_#11_ZUS-D_serial_number2": {
+	"byte": true
+	}, 
+	"AutoTrunk.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BCM/SEC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HSPL.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BBW.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SubOP.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2006_#004_bit5_External_Beep_Request": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "beep_inactive", 
+		"1": "beep_active"
+	}
+	}, 
+	"LBC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SOWLeft.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$201F_#004_Detection_range_of_front_sensors_for_continuous_tone": {
+	"byte": true
+	}, 
+	"YAW.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCU.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$001F_#004_System Identification Nissan (After configuration)": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"OBC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"GW.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SOWLeft.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"BCU.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LID$04": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$2018_#005_Distance_between_central_sensors": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"ECM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "284B6", 
+		"2": "284A9"
+	}
+	}, 
+	"Config.Data_$2001_#004_vehicle_shape_configuration": {
+	"lists": {
+		"0": "Type 0", 
+		"1": "Type 1", 
+		"2": "Type 2", 
+		"3": "Type 3", 
+		"4": "Type 4", 
+		"5": "Type 5", 
+		"6": "Type 6", 
+		"7": "Type 7"
+	}
+	}, 
+	"$07_Rear_Sensor_simulation.#08_Rear Inner Left -> Rear Inner Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"ICC SENSOR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$200B_#004_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"PRS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2009_#005_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"PSB.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SOWRight.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N.DiagnosticIdentificationCode": {
+	"byte": true
+	}, 
+	"E-Latch.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PTC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$200A_#005_Front_Detection_Frequency": {
+	"lists": {
+		"2": "800 Hz (Nissan)", 
+		"3": "1000 Hz", 
+		"4": "1200 Hz (Nissan)", 
+		"5": "1500 Hz", 
+		"6": "1800 Hz (Nissan)", 
+		"7": "2000 Hz", 
+		"8": "2500 Hz (Nissan)"
+	}
+	}, 
+	"DID$2010": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$16": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"METER/M&A.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200B_#005_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$2009_#004_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"E-Latch.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"comment": "TFSLC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"TraceAbility_Part Code": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "TraceAbility"
+	}, 
+	"$04_Display.param": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"AutoTrunk.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203C_#07_test_ok_or_not_ok": {
+	"lists": {
+		"0": "OK", 
+		"1": "Not_OK"
+	}
+	}, 
+	"SSCU.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"DID$203D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"AT/CVT DISP.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2037_#10_Rear_Inner_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$07_Rear_Sensor_simulation.#06_Rear Inner Left/Centre -> Rear Outer Left.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2005_#004_LEDMode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Renault_mode", 
+		"1": "Nissan_mode"
+	}
+	}, 
+	"SSCU.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N.SparePartsNumberSuffix": {
+	"lists": {
+		"0": "To be defined by you."
+	}
+	}, 
+	"SubOP.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2038_#07_Front_Inner_Left/Centre": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$201F_#007_Visual_Detection_start_range_of_front_central_sensors": {
+	"byte": true
+	}, 
+	"ICC SENSOR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SensorControl.param": {
+	"lists": {
+		"0": "OFF", 
+		"3": "CRL", 
+		"4": "CRR", 
+		"5": "BL", 
+		"6": "BR"
+	}
+	}, 
+	"HVAC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"AutoTrunk.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2006_#004_bit2_Detection_Beep": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "beep_inactive", 
+		"1": "beep_active"
+	}
+	}, 
+	"Config.Data_$2006_#004_bit6_Error_Beep_Count": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Every_time_reverse_gear_engaged", 
+		"1": "Only_once_in_Power_ON_cycle"
+	}
+	}, 
+	"DCM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ISG.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCRecord": {
+	"comment": "DTCASR_DTC", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"LID$12": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2037": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$201E_#006_Acoustic_Detection_range_of_rear_external_sensors_for_discontinuous_tone": {
+	"scaled": true
+	}, 
+	"HCM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"comment": "TNCTMC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VCM/HCM/EVC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DID$2035": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"e4WD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCR-DCU.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HCM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCU.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCAM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ITM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"IPDM E/R.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ECM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HLS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"STRG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DISPLAY.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"MB-KEY.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ASD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"OBC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Traker/SVT.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"S-ABS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ITM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2018_#007_Offset central sensors": {
+	"scaled": true, 
+	"unit": "mm"
+	}, 
+	"$2039_#04_Attenuation_Time_sensor_ROL": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"APB.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"TIRE-P DISP.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PSB.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#21_Produced_piece_number_during_the_ongoing_production_day3": {
+	"byte": true
+	}, 
+	"$203C_#08_test_equipment": {
+	"byte": true
+	}, 
+	"$2037_#13_Rear_Outer_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"TraceAbility_Data": {
+	"bytesascii": true, 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128, 
+	"comment": "TraceAbility"
+	}, 
+	"MB-KEY.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2022_#004_Switch_short_push": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"comment": "TFTMC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DLOCK.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ISCM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200F_#005_bit1_Front_Side_Right_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"PPS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCMaskRecord": {
+	"comment": "DTCMREC_DTC", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"MB.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"TRANSMIT DIAG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"IPA.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"TRANSMIT DIAG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2037_#09_Rear_Inner_Right->_Rear_Inner_Left": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"VDC/TCS/ABS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ASD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$06_Front_Sensor_simulation.#06_Front Inner Left/Centre -> Front Outer Left.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$200F_#005_bit7_Front_Side_Left_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"$203C_#13_not_used": {
+	"byte": true
+	}, 
+	"4WS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"UPA.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2023_#004_bit2_Display_Request_(Meter)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"ASDR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"TCU.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ECM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"MB-KEY.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2039_#05_Attenuation_Time_sensor_ROR": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"LID$1F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"ACC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"PBD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2030_vehicle_speed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"$203B_#16_Day3": {
+	"byte": true
+	}, 
+	"$2033_UPA_mode": {
+	"lists": {
+		"0": "Operational(Maneuvring)mode", 
+		"1": "Normal_mode"
+	}
+	}, 
+	"METER/M&A.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SubOP.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"EPS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2003_#004_Front_detection_state": {
+	"lists": {
+		"0": "front_detection_off", 
+		"1": "front_detection_on"
+	}
+	}, 
+	"TraceAbility_Factory Code": {
+	"comment": "TraceAbility", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"TIRE-P DISP.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"AB-SRS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2016_#004_Hysteresis_for_transition_between_different_color_squares": {
+	"scaled": true, 
+	"unit": "centimetre"
+	}, 
+	"AT/CVT DISP.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LID$20": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"DDR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#10_ZUS-D_serial_number3": {
+	"byte": true
+	}, 
+	"$06_Front_Sensor_simulation.#07_Front Inner Left/Centre.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$2038_#10_Front_Inner_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"DID$2029": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2028": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"N3.SupplierNumber": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DID$2025": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2024": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2027": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2026": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2021": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2020": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2023": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2022": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LEDControl.param": {
+	"lists": {
+		"0": "LED OFF", 
+		"1": "LED ON"
+	}
+	}, 
+	"TraceAbility_Production Line": {
+	"comment": "TraceAbility", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"ETC.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PBD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DPC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2018_#006_Offset_external_sensors": {
+	"scaled": true, 
+	"unit": "mm"
+	}, 
+	"Config.Data_$200F_#005_bit3_Front_Inner_Right_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"ISG.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#17_Day2": {
+	"byte": true
+	}, 
+	"HSPL.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2013_#004_Tempo_when_Rear Gear _s_engaged": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"unit": "second"
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"TraceAbility_Production Month": {
+	"comment": "TraceAbility", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Config.Data_$201C_#004_Front_external_sensor_threshold": {
+	"bytescount": 13, 
+	"byte": true, 
+	"bitscount": 104
+	}, 
+	"ETC.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53248": "CAN Communication Failure", 
+		"42784": "Rear_left_external_sensor", 
+		"42786": "Rear_right_internal_sensor", 
+		"42787": "Rear_right_external_sensor", 
+		"42788": "ECU", 
+		"42789": "Rear_Buzzer", 
+		"42790": "Rear_center_sensor(3sensors)", 
+		"42791": "Front_center_sensor(3sensors)", 
+		"42792": "Led", 
+		"42793": "Front_left_external_sensor", 
+		"42794": "Front_left_internal_sensor", 
+		"42795": "Front_right_internal_sensor", 
+		"42796": "Front_right_external_sensor", 
+		"42797": "Front_Buzzer", 
+		"53264": "CAN CONTROL UNIT", 
+		"42785": "Rear_left_internal_sensor"
+	}
+	}, 
+	"4WD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$2032_Sensor_voltage": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"unit": "V"
+	}, 
+	"Config.Data_$2006_#004_bit3_Error_Beep": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "beep_inactive", 
+		"1": "beep_active"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"comment": "TNCSLC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DID$202E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$202D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$202F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$202A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$202C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$202B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"I-CON.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#06_not_used": {
+	"byte": true
+	}, 
+	"N.EditionNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IPA.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N.ManufacturerIdentificationCode": {
+	"lists": {
+		"128": "N1", 
+		"129": "N2", 
+		"130": "N3"
+	}
+	}, 
+	"PSMSenserControl.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "SL", 
+		"2": "SR"
+	}
+	}, 
+	"$2038_#08_Front_Inner_Left->Front_Inner_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"$203A_#05_Attenuation_Time_sensor_FOR": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"$2037_#05_ Rear Outer Left -> Rear Inner Left/Centre": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2009_#006_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"ARS.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true, 
+	"comment": "DTCSAM"
+	}, 
+	"$2031_ECU_voltage": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"unit": "V"
+	}, 
+	"$2038_#12_Front_Outer_Right->Front_Inner_Right/Centre": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$01_Rear_Buzzer.param": {
+	"lists": {
+		"0": "Buzzer_OFF", 
+		"1": "Buzzer_ON"
+	}
+	}, 
+	"LBC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203A_#07_Attenuation_Time_sensor_FIR": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"Config.Data_$200E_#004_UPASystemType": {
+	"lists": {
+		"0": "Rear_only_UPA", 
+		"1": "Rear/Front_UPA", 
+		"2": "AVM"
+	}
+	}, 
+	"AFS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DLOCK.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2038_#05_Front_Outer_Left->Front_Inner_Left/Centre": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$2034#04_bit5_Short_ON/OFF_mode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "System_activated", 
+		"1": "System_deactivated"
+	}
+	}, 
+	"N.SoftwareNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Config.Data_$200F_#004_Rear_Reserved": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"PRS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"MB.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$06_Front_Sensor_simulation.#12_Front Outer Right -> Front Inner Right/Centre.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"RCAM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"MAT.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"HLS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SSCU.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2023_#004_bit6_IT-M_adaptation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"Routine entry option": {
+	"lists": {
+		"0": "Perform routine requested", 
+		"1": "Status request"
+	}
+	}, 
+	"I-KEY.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HVAC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2009_#010_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$201F_#005_Detection_range_of_front_central_sensors_for_discontinuous_tone": {
+	"byte": true
+	}, 
+	"DID$201D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$201E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$201F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"VDC/TCS/ABS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DID$201A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$201B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$201C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"OBC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2022_#004_bit3_System_Power": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function inactive", 
+		"1": "function active"
+	}
+	}, 
+	"Config.Data_$200B_#007_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"STRG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"4WS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"YAW.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$201E_#009_BCP_Detection_start_range_of_rear_central_sensors": {
+	"scaled": true
+	}, 
+	"$06_Front_Sensor_simulation.#05_Front Outer Left -> Front Inner Left/Centre.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$2037_#08_Rear_Inner_Left->Rear_Inner_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"ODS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCR-DCU.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#23_Produced_piece_number_during_the_ongoing_production_day1": {
+	"byte": true
+	}, 
+	"DID$2014": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2015": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2016": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2017": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"$203B_#20_Produced_piece_number_during_the_ongoing_production_day4": {
+	"byte": true
+	}, 
+	"DID$2011": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2012": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2013": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"RoutineEntryStatus": {
+	"comment": "Routine entry status for recive data", 
+	"lists": {
+		"1": "in progress", 
+		"2": "Complete and OK", 
+		"4": "Complete and not OK"
+	}
+	}, 
+	"ESCL.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200F_#005_bit4_Front_Center_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"DID$2018": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2019": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$2015_#004_Tempo_for_transition_between_different_types3of_Display_Cars": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"unit": "second"
+	}, 
+	"$203B_#07_ZUS-D_serial_number6": {
+	"byte": true
+	}, 
+	"SOWRight.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SYP.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DPC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ISG.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ARS.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203D_Supplier_data_Identification": {
+	"bytescount": 14, 
+	"byte": true, 
+	"bitscount": 112
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"$2034#04_bit4_Long_ON/OFF_mode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "System_activated", 
+		"1": "System_deactivated"
+	}
+	}, 
+	"4WAS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N1.SupplierNumber2": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"N1.SupplierNumber1": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Config.Data_$200A_#007_Error_Beep_Frequenc": {
+	"lists": {
+		"2": "800 Hz (Nissan)", 
+		"3": "1000 Hz", 
+		"4": "1200 Hz (Nissan)", 
+		"5": "1500 Hz", 
+		"6": "1800 Hz (Nissan)", 
+		"7": "2000 Hz", 
+		"8": "2500 Hz (Nissan)"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"42784": "Rear_left_side_external_sensor", 
+		"42785": "Rear_left_side_internal_sensor", 
+		"42786": "Rear_right_side_internal_sensor", 
+		"42787": "Rear_right_side_external_sensor", 
+		"42788": "ECU", 
+		"42789": "Rear_Buzzer", 
+		"42790": "Rear_center_sensor(3sensors)", 
+		"42791": "Front_center_sensor(3sensors)", 
+		"42792": "Led", 
+		"42793": "Front_left_side_external_sensor", 
+		"42794": "Front_left_side_internal_sensor", 
+		"42795": "Front_right_side_internal_sensor", 
+		"42796": "Front_right_side_external_sensor", 
+		"42797": "Front_Buzzer", 
+		"53264": "CAN CONTROL UNIT", 
+		"53248": "CAN Communication Failure"
+	}
+	}, 
+	"$203B_#18_Day1": {
+	"byte": true
+	}, 
+	"Config.Data_$200B_#010_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$2009_#009_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$2006_#004_Rear Buzzer": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Buzzer", 
+		"1": "YES"
+	}
+	}, 
+	"$06_Front_Sensor_simulation.#04_Front_Outer_Left.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$2038_#06_Front_Inner_Left/Centre->Front_Outer_Left": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"SOWRight.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$2034#04_bit7_reserved": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Config.Data_$2022_#004_bit2_Vehicle_speed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"Traker/SVT.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2023_#004_bit3_Centre_Display_Request": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"N2.SupplierNumber": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"$06_Front_Sensor_simulation.#10_Front Inner Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2006_#004_bit1_Front_Buzzer": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No play_front_sound_on_rear_buzzer", 
+		"1": "YES"
+	}
+	}, 
+	"$2034#04_bit3_Neutral/Parking": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"RCAM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200A_#006_Roger_Beep_Frequency": {
+	"lists": {
+		"2": "800 Hz (Nissan)", 
+		"3": "1000 Hz", 
+		"4": "1200 Hz (Nissan)", 
+		"5": "1500 Hz", 
+		"6": "1800 Hz (Nissan)", 
+		"7": "2000 Hz", 
+		"8": "2500 Hz (Nissan)"
+	}
+	}, 
+	"TCU.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"S-ABS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ESCL.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DLOCK.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.testFailed": {
+	"comment": "TF", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ARS.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"I-KEY.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2002_#004_Rear_detection_state": {
+	"lists": {
+		"0": "Rear detection OFF", 
+		"1": "Rear detection ON"
+	}
+	}, 
+	"$2034#04_bit0_Reverse": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"$203C_#12_not_used": {
+	"byte": true
+	}, 
+	"Config.Data_$200F_#005_bit6_Front_Outer_Left_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"LID$14": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$15": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"$203B_#12_ZUS-D_serial_number1": {
+	"byte": true
+	}, 
+	"LID$17": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$10": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$11": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$200F_#005_Front_Reserved": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"LID$13": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$18": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$19": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"ODS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"1": "284B6"
+	}
+	}, 
+	"$2038_#11_Front_Inner_Right/Centre->Front_Outer_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$07_Rear_Sensor_simulation.#13_Rear Outer Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2011_#004_Vehicle_Speed _Threshold_for_automatic_activation": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"MAT.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2038_#09_Front_Inner_Right->Front_Inner_Left": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$200F_#004_bit7_Rear_Side_Left_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"S-ABS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#22_Produced_piece_number_during_the_ongoing_production_day2": {
+	"byte": true
+	}, 
+	"Config.Data_$200F_#004_bit1_Rear_Side_Right_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"Config.Data_$201D_#004_CalibrationNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"LPG.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200F_#004_bit4_Rear_Center_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"Config.Data_$2017_#006_Offset_external_sensors": {
+	"scaled": true, 
+	"unit": "mm"
+	}, 
+	"BCM/SEC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2037_#12_Rear_Outer_Right->Rear_Inner_Right/Centre": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"AB-SRS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$07_Rear_Sensor_simulation.#12_Rear Outer Right -> Rear Inner Right/Centre.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2004_#004_switchMode": {
+	"lists": {
+		"0": "No_Switch", 
+		"1": "Switch(1mode)", 
+		"2": "Switch(2mode)"
+	}
+	}, 
+	"$05_Sound.param": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"LID$1D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$1E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DPC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203C_#10_not_used": {
+	"byte": true
+	}, 
+	"LID$1A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$1B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$2007_#004_bit3_Rear_Obstacle_Detection": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"LID$1C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LPG.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203C_#09_kind_of_test": {
+	"byte": true
+	}, 
+	"Config.Data_$200B_#006_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$201E_#007_Visual_Detection_start_range_of_rear_central_sensors": {
+	"scaled": true
+	}, 
+	"HSPL.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ONDULEUR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"TIRE-P.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SessionName": {
+	"comment": "for Start diagnostic session", 
+	"lists": {
+		"192": "ExtendedDiagSession", 
+		"129": "DefaultSession"
+	}
+	}, 
+	"TraceAbility_Reserve": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "TraceAbility"
+	}, 
+	"DID$2040": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"$2037_#11_Rear_Inner_Right/Centre->Rear_Outer_Right": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"PRS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"E-Latch.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"UPA.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2034#04_bit2_LED": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LED_OFF", 
+		"1": "LED_ON"
+	}
+	}, 
+	"Config.Data_$201F_#006_Detection_range_of_front_external_sensors_for_discontinuous_tone": {
+	"byte": true
+	}, 
+	"Config.Data_$200F_#004_bit3_Rear_Inner_Right_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"Config.Data_$202F_#004_bit0_Plant Configuration": {
+	"bytescount": 128, 
+	"byte": true, 
+	"bitscount": 1024
+	}, 
+	"$203B_#09_ZUS-D_serial_number4": {
+	"byte": true
+	}, 
+	"TCU.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"MUX messaging reference.-.-.vcan": {
+	"comment": "CAN Monitor", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.pendingDTC": {
+	"comment": "PDTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"$06_Front_Sensor_simulation.#11_Front Inner Right/Centre -> Front Outer Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$203C_#11_not_used": {
+	"byte": true
+	}, 
+	"$203B_#15_Year1": {
+	"byte": true
+	}, 
+	"Config.Data_$201E_#004_Detection_range_of_rear_sensors_for_continuous_tone": {
+	"scaled": true
+	}, 
+	"$2036_Front_Calculated_Distance": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"LPG.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BUSOFF DIAG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"TraceAbility_Production Year": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "TraceAbility"
+	}, 
+	"Traker/SVT.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ETC.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"AFS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$200A_#004_Rear_Detection_Frequency": {
+	"lists": {
+		"2": "800 Hz (Nissan)", 
+		"3": "1000 Hz", 
+		"4": "1200 Hz (Nissan)", 
+		"5": "1500 Hz", 
+		"6": "1800 Hz (Nissan)", 
+		"7": "2000 Hz", 
+		"8": "2500 Hz (Nissan)"
+	}
+	}, 
+	"Config.Data_$2014_#004_Tempo_for_Display_Car_disappear_after_obstacle_disappear": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"unit": "second"
+	}, 
+	"ENG-ST.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$203C_#04_date": {
+	"byte": true
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"Config.Data_$200F_#004_bit5_Rear_Inner_Left_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"N.OtherSystemFeatures": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"$06_Front_Sensor_simulation.#08_Front Inner Left -> Front Inner Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"$203B_#13_Assembly_line": {
+	"byte": true
+	}, 
+	"$203A_#04_Attenuation_Time_sensor_FOL": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"Config.Data_$201E_#008_Visual_Detection_start_range_of_rear_external_sensors": {
+	"scaled": true
+	}, 
+	"DCM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BBW.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2006_#004_bit7_Continuous_tone": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Renault_ping_pong_mode", 
+		"1": "Nissan_rear_priority"
+	}
+	}, 
+	"Config.Data_$200D_#004_TrailerHookDetectionZone": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"SCAM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$201A_#004_Rear_external_sensor_threshold": {
+	"bytescount": 13, 
+	"byte": true, 
+	"bitscount": 104
+	}, 
+	"AT/CVT.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$201E_#005_Acoustic_Detection_range_of_rear_central_sensors_for_discontinuous_tone": {
+	"scaled": true
+	}, 
+	"$07_Rear_Sensor_simulation.#09_Rear Inner Right -> Rear Inner Left.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"AT/CVT DISP.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"$07_Rear_Sensor_simulation.#05_Rear Outer Left -> Rear Inner Left/Centre.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2023_#004_bit4_Meter_Setting_request": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"SCAM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DisplayRequesyControl.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "PSM STANDBY", 
+		"2": "PSM ON (LEFT)", 
+		"3": "PSM OK (LEFT)", 
+		"4": "PSM CA (LEFT)", 
+		"5": "PSM NG (LEFT)", 
+		"6": "PSM ON (RIGHT)", 
+		"7": "PSM OK (RIGHT)", 
+		"8": "PSM CA (RIGHT)", 
+		"9": "PSM NG (RIGHT)", 
+		"10": "PSM ERROR"
+	}
+	}, 
+	"$03_LED.param": {
+	"lists": {
+		"0": "LED_OFF", 
+		"1": "LED_ON"
+	}
+	}, 
+	"SYP.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PPS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N.HardwareNumber": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"ONDULEUR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$2022_#004_bit1_Reverse_gear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"DID$200A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"HLS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Config.Data_$201B_#004_Front_central_sensor_threshold": {
+	"bytescount": 13, 
+	"byte": true, 
+	"bitscount": 104
+	}, 
+	"I-CON.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "Active Test"
+	}, 
+	"DID$2006": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$201F_#008_Visual_Detection_start_range_of_front_external_sensors": {
+	"byte": true
+	}, 
+	"ITM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ACC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"TIRE-P.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DID$2007": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Config.Data_$200B_#008_front_buzzer_volume": {
+	"byte": true
+	}, 
+	"DID$2005": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2004": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2003": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2002": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$2001": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"$07_Rear_Sensor_simulation.#07_Rear_Inner Left/Centre.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"SMTENT.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"OutputControlStatus": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Stopped by 'Stop Control'"
+	}
+	}, 
+	"DID$2009": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LK.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2005_#004_bit1_NoBlinkWhenError": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LED blink when UPA is in error", 
+		"1": "No LED blink when UPA is in error"
+	}
+	}, 
+	"$2039_#06_Attenuation_Time_sensor_RIL": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"Config.Data_$2010_#004_Tempo-Value": {
+	"scaled": true, 
+	"unit": "second"
+	}, 
+	"PTC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"STRG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2034#04_bit1_Trailer_Tow": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not_connected", 
+		"1": "connected"
+	}
+	}, 
+	"DISPLAY.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$203B_#05_not_used": {
+	"byte": true
+	}, 
+	"$06_Front_Sensor_simulation.#13_Front Outer Right.param": {
+	"scaled": true, 
+	"unit": "cm"
+	}, 
+	"Config.Data_$2006_#004_bit4_Roger_Beep": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "beep_inactive", 
+		"1": "beep_active"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"comment": "CDTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DCM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"AB-SRS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"AT/CVT.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"4WD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"$2039_#07_Attenuation_Time_sensor_RIR": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "ms"
+	}, 
+	"DID$200F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$200E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$200D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DID$200C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"METER/M&A.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Config.Data_$2009_#008_rear_buzzer_volume": {
+	"byte": true
+	}, 
+	"Config.Data_$2007_#004_bit2_Depart_switch_off_function": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "function_inactive", 
+		"1": "function_active"
+	}
+	}, 
+	"IPA.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N.CalibrationNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Config.Data_$200F_#004_bit6_Rear_Outer_Left_Sensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_available", 
+		"1": "Available"
+	}
+	}, 
+	"ACC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"TIRE-P.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}
+}
+}

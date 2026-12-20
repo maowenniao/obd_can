@@ -1,0 +1,3082 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "7A8", 
+	"funcname": "SR", 
+	"funcaddr": "47", 
+	"send_id": "788"
+}, 
+"devices": [
+	{
+	"dtc": 26116, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Memory card"
+	}, 
+	{
+	"dtc": 26118, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "G sensor"
+	}, 
+	{
+	"dtc": 26115, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Power supply"
+	}, 
+	{
+	"dtc": 26112, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "ECU or Components"
+	}, 
+	{
+	"dtc": 26113, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "CAN BUS"
+	}
+], 
+"ecuname": "LJC_SR_V1.4_Draft_181115", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "WHE", 
+	"version": "000000000001", 
+	"soft": "100000000"
+	}, 
+	{
+	"diagversion": "8", 
+	"supplier": "WHE", 
+	"version": "000000000001", 
+	"soft": "100000000"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "IOControlforMainLED", 
+	"replybytes": "6F90000300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}, 
+		"IO Control for Main LED_Receive": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"IO Control for Main LED_send": {
+		"firstbyte": 5
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F90000300"
+	}, 
+	{
+	"name": "DataRead.IO Control for User Event Switch_send", 
+	"replybytes": "629003", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for User Event Switch_send": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229003"
+	}, 
+	{
+	"name": "DataWrite.Driving Info Display Type", 
+	"replybytes": "6E2003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Driving Info Display Type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200300"
+	}, 
+	{
+	"name": "IOControlforErrorLEDstop", 
+	"replybytes": "6F9005", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F900500"
+	}, 
+	{
+	"name": "DataRead.LED Brightness for Main Green LED", 
+	"replybytes": "622007", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LED Brightness for Main Green LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222007"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 67, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "DataRead.Calibration Number", 
+	"replybytes": "62F182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Calibration Number": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F182"
+	}, 
+	{
+	"name": "DataRead.User Event Mode", 
+	"replybytes": "620143", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Event Mode": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220143"
+	}, 
+	{
+	"name": "DataRead.LED Brightness for Pedestrian LED", 
+	"replybytes": "622009", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LED Brightness for Pedestrian LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222009"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F190", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.Internal Failure Type", 
+	"replybytes": "620146", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Internal Failure Type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220146"
+	}, 
+	{
+	"name": "DataWrite.Configuration Data Reference After Configuration Process", 
+	"replybytes": "6EF1A2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Configuration Data Reference After Configuration Process": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1A200000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.IO Control for Main error LED_send", 
+	"replybytes": "6E9005", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for Main error LED_send": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E900500"
+	}, 
+	{
+	"name": "IOControlforOnOffSwitch", 
+	"replybytes": "6F90020300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO Control for On Off Switch_Receive": {
+		"firstbyte": 5
+		}, 
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"IO Control for On Off Switch_send": {
+		"firstbyte": 5
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F90020300"
+	}, 
+	{
+	"name": "DataRead.Current G Sensor value Z", 
+	"replybytes": "62012B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current G Sensor value Z": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012B"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.Current G Sensor value X", 
+	"replybytes": "620129", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current G Sensor value X": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220129"
+	}, 
+	{
+	"name": "DataRead.Current G Sensor value Y", 
+	"replybytes": "62012A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current G Sensor value Y": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012A"
+	}, 
+	{
+	"name": "DataWrite.EE Architecture Type", 
+	"replybytes": "6E2000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"EE Architecture Type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200000"
+	}, 
+	{
+	"name": "DataRead.Storage error check status", 
+	"replybytes": "620149", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage error check status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220149"
+	}, 
+	{
+	"name": "DataRead.Storage Ratio User Event Status", 
+	"replybytes": "620118", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Ratio User Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220118"
+	}, 
+	{
+	"name": "DataRead.User Set Sound Record State", 
+	"replybytes": "620103", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Set Sound Record State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220103"
+	}, 
+	{
+	"name": "RoutineControlG_sensor_Sensitivity_Result", 
+	"replybytes": "71038000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord2_Result": {
+		"firstbyte": 7
+		}, 
+		"RoutineStatusRecord1_Result": {
+		"firstbyte": 6
+		}, 
+		"RoutineStatusRecord3_Result": {
+		"firstbyte": 8
+		}, 
+		"RoutineIdentifierList_Receive": {
+		"firstbyte": 3
+		}, 
+		"RoutineInfo": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList_Send": {
+		"firstbyte": 3
+		}, 
+		"RoutineControlOptionRecord_G_Sensor_Send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "3103800000"
+	}, 
+	{
+	"name": "DataRead.Fingerprint", 
+	"replybytes": "62F010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Fingerprint": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "22F010"
+	}, 
+	{
+	"name": "DataRead.Vehicle Manufacturer ECU Hardware Number_DAI", 
+	"replybytes": "62F111", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Manufacturer ECU Hardware Number_DAI": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F111"
+	}, 
+	{
+	"name": "IOControlforUserEventSwtichBacklightstop", 
+	"replybytes": "6F9004", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F900400"
+	}, 
+	{
+	"name": "DataRead.G Sensor Trigger Status", 
+	"replybytes": "620144", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"G Sensor Trigger Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220144"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataWrite.LED Brightness for Main Green LED", 
+	"replybytes": "6E2007", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LED Brightness for Main Green LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200700"
+	}, 
+	{
+	"name": "DataRead.User Set Continuous Record Length State", 
+	"replybytes": "620106", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Set Continuous Record Length State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220106"
+	}, 
+	{
+	"name": "IOControlforOnOffSwitchstop", 
+	"replybytes": "6F9002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F900200"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataWrite.IO Control for User Event Switch_send", 
+	"replybytes": "6E9003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for User Event Switch_send": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E900300"
+	}, 
+	{
+	"name": "DataWrite.IO Control for Pedestrian LED_send", 
+	"replybytes": "6E9001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for Pedestrian LED_send": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E900100"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F188", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead.User Event Button Status", 
+	"replybytes": "620145", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Event Button Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220145"
+	}, 
+	{
+	"name": "DataRead.Storage Used User Event Status", 
+	"replybytes": "620117", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Used User Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220117"
+	}, 
+	{
+	"name": "IOControlforUserEventSwtichBacklight", 
+	"replybytes": "6F90040300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}, 
+		"IO Control for User Event Switch_Receive": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"IO Control for User evene backlight LED_send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F90040300"
+	}, 
+	{
+	"name": "DataRead.Storage Free Automatic Event Status", 
+	"replybytes": "620115", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Free Automatic Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220115"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataRead.DTC_Occurence", 
+	"replybytes": "62F0D1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTC_Occurence": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F0D1"
+	}, 
+	{
+	"name": "DataRead.Mileage", 
+	"replybytes": "62F0D0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Mileage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F0D0"
+	}, 
+	{
+	"name": "DataRead.Configuration Data Reference After Configuration Process", 
+	"replybytes": "62F1A2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Configuration Data Reference After Configuration Process": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A2"
+	}, 
+	{
+	"name": "DataRead.Storage Space Automatic Event Status", 
+	"replybytes": "620112", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Space Automatic Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220112"
+	}, 
+	{
+	"name": "DataRead.User Set Location Info Record State", 
+	"replybytes": "620104", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Set Location Info Record State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220104"
+	}, 
+	{
+	"name": "DataRead.Storage Ratio Automatic Event Status", 
+	"replybytes": "620114", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Ratio Automatic Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220114"
+	}, 
+	{
+	"name": "DataRead.ON OFF Switch Button Status", 
+	"replybytes": "62014A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ON OFF Switch Button Status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22014A"
+	}, 
+	{
+	"name": "DataRead.Storage Format Status", 
+	"replybytes": "620109", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Format Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220109"
+	}, 
+	{
+	"name": "DataRead.IO Control for SD card format request", 
+	"replybytes": "622011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for SD card format request": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222011"
+	}, 
+	{
+	"name": "DataRead.Crash Detected", 
+	"replybytes": "620100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Crash Detected": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220100"
+	}, 
+	{
+	"name": "OutputControl.stop", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F00000000"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataWrite.LED Brightness for Pedestrian LED", 
+	"replybytes": "6E2009", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LED Brightness for Pedestrian LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200900"
+	}, 
+	{
+	"name": "RoutineControlSDcardFormat_start", 
+	"replybytes": "71018001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineIdentifierList_Receive": {
+		"firstbyte": 3
+		}, 
+		"RoutineInfo": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList_Send": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31018001"
+	}, 
+	{
+	"name": "DataRead.Customer Record Status", 
+	"replybytes": "62010A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Customer Record Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22010A"
+	}, 
+	{
+	"name": "EcuReset.SoftReset", 
+	"replybytes": "5102", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1102"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F195", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "DataRead.Driving Info Display Type", 
+	"replybytes": "622003", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Driving Info Display Type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222003"
+	}, 
+	{
+	"name": "DataRead.SRFailureCode", 
+	"replybytes": "620147", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SRFailureCode": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220147"
+	}, 
+	{
+	"name": "DataRead.Storage Space Continuous Status", 
+	"replybytes": "62010E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Space Continuous Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22010E"
+	}, 
+	{
+	"name": "IOControlforMainLEDstop", 
+	"replybytes": "6F9000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F900000"
+	}, 
+	{
+	"name": "DataRead.Vehicle Manufacturer ECU Software Number_DAI", 
+	"replybytes": "62F121", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Manufacturer ECU Software Number_DAI": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F121"
+	}, 
+	{
+	"name": "DataRead.GPS location information setting", 
+	"replybytes": "622012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"GPS location information setting": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222012"
+	}, 
+	{
+	"name": "DataWrite.IO Control for SD card format request", 
+	"replybytes": "6E2011", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for SD card format request": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201100"
+	}, 
+	{
+	"name": "IOControlforUserEventSwitchstop", 
+	"replybytes": "6F9003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F900300"
+	}, 
+	{
+	"name": "DataRead.Storage Used Continuous Status", 
+	"replybytes": "62010F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Used Continuous Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22010F"
+	}, 
+	{
+	"name": "DataRead.Boot Version", 
+	"replybytes": "62F180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Boot Version": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F180"
+	}, 
+	{
+	"name": "DataRead.Transmission Type", 
+	"replybytes": "622001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Transmission Type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222001"
+	}, 
+	{
+	"name": "DataWrite.LED Brightness for User Event Button LED", 
+	"replybytes": "6E2010", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LED Brightness for User Event Button LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201000"
+	}, 
+	{
+	"name": "IOControlforPedestrianLEDstop", 
+	"replybytes": "6F9001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F900100"
+	}, 
+	{
+	"name": "DataRead.LED Brightness for Main Orange LED", 
+	"replybytes": "622008", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LED Brightness for Main Orange LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222008"
+	}, 
+	{
+	"name": "DataWrite.Vehicle Speed Diplay Type", 
+	"replybytes": "6E2002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vehicle Speed Diplay Type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200200"
+	}, 
+	{
+	"name": "DataRead.LED Brightness for User Event Button LED", 
+	"replybytes": "622010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LED Brightness for User Event Button LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222010"
+	}, 
+	{
+	"name": "DataRead.IO Control for User evene backlight LED_send", 
+	"replybytes": "629004", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for User evene backlight LED_send": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229004"
+	}, 
+	{
+	"name": "DataRead.User Set Customer Record Length State", 
+	"replybytes": "620107", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Set Customer Record Length State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220107"
+	}, 
+	{
+	"name": "IOControlforPedestrianLED", 
+	"replybytes": "6F90010300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}, 
+		"IO Control for Pedestrian LED_Receive": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"IO Control for Pedestrian LED_send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F90010300"
+	}, 
+	{
+	"name": "IOControlforUserEventSwitch", 
+	"replybytes": "6F90030300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}, 
+		"IO Control for User Event Switch_Receive": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"IO Control for User Event Switch_send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F90030300"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "5904000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.Storage Used Automatic Event Status", 
+	"replybytes": "620113", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Used Automatic Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220113"
+	}, 
+	{
+	"name": "DataWrite.Transmission Type", 
+	"replybytes": "6E2001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Transmission Type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200100"
+	}, 
+	{
+	"name": "DataWrite.LED Brightness for Main Orange LED", 
+	"replybytes": "6E2008", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LED Brightness for Main Orange LED": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E200800"
+	}, 
+	{
+	"name": "DataRead.Automatic Event Mode", 
+	"replybytes": "620142", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Automatic Event Mode": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220142"
+	}, 
+	{
+	"name": "DataRead.IO Control for Main error LED_send", 
+	"replybytes": "629005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for Main error LED_send": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229005"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "6EF190", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1900000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.System Status", 
+	"replybytes": "620108", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220108"
+	}, 
+	{
+	"name": "DataRead.Storage Total Volume", 
+	"replybytes": "62010D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Total Volume": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22010D"
+	}, 
+	{
+	"name": "DataRead.Storage Status Display", 
+	"replybytes": "62010C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Status Display": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22010C"
+	}, 
+	{
+	"name": "DataRead.Distance Totalizer", 
+	"replybytes": "62011A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Distance Totalizer": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22011A"
+	}, 
+	{
+	"name": "DataWrite.IO Control for On Off Switch_send", 
+	"replybytes": "6E9002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for On Off Switch_send": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E900200"
+	}, 
+	{
+	"name": "RoutineControlSDcardFormat_Result", 
+	"replybytes": "71038001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineIdentifierList_Receive": {
+		"firstbyte": 3
+		}, 
+		"RoutineInfo": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList_Send": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31038001"
+	}, 
+	{
+	"name": "DataRead.Vehicle State", 
+	"replybytes": "620101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220101"
+	}, 
+	{
+	"name": "DataWrite.IO Control for Main LED_send", 
+	"replybytes": "6E9000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for Main LED_send": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E900000"
+	}, 
+	{
+	"name": "DataRead.Vehicle Speed Diplay Type", 
+	"replybytes": "622002", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Speed Diplay Type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222002"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F191", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "DataRead.VehicleManufacturerKitAssemblyPartNumber", 
+	"replybytes": "62F18E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleManufacturerKitAssemblyPartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18E"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F194", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataWrite.GPS location information setting", 
+	"replybytes": "6E2012", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"GPS location information setting": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E201200"
+	}, 
+	{
+	"name": "DataRead.Automatic Record Status", 
+	"replybytes": "62010B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Automatic Record Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22010B"
+	}, 
+	{
+	"name": "DataRead.Storage Ratio Continous Status", 
+	"replybytes": "620110", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Ratio Continous Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220110"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "DataRead.Storage Space User Event Status", 
+	"replybytes": "620116", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Space User Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220116"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "6F00000300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}, 
+		"IO ControlStatusControlStatus": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F00000300"
+	}, 
+	{
+	"name": "DataRead.ECU Supply Voltage", 
+	"replybytes": "620140", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU Supply Voltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220140"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.EE Architecture Type", 
+	"replybytes": "622000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"EE Architecture Type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222000"
+	}, 
+	{
+	"name": "DataRead.User Set Shock Sensitivity State", 
+	"replybytes": "620102", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Set Shock Sensitivity State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220102"
+	}, 
+	{
+	"name": "DataRead.SR Mode Status", 
+	"replybytes": "620141", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SR Mode Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220141"
+	}, 
+	{
+	"name": "DataRead.Vehicle Manufacturer Spare PartNumber_N", 
+	"replybytes": "62F1A1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Manufacturer Spare PartNumber_N": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A1"
+	}, 
+	{
+	"name": "DataRead.IO Control for Main LED_send", 
+	"replybytes": "629000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for Main LED_send": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229000"
+	}, 
+	{
+	"name": "DataRead.Secondary operational reference", 
+	"replybytes": "62F013", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Secondary operational reference": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F013"
+	}, 
+	{
+	"name": "EcuReset.HardReset", 
+	"replybytes": "5101", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "DataWrite.IO Control for User evene backlight LED_send", 
+	"replybytes": "6E9004", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IO Control for User evene backlight LED_send": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E900400"
+	}, 
+	{
+	"name": "IO ControlforErrorLED", 
+	"replybytes": "6F90050300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IO ControlStatue_Receive": {
+		"firstbyte": 4
+		}, 
+		"IO Control for Main error LED_Receive": {
+		"firstbyte": 5
+		}, 
+		"OutputPermanentControlList_Receive": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"IO Control for Main error LED_send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2F90050300"
+	}, 
+	{
+	"name": "DataRead.IO Control for On Off Switch_send", 
+	"replybytes": "629002", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for On Off Switch_send": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229002"
+	}, 
+	{
+	"name": "RoutineControlSDcardFormat_stop", 
+	"replybytes": "71028001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineIdentifierList_Receive": {
+		"firstbyte": 3
+		}, 
+		"RoutineInfo": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList_Send": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31028001"
+	}, 
+	{
+	"name": "RoutineControlG_sensor_Sensitivity_start", 
+	"replybytes": "71018000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord3": {
+		"firstbyte": 8
+		}, 
+		"RoutineStatusRecord2": {
+		"firstbyte": 7
+		}, 
+		"RoutineStatusRecord1": {
+		"firstbyte": 6
+		}, 
+		"RoutineIdentifierList_Receive": {
+		"firstbyte": 3
+		}, 
+		"RoutineInfo": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList_Send": {
+		"firstbyte": 3
+		}, 
+		"RoutineControlOptionRecord_G_Sensor_Send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "3101800000"
+	}, 
+	{
+	"name": "DataRead.Operational reference", 
+	"replybytes": "62F012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Operational reference": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F012"
+	}, 
+	{
+	"name": "DataRead.User Set Driving Info Record State", 
+	"replybytes": "620105", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"User Set Driving Info Record State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220105"
+	}, 
+	{
+	"name": "DataRead.Storage Free User Event Status", 
+	"replybytes": "620119", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Free User Event Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220119"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "5902000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.Storage failure check status", 
+	"replybytes": "620148", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage failure check status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220148"
+	}, 
+	{
+	"name": "DataRead.IndexSrvData", 
+	"replybytes": "62F011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IndexSrvData": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F011"
+	}, 
+	{
+	"name": "RoutineControlG_sensor_Sensitivity_stop", 
+	"replybytes": "71028000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineIdentifierList_Receive": {
+		"firstbyte": 3
+		}, 
+		"RoutineInfo": {
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifierList_Send": {
+		"firstbyte": 3
+		}, 
+		"RoutineControlOptionRecord_G_Sensor_Send": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "3102800000"
+	}, 
+	{
+	"name": "DataRead.IO Control for Pedestrian LED_send", 
+	"replybytes": "629001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO Control for Pedestrian LED_send": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "229001"
+	}, 
+	{
+	"name": "DataRead.Storage Free Continuous Status", 
+	"replybytes": "620111", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Storage Free Continuous Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220111"
+	}
+], 
+"data": {
+	"IO Control for Main error LED_send": {
+	"comment": "IO Control for the main error LED", 
+	"lists": {
+		"0": "Orange LED continuous ON", 
+		"1": "Orange LED 1Hz blinking", 
+		"2": "Orange LED 2Hz blinking", 
+		"3": "Orange LED OFF"
+	}
+	}, 
+	"Storage error check status": {
+	"comment": "SR_Storage_Error_Check_Status", 
+	"lists": {
+		"0": "No Request", 
+		"1": "Checking"
+	}
+	}, 
+	"Distance Totalizer": {
+	"comment": "Scene Recorder LE DIDs", 
+	"divideby": 100.0, 
+	"bitscount": 28, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "km"
+	}, 
+	"Storage Ratio Automatic Event Status": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"comment": "Storage protected ratio for Automatic event recording folder from SR on CAN", 
+	"unit": "%"
+	}, 
+	"Automatic Record Status": {
+	"comment": "Automatic recording status from SR on CAN", 
+	"lists": {
+		"0": "No request", 
+		"1": "Automatic Record In Progress", 
+		"2": "Automatic Record End"
+	}
+	}, 
+	"Storage Free Continuous Status": {
+	"comment": "Storage free space for Continuous recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"IO ControlStatue_Receive": {
+	"comment": "Input Output control parameter list", 
+	"lists": {
+		"0": "Return Control to ECU", 
+		"3": "short term adjustment"
+	}
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 9, 
+	"byte": true, 
+	"bitscount": 72, 
+	"comment": "Software Number (Supplier)"
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Reference SW Number"
+	}, 
+	"RoutineStatusRecord1_Result": {
+	"comment": "RoutineStatusRecord1_Result request", 
+	"lists": {
+		"0": "Calibration OK", 
+		"1": "Calibration Failed"
+	}
+	}, 
+	"Configuration Data Reference After Configuration Process": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "ConfigurationDataReferenceAfterConfigurationProcess"
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Open circuit", 
+		"2": "Short circuit to ground", 
+		"3": "Short circuit at battery +", 
+		"4": "Parameter at min limit", 
+		"5": "Parameter at max limit", 
+		"6": "Incoherency, not plausible", 
+		"7": "No signal", 
+		"8": "Below min. threshold", 
+		"9": "Above max. threshold", 
+		"10": "Permanent Low Level", 
+		"11": "Permanent High Level", 
+		"12": "Lines short-circuited", 
+		"13": "Internal electronic anomaly", 
+		"14": "Network default", 
+		"15": "Remote diagnostic", 
+		"16": "Disturbed communication", 
+		"17": "Microcuts", 
+		"18": "Abnormal voltage", 
+		"19": "Value out of range", 
+		"20": "Open circuit or Short circuit to ground", 
+		"21": "Open circuit or Short circuit to battery", 
+		"22": "Initialization / configuration not valid"
+	}
+	}, 
+	"RoutineStatusRecord3_Result": {
+	"scaled": true, 
+	"comment": "RoutineStatusRecord3_Result request"
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"DTCDeviceIdentifier": {
+	"comment": "scene recorder update", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"26112": "ECU or Components", 
+		"26113": "CAN BUS", 
+		"26115": "Power supply", 
+		"26116": "Memory card", 
+		"26118": "G sensor"
+	}
+	}, 
+	"GPS location information setting": {
+	"comment": "GPS location configuration setting", 
+	"lists": {
+		"0": "Disable", 
+		"1": "Enable"
+	}
+	}, 
+	"ON OFF Switch Button Status": {
+	"comment": "SR_ONOFFButton_Status", 
+	"lists": {
+		"0": "Deactivated", 
+		"1": "Activated"
+	}
+	}, 
+	"User Set Driving Info Record State": {
+	"comment": "User setting for Vehicle overlay record from SR on CAN", 
+	"lists": {
+		"0": "No record", 
+		"1": "Record"
+	}
+	}, 
+	"RoutineControlOptionRecord_G_Sensor_Send": {
+	"lists": {
+		"0": "Sensitivity Low", 
+		"1": "Sensitivity Mid", 
+		"2": "Sensitivity High"
+	}
+	}, 
+	"RoutineStatusRecord2_Result": {
+	"scaled": true, 
+	"comment": "RoutineStatusRecord2_Result request"
+	}, 
+	"IO Control for Pedestrian LED_send": {
+	"comment": "IO Control for the pedestrian LED", 
+	"lists": {
+		"0": "No Request", 
+		"1": "Blue LED continuous ON", 
+		"2": "Blue LED 1Hz blinking", 
+		"3": "Blue LED Off"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "VIN"
+	}, 
+	"OutputControlIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"36864": "IO Control for Main LED", 
+		"36865": "IO Control for Pedestrian LED", 
+		"36866": "IO Control for On Off Switch", 
+		"36867": "IO Control for User Event Switch", 
+		"36868": "IO Control for User Event Switch backlight"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"exhaustRegulationOrTypeApprovalNumberDataIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "exhaustRegulationOrTypeApprovalNumberDataIdentifier"
+	}, 
+	"SR Mode Status": {
+	"comment": "SR system mode status", 
+	"lists": {
+		"0": "OFF", 
+		"1": "Initialization", 
+		"2": "Standby mode", 
+		"3": "Continuous mode", 
+		"4": "SR deactivation"
+	}
+	}, 
+	"RoutineIdentifierList_Receive": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"32768": "GsensorSensitivityTuning", 
+		"32769": "Storage Format Request"
+	}
+	}, 
+	"IndexSrvData": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "IndexSrvData"
+	}, 
+	"G Sensor Trigger Status": {
+	"comment": "G Sensor trigger status", 
+	"lists": {
+		"0": "Deactivated", 
+		"1": "Activated"
+	}
+	}, 
+	"Customer Record Status": {
+	"comment": "Customer recording status from SR on CAN", 
+	"lists": {
+		"0": "No request", 
+		"1": "Customer Record In Progress", 
+		"2": "Customer Record Stopped", 
+		"3": "Customer Record End"
+	}
+	}, 
+	"Current G Sensor value Y": {
+	"scaled": true, 
+	"comment": "Current G Sensor value Y", 
+	"signed": true
+	}, 
+	"Current G Sensor value X": {
+	"scaled": true, 
+	"comment": "Current G Sensor value X", 
+	"signed": true
+	}, 
+	"Current G Sensor value Z": {
+	"scaled": true, 
+	"comment": "Current G Sensor value Z", 
+	"signed": true
+	}, 
+	"SessionName": {
+	"comment": "Diagnostic session values. See documentation for more information."
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Storage Ratio Continous Status": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"comment": "Storage protected ratio for Continuous recording folder from SR on CAN", 
+	"unit": "%"
+	}, 
+	"Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Mileage", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Storage Ratio User Event Status": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"comment": "Storage protected ratio for User event recording folder from SR on CAN", 
+	"unit": "%"
+	}, 
+	"ECU Supply Voltage": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"comment": "ECU Supply Voltage", 
+	"unit": "V"
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "ECU serial number"
+	}, 
+	"User Event Button Status": {
+	"comment": "User event button status", 
+	"lists": {
+		"0": "Deactivated", 
+		"1": "Activated"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Storage Status Display": {
+	"comment": "Storage status from SR on CAN", 
+	"lists": {
+		"0": "No display", 
+		"1": "Need memory format", 
+		"2": "No memory card", 
+		"3": "Memory failure"
+	}
+	}, 
+	"User Set Shock Sensitivity State": {
+	"comment": "Scene Recorder LE DIDs", 
+	"lists": {
+		"0": "Low", 
+		"1": "Mid", 
+		"2": "High"
+	}
+	}, 
+	"SRFailureCode": {
+	"comment": "SR Internal Failure status", 
+	"lists": {
+		"0": "Generic System Error", 
+		"1": "Audio drive init time error", 
+		"2": "Audio drive run time error", 
+		"131": "G-sensor drive init time failure", 
+		"132": "Nor Flash I/O failure ( init / run time )", 
+		"133": "UART buffer overflow", 
+		"134": "ipu drive run time failure", 
+		"129": "ipu drive init time failure", 
+		"136": "G-sensor drive run time failure", 
+		"137": "ipu register data run time incorrect", 
+		"128": "Generic system failure", 
+		"135": "vpu drive run time failure", 
+		"130": "vpu drive init time failure", 
+		"138": "G-sensor value run time incorrect"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Automatic Event Mode": {
+	"comment": "SR Automatic event mode activation status", 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"IO Control for On Off Switch_Receive": {
+	"comment": "Scene Recorder LE DIDs", 
+	"lists": {
+		"0": "Switch Off", 
+		"1": "Switch On"
+	}
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IO Control for Main LED_send": {
+	"comment": "IO Control for the main LED", 
+	"lists": {
+		"0": "Green LED continuous ON", 
+		"1": "Green LED 1Hz blinking", 
+		"2": "Green LED OFF"
+	}
+	}, 
+	"IO Control for Main error LED_Receive": {
+	"comment": "IO Control for Main error LED_Receive", 
+	"lists": {
+		"0": "Orange LED continuous ON", 
+		"1": "Orange LED 1Hz blinking", 
+		"2": "Orange LED 2Hz blinking", 
+		"3": "Orange LED OFF"
+	}
+	}, 
+	"LED Brightness for Main Green LED": {
+	"scaled": true, 
+	"comment": "Green_LED_Main", 
+	"signed": true
+	}, 
+	"OutputPermanentControlList": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"36864": "IO Control for Main LED", 
+		"36865": "IO Control for Pedestrian LED", 
+		"36866": "IO Control for On Off Switch", 
+		"36867": "IO Control for User Event Switch", 
+		"36868": "IO Control for User Event Switch backlight", 
+		"36869": "IO Control for Error LED", 
+		"8209": "IO Control for SD format request"
+	}
+	}, 
+	"Storage failure check status": {
+	"comment": "SR_Storage_Failure_Check_Status", 
+	"lists": {
+		"0": "No Request", 
+		"1": "Checking"
+	}
+	}, 
+	"Secondary operational reference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Secondary operational reference"
+	}, 
+	"Vehicle State": {
+	"comment": "Vehicle state information from CAN", 
+	"lists": {
+		"0": "Sleeping", 
+		"1": "TechnicalWakeup", 
+		"2": "CutOffPending", 
+		"3": "BatTempoLevel", 
+		"4": "AccessoryLevel", 
+		"5": "IgnitionLevel", 
+		"6": "StartingInProgress", 
+		"7": "EngineRunning", 
+		"8": "AutoStart", 
+		"9": "EngineSystemStop", 
+		"10": "UnvailableValue"
+	}
+	}, 
+	"IO Control for User Event Switch_send": {
+	"comment": "IO Control for the User event switch", 
+	"lists": {
+		"0": "Switch Off", 
+		"1": "Switch On"
+	}
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Hardware Reference Number"
+	}, 
+	"IO ControlStatusControlStatus": {
+	"comment": "Input Output control status", 
+	"lists": {
+		"0": "OK", 
+		"1": "NOK"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"IO Control for User Event Switch_Receive": {
+	"comment": "Scene Recorder LE DIDs", 
+	"lists": {
+		"0": "Switch Off", 
+		"1": "Switch On"
+	}
+	}, 
+	"IO Control for Main LED_Receive": {
+	"comment": "Scene Recorder LE DIDs", 
+	"lists": {
+		"0": "Green LED continuous ON", 
+		"1": "Green LED 1Hz blinking", 
+		"2": "Green LED OFF"
+	}
+	}, 
+	"RoutineStatusRecord3": {
+	"comment": "RoutineStatusRecord3", 
+	"lists": {
+		"0": "OK", 
+		"1": "NOK"
+	}
+	}, 
+	"RoutineStatusRecord2": {
+	"comment": "RoutineStatusRecord2", 
+	"lists": {
+		"0": "OK", 
+		"1": "NOK"
+	}
+	}, 
+	"RoutineStatusRecord1": {
+	"comment": "RoutineStatusRecord1", 
+	"lists": {
+		"0": "OK", 
+		"1": "NOK"
+	}
+	}, 
+	"diagnosticVersion": {
+	"comment": "VDIAG", 
+	"byte": true
+	}, 
+	"IO Control for User evene backlight LED_send": {
+	"comment": "IO Control for the pedestrian LED", 
+	"lists": {
+		"0": "No Request", 
+		"1": "User Event backlight LED continuous ON", 
+		"3": "Blue LED Off"
+	}
+	}, 
+	"Storage Space Continuous Status": {
+	"comment": "Storage total space for Continuous recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 12, 
+	"byte": true, 
+	"bitscount": 96, 
+	"comment": "Software Version (Supplier)"
+	}, 
+	"IO Control for Pedestrian LED_Receive": {
+	"comment": "Scene Recorder LE DIDs", 
+	"lists": {
+		"0": "No Request", 
+		"1": "Blue LED continuous ON", 
+		"2": "Blue LED 1Hz blinking", 
+		"3": "Blue LED Off"
+	}
+	}, 
+	"Vehicle Manufacturer Spare PartNumber_N": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "VehicleManufacturerSparePartNumber_N"
+	}, 
+	"RoutineControlOptionRecord_G_Sensor_Receive": {
+	"lists": {
+		"0": "Sensitivity Low", 
+		"1": "Sensitivity Mid", 
+		"2": "Sensitivity High"
+	}
+	}, 
+	"Storage Total Volume": {
+	"comment": "Storage total volume from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"Fingerprint": {
+	"comment": "Fingerprint", 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"Storage Used Continuous Status": {
+	"comment": "Storage used space for Continuous recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"System Status": {
+	"comment": "System status from SR on CAN", 
+	"lists": {
+		"0": "Normal", 
+		"1": "System failure"
+	}
+	}, 
+	"Internal Failure Type": {
+	"comment": "Description of the internal failures", 
+	"lists": {
+		"0": "No internal failure", 
+		"1": "G sensor failure", 
+		"2": "Image sensor failure", 
+		"3": "Microphone failure", 
+		"4": "Other failures"
+	}
+	}, 
+	"Storage Format Status": {
+	"comment": "Storage format status from SR on CAN", 
+	"lists": {
+		"0": "No format requested", 
+		"1": "Format in progress", 
+		"2": "Format completed", 
+		"3": "Format cancelled"
+	}
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"Format SD card Request_Receive": {
+	"comment": "SR_Format_SD_card_Request", 
+	"lists": {
+		"0": "No Request", 
+		"1": "Format Request", 
+		"2": "Format Reject by User"
+	}
+	}, 
+	"LED Brightness for User Event Button LED": {
+	"scaled": true, 
+	"comment": "LED_Pedestrian", 
+	"signed": true
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "for MVC DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"Storage Used Automatic Event Status": {
+	"comment": "Storage used space for Automatic event recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Storage Used User Event Status": {
+	"comment": "Storage used space for User event recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM"
+	}, 
+	"DTC_Occurence": {
+	"scaled": true, 
+	"comment": "DTCOccurence"
+	}, 
+	"Vehicle Speed Diplay Type": {
+	"comment": "Config for Vehicle speed display type", 
+	"lists": {
+		"0": "kph", 
+		"1": "mph"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Vehicle Manufacturer ECU Software Number_DAI": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "VehicleManufacturerECUSoftwareNumber_DAI"
+	}, 
+	"Transmission Type": {
+	"comment": "Config for Transmission type", 
+	"lists": {
+		"0": "Manual", 
+		"1": "Auto"
+	}
+	}, 
+	"Operational reference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Operational reference"
+	}, 
+	"EE Architecture Type": {
+	"comment": "Config for EE Architecture type", 
+	"lists": {
+		"0": "T4", 
+		"1": "C1A"
+	}
+	}, 
+	"User Set Customer Record Length State": {
+	"comment": "User setting for Customer recording length from SR on CAN", 
+	"lists": {
+		"0": "1 min", 
+		"1": "3 min", 
+		"2": "5 min"
+	}
+	}, 
+	"Vehicle Manufacturer ECU Hardware Number_DAI": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "VehicleManufacturerECUHardwareNumber_DAI"
+	}, 
+	"OutputPermanentControlList_Receive": {
+	"comment": "IO control function list", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"36864": "IO Control for Main LED", 
+		"36865": "IO Control for Pedestrian LED", 
+		"36866": "IO Control for On Off Switch", 
+		"36867": "IO Control for User Event Switch", 
+		"36868": "IO Control for User Event Switch backlight", 
+		"36869": "IO Control for Error LED", 
+		"8209": "IO Control for SD format request"
+	}
+	}, 
+	"OutputControlCommand": {
+	"comment": "Input Output control parameter list", 
+	"lists": {
+		"0": "ReturnControlToECU", 
+		"1": "ResetToDefault", 
+		"2": "FreezeCurrentState", 
+		"3": "ShortTermAdjustment"
+	}
+	}, 
+	"RoutineInfo": {
+	"comment": "RoutineStatusRecor_RoutineInfo", 
+	"lists": {
+		"48": "Type3_RoutineCompleted", 
+		"49": "Type3_RoutineAborted", 
+		"50": "Type3_RoutineActive"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adj. failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u03bcC failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or sys. operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"LED Brightness for Main Orange LED": {
+	"scaled": true, 
+	"comment": "Orange_LED_Main", 
+	"signed": true
+	}, 
+	"OutputControlStatus": {
+	"lists": {
+		"0": "ReturnToECU (Stop)", 
+		"3": "ShortTermAdjustment (Start)"
+	}
+	}, 
+	"Boot Version": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256, 
+	"comment": "Boot Version"
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"VehicleManufacturerKitAssemblyPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "VehicleManufacturerKitAssemblyPartNumber"
+	}, 
+	"Storage Free User Event Status": {
+	"comment": "Storage free space for User event recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"User Event Mode": {
+	"comment": "SR User event mode activation status", 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Storage Space User Event Status": {
+	"comment": "Storage total space for User event recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"Driving Info Display Type": {
+	"comment": "Config for Vehicle overlay display type", 
+	"lists": {
+		"0": "All info display", 
+		"1": "Type A", 
+		"2": "Type B", 
+		"3": "Type C", 
+		"4": "Type D", 
+		"5": "Type E"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"User Set Sound Record State": {
+	"comment": "User setting for Sound record from SR on CAN", 
+	"lists": {
+		"0": "No sound  record", 
+		"1": "Sound  record"
+	}
+	}, 
+	"IO Control for On Off Switch_send": {
+	"comment": "IO Control for the On/Off switch", 
+	"lists": {
+		"0": "Switch Off", 
+		"1": "Switch On"
+	}
+	}, 
+	"RoutineIdentifierList_Send": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"32768": "GsensorSensitivityTuning", 
+		"32769": "Storage Format Request"
+	}
+	}, 
+	"User Set Location Info Record State": {
+	"comment": "User setting for GPS info record from SR on CAN", 
+	"lists": {
+		"0": "No record", 
+		"1": "Record"
+	}
+	}, 
+	"LED Brightness for Pedestrian LED": {
+	"scaled": true, 
+	"comment": "LED_Pedestrian", 
+	"signed": true
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "for MVC DTC count", 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"User Set Continuous Record Length State": {
+	"comment": "User setting for Continuous recording length from SR on CAN", 
+	"lists": {
+		"0": "1 min", 
+		"1": "3 min", 
+		"2": "5 min"
+	}
+	}, 
+	"IO Control for SD card format request": {
+	"comment": "SR_Format_SD_card_Request", 
+	"lists": {
+		"0": "No Request", 
+		"1": "Format Request", 
+		"2": "Format Reject by User"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Crash Detected": {
+	"comment": "Crash detection information from CAN", 
+	"lists": {
+		"0": "no crash detected", 
+		"1": "crash detected"
+	}
+	}, 
+	"SystemNameOrEngineType": {
+	"comment": "SystemNameOrEngineType", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"Storage Free Automatic Event Status": {
+	"comment": "Storage free space for Automatic event recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IO Control for User evene backlight LED_receive": {
+	"comment": "IO Control for the pedestrian LED", 
+	"lists": {
+		"0": "No Request", 
+		"1": "User Event backlight LED continuous ON", 
+		"3": "Blue LED Off"
+	}
+	}, 
+	"Calibration Number": {
+	"comment": "Calibration Number", 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Storage Space Automatic Event Status": {
+	"comment": "Storage total space for Automatic event recording folder from SR on CAN", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "GB"
+	}
+}
+}

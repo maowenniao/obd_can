@@ -1,0 +1,2622 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "793", 
+	"funcname": "BCB", 
+	"funcaddr": "67", 
+	"send_id": "792"
+}, 
+"devices": [
+	{
+	"dtc": 1629, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Supply voltage / EVC"
+	}, 
+	{
+	"dtc": 1627, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN ETS"
+	}, 
+	{
+	"dtc": 1618, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "DC Interlock"
+	}, 
+	{
+	"dtc": 1630, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BMS"
+	}, 
+	{
+	"dtc": 1624, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "PFC - Bulk"
+	}, 
+	{
+	"dtc": 1619, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "AC Interlock"
+	}, 
+	{
+	"dtc": 1622, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Magnetic temperature"
+	}, 
+	{
+	"dtc": 1646, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "HVDC"
+	}, 
+	{
+	"dtc": 1625, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "LLC"
+	}, 
+	{
+	"dtc": 1645, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "AC input"
+	}, 
+	{
+	"dtc": 1647, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Charging unit"
+	}, 
+	{
+	"dtc": 1626, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Rectifier"
+	}, 
+	{
+	"dtc": 1621, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Water temperature"
+	}, 
+	{
+	"dtc": 1628, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Sacha"
+	}
+], 
+"ecuname": "7kW_Charger_C1R_v34", 
+"autoidents": [
+	{
+	"diagversion": "68", 
+	"supplier": "93H", 
+	"version": "0000", 
+	"soft": "0700"
+	}, 
+	{
+	"diagversion": "68", 
+	"supplier": "93H", 
+	"version": "0100", 
+	"soft": "0700"
+	}, 
+	{
+	"diagversion": "68", 
+	"supplier": "93H", 
+	"version": "0000", 
+	"soft": "0800"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "DataRead.ACInputFrequency", 
+	"replybytes": "62300D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ACInputFrequency": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300D"
+	}, 
+	{
+	"name": "DataRead.HVVoltageRail2", 
+	"replybytes": "623015", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVVoltageRail2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223015"
+	}, 
+	{
+	"name": "DataRead.HVVoltage", 
+	"replybytes": "623013", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVVoltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223013"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ Class E Fault", 
+	"replybytes": "627213", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ Class E Fault": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "227213"
+	}, 
+	{
+	"name": "DataRead.WaterOutletTemperature", 
+	"replybytes": "62301B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"WaterOutletTemperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22301B"
+	}, 
+	{
+	"name": "DataRead.ACInputPowerRail2", 
+	"replybytes": "62301E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ACInputPowerRail2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22301E"
+	}, 
+	{
+	"name": "DataWrite.DELTA internal _ HSK status", 
+	"replybytes": "6E7212", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DELTA internal _ HSK status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E721200"
+	}, 
+	{
+	"name": "DataRead.SignalWaveformFailureIndicator", 
+	"replybytes": "62300E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SignalWaveformFailureIndicator": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22300E"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR2", 
+	"replybytes": "6180000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "DataRead.SoftwareVersion", 
+	"replybytes": "62303B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SoftwareVersion": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22303B"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5085", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1085"
+	}, 
+	{
+	"name": "FailuresDetect.All", 
+	"replybytes": "710100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineEntryStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineEntryOption": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310100"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ OBC Status", 
+	"replybytes": "627305", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ OBC Status.PowerStageState": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DELTA internal _ OBC Status.ChargeModeStatus": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"DELTA internal _ OBC Status.PowerDeratingStatus": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DELTA internal _ OBC Status.HVVoltageSetValue": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"DELTA internal _ OBC Status.HVCurrentSetValue": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DELTA internal _ OBC Status.PowerControlState": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DELTA internal _ OBC Status.HSKStatus": {
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "227305"
+	}, 
+	{
+	"name": "DataRead.CHGTemp", 
+	"replybytes": "623023", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGTemp": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223023"
+	}, 
+	{
+	"name": "DataRead.ResetReason", 
+	"replybytes": "623004", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ResetReason.Unkown_ResetCounter": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ResetReason.Watchdog_ResetCounter": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ResetReason.HW_ResetCounter": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ResetReason.Diag_ResetCounter": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ResetReason.FBL_ResetCounter": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"ResetReason.ResetReason": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ResetReason.SW_ResetCounter": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "223004"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ VIN", 
+	"replybytes": "627202", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ VIN.VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DELTA internal _ VIN.VINCRC": {
+		"ref": true, 
+		"firstbyte": 21
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "227202"
+	}, 
+	{
+	"name": "DataRead.CHGLoadingInterlockState", 
+	"replybytes": "623011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGLoadingInterlockState": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223011"
+	}, 
+	{
+	"name": "DataRead.BulkVoltageRail1", 
+	"replybytes": "623009", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BulkVoltageRail1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223009"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataRead.SACHA_WakeUpSleepCommand", 
+	"replybytes": "62301F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SACHA_WakeUpSleepCommand": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22301F"
+	}, 
+	{
+	"name": "DataWrite.DELTA internal _ Access KEY", 
+	"replybytes": "6E7000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DELTA internal _ Access KEY": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E7000000000000000"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ HSK status", 
+	"replybytes": "627212", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ HSK status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "227212"
+	}, 
+	{
+	"name": "DataRead.CANHardwareErrorCounter", 
+	"replybytes": "623027", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CANHardwareErrorCounter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223027"
+	}, 
+	{
+	"name": "DataRead.PowerControlState", 
+	"replybytes": "623006", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PowerControlState": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223006"
+	}, 
+	{
+	"name": "DataRead.CHGRequestFromSacha", 
+	"replybytes": "623008", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGRequestFromSacha": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223008"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ Terminal 30 voltage", 
+	"replybytes": "627301", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ Terminal 30 voltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "227301"
+	}, 
+	{
+	"name": "DataRead.BulkVoltageRail2", 
+	"replybytes": "62300A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BulkVoltageRail2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300A"
+	}, 
+	{
+	"name": "DataWrite.DELTA internal _ XCP status", 
+	"replybytes": "6E7210", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DELTA internal _ XCP status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E721000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.DTCLastDiseappearMileage": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.DTCTravelledDistanceFailurePresent": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.DTCFirstAppearMileage": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter_2": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.ACInputCurrentRail2", 
+	"replybytes": "62300C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ACInputCurrentRail2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300C"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "DataRead.CHGLoadState", 
+	"replybytes": "623007", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGLoadState": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223007"
+	}, 
+	{
+	"name": "DataRead.HVOutputCurrentRail2", 
+	"replybytes": "623018", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVOutputCurrentRail2": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223018"
+	}, 
+	{
+	"name": "DataRead.MainsRMSVoltage", 
+	"replybytes": "623026", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"MainsRMSVoltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223026"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ XCP status", 
+	"replybytes": "627210", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ XCP status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "227210"
+	}, 
+	{
+	"name": "DataWrite.DELTA internal _ Class E Fault", 
+	"replybytes": "6E7213", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DELTA internal _ Class E Fault": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E721300"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.ACInputCurrentRail1", 
+	"replybytes": "62300B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ACInputCurrentRail1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300B"
+	}, 
+	{
+	"name": "Frame Traceability Information", 
+	"replybytes": "61840000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Traceability Factory Code": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ITG Supplier Number": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Traceability Serial Number": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataRead.HVOutputPower", 
+	"replybytes": "623019", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVOutputPower": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223019"
+	}, 
+	{
+	"name": "DataRead.History.Ident.0", 
+	"replybytes": "61F0000000000000000000000000000000000000000000000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"SupplierNumber": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F0"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.CHGLoadingInterlockValue", 
+	"replybytes": "623012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGLoadingInterlockValue": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223012"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCOccurrenceCounter", 
+	"replybytes": "5906000000008200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000082"
+	}, 
+	{
+	"name": "DataRead.ACInputPowerRail1", 
+	"replybytes": "62301D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ACInputPowerRail1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22301D"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ HVDC output", 
+	"replybytes": "627304", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ HVDC output.HVVoltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DELTA internal _ HVDC output.HVOutputCurrentRail1": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"DELTA internal _ HVDC output.HVOutputPower": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"DELTA internal _ HVDC output.HVOutputCurrentRail2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"DELTA internal _ HVDC output.HVVoltageRail2": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DELTA internal _ HVDC output.HVVoltageRail1": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"DELTA internal _ HVDC output.HVOutputCurrent": {
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 17, 
+	"sentbytes": "227304"
+	}, 
+	{
+	"name": "DataRead.CHGDCOutInterlockValue", 
+	"replybytes": "623010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGDCOutInterlockValue": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223010"
+	}, 
+	{
+	"name": "DataRead.CHGFailure", 
+	"replybytes": "623002", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGFailure": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223002"
+	}, 
+	{
+	"name": "DataRead.bootSoftwareIdentification", 
+	"replybytes": "62F1800000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"bootSoftwareIdentification": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "22F180"
+	}, 
+	{
+	"name": "DataRead.CHGWaterTemp", 
+	"replybytes": "623022", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGWaterTemp": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223022"
+	}, 
+	{
+	"name": "DataWrite.DELTA internal _ DEBUG status", 
+	"replybytes": "6E7211", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DELTA internal _ DEBUG status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E721100"
+	}, 
+	{
+	"name": "DataRead.BootloaderVersion", 
+	"replybytes": "62303C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BootloaderVersion": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22303C"
+	}, 
+	{
+	"name": "DataRead.MainsRMSCurrent", 
+	"replybytes": "623025", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"MainsRMSCurrent": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223025"
+	}, 
+	{
+	"name": "DataRead.WaterInletTemperature", 
+	"replybytes": "62301A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"WaterInletTemperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22301A"
+	}, 
+	{
+	"name": "DataRead.VehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleManufacturerSparePartNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ Temperature", 
+	"replybytes": "627300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ Temperature.WaterInletTemperature": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DELTA internal _ Temperature.AmbientTemperature": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DELTA internal _ Temperature.LLCMagneticTemperature": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"DELTA internal _ Temperature.WaterOutletTemperature": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "227300"
+	}, 
+	{
+	"name": "DataRead.Terminal 30 voltage", 
+	"replybytes": "623001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Terminal 30 voltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223001"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC_CPDD Import", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "1902FF"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ AC input", 
+	"replybytes": "627303", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ AC input.ACInputCurrentRail1": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"DELTA internal _ AC input.ACInputCurrentRail2": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"DELTA internal _ AC input.BulkVoltageRail1": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"DELTA internal _ AC input.BulkVoltageRail2": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DELTA internal _ AC input.ACInputPowerRail2": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"DELTA internal _ AC input.ACInputPowerRail1": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"DELTA internal _ AC input.ACInputFrequency": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"DELTA internal _ AC input.ACInputVoltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "227303"
+	}, 
+	{
+	"name": "DataRead.CHGAvailableChargingPower", 
+	"replybytes": "623024", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGAvailableChargingPower": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223024"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ Software version", 
+	"replybytes": "620120", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ Software version.SoftwareVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DELTA internal _ Software version.BootloaderVersion": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 11, 
+	"sentbytes": "220120"
+	}, 
+	{
+	"name": "DataRead.HVOutputCurrentRail1", 
+	"replybytes": "623017", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVOutputCurrentRail1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223017"
+	}, 
+	{
+	"name": "DataRead.SupplyCurrent", 
+	"replybytes": "62303D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SupplyCurrent": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22303D"
+	}, 
+	{
+	"name": "DataRead.CHGDCOutInterlockState", 
+	"replybytes": "62300F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGDCOutInterlockState": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22300F"
+	}, 
+	{
+	"name": "DataRead.CHGFault_Type", 
+	"replybytes": "623003", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CHGFault_Type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223003"
+	}, 
+	{
+	"name": "DataRead.PowerStageState", 
+	"replybytes": "623005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PowerStageState": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223005"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ Traceability", 
+	"replybytes": "627201", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ Traceability.BuildingYear": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DELTA internal _ Traceability.IncrementNumberInTheDay": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"DELTA internal _ Traceability.BuildingDay": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"DELTA internal _ Traceability.RefOfLineAB": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"DELTA internal _ Traceability.PaddingCharacter": {
+		"ref": true, 
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "227201"
+	}, 
+	{
+	"name": "DataRead.PowerDeratingStatus", 
+	"replybytes": "623021", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PowerDeratingStatus": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223021"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ DEBUG status", 
+	"replybytes": "627211", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ DEBUG status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "227211"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.HVVoltageRail1", 
+	"replybytes": "623014", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVVoltageRail1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223014"
+	}, 
+	{
+	"name": "DataRead.HVOutputCurrent", 
+	"replybytes": "623016", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HVOutputCurrent": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223016"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.DELTA internal _ Access KEY", 
+	"replybytes": "627000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DELTA internal _ Access KEY": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "227000"
+	}, 
+	{
+	"name": "DataRead.LLCMagneticTemperature", 
+	"replybytes": "62301C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LLCMagneticTemperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22301C"
+	}, 
+	{
+	"name": "DataRead.Daimler system identification", 
+	"replybytes": "61EF0000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Hardware Part Number 2": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Hardware Part Number 8": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Hardware Part Number 3": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Hardware Part Number 10": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Hardware Part Number 9": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Hardware Part Number 4": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Hardware Part Number 5": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Hardware Part Number 6": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Hardware Part Number 7": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Hardware Part Number 1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Software Part Number 9": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Software Part Number 8": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Software Part Number 7": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Software Part Number 6": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Software Part Number 5": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Software Part Number 4": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Software Part Number 3": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Software Part Number 2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Software Part Number 1": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Software Part Number 10": {
+		"ref": true, 
+		"firstbyte": 22
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "21EF"
+	}, 
+	{
+	"name": "Read Frame VIN", 
+	"replybytes": "618100000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"V.I.N": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}
+], 
+"data": {
+	"CHGRequestFromSacha": {
+	"lists": {
+		"1": "Charge", 
+		"2": "Power ON", 
+		"4": "Standby", 
+		"7": "Unavailable value"
+	}
+	}, 
+	"DELTA internal _ AC input.ACInputPowerRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"V.I.N": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number : 17 bytes"
+	}, 
+	"RoutineEntryStatus": {
+	"lists": {
+		"1": "In progress", 
+		"2": "Complete and OK", 
+		"3": "Complete and not OK"
+	}
+	}, 
+	"SoftwareVersion": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "296A1", 
+		"2": "296C7"
+	}
+	}, 
+	"HVVoltageRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"HVVoltageRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "296A1", 
+		"2": "N/A"
+	}
+	}, 
+	"DELTA internal _ AC input.ACInputCurrentRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DELTA internal _ AC input.ACInputCurrentRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DELTA internal _ Traceability.BuildingYear": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"CHGWaterTemp": {
+	"scaled": true
+	}, 
+	"DELTA internal _ HVDC output.HVOutputPower": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"DELTA internal _ Temperature.WaterInletTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MainsRMSCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"PowerDeratingStatus": {
+	"lists": {
+		"0": "Unavailable", 
+		"1": "OFF", 
+		"2": "AC Temperature", 
+		"3": "AC OverTemperature", 
+		"4": "AC Voltage", 
+		"5": "HV Voltage", 
+		"6": "HV OverTemperature", 
+		"7": "AC UnderVoltage", 
+		"8": "AC OverVoltage", 
+		"9": "HV UnderVoltage", 
+		"10": "HV OverVoltage", 
+		"11": "AC OverVoltage Error", 
+		"12": "HV OverVoltage Error", 
+		"13": "HV Temperature", 
+		"14": "HV neg. Temperature"
+	}
+	}, 
+	"PowerStageState": {
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Disabled", 
+		"2": "Ready", 
+		"4": "Fault", 
+		"85": "Active"
+	}
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"1645": "AC input", 
+		"1646": "HVDC", 
+		"1647": "Charging unit", 
+		"1618": "DC Interlock", 
+		"1619": "AC Interlock", 
+		"1621": "Water temperature", 
+		"1622": "Magnetic temperature", 
+		"1624": "PFC - Bulk", 
+		"1625": "LLC", 
+		"1626": "Rectifier", 
+		"1627": "CAN ETS", 
+		"1628": "Sacha", 
+		"1629": "Supply voltage / EVC", 
+		"1630": "BMS"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DELTA internal _ HVDC output.HVVoltageRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"RoutineEntryOption": {
+	"comment": "= \"Routine\" input parameters", 
+	"lists": {
+		"0": "Start", 
+		"1": "Status"
+	}
+	}, 
+	"Hardware Part Number 10": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DELTA internal _ Temperature.AmbientTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"LLCMagneticTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"BulkVoltageRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"BulkVoltageRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"HVOutputCurrentRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"HVOutputCurrentRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DELTA internal _ Software version.SoftwareVersion": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"ResetReason.Diag_ResetCounter": {
+	"byte": true
+	}, 
+	"Hardware Part Number 4": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 5": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 6": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 7": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DELTA internal _ Temperature.LLCMagneticTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"Hardware Part Number 1": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 2": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 3": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"ResetReason.FBL_ResetCounter": {
+	"byte": true
+	}, 
+	"Hardware Part Number 8": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 9": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DELTA internal _ XCP status": {
+	"byte": true
+	}, 
+	"SACHA_WakeUpSleepCommand": {
+	"lists": {
+		"0": "Go to sleep", 
+		"3": "Wake up"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter_2": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"CHGDCOutInterlockState": {
+	"lists": {
+		"0": "Unavailable value", 
+		"1": "Interlock OPEN", 
+		"2": "Interlock CLOSED"
+	}
+	}, 
+	"Traceability Serial Number": {
+	"bytesascii": true, 
+	"bytescount": 12, 
+	"byte": true, 
+	"bitscount": 96
+	}, 
+	"HVVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Terminal 30 voltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DELTA internal _ Software version.BootloaderVersion": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DELTA internal _ Terminal 30 voltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Software Part Number 9": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DELTA internal _ OBC Status.HVCurrentSetValue": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"Software Part Number 7": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 6": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 5": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 4": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 3": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 2": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 1": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"ResetReason.Watchdog_ResetCounter": {
+	"byte": true
+	}, 
+	"DELTA internal _ HVDC output.HVVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DELTA internal _ AC input.ACInputVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DTCExtendedData.DTCFirstAppearMileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"CHGLoadingInterlockState": {
+	"lists": {
+		"0": "Unavailable value", 
+		"1": "Interlock OPEN", 
+		"2": "Interlock CLOSED"
+	}
+	}, 
+	"DELTA internal _ Temperature.WaterOutletTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"DELTA internal _ OBC Status.ChargeModeStatus": {
+	"byte": true
+	}, 
+	"Traceability Factory Code": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"ResetReason.SW_ResetCounter": {
+	"byte": true
+	}, 
+	"Software Part Number 10": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DELTA internal _ DEBUG status": {
+	"byte": true
+	}, 
+	"SignalWaveformFailureIndicator": {
+	"lists": {
+		"0": "Not active", 
+		"1": "Active", 
+		"2": "SNA"
+	}
+	}, 
+	"DELTA internal _ Class E Fault": {
+	"byte": true
+	}, 
+	"Software Part Number 8": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"WaterOutletTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"CHGFault_Type": {
+	"byte": true
+	}, 
+	"DELTA internal _ AC input.ACInputFrequency": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Hz"
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DELTA internal _ OBC Status.PowerDeratingStatus": {
+	"lists": {
+		"0": "Unavailable", 
+		"1": "OFF", 
+		"2": "AC Temperature", 
+		"3": "AC OverTemperature", 
+		"4": "AC Voltage", 
+		"5": "HV Voltage", 
+		"6": "HV OverTemperature", 
+		"7": "AC UnderVoltage", 
+		"8": "AC OverVoltage", 
+		"9": "HV UnderVoltage", 
+		"10": "HV OverVoltage", 
+		"11": "AC OverVoltage Error", 
+		"12": "HV OverVoltage Error", 
+		"13": "HV Temperature", 
+		"14": "HV neg. Temperature"
+	}
+	}, 
+	"DELTA internal _ OBC Status.PowerControlState": {
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Not Ready", 
+		"2": "Ready", 
+		"3": "Error C", 
+		"4": "Error D", 
+		"5": "Error E", 
+		"255": "Active"
+	}
+	}, 
+	"MainsRMSVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DELTA internal _ OBC Status.HSKStatus": {
+	"byte": true
+	}, 
+	"CHGAvailableChargingPower": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.025, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"ResetReason.HW_ResetCounter": {
+	"byte": true
+	}, 
+	"ACInputFrequency": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "Hz"
+	}, 
+	"DTCExtendedData.DTCTravelledDistanceFailurePresent": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"DELTA internal _ HSK status": {
+	"byte": true
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"bootSoftwareIdentification": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DELTA internal _ VIN.VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"DELTA internal _ Access KEY": {
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}, 
+	"DELTA internal _ OBC Status.HVVoltageSetValue": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"CHGFailure": {
+	"lists": {
+		"0": "No CHG Failure", 
+		"1": "Warning CHG Failure", 
+		"2": "High CHG Failure", 
+		"3": "Unavailable value"
+	}
+	}, 
+	"HVOutputPower": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CRC": {
+	"comment": "Vehicle Identification Number Checksum", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DELTA internal _ VIN.VINCRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"SupplyCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"SupplierNumber": {
+	"comment": "Supplier code (hexa)", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"WaterInletTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -50.0
+	}, 
+	"CHGLoadState": {
+	"lists": {
+		"0": "Unavailable value", 
+		"1": "Charge", 
+		"4": "Standby"
+	}
+	}, 
+	"BootloaderVersion": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCExtendedData.DTCLastDiseappearMileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"HVOutputCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"SessionName": {
+	"lists": {
+		"192": "ExtendedDiagnosticSession", 
+		"129": "DefaultSession", 
+		"133": "ProgrammingSession", 
+		"134": "DevelopmentSession"
+	}
+	}, 
+	"VehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"ResetReason.ResetReason": {
+	"lists": {
+		"0": "DT_RESETREASON_DIAG", 
+		"1": "DT_RESETREASON_WATCHDOG", 
+		"2": "DT_RESETREASON_SW_INTERNAL", 
+		"3": "DT_RESETREASON_HW_INTERNAL", 
+		"4": "DT_RESETREASON_BOOTLOADER", 
+		"5": "DT_RESETREASON_UNKOWN", 
+		"6": "DT_RESETREASON_NO_RESET"
+	}
+	}, 
+	"CHGTemp": {
+	"scaled": true
+	}, 
+	"PowerControlState": {
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Not Ready", 
+		"2": "Ready", 
+		"3": "Error C", 
+		"4": "Error D", 
+		"5": "Error E", 
+		"255": "Active"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"ResetReason.Unkown_ResetCounter": {
+	"byte": true
+	}, 
+	"CHGDCOutInterlockValue": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DELTA internal _ AC input.BulkVoltageRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DELTA internal _ AC input.BulkVoltageRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DELTA internal _ Traceability.PaddingCharacter": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DELTA internal _ AC input.ACInputPowerRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"CANHardwareErrorCounter": {
+	"scaled": true
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"CHGLoadingInterlockValue": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DELTA internal _ HVDC output.HVOutputCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "8200x", 
+		"30": "00000"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CalibrationNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DELTA internal _ HVDC output.HVOutputCurrentRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"ITG Supplier Number": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DELTA internal _ HVDC output.HVOutputCurrentRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DELTA internal _ Traceability.BuildingDay": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DELTA internal _ Traceability.IncrementNumberInTheDay": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DELTA internal _ Traceability.RefOfLineAB": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"DELTA internal _ OBC Status.PowerStageState": {
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Disabled", 
+		"2": "Ready", 
+		"4": "Fault", 
+		"85": "Active"
+	}
+	}, 
+	"ACInputPowerRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"ACInputPowerRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DELTA internal _ HVDC output.HVVoltageRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"ACInputCurrentRail2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ACInputCurrentRail1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "A"
+	}
+}
+}

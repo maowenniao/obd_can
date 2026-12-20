@@ -1,0 +1,4019 @@
+{
+ "screens": {
+  "Diag Session": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SessionName", 
+     "request": "StartDiagnosticSession", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 2760
+     }
+    }
+   ], 
+   "color": "rgb(175,175,175)", 
+   "labels": [
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Choix du Mode Diagnostic", 
+     "bbox": {
+      "width": 5700, 
+      "top": 840, 
+      "height": 660, 
+      "left": 2520
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "Go Diag", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }
+     ], 
+     "uniquename": "Go Diag_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 3660, 
+      "height": 540, 
+      "left": 2820
+     }
+    }
+   ], 
+   "width": 11625, 
+   "displays": []
+  }, 
+  "Lecture TRame_ETat_AAP": {
+   "inputs": [], 
+   "color": "rgb(207,207,207)", 
+   "labels": [
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Lecture de la Trame d'Etat AAP", 
+     "bbox": {
+      "width": 5280, 
+      "top": 780, 
+      "height": 480, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 10860, 
+   "buttons": [], 
+   "width": 10980, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance ROL", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIL", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIR", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance ROR", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance_calculee Arriere", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Byte1 Etat du syst\u00e8me", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3030, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Byte2 Etat du systeme", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3065, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Push Trace", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5760, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Short On/Off mode", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6060, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Long On/Off mode", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Gearbox Type", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6660, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Handbrake", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Trailer tow", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7260, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status Reverse", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3125, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7560, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status2 Mode Normal", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3110, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3985, 
+      "top": 7890, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status2 Mode Manoeuvre", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3110, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3985, 
+      "top": 8190, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FOL", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3755, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 5280
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIL", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3770, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 5280
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIR", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3755, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 5280
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FOR", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3755, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 5280
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance_calculee Avant", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 3755, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 5280
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Flag On/Off Button", 
+     "request": "DataRead.ConfigurationFlags", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7080, 
+      "height": 300, 
+      "left": 6480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Flag Chime ton", 
+     "request": "DataRead.ConfigurationFlags", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7380, 
+      "height": 300, 
+      "left": 6480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Flag Parking brake signal", 
+     "request": "DataRead.ConfigurationFlags", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7680, 
+      "height": 300, 
+      "left": 6480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Flag Emission error tone", 
+     "request": "DataRead.ConfigurationFlags", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 8280, 
+      "height": 300, 
+      "left": 6480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Threshold Speed Activation", 
+     "request": "DataRead.Speed_Th_Activation", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3850, 
+      "top": 5970, 
+      "height": 300, 
+      "left": 6585
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tempo pour V=0", 
+     "request": "DataRead.TempoValue", 
+     "width": 2960, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3850, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 6600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension_ECU", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 1980, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension_Capteur", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 1980, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Speed", 
+     "request": "DataRead.UPAStatusFrame", 
+     "width": 1965, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 5220, 
+      "height": 300, 
+      "left": 7575
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Threshold Speed Deactivation", 
+     "request": "DataRead.Speed_Th_Deactivation", 
+     "width": 2960, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 6240, 
+      "height": 300, 
+      "left": 6600
+     }
+    }
+   ]
+  }, 
+  "Lecture_Param_Buzzers": {
+   "inputs": [], 
+   "color": "rgb(175,175,175)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Lecture Parametres Buzzers", 
+     "bbox": {
+      "width": 6060, 
+      "top": 840, 
+      "height": 540, 
+      "left": 2520
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [], 
+   "width": 11565, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Frequence Buzzer Avant", 
+     "request": "DataRead.Frequence_Buzzer_Avant", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8065, 
+      "top": 5010, 
+      "height": 300, 
+      "left": 1665
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Frequence Buzzer Arriere", 
+     "request": "DataRead.Frequence_Buzzer_Arriere", 
+     "width": 2925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8100, 
+      "top": 3540, 
+      "height": 300, 
+      "left": 1680
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Volume Buzzer Arriere", 
+     "request": "DataRead.Volume_Buzzer_Arriere", 
+     "width": 2925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8100, 
+      "top": 2895, 
+      "height": 300, 
+      "left": 1695
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Volume Buzzer Avant", 
+     "request": "DataRead.Volume_Buzzer_Avant", 
+     "width": 2915, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8065, 
+      "top": 4260, 
+      "height": 300, 
+      "left": 1710
+     }
+    }
+   ]
+  }, 
+  "Geometrie Bouclier Avant": {
+   "inputs": [], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "Bouclier Avant", 
+     "bbox": {
+      "width": 4320, 
+      "top": 1080, 
+      "height": 420, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lecture", 
+     "bbox": {
+      "width": 960, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 7560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6540, 
+   "buttons": [], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance between FO and FI sensors", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance between FIL and FIR sensors", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 2565, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range FO sensors", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 2865, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range FI sensors", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 3165, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Offset FO sensors", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 3465, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Offset FI sensors", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 3765, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front Continuous Tone Range", 
+     "request": "DataRead.Geometrie_Avant", 
+     "width": 4430, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 4065, 
+      "height": 300, 
+      "left": 840
+     }
+    }
+   ]
+  }, 
+  "Ecriture Versions - Datas- VIN": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VIN", 
+     "request": "DataWrite.VIN", 
+     "width": 750, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 6615, 
+      "top": 7530, 
+      "height": 360, 
+      "left": 1035
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CRC", 
+     "request": "DataWrite.VIN", 
+     "width": 735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 1680, 
+      "top": 8040, 
+      "height": 360, 
+      "left": 1050
+     }
+    }
+   ], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Ecriture Datas", 
+     "bbox": {
+      "width": 5760, 
+      "top": 4110, 
+      "height": 540, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Ecriture du VIN", 
+     "bbox": {
+      "width": 5760, 
+      "top": 6930, 
+      "height": 480, 
+      "left": 1620
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Ecriture Versions", 
+     "bbox": {
+      "width": 5760, 
+      "top": 480, 
+      "height": 540, 
+      "left": 1440
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8580, 
+   "buttons": [
+    {
+     "text": "Go", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.VIN"
+      }
+     ], 
+     "uniquename": "Go_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 915, 
+      "top": 7605, 
+      "height": 420, 
+      "left": 8205
+     }
+    }, 
+    {
+     "text": "GO", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 1200, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 6720
+     }, 
+     "uniquename": "GO_1"
+    }, 
+    {
+     "text": "GO", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 1200, 
+      "top": 4890, 
+      "height": 300, 
+      "left": 6735
+     }, 
+     "uniquename": "GO_2"
+    }, 
+    {
+     "text": "GO", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 1200, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 6720
+     }, 
+     "uniquename": "GO_3"
+    }, 
+    {
+     "text": "GO", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 1200, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 6720
+     }, 
+     "uniquename": "GO_4"
+    }, 
+    {
+     "text": "GO", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 1200, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 6720
+     }, 
+     "uniquename": "GO_5"
+    }, 
+    {
+     "text": "GO", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 1200, 
+      "top": 1440, 
+      "height": 300, 
+      "left": 6720
+     }, 
+     "uniquename": "GO_6"
+    }
+   ], 
+   "width": 9540, 
+   "displays": []
+  }, 
+  "Ecriture_Param_Buzzer arriere et avant": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Frequence Buzzer Avant", 
+     "request": "DataWrite.Frequence_Buzzer_Avant", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6495, 
+      "top": 5970, 
+      "height": 450, 
+      "left": 1785
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Volume Buzzer Arriere", 
+     "request": "DataWrite.Volume_Buzzer_Arriere", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6495, 
+      "top": 3360, 
+      "height": 420, 
+      "left": 1785
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Frequence Buzzer Arriere", 
+     "request": "DataWrite.Frequence_Buzzer_Arriere", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6495, 
+      "top": 5100, 
+      "height": 420, 
+      "left": 1785
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Volume Buzzer Avant", 
+     "request": "DataWrite.Volume_Buzzer_Avant", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6495, 
+      "top": 4200, 
+      "height": 480, 
+      "left": 1785
+     }
+    }
+   ], 
+   "color": "rgb(175,175,175)", 
+   "labels": [
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Variation des parametres du buzzer arri\u00e8re et avant", 
+     "bbox": {
+      "width": 5580, 
+      "top": 1560, 
+      "height": 960, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "Frequence", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Frequence_Buzzer_Avant"
+      }
+     ], 
+     "uniquename": "Frequence_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 5910, 
+      "height": 540, 
+      "left": 8565
+     }
+    }, 
+    {
+     "text": "Frequence", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Frequence_Buzzer_Arriere"
+      }
+     ], 
+     "uniquename": "Frequence_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 5040, 
+      "height": 540, 
+      "left": 8580
+     }
+    }, 
+    {
+     "text": "Volume", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Volume_Buzzer_Avant"
+      }
+     ], 
+     "uniquename": "Volume_2", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 4185, 
+      "height": 540, 
+      "left": 8565
+     }
+    }, 
+    {
+     "text": "Volume", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Volume_Buzzer_Arriere"
+      }
+     ], 
+     "uniquename": "Volume_3", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 3270, 
+      "height": 540, 
+      "left": 8565
+     }
+    }
+   ], 
+   "width": 11625, 
+   "displays": []
+  }, 
+  "Choix Vehicule": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Identification Code", 
+     "request": "DataWrite.VehicleConfiguration", 
+     "width": 3540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "rect": {
+      "width": 6060, 
+      "top": 3660, 
+      "height": 360, 
+      "left": 1740
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Gearbox Type Configuration", 
+     "request": "DataWrite.VehicleConfiguration", 
+     "width": 3540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "rect": {
+      "width": 6060, 
+      "top": 4440, 
+      "height": 360, 
+      "left": 1740
+     }
+    }
+   ], 
+   "color": "rgb(175,175,175)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "IDENTIFICATION du VEHICULE", 
+     "bbox": {
+      "width": 7380, 
+      "top": 1080, 
+      "height": 600, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "GO", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.VehicleConfiguration"
+      }
+     ], 
+     "uniquename": "GO_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 4110, 
+      "height": 300, 
+      "left": 8685
+     }
+    }
+   ], 
+   "width": 11625, 
+   "displays": []
+  }, 
+  "Tracabilite 2184": {
+   "inputs": [], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Lecture Tracabilit\u00e9  ECU 2184", 
+     "bbox": {
+      "width": 6960, 
+      "top": 720, 
+      "height": 480, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6540, 
+   "buttons": [], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Numero ligne assemblage", 
+     "request": "DataRead.ECU Tracabilite", 
+     "width": 2660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 2460, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Annee de production", 
+     "request": "DataRead.ECU Tracabilite", 
+     "width": 2675, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Jour de production", 
+     "request": "DataRead.ECU Tracabilite", 
+     "width": 2675, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Numero piece du jour", 
+     "request": "DataRead.ECU Tracabilite", 
+     "width": 2675, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT test equipment", 
+     "request": "DataRead.ECU Tracabilite", 
+     "width": 2660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 840
+     }
+    }
+   ]
+  }, 
+  "Zone de detection remorque": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Caravan Attachment Range", 
+     "request": "DataWrite.Zone_remorque", 
+     "width": 2540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lecture", 
+     "bbox": {
+      "width": 1605, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 6360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Parametrage zone detection remorque", 
+     "bbox": {
+      "width": 8280, 
+      "top": 480, 
+      "height": 540, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "GO", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Zone_remorque"
+      }
+     ], 
+     "uniquename": "GO_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 6720
+     }
+    }
+   ], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Caravan Attachment Range", 
+     "request": "DataRead.CaravanDetectionZone", 
+     "width": 2525, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4720, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ]
+  }, 
+  "Lecture Donnees Capteurs Avant": {
+   "inputs": [], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distances mesur\u00e9es", 
+     "bbox": {
+      "width": 2280, 
+      "top": 4080, 
+      "height": 300, 
+      "left": 7920
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Range Front normal mode", 
+     "bbox": {
+      "width": 4560, 
+      "top": 5880, 
+      "height": 360, 
+      "left": 5280
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Temps d'Attenuation Capteur Avant", 
+     "bbox": {
+      "width": 4230, 
+      "top": 6405, 
+      "height": 300, 
+      "left": 255
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Valeurs de seuils Capteurs Avant", 
+     "bbox": {
+      "width": 6225, 
+      "top": 4320, 
+      "height": 375, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 7020, 
+   "buttons": [], 
+   "width": 11820, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 1,5ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 2ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 540, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 2,5ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 840, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 3ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 1140, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 3,5ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 1440, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 4ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 1740, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 4,5ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 5ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 2340, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 6ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 7ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 2940, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 8ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level ext 9ms", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 3540, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front Outer Sensor Threshold", 
+     "request": "DataRead.FrontOuterSensorsThresholds", 
+     "width": 2645, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3475, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor FOL", 
+     "request": "DataRead.Front AttenuationTime", 
+     "width": 2690, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5115, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor FIL", 
+     "request": "DataRead.Front AttenuationTime", 
+     "width": 2690, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor FIR", 
+     "request": "DataRead.Front AttenuationTime", 
+     "width": 2690, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5685, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor FOR", 
+     "request": "DataRead.Front AttenuationTime", 
+     "width": 2690, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5955, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 1,5ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 255, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 2ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3420, 
+      "top": 555, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 2,5ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 855, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 3ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 1155, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 3,5ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 1455, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 4ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 1755, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 4,5ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 2055, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 5ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 2355, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 6ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 2655, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 7ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 2955, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 8ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 3255, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front level center 9ms", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 3555, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Front Inner Sensor Threshold", 
+     "request": "DataRead.FrontInnerSensorsThresholds", 
+     "width": 2600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3416, 
+      "top": 3855, 
+      "height": 300, 
+      "left": 3840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range Front Inner Sensors", 
+     "request": "DataRead.DetectionRangeFrontSensors", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4935, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 5160
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FOL/FIL", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 780, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIL/FOL", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIL/FIR", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 1980, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIR/FIL", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIR/FOR", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FOR/FIR", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 3420, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range Front Outer Sensors", 
+     "request": "DataRead.DetectionRangeFrontSensors", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4935, 
+      "top": 5085, 
+      "height": 300, 
+      "left": 5160
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FOL", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 480, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIL", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FIR", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 2820, 
+      "height": 300, 
+      "left": 7735
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance FOR", 
+     "request": "DataRead.Mesures Distances_Avant", 
+     "width": 1925, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2705, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 7735
+     }
+    }
+   ]
+  }, 
+  "Lecture Donnees Capteurs Arriere": {
+   "inputs": [], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distances mesur\u00e9es", 
+     "bbox": {
+      "width": 2280, 
+      "top": 600, 
+      "height": 300, 
+      "left": 4800
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Donnees Capteurs Arriere", 
+     "bbox": {
+      "width": 5880, 
+      "top": 5730, 
+      "height": 540, 
+      "left": 945
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Temps d'Attenuation Capteur", 
+     "bbox": {
+      "width": 3300, 
+      "top": 600, 
+      "height": 300, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Valeurs de seuils", 
+     "bbox": {
+      "width": 2280, 
+      "top": 480, 
+      "height": 300, 
+      "left": 8520
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Range rear normal mode", 
+     "bbox": {
+      "width": 3300, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(128,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 9.75
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [], 
+   "width": 11625, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor ROR", 
+     "request": "DataRead.RearAttenuationTime", 
+     "width": 3000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 1170, 
+      "height": 300, 
+      "left": 330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor RIR", 
+     "request": "DataRead.RearAttenuationTime", 
+     "width": 3000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 1590, 
+      "height": 300, 
+      "left": 330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time  Sensor ROL", 
+     "request": "DataRead.RearAttenuationTime", 
+     "width": 3000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 2010, 
+      "height": 300, 
+      "left": 330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Attenuation Time Sensor RIL", 
+     "request": "DataRead.RearAttenuationTime", 
+     "width": 3000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 2430, 
+      "height": 300, 
+      "left": 330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range Rear Inner Sensors", 
+     "request": "DataRead.DetectionRangeRearSensors", 
+     "width": 3335, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4225, 
+      "top": 3900, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance ROL/RIL", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 1620, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIL/ROL", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIL/RIR", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIR/RIL", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIR/ROR", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 4140, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance ROR/RIR", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 1,5ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 2ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 1500, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 2,5ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 3ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 2340, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 3,5ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 4ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 3180, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 4,5ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 5ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 6ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 7ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 4860, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 8ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level 9ms", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 5700, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Inner Flags", 
+     "request": "DataRead.RearInnerSensorsThresholds", 
+     "width": 1365, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 1,5ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 1080, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 2ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 1500, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 2,5ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 3ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 2340, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 3,5ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 4ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 3180, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 4,5ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 5ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 4020, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 6ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 7ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 4860, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 8ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Level_ext 9ms", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 5700, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Outer Flags", 
+     "request": "DataRead.RearOuterSensorsThresholds", 
+     "width": 1590, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 9600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range Rear Outer Sensors", 
+     "request": "DataRead.DetectionRangeRearSensors", 
+     "width": 3350, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4225, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance ROL", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 1200, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIL", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance RIR", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance ROR", 
+     "request": "DataRead.Mesures Distances_Arriere", 
+     "width": 1530, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 4560
+     }
+    }
+   ]
+  }, 
+  "Geometrie Bouclier Arriere": {
+   "inputs": [], 
+   "color": "rgb(143,143,143)", 
+   "labels": [
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "Bouclier Arriere", 
+     "bbox": {
+      "width": 4320, 
+      "top": 480, 
+      "height": 420, 
+      "left": 2835
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.Geometrie_Arriere"
+    }
+   ], 
+   "height": 9180, 
+   "buttons": [
+    {
+     "text": "Read", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.Geometrie_Arriere"
+      }
+     ], 
+     "uniquename": "Read_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1200, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 4560
+     }
+    }
+   ], 
+   "width": 11700, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range RO sensors", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2055, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3495, 
+      "top": 4800, 
+      "height": 420, 
+      "left": 3330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Rear Continuous Tone Range", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2055, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3495, 
+      "top": 5460, 
+      "height": 420, 
+      "left": 3330
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Detection Range RI sensors", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3495, 
+      "top": 4080, 
+      "height": 420, 
+      "left": 3345
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance between RIL and RIR sensors", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2025, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 1560, 
+      "height": 420, 
+      "left": 3360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Distance between RO and RI sensors", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 2100, 
+      "height": 420, 
+      "left": 3360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Offset RI sensors", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 2700, 
+      "height": 420, 
+      "left": 3360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Offset RO sensors", 
+     "request": "DataRead.Geometrie_Arriere", 
+     "width": 2040, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3480, 
+      "top": 3360, 
+      "height": 420, 
+      "left": 3360
+     }
+    }
+   ]
+  }, 
+  "Tracabilite": {
+   "inputs": [], 
+   "color": "rgb(192,192,192)", 
+   "labels": [
+    {
+     "color": "rgb(159,159,159)", 
+     "text": "Lecture Tracabilit\u00e9  ECU", 
+     "bbox": {
+      "width": 5160, 
+      "top": 720, 
+      "height": 480, 
+      "left": 1920
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 20.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 6900, 
+   "buttons": [], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Numero serie PCB", 
+     "request": "DataRead.Tracabilite_ICT", 
+     "width": 3020, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Annee de production", 
+     "request": "DataRead.Tracabilite_ICT", 
+     "width": 3020, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Jour de production", 
+     "request": "DataRead.Tracabilite_ICT", 
+     "width": 3020, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 5460, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Numero piece du jour", 
+     "request": "DataRead.Tracabilite_ICT", 
+     "width": 3020, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 5760, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT test result", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2745, 
+      "height": 300, 
+      "left": 615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT test equipment", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3030, 
+      "height": 300, 
+      "left": 615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT kind of test", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3330, 
+      "height": 300, 
+      "left": 615
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT date", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 1340, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2335, 
+      "top": 2175, 
+      "height": 300, 
+      "left": 630
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tracabilit\u00e9 ICT", 
+     "request": "DataRead.Tracabilite_ICT", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8040, 
+      "top": 3915, 
+      "height": 300, 
+      "left": 630
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tracabilite EOLT", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8040, 
+      "top": 1620, 
+      "height": 300, 
+      "left": 645
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT month", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 1385, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2425, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 3255
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EOLT year", 
+     "request": "DataRead.Tracabilite_EOLT", 
+     "width": 1250, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2380, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 5985
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "Diagnostic": [
+   "Choix Vehicule", 
+   "Diag Session", 
+   "Ecriture Versions - Datas- VIN", 
+   "Ecriture_Param_Buzzer arriere et avant", 
+   "Geometrie Bouclier Arriere", 
+   "Geometrie Bouclier Avant", 
+   "Lecture Donnees Capteurs Arriere", 
+   "Lecture Donnees Capteurs Avant", 
+   "Lecture TRame_ETat_AAP", 
+   "Lecture_Param_Buzzers", 
+   "Tracabilite", 
+   "Zone de detection remorque", 
+   "Tracabilite 2184"
+  ]
+ }
+}

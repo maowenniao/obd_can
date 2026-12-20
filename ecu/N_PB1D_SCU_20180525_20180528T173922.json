@@ -1,0 +1,1057 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "18DAF2D6", 
+	"funcname": "SignalConverterUnit", 
+	"funcaddr": "D6", 
+	"send_id": "18DAD6F2"
+}, 
+"devices": [
+	{
+	"dtc": 37648, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ACC"
+	}, 
+	{
+	"dtc": 38043, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "STRG_SW Malfunction"
+	}, 
+	{
+	"dtc": 41477, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Vehcile Speed Signal Error"
+	}, 
+	{
+	"dtc": 41498, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "STRG_SW_A Out Signal Error"
+	}, 
+	{
+	"dtc": 53248, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN Commuication failure"
+	}, 
+	{
+	"dtc": 41499, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "STRG_SW_B Out Signal Error"
+	}, 
+	{
+	"dtc": 38042, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ECU Internal Failure"
+	}
+], 
+"ecuname": "N_PB1D_SCU_20180525", 
+"autoidents": [
+	{
+	"diagversion": "1", 
+	"supplier": "001", 
+	"version": "0001", 
+	"soft": "0001"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataRead.Nissan vehicle Spare Part Number", 
+	"replybytes": "62F1A100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Nissan vehicle Spare Part Number": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A1"
+	}, 
+	{
+	"name": "DataRead.L2", 
+	"replybytes": "62400700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"L2": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224007"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F18800000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "DataRead.Display PKB status", 
+	"replybytes": "62401500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Display PKB status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224015"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCStatusAv_Mask": {
+		"firstbyte": 3
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "TesterPresent.WithoutResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E80", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataWrite.DistanceTotalizer", 
+	"replybytes": "6E4200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DistanceTotalizer": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E4200000000"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 67, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "DataRead.STRG_SW_A", 
+	"replybytes": "6240100000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"STRG_SW_A": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "224010"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F1900000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F18700000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.STRG_SW_B", 
+	"replybytes": "6240110000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"STRG_SW_B": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "224011"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000010200000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus": {
+		"firstbyte": 6
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F1940000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataRead.IN0", 
+	"replybytes": "62400200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IN0": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224002"
+	}, 
+	{
+	"name": "DataWrite.DistanceUnit", 
+	"replybytes": "6E4201", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DistanceUnit": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E420100"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "6EF190", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1900000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.ACC", 
+	"replybytes": "6240010000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ACC": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "224001"
+	}, 
+	{
+	"name": "DataRead.DistanceUnit", 
+	"replybytes": "62420100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DistanceUnit": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224201"
+	}, 
+	{
+	"name": "DataRead.IN1", 
+	"replybytes": "62400300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IN1": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224003"
+	}, 
+	{
+	"name": "DataRead.Display Illumination status", 
+	"replybytes": "6240140000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Display Illumination status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "224014"
+	}, 
+	{
+	"name": "DataRead.IN2", 
+	"replybytes": "62400400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IN2": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224004"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C0000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.Vehiclespeed", 
+	"replybytes": "62401200000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehiclespeed": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "224012"
+	}, 
+	{
+	"name": "DataRead.L0", 
+	"replybytes": "62400500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"L0": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224005"
+	}, 
+	{
+	"name": "DataRead.L1", 
+	"replybytes": "62400600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"L1": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224006"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCDeviceID_2": {
+		"firstbyte": 4
+		}, 
+		"Status_DTC_2": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus_AV_Mask2": {
+		"firstbyte": 3
+		}, 
+		"DTCFailuretype_1": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F1950000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F19100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "DataRead.PKB", 
+	"replybytes": "62400800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PKB": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224008"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E00"
+	}, 
+	{
+	"name": "DataRead.Illumination", 
+	"replybytes": "62400900", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Illumination": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "224009"
+	}, 
+	{
+	"name": "DataRead.DistanceTotalizer", 
+	"replybytes": "624200000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DistanceTotalizer": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "224200"
+	}
+], 
+"data": {
+	"ACC": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"DistanceTotalizer": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"divideby": 10.0, 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Vehiclespeed": {
+	"divideby": 100.0, 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "km/h"
+	}, 
+	"DTCFailuretype_1": {
+	"scaled": true
+	}, 
+	"STRG_SW_A": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"1": "1", 
+		"2": "51", 
+		"3": "133", 
+		"4": "263", 
+		"5": "653", 
+		"6": "2123"
+	}
+	}, 
+	"DistanceUnit": {
+	"scaled": true
+	}, 
+	"IN0": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"IN1": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"IN2": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM/PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "no sub type information", 
+		"1": "No Electrical Specific SubType", 
+		"2": "No Signal Specific SubType", 
+		"3": "No FM / PWM Specific SubType", 
+		"4": "No System Internal Specific SubType", 
+		"5": "No System Programming Specific SubType", 
+		"6": "No Algorithm Based Specific SubType", 
+		"7": "No Mechanical Specific SubType", 
+		"8": "No Bus Signal / Message Specific SubType", 
+		"9": "No Component Specific SubType", 
+		"17": "Circuit Short to Ground", 
+		"18": "Circuit Short to Battery", 
+		"19": "Circuit Open", 
+		"20": "Circuit Short to Ground or Open", 
+		"21": "Circuit Short to Battery or Open", 
+		"22": "Voltage Below a Specified Range", 
+		"23": "Voltage Above a Specified Range", 
+		"24": "Current Flow Below a Specified Range", 
+		"25": "Current Flow Above a Specified Range", 
+		"26": "Circuit Resistance Below a Specified Range", 
+		"27": "Circuit Resistance Above a Specified Range", 
+		"28": "Voltage Outside the Expected Range", 
+		"29": "Current Outside the Expected Range", 
+		"30": "Resistance Outside the Expected Range", 
+		"31": "Electrical Conditions detected during a few moment", 
+		"33": "Signal Amplitude Below a Specified Range", 
+		"34": "Signal Amplitude Above a Specified Range", 
+		"35": "Signal remains Low when Transitions are Expected", 
+		"36": "Signal remains High when Transitions are Expected", 
+		"37": "signal shape / waveform failure", 
+		"38": "Signal Transitions more Slowly", 
+		"39": "Signal Transitions more Quickly", 
+		"40": "Circuit which is Superimposed a Signal Voltage", 
+		"41": "Signal Not Plausible", 
+		"47": "Signal momentarily Implausible or Discontinuous", 
+		"49": "Signal Not Detected", 
+		"50": "Low Pulse is too Narrow with Respect to Time", 
+		"51": "Low Pulse is too Wide with Respect to Time", 
+		"52": "High Pulse is too Narrow with Respect to Time", 
+		"53": "High Pulse is too Wide with Respect to Time", 
+		"54": "Excessive Duration for one Cycle", 
+		"55": "Insufficient Duration for one Cycle", 
+		"56": "Incorrect Number of Cycles in a Given Time Period", 
+		"57": "Too Few Pulses Measured", 
+		"58": "Too Many Pulses Measured", 
+		"65": "Incorrect Checksum Calculation", 
+		"66": "Memory Failure", 
+		"67": "Specific Memory Failure", 
+		"68": "RAM Failure", 
+		"69": "ROM Failure", 
+		"70": "EEPROM Failure", 
+		"71": "Watchdog / Safety Failure", 
+		"72": "Supervision Software Failure", 
+		"73": "Internal Circuit Failure", 
+		"74": "incorrect component installed", 
+		"75": "Internal Temperature Above a Specified Range", 
+		"81": "Programming Required", 
+		"82": "Some Part of the Program has not been Enabled", 
+		"83": "Some Part of the Program has been Disabled", 
+		"84": "An Operational Range is Missing", 
+		"85": "not configured", 
+		"97": "Algorithm Based Calculation Failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "Plausibility Failure", 
+		"101": "Fewer Transitions than a Specified Number", 
+		"102": "More Transitions than a Specified Number", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "Incorrectly Mounted Component", 
+		"119": "commanded position not reachable", 
+		"120": "Incorrectly Adjusted or Aligned Component Detected", 
+		"121": "mechanical linkage failure", 
+		"122": "Component has an Unexpected Gas (or Liquid) Flow", 
+		"123": "Fluid Level too Low for Proper Operation", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "Message with an Incorrect Protection Calculation", 
+		"132": "Circuit Quantity Below a Specified Range", 
+		"133": "Circuit Quantity Above a Specified Range", 
+		"134": "signal invalid", 
+		"135": "Message Not Received", 
+		"136": "Data Bus is Not Available", 
+		"143": "Signal Momentarily Implausible or Discontinuous", 
+		"145": "Component Parameter Outside its Expected Range", 
+		"146": "Component Performance Outside its Expected Range", 
+		"147": "Component Not Operating", 
+		"148": "Component Operating in an Incorrect Way", 
+		"149": "Component Incorrectly Installed", 
+		"150": "Component Indicating a Failure", 
+		"151": "Component Operation Prevented by an Obstruction", 
+		"152": "Temperature too High", 
+		"241": "Safety Case 1", 
+		"242": "Safety Case 2", 
+		"243": "Multiple Failure", 
+		"244": "Temperature too Low", 
+		"245": "Negative Loop Error", 
+		"246": "Positive Loop Error", 
+		"247": "Initialisation not valid", 
+		"248": "Overspeed", 
+		"249": "Limp Home", 
+		"250": "Specific Supplier", 
+		"253": "Drift low", 
+		"254": "Drift high"
+	}
+	}, 
+	"Status_DTC_2": {
+	"scaled": true
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53248": "CAN Commuication failure", 
+		"38043": "STRG_SW Malfunction", 
+		"41477": "Vehcile Speed Signal Error", 
+		"37648": "ACC", 
+		"41498": "STRG_SW_A Out Signal Error", 
+		"41499": "STRG_SW_B Out Signal Error", 
+		"38042": "ECU Internal Failure"
+	}
+	}, 
+	"diagnosticVersion": {
+	"comment": "Cxx_diag_nr", 
+	"byte": true
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Hardware Number"
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "ECU serial number"
+	}, 
+	"PKB": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "Software Number (Supplier)"
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "vehicleManufacturerECUSoftwareNumber"
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Display PKB status": {
+	"lists": {
+		"1": "parking brake not applied", 
+		"2": "parking brake applied"
+	}
+	}, 
+	"DTCStatus": {
+	"scaled": true
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "Software Version (Supplier)"
+	}, 
+	"STRG_SW_B": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"1": "1", 
+		"2": "51", 
+		"3": "133", 
+		"4": "263", 
+		"5": "653", 
+		"6": "2123"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DTCStatus_AV_Mask2": {
+	"scaled": true
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "DTC count"
+	}, 
+	"DTCDeviceID_2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"L0": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"L1": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53248": "CAN Commuication failure", 
+		"38043": "STRG_SW Malfunction", 
+		"41477": "Vehcile Speed Signal Error", 
+		"37648": "ACC", 
+		"41498": "STRG_SW_A Out Signal Error", 
+		"41499": "STRG_SW_B Out Signal Error", 
+		"38042": "ECU Internal Failure"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM"
+	}, 
+	"Nissan vehicle Spare Part Number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Vxx_boot_nis_vh_spre_prt_nr_9"
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number"
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Display Illumination status": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "Daymode (Invalid)", 
+		"1000": "Night mode (100% Illumination  )"
+	}
+	}, 
+	"L2": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}, 
+	"DTCStatusAv_Mask": {
+	"scaled": true
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Illumination": {
+	"lists": {
+		"0": "ON", 
+		"1": "OFF"
+	}
+	}
+}
+}

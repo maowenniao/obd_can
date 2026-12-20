@@ -1,0 +1,5073 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "Airbag", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "2C"
+}, 
+"devices": [], 
+"ecuname": "AB81_X65", 
+"autoidents": [
+	{
+	"diagversion": "8", 
+	"supplier": "037", 
+	"version": "0200", 
+	"soft": "0500"
+	}, 
+	{
+	"diagversion": "8", 
+	"supplier": "037", 
+	"version": "0200", 
+	"soft": "0600"
+	}, 
+	{
+	"diagversion": "8", 
+	"supplier": "037", 
+	"version": "0200", 
+	"soft": "0700"
+	}, 
+	{
+	"diagversion": "8", 
+	"supplier": "037", 
+	"version": "0200", 
+	"soft": "0800"
+	}, 
+	{
+	"diagversion": "8", 
+	"supplier": "037", 
+	"version": "0200", 
+	"soft": "0900"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "R\u00e9armement du time-out", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"R\u00e9ponse NOP": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3E"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Valeur CC0 ligne airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Valeur de repos de l acc\u00e9l\u00e9rom\u00e8tre en X hors tol\u00e9rance fugitif": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Valeur CC0 ligne airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor + X fugitif": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut chien de garde externe fugitif": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut valeur d offset sensor Y fugitif": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Valeur CC1 ligne 7": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"D\u00e9faut RAM fugitif": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut valeur d offset sensor + X fugitif": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut autotest sensor Y fugitif": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Capacit\u00e9 du condensateur de la r\u00e9serve d \u00e9nergie faible fugitif": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut transistor de M\u00e0F ligne 7 fugitif": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut transistor de M\u00e0F ligne 8 fugitif": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut convertisseur de tension pour la r\u00e9serve d \u00e9nergie fugitif": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pannes internes fugitives, pannes L7-L8, imp\u00e9dances L7-L8 et lat\u00e9rales": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CC0 ligne 8": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Acc\u00e9l\u00e9rom\u00e8tre en X d\u00e9fectueux fugitif": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CC0 fugitive ligne 8": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Tension de la r\u00e9serve d \u00e9nergie faible fugitif": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CC ligne 7": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Pannes internes 2 au calculateur fugitives": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F airbag frontal CDC fugitif": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Pannes pr\u00e9sentes sur ligne 7 et ligne 8": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"CC ligne 8": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur PSG fugitif": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F airbag frontal PSG fugitif": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut valeur d offset sensor - X fugitif": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Imp\u00e9dance ligne airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"CC1 fugitive ligne 7": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"D\u00e9faut valeur de repos sensor Y fugitif": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut EEPROM fugitif": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F airbag frontal PSG fugitif": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut valeur de repos sensor - X fugitif": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC1 fugitive ligne 8": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Imp\u00e9dance ligne airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut autotest sensor + X fugitif": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC1 ligne 7": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Pannes internes 3 au calculateur fugitives": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur CDC fugif": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Valeur CC1 ligne airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral PSG fugitif": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Valeur CC1 ligne 8": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"CC1 ligne 8": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Pannes internes 4 au calculateur fugitives": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor Y fugitif": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F airbag frontal CDC fugitif": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CO fugitif ligne 7": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur CDC fugitif": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Pannes internes 1 au calculateur fugitives": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CO fugitif ligne 8": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"CC fugitif ligne 8": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Valeur CC0 ligne 7": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"D\u00e9faut autotest sensor - X fugitif": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC fugitif ligne 7": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"D\u00e9faut ROM fugitif": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pannes fugitives sur ligne 7 et ligne 8": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Capteur +X en cc avec autre capteur": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Valeur CC0 ligne 8": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"D\u00e9faut inhibition \u00e9tage de M\u00e0F fugitif": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CO ligne 8": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral CDC fugitif": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Valeur CC1 ligne airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CC0 ligne 7": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Pannes internes 5 au calculateur fugitives": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor - X fugitif": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Imp\u00e9dance ligne 7": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"D\u00e9faut connexion r\u00e9serve \u00e0 ASIC1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur PSG fugitif": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Imp\u00e9dance ligne 8": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"CC0 fugitive ligne 7": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"CO ligne 7": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"D\u00e9faut valeur de repos sensor + X fugitif": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 24, 
+	"sentbytes": "2186", 
+	"name": "Pannes internes fugitives, pannes L7-L8 et imp\u00e9dan"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Inhibition AB_PSG pour placer si\u00e8ge enfant": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD055", 
+	"name": "Inhibition-Reactivation AB_PSG en APV"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"D\u00e9faut low side switch de M\u00e0F airbag frontal PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Pannes internes pr\u00e9sentes et imp\u00e9dances des lignes frontales": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F airbag frontal CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Imp\u00e9dance ligne pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Valeur CC1 ligne airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"D\u00e9faut inhibition \u00e9tage de M\u00e0F": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut low side switch de M\u00e0Fpr\u00e9tensionneur CDC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Valeur CC0 ligne voyant d alerte": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Capacit\u00e9 r\u00e9serve d \u00e9nergie": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut autotest sensor + X": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F airbag frontal CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut valeur de repos sensor - X": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut ROM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut EEPROM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut connexion r\u00e9serve \u00e9nergie avec ASIC1 pr\u00e9sent": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Sensor Y en CC avec autre Sensor": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"D\u00e9faut autotest sensor - X": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Pannes internes 3 au calculateur pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut autotest sensor Y": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Imp\u00e9dance ligne pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut valeur d offset sensor + X": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Capacit\u00e9 du condensateur de la r\u00e9serve d \u00e9nergie faible": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut valeur de repos sensor + X": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut valeur d offset sensor - X": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut RAM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Valeur CC1 ligne airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Acc\u00e9l\u00e9rom\u00e8tre en X d\u00e9fectueux": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor + X": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut chien de garde externe": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor Y": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Tension de la r\u00e9serve d \u00e9nergie faible": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut convertisseur de tension pour la r\u00e9serve d \u00e9nergie": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Valeur CC1 ligne pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor - X": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Valeur CC0 ligne voyant \u00e9tat airbag PSG": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"D\u00e9faut valeur d offset sensor Y": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Pannes internes 4 au calculateur pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut valeur de repos sensor Y": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Imp\u00e9dance ligne airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Sensor + X en CC avec autre Sensor": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"+ de 4 d\u00e9fauts acc\u00e9l\u00e9ros sur 8 derniers APC pr\u00e9sents": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Tension + APC": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Valeur de repos de l acc\u00e9l\u00e9rom\u00e8tre en X hors tol\u00e9rance": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Imp\u00e9dance ligne airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Valeur CC0 ligne airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Valeur CC0 ligne pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Pannes internes 2 au calculateur pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Valeur CC0 ligne airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F airbag frontal PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Tension r\u00e9serve d \u00e9nergie": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Pannes internes 1 au calculateur pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Valeur CC1 ligne pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"D\u00e9faut transistor de M\u00e0F ligne 7": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Pannes internes 5 au calculateur pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Valeur CC0 ligne pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"D\u00e9faut transistor de M\u00e0F ligne 8": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Sensor - X en CC avec autre Sensor": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 22
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 24, 
+	"sentbytes": "2185", 
+	"name": "Pannes internes pr\u00e9sentes et imp\u00e9dances des lignes"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Num\u00e9ro d \u00e9volution hardware du calculateur": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Mode acc\u00e9l\u00e9r\u00e9 de lecture de d\u00e9fauts": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Pr\u00e9sence airbag passager": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"R\u00e9f\u00e9rence RENAULT du calculateur": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Calculateur \u00e0 changer": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Pr\u00e9sence D\u00e9tection Pr\u00e9sence Passager": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Num\u00e9ro d \u00e9volution logicielle du calculateur": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Calculateur verrouill\u00e9 par la messagerie": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"N\u00b0 du lot de param\u00e8tre de mise \u00e0 feu": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Configuration 1 de la fonction": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Type d UCE": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Identification du syst\u00e8me": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Indicateur \u00e9volution trames diagnostic": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"AB_PSG inhibe en APV": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Configuration 2 de la fonction": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"Configuration satellite": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"Type du v\u00e9hicule hote": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"Indice du NPIE": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Num\u00e9ro du fournisseur code ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "Identification du syst\u00e8me"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"AirBag Frontal Passager": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pr\u00e9tensionneur Passager": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AirBag Lat\u00e9ral Passager": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AirBag Lat\u00e9ral Conducteur": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CrashOutput": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite Conducteur": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AirBag Frontal Conducteur": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Octet de configuration 1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Octet de configuration 2": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Octet de configuration 3": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Octet de configuration 4": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Pr\u00e9tensionneur Conducteur": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Ligne 7": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Ligne 8": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Satellite Passager": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Param\u00e8tres 2 de configuration": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ISOFIX": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD63F030000", 
+	"name": "Configuration 2 du syst\u00e8me"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Nb max de signaux pr\u00e9-M\u00e0F en roulage PAS PSG": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Compteur robustesse calibration": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Nb max de demande de M\u00e0F en roulage PAS PSG": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Nb max de demande de M\u00e0F en roulage PAS CDC": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Nb max de signaux pr\u00e9-M\u00e0F en roulage PAS CDC": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Nb de demande de M\u00e0F en roulage PAS CDC": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Nb de signaux pr\u00e9-M\u00e0F en roulage PAS CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Nb de demande de M\u00e0F en roulage PAS PSG": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Nb de signaux pr\u00e9-M\u00e0F en roulage PAS PSG": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 12, 
+	"sentbytes": "218B", 
+	"name": "Compteur robustesse calibration"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Param\u00e8tre verrouillage - d\u00e9verrouillage": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD000", 
+	"name": "Verrouillage - d\u00e9verrouillage de la mise \u00e0 feu"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"D\u00e9faut identification satellite PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut crash output fugitif": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"CC1 airbag frontal CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Tension d alimentation trop faible": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Communication perturb\u00e9e satellite PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CC1 airbag lat\u00e9ral CDC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Communication perturb\u00e9e fugitive satellite CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC airbag lat\u00e9ral CDC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut identification satellite CDC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CC0 airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut hardware fugitif satellite CDC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC0 fugitive pr\u00e9tensionneur CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"D\u00e9faut hardware fugitif satellite PSG": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC fugitif airbag frontal CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CO ou CC0 voyant d alerte": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC ou CC1 voyant \u00e9tat airbag PSG": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC fugitif airbag lat\u00e9ral PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"D\u00e9faut crash output": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"CC fugitif pr\u00e9tensionneur CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Calculateur configur\u00e9 sans airbag PSG au lieu de avec": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"CC1 airbag frontal PSG": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Pannes pr\u00e9sentes diverses + d\u00e9fauts de configuration": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"CO ou CC0 fugitifs voyant d alerte": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut ligne satellite PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CC ou CC1 voyant d alerte": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC0 pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CO fugitif pr\u00e9tensionneur PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CC fugitif airbag frontal PSG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Tension d alimentation trop \u00e9lev\u00e9e fugitive": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Pannes fugitives m\u00e9moris\u00e9es sur la ligne airbag CDC": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CC airbag frontal PSG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CO fugitif airbag frontal CDC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CC0 airbag frontal PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CC0 fugitive airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut ligne fugitif satellite PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC0 airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CO airbag frontal PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut hardware satellite PSG": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CO airbag lat\u00e9ral CDC": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CC1 pr\u00e9tensionneur PSG": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CO pr\u00e9tensionneur CDC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CO airbag lat\u00e9ral PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CC airbag frontal CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CC1 fugitive pr\u00e9tensionneur PSG": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CC1 airbag lat\u00e9ral PSG": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut ligne satellite CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut ligne fugitif satellite CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC pr\u00e9tensionneur PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CC0 fugitive airbag frontal CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Pannes fugitives diverses": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9faut identification fugitf satellite CDC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC ou CC1 fugitifs voyant d alerte": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Pannes fugitives m\u00e9moris\u00e9es sur la ligne airbag PSG": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CC0 fugitive pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CC1 pr\u00e9tensionneur CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Anomalie \u00e9lectronique interne fugitive": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Anomalie \u00e9lectronique interne": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC ou CC1 fugitifs voyant \u00e9tat airbag PSG": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CC1 fugitive airbag frontal PSG": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Tension d alimentation trop \u00e9lev\u00e9e": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC1 fugitive airbag lat\u00e9ral PSG": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"D\u00e9faut identification fugitif satellite PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Communication perturb\u00e9e satellite CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Pannes fugitives voyants + divers": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Trop de micro-coupures fugitives": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Communication perturb\u00e9e fugitive satellite PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC fugitif airbag lat\u00e9ral CDC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut hardware satellite CDC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Pannes fugitives m\u00e9moris\u00e9es sur lignes satellites": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Pannes pr\u00e9sentes sur lignes pr\u00e9tensionneurs": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CC pr\u00e9tensionneur CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Trop de micro-coupures": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Pannes fugitives m\u00e9moris\u00e9es sur les lignes pr\u00e9tensionneurs": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CO fugitif airbag lat\u00e9ral CDC": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CO fugitif airbag lat\u00e9ral PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Calculateur configur\u00e9 sans DPP au lieu de avec": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Pannes pr\u00e9sentes et fugitives des entr\u00e9es-sorties": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CO ou CC0 voyant \u00e9tat airbag PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC1 fugitive airbag lat\u00e9ral CDC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CC1 fugitive pr\u00e9tensionneur CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CC1 fugitive airbag frontal CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CC fugitif pr\u00e9tensionneur PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Pannes pr\u00e9sentes sur lignes satellites": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Pannes pr\u00e9sentes sur lignes airbag PSG": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CO fugitif pr\u00e9tensionneur CDC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Pannes pr\u00e9sentes voyants + divers": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CC0 fugitive airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CC0 pr\u00e9tensionneur CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Pannes pr\u00e9sentes sur lignes airbag CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CO fugitif airbag frontal PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CO airbag frontal CDC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CC airbag lat\u00e9ral PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CO ou CC0 fugitifs voyant \u00e9tat airbag PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CO pr\u00e9tensionneur PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CC0 airbag frontal CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Tension d alimentation trop faible fugitive": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CC0 fugitive airbag frontal PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 14, 
+	"sentbytes": "2184", 
+	"name": "Pannes pr\u00e9sentes et fugitives des entr\u00e9es sorties"
+	}, 
+	{
+	"name": "Requ\u00eate param\u00e9trable", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Trame \u00e0 lire": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "Lecture des dates", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Ann\u00e9e - Mois - Jour": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Type de date": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "21B0"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Adresse de d\u00e9part du champ \u00e0 lire": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Nombre octets \u00e0 lire": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "230000B60019", 
+	"name": "ReadMemoryByAddress"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"SessionDiag": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "10C0", 
+	"name": "StartDiagSession"
+	}, 
+	{
+	"name": "CrRec", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CC m\u00e9moris\u00e9 ligne pr\u00e9tensionneur CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"CO ou CC0 m\u00e9moris\u00e9s ligne voyant d alerte": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"D\u00e9faut ligne satellite PSG m\u00e9moris\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Tension de la r\u00e9serve d \u00e9nergie faible m\u00e9moris\u00e9e": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Communication perturb\u00e9e satellite PSG m\u00e9moris\u00e9e": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"CC m\u00e9moris\u00e9 ligne 7": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Erreur de configuration pr\u00e9tensionneur CDC m\u00e9moris\u00e9e": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Erreur de configuration satellite PSG m\u00e9moris\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Erreur de configuration fonction d\u00e9tection position si\u00e8ge CDC m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"CC m\u00e9moris\u00e9 ligne 8": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Pannes pr\u00e9sentes lignes airbag PSG": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral CDC m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Pannes satellites pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur PSG m\u00e9moris\u00e9": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"CC m\u00e9moris\u00e9 ligne airbag lat\u00e9ral PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Sensor + X en CC avec autre sensor m\u00e9moris\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Voyant Allum\u00e9 car crash ult\u00e9rieur": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F airbag CDC m\u00e9moris\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne airbag frontal PSG": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut hardware satellite CDC m\u00e9moris\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"CO m\u00e9moris\u00e9 ligne pr\u00e9tensionneur PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Valeur de repos de l acc\u00e9l\u00e9rom\u00e8tre en X hors tol\u00e9rance m\u00e9moris\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Pannes internes 1 au calculateur m\u00e9moris\u00e9es": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Capacit\u00e9 du condensateur de la r\u00e9serve d \u00e9nergie faible m\u00e9moris\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Table de mise \u00e0 feu": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut valeur de repos sensor - X m\u00e9moris\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral PSG": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral PSG m\u00e9moris\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"PRET_CDC activ\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut crash output m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"D\u00e9faut identification satellite PSG m\u00e9moris\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9faut autotest sensor Y m\u00e9moris\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Tension d alimentation trop \u00e9lev\u00e9e m\u00e9moris\u00e9e": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur PSG": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur CDC m\u00e9moris\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor Y m\u00e9moris\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Erreur de configuration airbag lat\u00e9ral CDC m\u00e9moris\u00e9e": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"CO ou CC0 m\u00e9moris\u00e9s ligne voyant \u00e9tat airbag PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne airbag frontal CDC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor + X m\u00e9moris\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur PSG m\u00e9moris\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Code de fin de crash": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Erreur de configuration satellite CDC m\u00e9moris\u00e9e": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Pannes pr\u00e9sentes lignes pr\u00e9tensionneurs": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Erreur de configuration pr\u00e9tensionneur PSG m\u00e9moris\u00e9e": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Pannes pr\u00e9sentes lignes airbag CDC": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"AB_PSG activ\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut valeur de repos sensor + X m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne airbag frontal CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CC ou CC1 m\u00e9moris\u00e9s ligne voyant d alerte": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"D\u00e9faut RAM m\u00e9moris\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"CC m\u00e9moris\u00e9 ligne airbag frontal CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Pannes internes 5 au calculateur m\u00e9moris\u00e9es": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"CC ou CC1 m\u00e9moris\u00e9s ligne voyant \u00e9tat airbag PSG": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Erreur de configuration airbag frontal CDC m\u00e9moris\u00e9e": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Voyant Allum\u00e9 car PP avant crash": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AB_CDC activ\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Pannes internes 3 au calculateur m\u00e9moris\u00e9es": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Communication perturb\u00e9e satellite CDC m\u00e9moris\u00e9e": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"CO m\u00e9moris\u00e9 ligne airbag lat\u00e9ral PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut autotest sensor + X m\u00e9moris\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Info pour Fournisseur": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9fauts de configuration 2 m\u00e9moris\u00e9s": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Pannes pr\u00e9sentes voyants + divers m\u00e9moris\u00e9es": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Tension d alimentation trop faible m\u00e9moris\u00e9e": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Pannes internes 2 au calculateur m\u00e9moris\u00e9es": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Erreur de configuration airbag lat\u00e9ral PSG m\u00e9moris\u00e9e": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"ABLAT_CDC activ\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CO m\u00e9moris\u00e9 ligne airbag frontal PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"CC m\u00e9moris\u00e9 ligne airbag frontal PSG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut identification satellite CDC m\u00e9moris\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9faut hardware satellite PSG m\u00e9moris\u00e9": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"D\u00e9fauts de configuration 1 m\u00e9moris\u00e9s": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F airbag CDC m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Voyant Allum\u00e9 car PF avant crash": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Voyant Allum\u00e9 car + 4 crashs": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CO m\u00e9moris\u00e9 ligne airbag lat\u00e9ral CDC": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CO m\u00e9moris\u00e9 ligne airbag frontal CDC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Erreur de configuration airbag frontal PSG m\u00e9moris\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut valeur de repos sensor Y m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"CC m\u00e9moris\u00e9 ligne pr\u00e9tensionneur PSG": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur CDC m\u00e9moris\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne 7": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"D\u00e9faut high side switch de M\u00e0F airbag PSG m\u00e9moris\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne 8": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Pannes pr\u00e9sentes lignes 7 et 8": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC m\u00e9moris\u00e9 ligne airbag lat\u00e9ral CDC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Sensor - X en CC avec autre sensor m\u00e9moris\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"D\u00e9faut valeur d offset sensor - X m\u00e9moris\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne airbag frontal PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut transistor de M\u00e0F ligne 8 m\u00e9moris\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"CC1 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral CDC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Acc\u00e9l\u00e9rom\u00e8tre en X d\u00e9fecteux m\u00e9moris\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Crash recorder": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Erreur de configuration ligne 8 m\u00e9moris\u00e9e": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Trop de micro-coupures m\u00e9moris\u00e9es": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Erreur de configuration isofix m\u00e9moris\u00e9e": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Voyant Allum\u00e9 car verrouill\u00e9 par msgrie": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pannes internes 4 au calculateur m\u00e9moris\u00e9es": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Pannes pr\u00e9sentes diverses 2": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Timing seuil 2": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut autotest sensor - X m\u00e9moris\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"D\u00e9faut ligne satellite CDC m\u00e9moris\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Timing seuil 1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Erreur de configuration ligne 7 m\u00e9moris\u00e9e": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"D\u00e9faut valeur d offset sensor +X m\u00e9moris\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"ABLAT_PSG activ\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Voyant Allum\u00e9 car ID sat non prgm\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut EEPROM m\u00e9moris\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"D\u00e9faut chien de garde externe m\u00e9moris\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"D\u00e9faut plausibilit\u00e9 sensor - X m\u00e9moris\u00e9": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"D\u00e9faut transistor de M\u00e0F ligne 7 m\u00e9moris\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"CO m\u00e9moris\u00e9 ligne pr\u00e9tensionneur CDC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Erreur de configuration d\u00e9tection pr\u00e9sence passager m\u00e9moris\u00e9e": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne 7": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"4 d\u00e9fauts acc\u00e9l\u00e9ros sur 8 derniers APC m\u00e9moris\u00e9": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"D\u00e9faut ROM m\u00e9moris\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Sensor Y en CC avec autre sensor m\u00e9moris\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"D\u00e9faut inhibition \u00e9tage de M\u00e0F m\u00e9moris\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"D\u00e9faut valeur d offset sensor Y m\u00e9moris\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Anomalie \u00e9lectronique interne m\u00e9moris\u00e9e": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"PRET_PSG activ\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CO m\u00e9moris\u00e9 ligne 7": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"CC0 m\u00e9moris\u00e9e ligne 8": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"D\u00e9faut low side switch de M\u00e0F airbag PSG m\u00e9moris\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"CO m\u00e9moris\u00e9 ligne 8": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"D\u00e9faut convertisseur de tension pour la r\u00e9serve d \u00e9nergie m\u00e9moris\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Erreur de configuration fonction d\u00e9tection position si\u00e8ge PSG m\u00e9moris\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 21
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Num\u00e9ro de Crash Recorder": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2187"
+	}, 
+	{
+	"name": "Correction des imp\u00e9dances des lignes lat\u00e9rales et", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Seuil Z max ligne 7": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Seuil Z min ligne 7": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Seuil Z min ligne 8": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Seuil Z max ligne 8": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Seuil Z max airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Seuil Z max airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Seuil Z min airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Seuil Z min airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Z min ligne airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Z max ligne airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Z min ligne airbag lat\u00e9ral PSG": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Z max ligne 7": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Z min ligne 7": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Z max ligne airbag lat\u00e9ral CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Z min ligne 8": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Z max ligne 8": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "3BD30000000000000000000000"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Param\u00e8tre 1 de configuration": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD1FF", 
+	"name": "Configuration 1 du syst\u00e8me"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Signature satellites": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD419", 
+	"name": "Choix de la signature des capteurs de choc"
+	}, 
+	{
+	"name": "Fin de communication", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"R\u00e9ponse Stop": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "82"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Temps de d\u00e9tection de d\u00e9fauts": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD528", 
+	"name": "Acc\u00e9l\u00e9ration de la visualisation des d\u00e9fauts"
+	}, 
+	{
+	"name": "R\u00e9initialisation EEPROM", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"R\u00e9ponse RAZ": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"name": "Reset compteur crash - acc\u00e8s au mode fournisseur", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CLE 4": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CLE 3": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CLE 2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CLE 1": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BE000000000"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BE022041998", 
+	"name": "ResetBE"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Pannes pr\u00e9sentes": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Synth\u00e8se \u00e9tat UCE": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Satellite PSG indique crash non confirm\u00e9 par le safing": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9tection crash en X par canal A non confirm\u00e9e sur canal B": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Seuils d alerte imp\u00e9dances frontales modifi\u00e9s": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Compteur de crashes": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Seuils d alerte imp\u00e9dances lat\u00e9rales modifi\u00e9s": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Satellite CDC indique crash non confirm\u00e9 par le safing": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Nb RAZ EEPROM": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Calculateur verrouill\u00e9 avant le choc par la messagerie": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Voyant d alerte allum\u00e9 avant le choc": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pannes fugitives m\u00e9moris\u00e9es": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Calculateur verrouill\u00e9 sur demande de la messagerie": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 5, 
+	"sentbytes": "2183", 
+	"name": "Synth\u00e8se \u00e9tat UCE"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Identificateur \u00e9criture date": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Ann\u00e9e - Mois - Jour \u00e0 m\u00e9moriser": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BC0000000", 
+	"name": "Ecriture des dates"
+	}, 
+	{
+	"name": "Correction des imp\u00e9dances de lignes frontales", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Seuil Z max airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Seuil de basculement CAN - communication DPP": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Seuil Z min airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Seuil Z min airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Seuil Z max voyant \u00e9tat airbag PSG": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Seuil Z max airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Seuil Z min voyant \u00e9tat airbag PSG": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Seuil Z max pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Seuil Z max pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Seuil Z min pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Seuil Z min pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Z min ligne voyant \u00e9tat airbag PSG": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Z min ligne airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Z min ligne pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Z max ligne pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Z max ligne airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Z max ligne airbag frontal CDC": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Seuil de basculement du CAN - communication DPP": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Z min ligne pr\u00e9tensionneur PSG": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Z max ligne voyant \u00e9tat airbag PSG": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Z max ligne pr\u00e9tensionneur CDC": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Z min ligne airbag frontal PSG": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "3BD20000000000000000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Isofix programm\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Configuration DPP": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Isofix d\u00e9tect\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Airbag lat\u00e9ral PSG d\u00e9tect\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Ligne 8 d\u00e9tect\u00e9e": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9fauts de configuration 1": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Airbag lat\u00e9ral CDC programm\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Airbag frontal CDC d\u00e9tect\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9tection position si\u00e8ge CDC programm\u00e9e": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"D\u00e9faut de configuration 2": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Ligne 8 programm\u00e9e": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Airbag lar\u00e9ral PSG programm\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Configuration airbag frontal PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Configuration crash output": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Configuration 2 du syst\u00e8me d\u00e9tect\u00e9e sur le v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Configuration ligne 7": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Configuration ligne 8": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Configuration satellite CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Crash output programm\u00e9e": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Airbag frontal PSG d\u00e9tect\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Configuration airbag frontal CDC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Airbag frontal PSG programm\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Configuration d\u00e9tection position si\u00e8ge CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Satellite CDC d\u00e9tect\u00e9e": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Configuration pr\u00e9tensionneur CDC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Pr\u00e9tensionneur PSG d\u00e9tect\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Configuration airbag lat\u00e9ral CDC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Satellite PSG d\u00e9tect\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Configuration airbag lat\u00e9ral PSG": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Configuration 1 du syt\u00e8me d\u00e9tect\u00e9e sur le v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Airbag frontal CDC programm\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Ligne 7 programm\u00e9e": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Configuration isofix": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"D\u00e9tection position si\u00e8ge PSG programm\u00e9e": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Pr\u00e9tensionneur CDC programm\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AB_PSG programm\u00e9 inhib\u00e9 en APV": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Fonction crash output d\u00e9tect\u00e9e": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Satellite PSG programm\u00e9": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Satellite CDC programm\u00e9": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DPP d\u00e9tect\u00e9e": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Configuration pr\u00e9tensionneur PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Pr\u00e9tensionneur PSG programm\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9tection position si\u00e8ge CDC d\u00e9tect\u00e9e": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Configuration 1 du syst\u00e8me programm\u00e9e dans le calculateur": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pr\u00e9tensionneur CDC d\u00e9tect\u00e9": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DPP programm\u00e9e": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Configuration d\u00e9tection position si\u00e8ge PSG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Ligne 7 d\u00e9tect\u00e9e": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Lecture de la configuration actuelle": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Configuration satellite PSG": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"D\u00e9tection position si\u00e8ge PSG d\u00e9tect\u00e9e": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Airbag lat\u00e9ral CDC d\u00e9tect\u00e9": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Configuration 2 du syst\u00e8me programm\u00e9e dans le calculateur": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 14, 
+	"sentbytes": "2189", 
+	"name": "Lecture de la configuration actuelle"
+	}, 
+	{
+	"name": "Activation sortie crash", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Statut du pilotage de la sortie crash output": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Param\u00e8tre de pilotage de crash output": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "308000"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD7", 
+	"name": "ResetCptRobust"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Checksum EEPROM": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"N\u00b0 de version EEPROM": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Ann\u00e9e de fabrication": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"N\u00b0 individuel": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Quanti\u00e8me de fabrication": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Trame de tra\u00e7abilit\u00e9": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Checksum ROM": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 13, 
+	"sentbytes": "21C1", 
+	"name": "Trame de tra\u00e7abilit\u00e9"
+	}
+], 
+"data": {
+	"Valeur CC0 ligne airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"CC fugitif airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut crash output fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC m\u00e9moris\u00e9 ligne pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb max de demande de M\u00e0F en roulage PAS CDC": {
+	"byte": true
+	}, 
+	"D\u00e9faut ligne satellite PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Satellite CDC indique crash non confirm\u00e9 par le safing": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Communication perturb\u00e9e satellite PSG m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne voyant \u00e9tat airbag PSG": {
+	"scaled": true
+	}, 
+	"CC m\u00e9moris\u00e9 ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Communication perturb\u00e9e satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC0 ligne pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"Num\u00e9ro d \u00e9volution logicielle du calculateur": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"D\u00e9faut valeur d offset sensor + X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC m\u00e9moris\u00e9 ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Airbag frontal PSG programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Airbag lat\u00e9ral PSG d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes satellites pr\u00e9sentes": {
+	"byte": true
+	}, 
+	"Seuil Z min airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"Seuils d alerte imp\u00e9dances frontales modifi\u00e9s": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor + X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC m\u00e9moris\u00e9 ligne airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut hardware fugitif satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur de repos sensor - X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor - X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut hardware satellite CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO m\u00e9moris\u00e9 ligne pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO ou CC0 fugitifs voyant d alerte": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut ligne satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes pr\u00e9sentes et imp\u00e9dances des lignes frontales": {
+	"bytescount": 22, 
+	"byte": true, 
+	"bitscount": 176
+	}, 
+	"D\u00e9faut valeur de repos sensor - X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Tension d alimentation trop \u00e9lev\u00e9e fugitive": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9tensionneur CDC d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut crash output m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut identification satellite PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut convertisseur de tension pour la r\u00e9serve d \u00e9nergie fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9tection position si\u00e8ge PSG programm\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration d\u00e9tection pr\u00e9sence passager m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Satellite Conducteur": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"CO ou CC0 m\u00e9moris\u00e9s ligne voyant \u00e9tat airbag PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Calculateur \u00e0 changer": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration satellite PSG m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor Y": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne 8": {
+	"scaled": true
+	}, 
+	"CO pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration 1 du syst\u00e8me programm\u00e9e dans le calculateur": {
+	"byte": true
+	}, 
+	"CC m\u00e9moris\u00e9 ligne airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration fonction d\u00e9tection position si\u00e8ge CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC0 ligne airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"Communication perturb\u00e9e satellite CDC m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur CDC fugif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor Y fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration pr\u00e9tensionneur PSG m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Info pour Fournisseur": {
+	"byte": true
+	}, 
+	"Voyant d alerte allum\u00e9 avant le choc": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Signature satellites": {
+	"byte": true
+	}, 
+	"D\u00e9faut valeur de repos sensor + X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration crash output": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC m\u00e9moris\u00e9 ligne airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Trop de micro-coupures": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Inhibition AB_PSG pour placer si\u00e8ge enfant": {
+	"comment": "Pr\u00e9disposition dans calculateur. D\u00e9cision d'utilisation en APV restant \u00e0 prendre", 
+	"lists": {
+		"170": "AB_PSG INHIBE", 
+		"85": "AB_PSG ACTIF"
+	}
+	}, 
+	"Pannes internes 3 au calculateur fugitives": {
+	"byte": true
+	}, 
+	"Crash recorder": {
+	"bytescount": 26, 
+	"byte": true, 
+	"bitscount": 208
+	}, 
+	"Pannes fugitives voyants + divers": {
+	"byte": true
+	}, 
+	"Trop de micro-coupures fugitives": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Voyant Allum\u00e9 car PF avant crash": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z max airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"Valeur CC0 ligne airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"D\u00e9faut hardware satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur de repos sensor Y m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut RAM fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Calculateur verrouill\u00e9 sur demande de la messagerie": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Ann\u00e9e - Mois - Jour": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Seuil Z min pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"Identificateur \u00e9criture date": {
+	"lists": {
+		"176": "Date production v\u00e9hicule", 
+		"192": "Date derni\u00e8re intervention APV"
+	}
+	}, 
+	"CO airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"R\u00e9ponse RAZ": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Z min ligne pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"CC m\u00e9moris\u00e9 ligne airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DPP programm\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Identification du syst\u00e8me": {
+	"bytescount": 24, 
+	"byte": true, 
+	"bitscount": 192
+	}, 
+	"Sensor - X en CC avec autre sensor m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC ou CC1 fugitifs voyant d alerte": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Calculateur configur\u00e9 sans DPP au lieu de avec": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Acc\u00e9l\u00e9rom\u00e8tre en X d\u00e9fecteux m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb RAZ EEPROM": {
+	"byte": true
+	}, 
+	"Pannes pr\u00e9sentes sur lignes satellites": {
+	"byte": true
+	}, 
+	"Nb max de signaux pr\u00e9-M\u00e0F en roulage PAS CDC": {
+	"byte": true
+	}, 
+	"Configuration satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC ou CC1 m\u00e9moris\u00e9s ligne voyant \u00e9tat airbag PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"Acc\u00e9l\u00e9rom\u00e8tre en X d\u00e9fectueux": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb de signaux pr\u00e9-M\u00e0F en roulage PAS PSG": {
+	"byte": true
+	}, 
+	"Pannes pr\u00e9sentes sur lignes airbag CDC": {
+	"byte": true
+	}, 
+	"Satellite PSG d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ABLAT_PSG activ\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"R\u00e9f\u00e9rence RENAULT du calculateur": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Seuil Z min ligne 7": {
+	"scaled": true
+	}, 
+	"Seuil Z min ligne 8": {
+	"scaled": true
+	}, 
+	"Configuration isofix": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 4 au calculateur fugitives": {
+	"byte": true
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"Pannes internes 1 au calculateur fugitives": {
+	"byte": true
+	}, 
+	"CO fugitif ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO ou CC0 voyant d alerte": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut inhibition \u00e9tage de M\u00e0F m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb max de demande de M\u00e0F en roulage PAS PSG": {
+	"byte": true
+	}, 
+	"Tension d alimentation trop faible fugitive": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z max airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"CO m\u00e9moris\u00e9 ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AirBag Lat\u00e9ral Conducteur": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"Satellite Passager": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"CO m\u00e9moris\u00e9 ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor Y m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration fonction d\u00e9tection position si\u00e8ge PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9tensionneur Passager": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"Z max ligne airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"Pannes fugitives diverses": {
+	"byte": true
+	}, 
+	"CO ou CC0 m\u00e9moris\u00e9s ligne voyant d alerte": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Compteur de crashes": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"CC1 airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"Pannes internes fugitives, pannes L7-L8, imp\u00e9dances L7-L8 et lat\u00e9rales": {
+	"byte": true
+	}, 
+	"R\u00e9ponse NOP": {
+	"byte": true
+	}, 
+	"Configuration airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes lignes airbag PSG": {
+	"byte": true
+	}, 
+	"Z min ligne 7": {
+	"scaled": true
+	}, 
+	"Z min ligne 8": {
+	"scaled": true
+	}, 
+	"CC0 fugitive pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9tection crash en X par canal A non confirm\u00e9e sur canal B": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut crash output": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z min airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"CC1 fugitive airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Calculateur configur\u00e9 sans airbag PSG au lieu de avec": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Mode acc\u00e9l\u00e9r\u00e9 de lecture de d\u00e9fauts": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Tension d alimentation trop faible m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9tection position si\u00e8ge CDC d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor Y m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC ou CC1 voyant d alerte": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut RAM m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nombre octets \u00e0 lire": {
+	"scaled": true
+	}, 
+	"Table de mise \u00e0 feu": {
+	"byte": true
+	}, 
+	"D\u00e9faut transistor de M\u00e0F ligne 7 fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC1 ligne airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"CC0 airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F airbag frontal CDC fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut RAM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z max airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"Satellite CDC d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Statut du pilotage de la sortie crash output": {
+	"lists": {
+		"1": "En cours", 
+		"2": "Termin\u00e9", 
+		"18": "Autre statut"
+	}
+	}, 
+	"Ligne 7": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"Ligne 8": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"D\u00e9faut ligne fugitif satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 5 au calculateur pr\u00e9sentes": {
+	"byte": true
+	}, 
+	"Ann\u00e9e - Mois - Jour \u00e0 m\u00e9moriser": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Seuil Z max airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor - X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Code de fin de crash": {
+	"lists": {
+		"238": "Ecriture Crash Recorder OK", 
+		"255": "Pas de Crash ou r\u00e9serve \u00e9nergie insuffisante"
+	}
+	}, 
+	"Erreur de configuration satellite CDC m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9tensionneur PSG programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut hardware satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"CC0 fugitive pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z min ligne airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"CrashOutput": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"D\u00e9faut transistor de M\u00e0F ligne 7 m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Synth\u00e8se \u00e9tat UCE": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"CO ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC0 ligne 8": {
+	"scaled": true
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor Y": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Voyant Allum\u00e9 car verrouill\u00e9 par msgrie": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 5 au calculateur m\u00e9moris\u00e9es": {
+	"byte": true
+	}, 
+	"CC pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO ou CC0 fugitifs voyant \u00e9tat airbag PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AirBag Frontal Passager": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"D\u00e9faut identification fugitf satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor + X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9fauts de configuration 2 m\u00e9moris\u00e9s": {
+	"byte": true
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor - X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur de repos sensor Y fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Anomalie \u00e9lectronique interne fugitive": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ABLAT_CDC activ\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Anomalie \u00e9lectronique interne": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Quanti\u00e8me de fabrication": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Valeur CC1 ligne airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"Temps de d\u00e9tection de d\u00e9fauts": {
+	"byte": true
+	}, 
+	"Seuil Z min voyant \u00e9tat airbag PSG": {
+	"scaled": true
+	}, 
+	"Tension + APC": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"comment": "Valeur de la tension d'alimentation vue par le calculateur", 
+	"unit": "Volts", 
+	"format": "0.00"
+	}, 
+	"D\u00e9faut hardware satellite PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut identification fugitif satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes diverses + d\u00e9fauts de configuration": {
+	"byte": true
+	}, 
+	"Num\u00e9ro du fournisseur code ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Type d UCE": {
+	"byte": true
+	}, 
+	"CO m\u00e9moris\u00e9 ligne airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration airbag frontal PSG m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut connexion r\u00e9serve \u00e9nergie avec ASIC1 pr\u00e9sent": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne airbag frontal PSG": {
+	"scaled": true
+	}, 
+	"Satellite CDC programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Airbag frontal CDC d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Indice du NPIE": {
+	"byte": true
+	}, 
+	"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral CDC fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor - X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes fugitives m\u00e9moris\u00e9es sur les lignes pr\u00e9tensionneurs": {
+	"byte": true
+	}, 
+	"Airbag lat\u00e9ral CDC d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Isofix d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"D\u00e9faut autotest sensor Y fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z min airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"Calculateur verrouill\u00e9 avant le choc par la messagerie": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration d\u00e9tection position si\u00e8ge PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil de basculement du CAN - communication DPP": {
+	"scaled": true
+	}, 
+	"Pannes internes 4 au calculateur m\u00e9moris\u00e9es": {
+	"byte": true
+	}, 
+	"N\u00b0 du lot de param\u00e8tre de mise \u00e0 feu": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"D\u00e9faut autotest sensor - X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor + X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur PSG fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Anomalie \u00e9lectronique interne m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut ligne satellite CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration 2 du syst\u00e8me programm\u00e9e dans le calculateur": {
+	"byte": true
+	}, 
+	"Erreur de configuration ligne 7 m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil de basculement CAN - communication DPP": {
+	"scaled": true
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Tension de la r\u00e9serve d \u00e9nergie faible": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Voyant Allum\u00e9 car ID sat non prgm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut EEPROM m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 fugitive airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Ligne 7 programm\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC1 ligne 8": {
+	"scaled": true
+	}, 
+	"Octet de configuration 1": {
+	"scaled": true
+	}, 
+	"Octet de configuration 2": {
+	"scaled": true
+	}, 
+	"Octet de configuration 3": {
+	"scaled": true
+	}, 
+	"Octet de configuration 4": {
+	"scaled": true
+	}, 
+	"Valeur de repos de l acc\u00e9l\u00e9rom\u00e8tre en X hors tol\u00e9rance": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut ROM m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Sensor Y en CC avec autre sensor m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Capteur +X en cc avec autre capteur": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F airbag frontal CDC fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 5 au calculateur fugitives": {
+	"byte": true
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F airbag PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb de signaux pr\u00e9-M\u00e0F en roulage PAS CDC": {
+	"byte": true
+	}, 
+	"D\u00e9tection position si\u00e8ge PSG d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z min ligne airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"Seuil Z max voyant \u00e9tat airbag PSG": {
+	"scaled": true
+	}, 
+	"Tension de la r\u00e9serve d \u00e9nergie faible m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AirBag Frontal Conducteur": {
+	"comment": "Bit de configuration de l'airbag conducteur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"Pannes internes 3 au calculateur pr\u00e9sentes": {
+	"byte": true
+	}, 
+	"Airbag lar\u00e9ral PSG programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ISOFIX": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"Nb max de signaux pr\u00e9-M\u00e0F en roulage PAS PSG": {
+	"byte": true
+	}, 
+	"Tension de la r\u00e9serve d \u00e9nergie faible fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 2 au calculateur fugitives": {
+	"byte": true
+	}, 
+	"Communication perturb\u00e9e fugitive satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes sur ligne 7 et ligne 8": {
+	"byte": true
+	}, 
+	"D\u00e9faut EEPROM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"Pr\u00e9tensionneur Conducteur": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"D\u00e9faut chien de garde externe": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral PSG fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Type de date": {
+	"lists": {
+		"176": "Date production v\u00e9hicule", 
+		"192": "Date intervention APV"
+	}
+	}, 
+	"AB_PSG programm\u00e9 inhib\u00e9 en APV": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Fonction crash output d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Sensor + X en CC avec autre sensor m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Checksum ROM": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur de repos sensor + X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Ligne 8 d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut chien de garde externe fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9fauts de configuration 1": {
+	"byte": true
+	}, 
+	"Airbag lat\u00e9ral CDC programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F ligne 8 fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb de demande de M\u00e0F en roulage PAS PSG": {
+	"byte": true
+	}, 
+	"Tension d alimentation trop \u00e9lev\u00e9e m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor - X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor Y": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut EEPROM fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F airbag CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9tensionneur PSG d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration pr\u00e9tensionneur CDC m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CLE 4": {
+	"byte": true
+	}, 
+	"CLE 3": {
+	"byte": true
+	}, 
+	"CLE 2": {
+	"byte": true
+	}, 
+	"CLE 1": {
+	"byte": true
+	}, 
+	"Seuil Z max pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"Pannes pr\u00e9sentes lignes pr\u00e9tensionneurs": {
+	"byte": true
+	}, 
+	"Ligne 7 d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"AB_PSG activ\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC ou CC1 m\u00e9moris\u00e9s ligne voyant d alerte": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Adresse de d\u00e9part du champ \u00e0 lire": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"Erreur de configuration airbag frontal CDC m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration 2 de la fonction": {
+	"byte": true
+	}, 
+	"D\u00e9faut ligne fugitif satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Voyant Allum\u00e9 car PP avant crash": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AB_CDC activ\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Satellite PSG programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nb de demande de M\u00e0F en roulage PAS CDC": {
+	"byte": true
+	}, 
+	"Pannes internes 2 au calculateur m\u00e9moris\u00e9es": {
+	"byte": true
+	}, 
+	"D\u00e9faut de configuration 2": {
+	"byte": true
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes et fugitives des entr\u00e9es-sorties": {
+	"byte": true
+	}, 
+	"CC0 ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor + X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration airbag lat\u00e9ral PSG m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"SessionDiag": {
+	"lists": {
+		"128": "Fournisseur", 
+		"160": "BE", 
+		"176": "Production", 
+		"192": "Apr\u00e8sVente"
+	}
+	}, 
+	"Crash output programm\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO m\u00e9moris\u00e9 ligne airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z min ligne voyant \u00e9tat airbag PSG": {
+	"scaled": true
+	}, 
+	"CC ou CC1 fugitifs voyant \u00e9tat airbag PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"D\u00e9fauts de configuration 1 m\u00e9moris\u00e9s": {
+	"byte": true
+	}, 
+	"Configuration 2 du syst\u00e8me d\u00e9tect\u00e9e sur le v\u00e9hicule": {
+	"byte": true
+	}, 
+	"Valeur CC0 ligne voyant \u00e9tat airbag PSG": {
+	"scaled": true
+	}, 
+	"D\u00e9faut valeur de repos sensor Y": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PRET_PSG activ\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Tension d alimentation trop faible": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes sur lignes pr\u00e9tensionneurs": {
+	"byte": true
+	}, 
+	"Checksum EEPROM": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ann\u00e9e de fabrication": {
+	"byte": true
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC0 ligne airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"Z max ligne 7": {
+	"scaled": true
+	}, 
+	"Imp\u00e9dance ligne 7": {
+	"scaled": true
+	}, 
+	"Configuration satellite": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Z max ligne 8": {
+	"scaled": true
+	}, 
+	"D\u00e9faut transistor de M\u00e0F ligne 8 m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Isofix programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration DPP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Capacit\u00e9 r\u00e9serve d \u00e9nergie": {
+	"scaled": true
+	}, 
+	"CC m\u00e9moris\u00e9 ligne pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Capacit\u00e9 du condensateur de la r\u00e9serve d \u00e9nergie faible fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes sur lignes airbag PSG": {
+	"byte": true
+	}, 
+	"CC0 fugitive ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes voyants + divers": {
+	"byte": true
+	}, 
+	"Capacit\u00e9 du condensateur de la r\u00e9serve d \u00e9nergie faible": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes fugitives m\u00e9moris\u00e9es": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor Y fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur d offset sensor +X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut chien de garde externe m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N\u00b0 de version EEPROM": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Acc\u00e9l\u00e9rom\u00e8tre en X d\u00e9fectueux fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"Seuil Z max ligne 7": {
+	"scaled": true
+	}, 
+	"Z min ligne airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"D\u00e9faut ROM fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z max ligne 8": {
+	"scaled": true
+	}, 
+	"CC ou CC1 voyant \u00e9tat airbag PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Satellite PSG indique crash non confirm\u00e9 par le safing": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 1 au calculateur pr\u00e9sentes": {
+	"byte": true
+	}, 
+	"Lecture de la configuration actuelle": {
+	"bytescount": 12, 
+	"byte": true, 
+	"bitscount": 96
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Trame de tra\u00e7abilit\u00e9": {
+	"bytescount": 11, 
+	"byte": true, 
+	"bitscount": 88
+	}, 
+	"CC0 fugitive airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut convertisseur de tension pour la r\u00e9serve d \u00e9nergie m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Calculateur verrouill\u00e9 par la messagerie": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Imp\u00e9dance ligne pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"Service": {
+	"byte": true
+	}, 
+	"Valeur CC0 ligne voyant d alerte": {
+	"scaled": true
+	}, 
+	"D\u00e9faut identification satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration 1 de la fonction": {
+	"byte": true
+	}, 
+	"D\u00e9tection position si\u00e8ge CDC programm\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Type du v\u00e9hicule hote": {
+	"lists": {
+		"6": "X65"
+	}
+	}, 
+	"CC1 m\u00e9moris\u00e9e ligne airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Num\u00e9ro d \u00e9volution hardware du calculateur": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"CC1 airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N\u00b0 individuel": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"D\u00e9faut transistor de M\u00e0F airbag lat\u00e9ral CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut identification satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F airbag frontal PSG fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut hardware fugitif satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Param\u00e8tre 1 de configuration": {
+	"lists": {
+		"240": "Avec airbag passager et sans DPP", 
+		"255": "Avec airbag passager et avec DPP"
+	}
+	}, 
+	"Valeur CC1 ligne airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"Z min ligne airbag lat\u00e9ral PSG": {
+	"scaled": true
+	}, 
+	"D\u00e9faut convertisseur de tension pour la r\u00e9serve d \u00e9nergie": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9tensionneur CDC programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut connexion r\u00e9serve \u00e0 ASIC1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"+ de 4 d\u00e9fauts acc\u00e9l\u00e9ros sur 8 derniers APC pr\u00e9sents": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AirBag Lat\u00e9ral Passager": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SANS", 
+		"1": "AVEC"
+	}
+	}, 
+	"Configuration pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut inhibition \u00e9tage de M\u00e0F fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor + X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Seuil Z min airbag frontal CDC": {
+	"scaled": true
+	}, 
+	"CC0 fugitive ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Indicateur \u00e9volution trames diagnostic": {
+	"byte": true
+	}, 
+	"Valeur de repos de l acc\u00e9l\u00e9rom\u00e8tre en X hors tol\u00e9rance fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Capacit\u00e9 du condensateur de la r\u00e9serve d \u00e9nergie faible m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PRET_CDC activ\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC1 ligne 7": {
+	"scaled": true
+	}, 
+	"Pannes fugitives m\u00e9moris\u00e9es sur la ligne airbag CDC": {
+	"byte": true
+	}, 
+	"CC airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO fugitif airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Sensor Y en CC avec autre Sensor": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor Y m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Tension r\u00e9serve d \u00e9nergie": {
+	"scaled": true
+	}, 
+	"Compteur robustesse calibration": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Configuration d\u00e9tection position si\u00e8ge CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC0 ligne 7": {
+	"scaled": true
+	}, 
+	"Erreur de configuration airbag lat\u00e9ral CDC m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Airbag frontal CDC programm\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor + X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 4 au calculateur pr\u00e9sentes": {
+	"byte": true
+	}, 
+	"R\u00e9ponse Stop": {
+	"byte": true
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F pr\u00e9tensionneur PSG fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes lignes airbag CDC": {
+	"byte": true
+	}, 
+	"Seuil Z min pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"D\u00e9faut valeur de repos sensor + X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur de repos de l acc\u00e9l\u00e9rom\u00e8tre en X hors tol\u00e9rance m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 1 au calculateur m\u00e9moris\u00e9es": {
+	"byte": true
+	}, 
+	"Timing seuil 2": {
+	"scaled": true
+	}, 
+	"Valeur CC1 ligne airbag lat\u00e9ral CDC": {
+	"scaled": true
+	}, 
+	"Timing seuil 1": {
+	"scaled": true
+	}, 
+	"D\u00e9faut ligne satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut ROM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 fugitive airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes internes 3 au calculateur m\u00e9moris\u00e9es": {
+	"byte": true
+	}, 
+	"CO m\u00e9moris\u00e9 ligne airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut inhibition \u00e9tage de M\u00e0F": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F airbag frontal CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes voyants + divers m\u00e9moris\u00e9es": {
+	"byte": true
+	}, 
+	"Seuils d alerte imp\u00e9dances lat\u00e9rales modifi\u00e9s": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes fugitives m\u00e9moris\u00e9es sur la ligne airbag PSG": {
+	"byte": true
+	}, 
+	"Z min ligne pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"Param\u00e8tre verrouillage - d\u00e9verrouillage": {
+	"lists": {
+		"0": "D\u00e9verrouillage de la mise \u00e0 feu", 
+		"255": "Verrouillage de la mise \u00e0 feu"
+	}
+	}, 
+	"Configuration ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Voyant Allum\u00e9 car crash ult\u00e9rieur": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F airbag frontal PSG fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Airbag frontal PSG d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 fugitive airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Tension d alimentation trop \u00e9lev\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut identification satellite CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor + X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Communication perturb\u00e9e satellite CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration ligne 8 m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0F airbag CDC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration 1 du syt\u00e8me d\u00e9tect\u00e9e sur le v\u00e9hicule": {
+	"byte": true
+	}, 
+	"Valeur CC1 ligne pr\u00e9tensionneur PSG": {
+	"scaled": true
+	}, 
+	"Communication perturb\u00e9e fugitive satellite PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Voyant Allum\u00e9 car + 4 crashs": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F pr\u00e9tensionneur CDC fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Num\u00e9ro de Crash Recorder": {
+	"lists": {
+		"136": "CrashRecorder 2", 
+		"138": "CrashRecorder 3", 
+		"135": "CrashRecorder 1"
+	}
+	}, 
+	"Pannes fugitives m\u00e9moris\u00e9es sur lignes satellites": {
+	"byte": true
+	}, 
+	"DPP d\u00e9tect\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor - X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F airbag PSG m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes lignes 7 et 8": {
+	"byte": true
+	}, 
+	"Pannes internes 2 au calculateur pr\u00e9sentes": {
+	"byte": true
+	}, 
+	"AB_PSG inhibe en APV": {
+	"comment": "Etat de l'inhibition AB_PSG en APV. Pr\u00e9disposition, utilisation reste \u00e0 confirmer", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "NON", 
+		"1": "OUI"
+	}
+	}, 
+	"Seuil Z max pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"CC0 m\u00e9moris\u00e9e ligne airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO ou CC0 voyant \u00e9tat airbag PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut low side switch de M\u00e0Fpr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Param\u00e8tre de pilotage de crash output": {
+	"lists": {
+		"0": "Pilotage one shot", 
+		"1": "Demande de statut de la commande en cours", 
+		"18": "Envoi message de test ligne crash output"
+	}
+	}, 
+	"Trop de micro-coupures m\u00e9moris\u00e9es": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur de configuration isofix m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Ligne 8 programm\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut autotest sensor - X": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes pr\u00e9sentes diverses 2": {
+	"byte": true
+	}, 
+	"Configuration airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut high side switch de M\u00e0F airbag frontal PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC0 fugitive airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Trame \u00e0 lire": {
+	"byte": true
+	}, 
+	"Valeur CC1 ligne pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"CC0 pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Param\u00e8tres 2 de configuration": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"D\u00e9faut plausibilit\u00e9 sensor - X m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO m\u00e9moris\u00e9 ligne pr\u00e9tensionneur CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC1 airbag lat\u00e9ral PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Sensor + X en CC avec autre Sensor": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"4 d\u00e9fauts acc\u00e9l\u00e9ros sur 8 derniers APC m\u00e9moris\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CO pr\u00e9tensionneur PSG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9sence D\u00e9tection Pr\u00e9sence Passager": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif ligne 8": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CC fugitif ligne 7": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pannes fugitives sur ligne 7 et ligne 8": {
+	"byte": true
+	}, 
+	"CO m\u00e9moris\u00e9 ligne airbag lat\u00e9ral CDC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut valeur de repos sensor - X fugitif": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur CC0 ligne pr\u00e9tensionneur CDC": {
+	"scaled": true
+	}, 
+	"Pr\u00e9sence airbag passager": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Sensor - X en CC avec autre Sensor": {
+	"scaled": true, 
+	"bitscount": 1
+	}
+}
+}

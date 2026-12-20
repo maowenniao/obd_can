@@ -1,0 +1,990 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "7D2", 
+	"funcname": "CANAdapter", 
+	"funcaddr": "3A", 
+	"send_id": "7D6"
+}, 
+"devices": [
+	{
+	"dtc": 49153, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Bus Off"
+	}, 
+	{
+	"dtc": 38468, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "EEPROM"
+	}
+], 
+"ecuname": "Boitier Adaptation Compl\u00e9mentaire X10", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "050", 
+	"version": "0000", 
+	"soft": "0001"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Ecriture Date Derniere Intervention APV", 
+	"replybytes": "7B1B", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Date a ecrire": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1B000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.Daimler system identification", 
+	"replybytes": "61EF0000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Hardware Part Number 2": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Hardware Part Number 8": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Hardware Part Number 3": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Hardware Part Number 10": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Hardware Part Number 9": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Hardware Part Number 4": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Hardware Part Number 5": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Hardware Part Number 6": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Hardware Part Number 7": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Hardware Part Number 1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Software Part Number 9": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Software Part Number 8": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Software Part Number 7": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Software Part Number 6": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Software Part Number 5": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Software Part Number 4": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Software Part Number 3": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Software Part Number 2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Software Part Number 1": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Software Part Number 10": {
+		"ref": true, 
+		"firstbyte": 22
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "21EF"
+	}, 
+	{
+	"name": "Lecture Date Derni\u00e8re Intervention APV", 
+	"replybytes": "611B", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"Date \u00e0 lire": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "211B"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "Lecture Tracabilite", 
+	"replybytes": "618400000000000000000000000000000000000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"Version eeprom (en ASCII)": {
+		"firstbyte": 7
+		}, 
+		"Numero HW(en ASCII)": {
+		"firstbyte": 11
+		}, 
+		"Version logiciel (en ASSCII)": {
+		"firstbyte": 3
+		}, 
+		"N\u00b0 de serie du PCB (en ASCII)": {
+		"firstbyte": 12
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR2", 
+	"replybytes": "6180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "Commande reset soft", 
+	"replybytes": "5103", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1103"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "WriteDataByLocalId.VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"LID: VIN: C.R.C.": {
+		"firstbyte": 20
+		}, 
+		"LID: VIN: V.I.N.": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "Read CAN Bac", 
+	"replybytes": "6101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RST_BAC_InternalState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RST_BAC_StartingAuthorization": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RST_BAC_Out02State": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RST_BAC_Input04": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RST_BAC_Input02": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RST_BAC_Input03": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RST_BAC_Input01": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RST_BAC_Out01State": {
+		"firstbyte": 3
+		}, 
+		"RST_BAC_Mode": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "ReadDataByLocalIdentifier: VIN", 
+	"replybytes": "6181", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"LID: VIN: C.R.C.": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"LID: VIN: V.I.N.": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}
+], 
+"data": {
+	"Version logiciel (en ASSCII)": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"255": "All"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"Hardware Part Number 6": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"2": "283C3"
+	}
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"136": "5DIGITS", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"Hardware Part Number 1": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 2": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 3": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"RST_BAC_Mode": {
+	"comment": "Sate of bac", 
+	"bitscount": 3, 
+	"lists": {
+		"0": "Eveill\u00e9", 
+		"1": "Verrouill\u00e9", 
+		"2": "Initialisation"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"Hardware Part Number 8": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Hardware Part Number 9": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "HARDW"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RST_BAC_InternalState": {
+	"comment": "InternalState", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "ok", 
+		"1": "Internal Failure"
+	}
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RST_BAC_Out01State": {
+	"comment": "state of Output 01", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Default Relay", 
+		"1": "Relay Closed", 
+		"2": "Relay Opened", 
+		"3": "Default_Relay"
+	}
+	}, 
+	"N\u00b0 de serie du PCB (en ASCII)": {
+	"bytesascii": true, 
+	"bytescount": 7, 
+	"byte": true, 
+	"bitscount": 56
+	}, 
+	"LID: VIN: V.I.N.": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Serial number of the car, written at Renault factory"
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"RST_BAC_StartingAuthorization": {
+	"comment": "Starting Authorisation", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "valide", 
+		"1": "invalide"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"RST_BAC_Out02State": {
+	"comment": "state of Output 02", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Default relay", 
+		"1": "Relay Closed", 
+		"2": "Relay Opened", 
+		"3": "Default_Relay"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"Version eeprom (en ASCII)": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Software Part Number 9": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 8": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 7": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 6": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 5": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 4": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 3": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 2": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Software Part Number 1": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"49153": "Bus Off", 
+		"38468": "EEPROM"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Hardware Part Number 4": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Date \u00e0 lire": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Date a ecrire": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Hardware Part Number 5": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"RST_BAC_Input04": {
+	"comment": "State of input 04", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Etat bas", 
+		"1": "Etat haut"
+	}
+	}, 
+	"RST_BAC_Input02": {
+	"comment": "State of Input 02", 
+	"bitscount": 1, 
+	"lists": {
+		"1": "Etat bas", 
+		"2": "Etat haut"
+	}
+	}, 
+	"RST_BAC_Input03": {
+	"comment": "State of input 03", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Etat bas", 
+		"1": "Etat haut"
+	}
+	}, 
+	"Hardware Part Number 10": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"RST_BAC_Input01": {
+	"comment": "state of Input 01", 
+	"bitscount": 1, 
+	"lists": {
+		"1": "Etat bas", 
+		"2": "Etat haut"
+	}
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Hardware Part Number 7": {
+	"comment": "Daimler Hardware Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"LID: VIN: C.R.C.": {
+	"comment": "key code confirming the validity of the VIN, written at Renault factory", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Numero HW(en ASCII)": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Software Part Number 10": {
+	"comment": "Daimler Software Part Number", 
+	"byte": true, 
+	"bytesascii": true
+	}
+}
+}

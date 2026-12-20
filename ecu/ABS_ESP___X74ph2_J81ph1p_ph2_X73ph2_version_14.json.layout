@@ -1,0 +1,7477 @@
+{
+ "screens": {
+  "Pilotage Divers": {
+   "inputs": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Vitesse v\u00e9hicule \u00e0 g\u00e9n\u00e9rer", 
+     "request": "G\u00e9n\u00e9ration vitesse v\u00e9hicule", 
+     "width": 3815, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 3360
+     }
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Couple ASR \u00e0 \u00e9mettre", 
+     "request": "Pilotage en couple GMP", 
+     "width": 4055, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 5520, 
+      "height": 300, 
+      "left": 3120
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Pilotage des WARNING via CAN", 
+     "bbox": {
+      "width": 6600, 
+      "top": 1680, 
+      "height": 960, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Pilotage relais allumage feux de stop", 
+     "bbox": {
+      "width": 6600, 
+      "top": 2760, 
+      "height": 960, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "G\u00e9n\u00e9ration d'une vitesse v\u00e9hicule", 
+     "bbox": {
+      "width": 6600, 
+      "top": 3840, 
+      "height": 1080, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "G\u00e9n\u00e9ration d'une consigne de couple ASR", 
+     "bbox": {
+      "width": 6600, 
+      "top": 5040, 
+      "height": 960, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "Arr\u00eat pilotage", 
+     "bbox": {
+      "width": 2880, 
+      "top": 6120, 
+      "height": 1080, 
+      "left": 4680
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PILOTAGE DIVERS", 
+     "bbox": {
+      "width": 4920, 
+      "top": 480, 
+      "height": 300, 
+      "left": 3600
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "OK", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Pilotage relais BLA"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture entr\u00e9es physiques"
+      }
+     ], 
+     "uniquename": "OK_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 3120, 
+      "height": 480, 
+      "left": 3720
+     }
+    }, 
+    {
+     "text": "OK", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Pilotage warning"
+      }
+     ], 
+     "uniquename": "OK_1", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 2040, 
+      "height": 480, 
+      "left": 5760
+     }
+    }, 
+    {
+     "text": "OK", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "G\u00e9n\u00e9ration vitesse v\u00e9hicule"
+      }
+     ], 
+     "uniquename": "OK_2", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 4200, 
+      "height": 480, 
+      "left": 8430
+     }
+    }, 
+    {
+     "text": "OK", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Pilotage en couple GMP"
+      }
+     ], 
+     "uniquename": "OK_3", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 5400, 
+      "height": 480, 
+      "left": 8430
+     }
+    }, 
+    {
+     "text": "STOP", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ warning"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ relais BLA"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ couple GMP"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ vitesse v\u00e9hicule"
+      }
+     ], 
+     "uniquename": "STOP_4", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 6480, 
+      "height": 504, 
+      "left": 5160
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Contact feux de stop", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2195, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 4800
+     }
+    }
+   ]
+  }, 
+  "Identification syst\u00e8me": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "IDENTIFICATION SYSTEME", 
+     "bbox": {
+      "width": 6120, 
+      "top": 120, 
+      "height": 360, 
+      "left": 3120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": " ", 
+     "bbox": {
+      "width": 6120, 
+      "top": 480, 
+      "height": 8520, 
+      "left": 3120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session supplier"
+    }
+   ], 
+   "height": 9060, 
+   "buttons": [], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Identification diag", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 1440, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Code ITG", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro Hardware TEVES", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro logiciel 1", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro version logiciel", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro homologation", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro version homologation", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro version CdC diag", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VIN", 
+     "request": "Lecture code VIN", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 600, 
+      "height": 300, 
+      "left": 3600
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tra\u00e7abilit\u00e9 TEVES jour de fab", 
+     "request": "Lecture tra\u00e7abilit\u00e9 ECU", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 5640, 
+      "height": 326, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tra\u00e7abilit\u00e9 TEVES mois de fab", 
+     "request": "Lecture tra\u00e7abilit\u00e9 ECU", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 6032, 
+      "height": 326, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tra\u00e7abilit\u00e9 TEVES ann\u00e9e de fab", 
+     "request": "Lecture tra\u00e7abilit\u00e9 ECU", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 6423, 
+      "height": 326, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tra\u00e7abilit\u00e9 TEVES num\u00e9ro s\u00e9rie", 
+     "request": "Lecture tra\u00e7abilit\u00e9 ECU", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5285, 
+      "top": 6823, 
+      "height": 330, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tra\u00e7abilit\u00e9 TEVES site fab ECU", 
+     "request": "Lecture tra\u00e7abilit\u00e9 ECU", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 5249, 
+      "height": 326, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tra\u00e7abilit\u00e9 TEVES num\u00e9ro s\u00e9rie", 
+     "request": "Lecture tra\u00e7abilit\u00e9 ECU", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4858, 
+      "height": 326, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro MPR groupe complet", 
+     "request": "Lecture num\u00e9ros syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 7440, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro MPR groupe seul", 
+     "request": "Lecture num\u00e9ros syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 7800, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro MPR calculateur", 
+     "request": "Lecture num\u00e9ros syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 8160, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro PIE groupe complet", 
+     "request": "Lecture num\u00e9ros syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 8520, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Nom software TEVES", 
+     "request": "Lecture software TEVES", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 960, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Num\u00e9ro logiciel 2", 
+     "request": "Lecture identification syst\u00e8me", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 3480
+     }
+    }
+   ]
+  }, 
+  "Service ECU Diagnosticables (B2)": {
+   "inputs": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Topo / Sch\u00e9ma \u00e9lec", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "INJECTION", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1860, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ABS", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TdB", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2460, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCH", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AIRBAG", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3060, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VERROU", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ACC", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3660, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CLIM", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "BVA", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4260, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCC", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "SYP", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4875, 
+      "height": 300, 
+      "left": 1215
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "FPA", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5190, 
+      "height": 300, 
+      "left": 1215
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "COSLAD", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5775, 
+      "height": 300, 
+      "left": 1215
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AAP Ligne K", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6660, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CHAUDIERE", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Repet BVA", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5490, 
+      "height": 300, 
+      "left": 1215
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AAP Ligne CAN", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6075, 
+      "height": 300, 
+      "left": 1215
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Kit main libre", 
+     "request": "Ecriture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6375, 
+      "height": 300, 
+      "left": 1200
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECU DIAGNOSTICABLES", 
+     "bbox": {
+      "width": 6120, 
+      "top": 120, 
+      "height": 360, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Lecture", 
+     "bbox": {
+      "width": 4560, 
+      "top": 960, 
+      "height": 7680, 
+      "left": 6465
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Ecriture", 
+     "bbox": {
+      "width": 4560, 
+      "top": 975, 
+      "height": 7680, 
+      "left": 840
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "Lire", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture ECU diagnostiquables"
+      }
+     ], 
+     "uniquename": "Lire_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 960, 
+      "top": 7920, 
+      "height": 480, 
+      "left": 8520
+     }
+    }, 
+    {
+     "text": "Ecrire", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Ecriture ECU diagnostiquables"
+      }
+     ], 
+     "uniquename": "Ecrire_1", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 840, 
+      "top": 7920, 
+      "height": 480, 
+      "left": 1920
+     }
+    }, 
+    {
+     "text": "RAZ Trame B2", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RAZ ECU diagnostiquables"
+      }
+     ], 
+     "uniquename": "RAZ Trame B2_2", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 7920, 
+      "height": 480, 
+      "left": 3240
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Topo / Sch\u00e9ma \u00e9lec", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1575, 
+      "height": 300, 
+      "left": 6840
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "INJECTION", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1875, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ABS", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2175, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TdB", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2475, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCH", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2775, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AIRBAG", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3075, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VERROU", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3375, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ACC", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3675, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CLIM", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3975, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "BVA", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4275, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCC", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4575, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "SYP", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4875, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "FPA", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5175, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Repet BVA", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5475, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "COSLAD", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5775, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AAP Ligne CAN", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6075, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Kit main libre", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6375, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AAP Ligne K", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6675, 
+      "height": 300, 
+      "left": 6855
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CHAUDIERE", 
+     "request": "Lecture ECU diagnostiquables", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6975, 
+      "height": 300, 
+      "left": 6855
+     }
+    }
+   ]
+  }, 
+  "Inhibition / activation des fonctions": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "INHIBITION / ACTIVATION DES FONCTIONS", 
+     "bbox": {
+      "width": 11520, 
+      "top": 120, 
+      "height": 360, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Pilotage du relais d'allumage des feux de stop", 
+     "bbox": {
+      "width": 11760, 
+      "top": 480, 
+      "height": 1200, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Fonctions AYC/CSV (Contr\u00f4le de lacet + Contr\u00f4le de sous virage)", 
+     "bbox": {
+      "width": 11760, 
+      "top": 1800, 
+      "height": 1200, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Fonctions ASR + AYC/CSV (Anti patinage /contr\u00f4le de lacet + contr\u00f4le de sous virage)", 
+     "bbox": {
+      "width": 11760, 
+      "top": 3120, 
+      "height": 1560, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Fonction HBA (Assistance de freinage par la pompe)", 
+     "bbox": {
+      "width": 11760, 
+      "top": 5880, 
+      "height": 960, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Fonction ASTM (Auto-Adaptation du mod\u00e8le ch\u00e2ssis)", 
+     "bbox": {
+      "width": 11760, 
+      "top": 4800, 
+      "height": 960, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "Activer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Activation fonction AYC"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Activer_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 2160, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Inhiber", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Inhibition fonction AYC"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Inhiber_1", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 2520, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Activer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Activation pilotage relais BLA"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Activer_2", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 720, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Inhiber", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Inhibition pilotage relais BLA"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Inhiber_3", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 1080, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Activer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Activation fonctions ASR + AYC"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Activer_4", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 3720, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Inhiber", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Inhibition fonctions ASR + AYC"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Inhiber_5", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 4080, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Activer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Activation fonction HBA"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Activer_6", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 6000, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Inhiber", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Inhibition fonction HBA"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Inhiber_7", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 6360, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Activer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Activation fonction Modele ch\u00e2ssis"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Activer_8", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 4920, 
+      "height": 360, 
+      "left": 9720
+     }
+    }, 
+    {
+     "text": "Inhiber", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Inhibition fonction Modele ch\u00e2ssis"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture \u00e9tat syst\u00e8me"
+      }
+     ], 
+     "uniquename": "Inhiber_9", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 5280, 
+      "height": 360, 
+      "left": 9720
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat relais BLA", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9000, 
+      "top": 960, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction AYC/CSV", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 3245, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9000, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction AYC/CSV", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 3260, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9000, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction ASR", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 3260, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9000, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction HBA", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 3335, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9000, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction ASTM", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 3350, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9000, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 360
+     }
+    }
+   ]
+  }, 
+  "1- Choix de la roue": {
+   "inputs": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Choix de la roue \u00e0 tester", 
+     "request": "Contr\u00f4le de denture - choix de la roue", 
+     "width": 2990, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 1440
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ETAPE 1 - CHOIX DE LA ROUE", 
+     "bbox": {
+      "width": 5760, 
+      "top": 120, 
+      "height": 480, 
+      "left": 3120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 7560, 
+      "top": 1920, 
+      "height": 1080, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "  ", 
+     "bbox": {
+      "width": 7560, 
+      "top": 3240, 
+      "height": 720, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "1- Choisir la roue \u00e0 tester", 
+     "bbox": {
+      "width": 3900, 
+      "top": 1335, 
+      "height": 330, 
+      "left": 945
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "2- Passer \u00e0 l'\u00e9tape 2 - D\u00e9but comptage", 
+     "bbox": {
+      "width": 5580, 
+      "top": 4680, 
+      "height": 405, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "OK", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Contr\u00f4le de denture - choix de la roue"
+      }
+     ], 
+     "uniquename": "OK_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 960, 
+      "top": 2160, 
+      "height": 540, 
+      "left": 6840
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Status - choix de la roue", 
+     "request": "Contr\u00f4le de denture - choix de la roue", 
+     "width": 2765, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6030, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 1560
+     }
+    }
+   ]
+  }, 
+  "Programmation ABS/ESP": {
+   "inputs": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VIN", 
+     "request": "Ecriture code VIN", 
+     "width": 0, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Dur\u00e9e powerlatch", 
+     "request": "Ecriture dur\u00e9e powerlatch", 
+     "width": 0, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Type de bo\u00eete", 
+     "request": "Ecriture du type de BV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 3000, 
+      "height": 315, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Index tachy", 
+     "request": "Ecriture index tachy", 
+     "width": 0, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Status remplissage", 
+     "request": "Ecriture status remplissage", 
+     "width": 0, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Jour APV", 
+     "request": "Ecriture date APV", 
+     "width": 1115, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 7560, 
+      "height": 300, 
+      "left": 3960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Mois APV", 
+     "request": "Ecriture date APV", 
+     "width": 1115, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 3960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Ann\u00e9e APV", 
+     "request": "Ecriture date APV", 
+     "width": 1115, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 8280, 
+      "height": 300, 
+      "left": 3960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Calibrage ABS_ESP", 
+     "request": "Ecriture calibrage ABS/ESP", 
+     "width": 0, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 8670, 
+      "top": 1800, 
+      "height": 315, 
+      "left": 2040
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "pour la programmation de l'ABS/ESP", 
+     "bbox": {
+      "width": 5880, 
+      "top": 720, 
+      "height": 390, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(15,15,15)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Param\u00e9trage syst\u00e8me", 
+     "bbox": {
+      "width": 12120, 
+      "top": 5160, 
+      "height": 1800, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Derni\u00e8re intervention APV", 
+     "bbox": {
+      "width": 4680, 
+      "top": 7200, 
+      "height": 1560, 
+      "left": 3600
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Calibrage du bloc ABS/ESP ", 
+     "bbox": {
+      "width": 12120, 
+      "top": 1320, 
+      "height": 3600, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ECRITURE", 
+     "bbox": {
+      "width": 1920, 
+      "top": 120, 
+      "height": 390, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "LECTURE", 
+     "bbox": {
+      "width": 1680, 
+      "top": 120, 
+      "height": 390, 
+      "left": 5280
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VIN", 
+     "bbox": {
+      "width": 1320, 
+      "top": 5640, 
+      "height": 240, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Dur\u00e9e du powerlatch", 
+     "bbox": {
+      "width": 2205, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Type de Boite", 
+     "bbox": {
+      "width": 2040, 
+      "top": 3045, 
+      "height": 300, 
+      "left": 2190
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Status remplissage", 
+     "bbox": {
+      "width": 2280, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Index Tacky", 
+     "bbox": {
+      "width": 2160, 
+      "top": 3450, 
+      "height": 210, 
+      "left": 2280
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "PARAMETRES", 
+     "bbox": {
+      "width": 2280, 
+      "top": 120, 
+      "height": 390, 
+      "left": 6960
+     }, 
+     "fontcolor": "rgb(15,15,15)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Calibrage ABS/ESP", 
+     "bbox": {
+      "width": 1770, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "(A RENSEIGNER OBLIGATOIREMENT)", 
+     "bbox": {
+      "width": 3720, 
+      "top": 1320, 
+      "height": 240, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "Aide sur la couleur des ressorts", 
+     "bbox": {
+      "width": 4080, 
+      "top": 3840, 
+      "height": 1080, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "M=Marron", 
+     "bbox": {
+      "width": 840, 
+      "top": 4440, 
+      "height": 240, 
+      "left": 1320
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "O=Orange", 
+     "bbox": {
+      "width": 960, 
+      "top": 4440, 
+      "height": 360, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "R=Rouge ", 
+     "bbox": {
+      "width": 840, 
+      "top": 4680, 
+      "height": 240, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "V=Vert", 
+     "bbox": {
+      "width": 840, 
+      "top": 4680, 
+      "height": 240, 
+      "left": 1320
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "J=Jaune", 
+     "bbox": {
+      "width": 840, 
+      "top": 4440, 
+      "height": 240, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "G=Gris", 
+     "bbox": {
+      "width": 720, 
+      "top": 4200, 
+      "height": 240, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "Ble=Bleu ", 
+     "bbox": {
+      "width": 840, 
+      "top": 4200, 
+      "height": 240, 
+      "left": 1320
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(191,191,191)", 
+     "text": "Blc=Blanc", 
+     "bbox": {
+      "width": 840, 
+      "top": 4200, 
+      "height": 240, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "(Pour un bloc ABS choisir la valeur 1)", 
+     "bbox": {
+      "width": 3840, 
+      "top": 2160, 
+      "height": 240, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(255,0,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9180, 
+   "buttons": [
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture code VIN"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture code VIN"
+      }
+     ], 
+     "uniquename": "Envoyer_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1080, 
+      "top": 5640, 
+      "height": 360, 
+      "left": 6120
+     }
+    }, 
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture calibrage ABS/ESP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture calibrage ABS/ESP"
+      }
+     ], 
+     "uniquename": "Envoyer_1", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1080, 
+      "top": 2160, 
+      "height": 360, 
+      "left": 5760
+     }
+    }, 
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture dur\u00e9e powerlatch"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture dur\u00e9e powerlatch"
+      }
+     ], 
+     "uniquename": "Envoyer_2", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1080, 
+      "top": 6000, 
+      "height": 360, 
+      "left": 6120
+     }
+    }, 
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture du type de BV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture du type de BV"
+      }
+     ], 
+     "uniquename": "Envoyer_3", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 3000, 
+      "height": 360, 
+      "left": 6240
+     }
+    }, 
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture index tachy"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture index tachy"
+      }
+     ], 
+     "uniquename": "Envoyer_4", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1305, 
+      "top": 3405, 
+      "height": 345, 
+      "left": 6240
+     }
+    }, 
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture status remplissage"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture status remplissage"
+      }
+     ], 
+     "uniquename": "Envoyer_5", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1080, 
+      "top": 6360, 
+      "height": 360, 
+      "left": 6120
+     }
+    }, 
+    {
+     "text": "Envoyer", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "200", 
+       "RequestName": "Ecriture date APV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture date APV"
+      }
+     ], 
+     "uniquename": "Envoyer_6", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1080, 
+      "top": 7560, 
+      "height": 960, 
+      "left": 6000
+     }
+    }
+   ], 
+   "width": 12420, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VIN", 
+     "request": "Lecture code VIN", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 7440
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Calibrage ABS_ESP", 
+     "request": "Lecture calibrage ABS/ESP", 
+     "width": 1910, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 10560, 
+      "top": 2550, 
+      "height": 345, 
+      "left": 255
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Dur\u00e9e powerlatch", 
+     "request": "Lecture dur\u00e9e powerlatch", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 7440
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Type de bo\u00eete", 
+     "request": "Lecture du type de BV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3030, 
+      "top": 3045, 
+      "height": 300, 
+      "left": 7755
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "D\u00e9velopp\u00e9e r\u00e9elle", 
+     "request": "Lecture index tachy", 
+     "width": 2105, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "D\u00e9velopp\u00e9e mini", 
+     "request": "Lecture index tachy", 
+     "width": 2120, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "D\u00e9velopp\u00e9e maxi", 
+     "request": "Lecture index tachy", 
+     "width": 2120, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "1", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Index tachy", 
+     "request": "Lecture index tachy", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3060, 
+      "top": 3435, 
+      "height": 300, 
+      "left": 7725
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Status remplissage", 
+     "request": "Lecture status remplissage", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 7440
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Jour APV", 
+     "request": "Lecture date APV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 775, 
+      "top": 7560, 
+      "height": 300, 
+      "left": 7200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Mois APV", 
+     "request": "Lecture date APV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 775, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 7200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Ann\u00e9e APV", 
+     "request": "Lecture date APV", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 775, 
+      "top": 8280, 
+      "height": 300, 
+      "left": 7200
+     }
+    }
+   ]
+  }, 
+  "Analyse BE": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "AIDE A L'ANALYSE", 
+     "bbox": {
+      "width": 3210, 
+      "top": 120, 
+      "height": 375, 
+      "left": 4320
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Contexte v\u00e9hicule m\u00e9moris\u00e9 \u00e0 l'appui du bouton on/off ESP", 
+     "bbox": {
+      "width": 7440, 
+      "top": 1320, 
+      "height": 3240, 
+      "left": 2160
+     }, 
+     "fontcolor": "rgb(255,255,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8940, 
+   "buttons": [], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Odom\u00e9trie sur appui on/off ESP", 
+     "request": "Lecture contexte v\u00e9hicule sur appui bouton ESP", 
+     "width": 3530, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2130, 
+      "height": 338, 
+      "left": 3240
+     }
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Vitesse sur appui on/off ESP", 
+     "request": "Lecture contexte v\u00e9hicule sur appui bouton ESP", 
+     "width": 3545, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 2670, 
+      "height": 338, 
+      "left": 3240
+     }
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Etat fonction ESP", 
+     "request": "Lecture contexte v\u00e9hicule sur appui bouton ESP", 
+     "width": 1865, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 3210, 
+      "height": 338, 
+      "left": 4920
+     }
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Compteur de mission", 
+     "request": "Lecture contexte v\u00e9hicule sur appui bouton ESP", 
+     "width": 2240, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 3750, 
+      "height": 338, 
+      "left": 4560
+     }
+    }
+   ]
+  }, 
+  "R\u00e9soudre probl\u00e8me capteur": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Probl\u00e8me li\u00e9 au capteur angle volant", 
+     "bbox": {
+      "width": 7200, 
+      "top": 1080, 
+      "height": 1680, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Valeur de l'OFFSET lue :", 
+     "bbox": {
+      "width": 2280, 
+      "top": 1920, 
+      "height": 240, 
+      "left": 3120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Probl\u00e8me li\u00e9 au capteur de pression", 
+     "bbox": {
+      "width": 7200, 
+      "top": 3000, 
+      "height": 1680, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Valeur de l'OFFSET lue :", 
+     "bbox": {
+      "width": 2280, 
+      "top": 3960, 
+      "height": 240, 
+      "left": 3000
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Probl\u00e8me li\u00e9 au capteur d'acc\u00e9l\u00e9ration transversale", 
+     "bbox": {
+      "width": 7200, 
+      "top": 5160, 
+      "height": 1680, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Valeur de l'OFFSET lue :", 
+     "bbox": {
+      "width": 2280, 
+      "top": 5880, 
+      "height": 240, 
+      "left": 3120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "R\u00e9soudre les probl\u00e8mes des capteurs de l'ESP", 
+     "bbox": {
+      "width": 7800, 
+      "top": 240, 
+      "height": 390, 
+      "left": 2640
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Si d\u00e9faut capteur angle volant $5113 ou $510E r\u00e9aliser l'action suivante ->", 
+     "bbox": {
+      "width": 2280, 
+      "top": 1320, 
+      "height": 1320, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Si d\u00e9faut capteur pression $5125 r\u00e9aliser l'action suivante ->", 
+     "bbox": {
+      "width": 2280, 
+      "top": 3240, 
+      "height": 1320, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Si d\u00e9faut capteur acc\u00e9l\u00e9ration transversale $510F r\u00e9aliser l'action suivante ->", 
+     "bbox": {
+      "width": 2280, 
+      "top": 5400, 
+      "height": 1320, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "Correction du d\u00e9faut", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RAZ offset capteur pression"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture offset capteurs ESP"
+      }
+     ], 
+     "uniquename": "Correction du d\u00e9faut_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 3720, 
+      "height": 720, 
+      "left": 7800
+     }
+    }, 
+    {
+     "text": "Correction du d\u00e9faut", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RAZ offset angle volant"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture offset capteurs ESP"
+      }
+     ], 
+     "uniquename": "Correction du d\u00e9faut_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 1800, 
+      "height": 720, 
+      "left": 7800
+     }
+    }, 
+    {
+     "text": "Correction du d\u00e9faut", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RAZ offset capteur transverse"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture offset capteurs ESP"
+      }
+     ], 
+     "uniquename": "Correction du d\u00e9faut_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 5640, 
+      "height": 720, 
+      "left": 7800
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Offset angle volant", 
+     "request": "Lecture offset capteurs ESP", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 5400
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Offset acc\u00e9l\u00e9ration transversale", 
+     "request": "Lecture offset capteurs ESP", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 5400
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Offset pression freinage", 
+     "request": "Lecture offset capteurs ESP", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 5400
+     }
+    }
+   ]
+  }, 
+  "Service Topologie CAN (B1)": {
+   "inputs": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Topo / Sch\u00e9ma \u00e9lec", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1620, 
+      "height": 300, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "INJECTION", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2235, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ABS", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2535, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TdB", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2835, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCH", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3135, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AIRBAG", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3435, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VERROU", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3735, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ACC", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4035, 
+      "height": 300, 
+      "left": 1170
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CLIM", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4335, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "BVA", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4635, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCC", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4935, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "SYP", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5235, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "FPA", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5535, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Repet BVA", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5835, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "COSLAD", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6135, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AAP Ligne CAN", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6435, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Kit main libre", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6735, 
+      "height": 300, 
+      "left": 1185
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CHAUDIERE", 
+     "request": "Ecriture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7035, 
+      "height": 300, 
+      "left": 1185
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "TOPOLOGIE CAN", 
+     "bbox": {
+      "width": 3360, 
+      "top": 120, 
+      "height": 360, 
+      "left": 4320
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Ecriture", 
+     "bbox": {
+      "width": 4560, 
+      "top": 990, 
+      "height": 7680, 
+      "left": 870
+     }, 
+     "fontcolor": "rgb(0,128,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Lecture", 
+     "bbox": {
+      "width": 4560, 
+      "top": 960, 
+      "height": 7680, 
+      "left": 6345
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "Ecrire", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Ecriture topologie CAN"
+      }
+     ], 
+     "uniquename": "Ecrire_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 960, 
+      "top": 7920, 
+      "height": 480, 
+      "left": 1560
+     }
+    }, 
+    {
+     "text": "Lire", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Lecture topologie CAN"
+      }
+     ], 
+     "uniquename": "Lire_1", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 960, 
+      "top": 7920, 
+      "height": 480, 
+      "left": 8160
+     }
+    }, 
+    {
+     "text": "RAZ Trame B1", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "RAZ Topologie CAN"
+      }
+     ], 
+     "uniquename": "RAZ Trame B1_2", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 7920, 
+      "height": 480, 
+      "left": 2880
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Topo / Sch\u00e9ma \u00e9lec", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1635, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "INJECTION", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2250, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ABS", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2550, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TdB", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2850, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCH", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3150, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AIRBAG", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3450, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "VERROU", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 3750, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ACC", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4050, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CLIM", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4350, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "BVA", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4650, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCC", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4950, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "SYP", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5250, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "FPA", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5550, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Repet BVA", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5850, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "COSLAD", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6150, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "AAP Ligne CAN", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6450, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Kit main libre", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6750, 
+      "height": 300, 
+      "left": 6645
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "CHAUDIERE", 
+     "request": "Lecture topologie CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 7050, 
+      "height": 300, 
+      "left": 6645
+     }
+    }
+   ]
+  }, 
+  "Lecture des entr\u00e9es et \u00e9tats": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LECTURE DES ENTREES ET ETATS", 
+     "bbox": {
+      "width": 6060, 
+      "top": 120, 
+      "height": 345, 
+      "left": 3000
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": " ", 
+     "bbox": {
+      "width": 11760, 
+      "top": 480, 
+      "height": 8520, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Vitesse roue AVD", 
+     "request": "Lecture des vitesses", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 600, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Vitesse roue AVG", 
+     "request": "Lecture des vitesses", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 960, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Vitesse roue ARD", 
+     "request": "Lecture des vitesses", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Vitesse roue ARG", 
+     "request": "Lecture des vitesses", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Vitesse v\u00e9hicule", 
+     "request": "Lecture des vitesses", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Tension d'alimentation", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Angle volant", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Acc\u00e9l\u00e9ration transversale", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Vitesse de lacet", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Pression de freinage", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Temp\u00e9rature liquide frein", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Contact feux de stop", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2480, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 4920, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Bouton on/off ESP", 
+     "request": "Lecture entr\u00e9es physiques", 
+     "width": 2480, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 5280, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat relais BLA", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 5640, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction AYC/CSV", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 7440, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction ASR", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 7080, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction MSR", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 6720, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction ABS", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 6360, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction REF", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 6000, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "DiagMuxOn", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 600, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "EngineRPM", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 960, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "MeanEffectiveTorque", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "DriverRequest", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "RequestedTorqueAfterProcessing", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "FrictionTorque", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ClutchSwitch", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 3215, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TorqueRequestStatus", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2210, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6000, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ASR/MSRAcknowledgement", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 6360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ShiftInProgress", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4080, 
+      "height": 300, 
+      "left": 6360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TransRangeEngaged", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 6360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "IgnitionSwitch", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "PowerlatchABS", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2750, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "WindShieldWiperOperatingMode", 
+     "request": "Lecture entr\u00e9es virtuelles", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 5760, 
+      "height": 300, 
+      "left": 7560
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Odom\u00e9trie interne", 
+     "request": "Lecture odom\u00e9trie interne", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3720, 
+      "top": 4560, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Offset angle volant", 
+     "request": "Lecture offset capteurs ESP", 
+     "width": 3335, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6480, 
+      "height": 300, 
+      "left": 7320
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Offset acc\u00e9l\u00e9ration transversale", 
+     "request": "Lecture offset capteurs ESP", 
+     "width": 3350, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6840, 
+      "height": 300, 
+      "left": 7320
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Offset pression freinage", 
+     "request": "Lecture offset capteurs ESP", 
+     "width": 3350, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 7200, 
+      "height": 300, 
+      "left": 7320
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction HBA", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 7800, 
+      "height": 240, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Etat fonction ASTM", 
+     "request": "Lecture \u00e9tat syst\u00e8me", 
+     "width": 2465, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 8160, 
+      "height": 240, 
+      "left": 360
+     }
+    }
+   ]
+  }, 
+  "Lecture trame Diag MUX": {
+   "inputs": [], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": " ", 
+     "bbox": {
+      "width": 11520, 
+      "top": 720, 
+      "height": 1800, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": " ", 
+     "bbox": {
+      "width": 11520, 
+      "top": 2760, 
+      "height": 4680, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "Effacement des d\u00e9fauts", 
+     "bbox": {
+      "width": 3900, 
+      "top": 7680, 
+      "height": 1260, 
+      "left": 4320
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Lecture de la trame DIAG MUX", 
+     "bbox": {
+      "width": 7620, 
+      "top": 60, 
+      "height": 600, 
+      "left": 2100
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9300, 
+   "buttons": [
+    {
+     "text": "OK", 
+     "messages": [
+      "ATTENTION ! Effacement de la m\u00e9moire de d\u00e9faut"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "CDI_RAZ_Mem_Def"
+      }
+     ], 
+     "uniquename": "OK_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 8160, 
+      "height": 480, 
+      "left": 5640
+     }
+    }
+   ], 
+   "width": 12045, 
+   "displays": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Version messagerie CAN", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 840, 
+      "height": 300, 
+      "left": 2160
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Bus off - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Bus off - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - bus off", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2555, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Module muet - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2885, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Module muet - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4720, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - module muet", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4720, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "INJ absent - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "INJ absent - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2960, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - INJ absent", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TdB absent - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2915, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4560, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "TdB absent - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2915, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4560, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - TdB absent", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4560, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCH absent - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "UCH absent - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2990, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - UCH absent", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2990, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ACC absent - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2915, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "ACC absent - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - ACC absent", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2945, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4600, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "BVA absent - panne pr\u00e9sente", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2975, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "BVA absent - panne confirm\u00e9e", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2990, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "Compteur - BVA absent", 
+     "request": "Lecture Etat Bus CAN", 
+     "width": 2990, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4960, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 720
+     }
+    }
+   ]
+  }, 
+  "2- D\u00e9but comptage": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ETAPE 2 - DEBUT DU COMPTAGE", 
+     "bbox": {
+      "width": 5265, 
+      "top": 120, 
+      "height": 465, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "1- Prendre un rep\u00e8re sur la roue et autre en regard sur la carrosserie", 
+     "bbox": {
+      "width": 7462, 
+      "top": 1230, 
+      "height": 345, 
+      "left": 465
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "2- Lancer le d\u00e9but du comptage", 
+     "bbox": {
+      "width": 4815, 
+      "top": 2040, 
+      "height": 285, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "3- Effectuer un tour pr\u00e9cis et complet de la roue sans revenir en arri\u00e8re", 
+     "bbox": {
+      "width": 8040, 
+      "top": 4320, 
+      "height": 345, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "4- Passer \u00e0 l'\u00e9tape 3 - R\u00e9sultat", 
+     "bbox": {
+      "width": 7155, 
+      "top": 5160, 
+      "height": 420, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 8760, 
+      "top": 2505, 
+      "height": 1320, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "D\u00e9but comptage", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Contr\u00f4le de denture - d\u00e9but comptage"
+      }
+     ], 
+     "uniquename": "D\u00e9but comptage_0", 
+     "font": {
+      "bold": "1", 
+      "name": "", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 2152, 
+      "top": 2625, 
+      "height": 465, 
+      "left": 3840
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Status - fin de comptage / r\u00e9sultat", 
+     "request": "Contr\u00f4le de denture - d\u00e9but comptage", 
+     "width": 3845, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7680, 
+      "top": 3345, 
+      "height": 300, 
+      "left": 990
+     }
+    }
+   ]
+  }, 
+  "Controle Hydraulique": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(207,207,207)", 
+     "text": "V\u00e9hicule", 
+     "bbox": {
+      "width": 2400, 
+      "top": 5520, 
+      "height": 2640, 
+      "left": 4920
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CONTROLE HYDRAULIQUE", 
+     "bbox": {
+      "width": 6240, 
+      "top": 120, 
+      "height": 300, 
+      "left": 2760
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": ". Si la PEDALE est LONGUE, moteur arr\u00e9t\u00e9, alors il y a de l'air dans le circuit primaire de freinage.", 
+     "bbox": {
+      "width": 11520, 
+      "top": 720, 
+      "height": 720, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": ". Dans ce cas NE PAS r\u00e9aliser ce cont\u00f4le MAIS r\u00e9aliser une purge classique.", 
+     "bbox": {
+      "width": 11520, 
+      "top": 1080, 
+      "height": 360, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": ". Pour tester le circuit de freinage, arr\u00e9tez le moteur puis appuyez 3 fois sur la p\u00e9dale de frein.", 
+     "bbox": {
+      "width": 11520, 
+      "top": 1560, 
+      "height": 240, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Pour r\u00e9aliser le test:", 
+     "bbox": {
+      "width": 11520, 
+      "top": 3000, 
+      "height": 360, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": ". Si la p\u00e9dale s'enfonce toujours alors il y a de l'air dans le circuit primaire de freinage.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 1920, 
+      "height": 360, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": ". Sinon le circuit de freinage est OK", 
+     "bbox": {
+      "width": 11520, 
+      "top": 2280, 
+      "height": 360, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "1 - Appuyer sur la p\u00e9dale de frein", 
+     "bbox": {
+      "width": 11520, 
+      "top": 3360, 
+      "height": 360, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "2 - Une autre personne essaye de tourner une roue", 
+     "bbox": {
+      "width": 11520, 
+      "top": 3720, 
+      "height": 360, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "3 - Cliquer sur le bouton correspondant \u00e0 la roue test\u00e9e", 
+     "bbox": {
+      "width": 11520, 
+      "top": 4080, 
+      "height": 360, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "R\u00e9sultat: Au d\u00e9but la personne se trouvant \u00e0 la roue ne peut pas la tourner et apr\u00e8s l'\u00e9tape (3) la roue peut \u00eatre tourn\u00e9e par intermitence", 
+     "bbox": {
+      "width": 11640, 
+      "top": 4440, 
+      "height": 720, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "POMPE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Pilotage temporaire pompe"
+      }
+     ], 
+     "uniquename": "POMPE_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1305, 
+      "top": 6600, 
+      "height": 503, 
+      "left": 5520
+     }
+    }, 
+    {
+     "text": "Roue AVD", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et tourner manuellement la roue AVD"
+     ], 
+     "send": [
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien AVD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute AVD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien AVD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute AVD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien AVD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute AVD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }
+     ], 
+     "uniquename": "Roue AVD_1", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 5880, 
+      "height": 377, 
+      "left": 6720
+     }
+    }, 
+    {
+     "text": "Roue AVG", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et tourner manuellement la roue AVG"
+     ], 
+     "send": [
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien AVG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute AVG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien AVG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute AVG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien AVG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute AVG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }
+     ], 
+     "uniquename": "Roue AVG_2", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 5880, 
+      "height": 377, 
+      "left": 4320
+     }
+    }, 
+    {
+     "text": "Roue ARD", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et tourner manuellement la roue ARD"
+     ], 
+     "send": [
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien ARD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute ARD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien ARD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute ARD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien ARD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute ARD + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }
+     ], 
+     "uniquename": "Roue ARD_3", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 7560, 
+      "height": 377, 
+      "left": 6720
+     }
+    }, 
+    {
+     "text": "Roue ARG", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et tourner manuellement la roue ARG"
+     ], 
+     "send": [
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien ARG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute ARG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien ARG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute ARG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - maintien ARG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage - chute ARG + pompe"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }
+     ], 
+     "uniquename": "Roue ARG_4", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 7560, 
+      "height": 377, 
+      "left": 4320
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": []
+  }, 
+  "Purge du circuit secondaire du bloc ABS/ESP": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Purge du circuit secondaire du bloc ABS/ESP", 
+     "bbox": {
+      "width": 9240, 
+      "top": 0, 
+      "height": 405, 
+      "left": 1320
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": ". Pour r\u00e9aliser la purge du circuit secondaire du bloc hydraulique et afin de ne pas introduire d'air,  il faut:", 
+     "bbox": {
+      "width": 12480, 
+      "top": 480, 
+      "height": 600, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-1- s'assurer que le circuit de freinage du v\u00e9hicule a \u00e9t\u00e9 purg\u00e9 par la m\u00e9thode de purge traditionnelle.", 
+     "bbox": {
+      "width": 12000, 
+      "top": 840, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-5- appuyer fortement sur la p\u00e9dale de frein et tout en maintenant le pression sur celle ci lancer l'ordre de purge de la roue ARG.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 2520, 
+      "height": 600, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-2- moteur coup\u00e9, apr\u00e8s 3 appuis sur la p\u00e9dale de frein, contr\u00f4ler la course de la p\u00e9dale qui doit \u00eatre correcte (p\u00e9dale dure).", 
+     "bbox": {
+      "width": 11760, 
+      "top": 1200, 
+      "height": 600, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-3- installer l'appareil de purge sur le bocal de liquide frein.", 
+     "bbox": {
+      "width": 10680, 
+      "top": 1800, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-7- purger la roue ARG afin d\u00e9vacuer l'air dans ce circuit, puis refermer le purgeur", 
+     "bbox": {
+      "width": 10680, 
+      "top": 3480, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-8- appuyer fortement sur la p\u00e9dale de frein et tout en maintenant le pression sur celle ci lancer l'ordre de purge de la roue AVD.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 3840, 
+      "height": 600, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,128,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-10- purger la roue AVD afin d\u00e9vacuer l'air dans ce circuit, puis refermer le purgeur", 
+     "bbox": {
+      "width": 10680, 
+      "top": 4800, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,128,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-11- appuyer fortement sur la p\u00e9dale de frein et tout en maintenant le pression sur celle ci lancer l'ordre de purge de la roue ARD.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 5160, 
+      "height": 600, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-13- purger la roue ARD afin d\u00e9vacuer l'air dans ce circuit, puis refermer le purgeur", 
+     "bbox": {
+      "width": 10680, 
+      "top": 6120, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-14- appuyer fortement sur la p\u00e9dale de frein et tout en maintenant le pression sur celle ci lancer l'ordre de purge de la roue AVG.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 6480, 
+      "height": 600, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-17- Contr\u00f4le final: Moteur coup\u00e9 et apr\u00e8s 3 appuis sur la p\u00e9dale de frein, contr\u00f4ler de nouveau la course p\u00e9dale qui doit \u00eatre correcte (p\u00e9dale dure)purger la roue AVG afin d\u00e9vacuer l'air dans ce circuit, puis refermer le purgeur", 
+     "bbox": {
+      "width": 11880, 
+      "top": 7920, 
+      "height": 1080, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(128,255,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-4- s'assurer que les vis de purge (purgeur) soient ferm\u00e9es.", 
+     "bbox": {
+      "width": 10680, 
+      "top": 2160, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(64,0,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-6- attendre la fin du cycle avant de relacher la p\u00e9dale.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 3120, 
+      "height": 240, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,64)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-15- attendre la fin du cycle avant de relacher la p\u00e9dale.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 7080, 
+      "height": 240, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-9- attendre la fin du cycle avant de relacher la p\u00e9dale.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 4440, 
+      "height": 240, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,128,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-12- attendre la fin du cycle avant de relacher la p\u00e9dale.", 
+     "bbox": {
+      "width": 11640, 
+      "top": 5760, 
+      "height": 240, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "-16- purger la roue AVG afin d\u00e9vacuer l'air dans ce circuit, puis refermer le purgeur", 
+     "bbox": {
+      "width": 10680, 
+      "top": 7440, 
+      "height": 360, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,128,128)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "Purge AVD", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et maintenir la pression jusqu'\u00e0 la fin du cycle"
+     ], 
+     "send": [
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVD"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }
+     ], 
+     "uniquename": "Purge AVD_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 4080, 
+      "height": 360, 
+      "left": 3120
+     }
+    }, 
+    {
+     "text": "Purge AVG", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et maintenir la pression jusqu'\u00e0 la fin du cycle"
+     ], 
+     "send": [
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVG"
+      }, 
+      {
+       "Delay": "2000", 
+       "RequestName": "Pilotage - Purge APV - AVG"
+      }, 
+      {
+       "Delay": "2000", 
+       "RequestName": "Pilotage - Purge APV - AVG"
+      }, 
+      {
+       "Delay": "2000", 
+       "RequestName": "Pilotage - Purge APV - AVG"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - AVG"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }
+     ], 
+     "uniquename": "Purge AVG_1", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 6720, 
+      "height": 360, 
+      "left": 3120
+     }
+    }, 
+    {
+     "text": "Purge ARD", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et maintenir la pression jusqu'\u00e0 la fin du cycle"
+     ], 
+     "send": [
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }
+     ], 
+     "uniquename": "Purge ARD_2", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 5400, 
+      "height": 360, 
+      "left": 3120
+     }
+    }, 
+    {
+     "text": "Purge ARG", 
+     "messages": [
+      "Appuyer sur la p\u00e9dale de frein et maintenir la pression jusqu'\u00e0 la fin du cycle"
+     ], 
+     "send": [
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage - Purge APV - ARD"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "Pilotage RAZ hydraulique"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "Pilotage temporaire pompe"
+      }
+     ], 
+     "uniquename": "Purge ARG_3", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 2760, 
+      "height": 360, 
+      "left": 3000
+     }
+    }
+   ], 
+   "width": 11940, 
+   "displays": []
+  }, 
+  "3- R\u00e9sultat": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ETAPE 3 - RESULTAT", 
+     "bbox": {
+      "width": 4800, 
+      "top": 120, 
+      "height": 360, 
+      "left": 3600
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "1- Si le premier r\u00e9sultat = 47 dents :", 
+     "bbox": {
+      "width": 8040, 
+      "top": 4200, 
+      "height": 240, 
+      "left": 1080
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "- D\u00e9caler le rep\u00e8re sur la roue de 1 cm", 
+     "bbox": {
+      "width": 4920, 
+      "top": 4560, 
+      "height": 240, 
+      "left": 2760
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "- Recommencer \u00e0 l'\u00e9tape 1", 
+     "bbox": {
+      "width": 5205, 
+      "top": 4800, 
+      "height": 240, 
+      "left": 2760
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "2- Si le premier r\u00e9sultat est inf\u00e9rieur \u00e0 47 dents, si le deuxi\u00e8me r\u00e9sultat est inf\u00e9rieur \u00e0 48 dents, alors la cible est d\u00e9fectueuse", 
+     "bbox": {
+      "width": 7680, 
+      "top": 5640, 
+      "height": 600, 
+      "left": 1080
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "3- Si le r\u00e9sultat est sup\u00e9rieur \u00e0 48 dents, plus d'un tour a \u00e9t\u00e9 effectu\u00e9 ; recommencer \u00e0 l'\u00e9tape 1", 
+     "bbox": {
+      "width": 7680, 
+      "top": 6720, 
+      "height": 480, 
+      "left": 1080
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "R\u00e9sultat attendu : 48 dents", 
+     "bbox": {
+      "width": 2760, 
+      "top": 2040, 
+      "height": 240, 
+      "left": 2520
+     }, 
+     "fontcolor": "rgb(0,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 7560, 
+      "top": 1320, 
+      "height": 960, 
+      "left": 1200
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 7560, 
+      "top": 2520, 
+      "height": 1080, 
+      "left": 1200
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [
+    {
+     "text": "R\u00e9sultat", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Contr\u00f4le de denture - r\u00e9sultat"
+      }
+     ], 
+     "uniquename": "R\u00e9sultat_0", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1320, 
+      "top": 1560, 
+      "height": 480, 
+      "left": 6000
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Status - fin de comptage / r\u00e9sultat", 
+     "request": "Contr\u00f4le de denture - r\u00e9sultat", 
+     "width": 3575, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6720, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 1470
+     }
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Nombre de dents", 
+     "request": "Contr\u00f4le de denture - r\u00e9sultat", 
+     "width": 1895, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 2280
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "Contr\u00f4le denture": [
+   "1- Choix de la roue", 
+   "2- D\u00e9but comptage", 
+   "3- R\u00e9sultat"
+  ], 
+  "Diagnostic": [
+   "Programmation ABS/ESP", 
+   "Lecture des entr\u00e9es et \u00e9tats", 
+   "Pilotage Divers", 
+   "Identification syst\u00e8me", 
+   "Inhibition / activation des fonctions", 
+   "Service Topologie CAN (B1)", 
+   "Analyse BE", 
+   "R\u00e9soudre probl\u00e8me capteur", 
+   "Service ECU Diagnosticables (B2)", 
+   "Lecture trame Diag MUX", 
+   "Purge du circuit secondaire du bloc ABS/ESP", 
+   "Controle Hydraulique"
+  ]
+ }
+}

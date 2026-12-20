@@ -1,0 +1,1113 @@
+{
+ "screens": {
+  "1_Diag_Session": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SessionName", 
+     "request": "StartDiagnosticSession", 
+     "width": 1460, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9240, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 240
+     }
+    }
+   ], 
+   "color": "rgb(79,79,79)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Diagnostic Session Selection", 
+     "bbox": {
+      "width": 3000, 
+      "top": 600, 
+      "height": 375, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 7500, 
+   "buttons": [
+    {
+     "text": "Go diag", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession"
+      }
+     ], 
+     "uniquename": "Go diag_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 2520, 
+      "height": 360, 
+      "left": 4200
+     }
+    }
+   ], 
+   "width": 9780, 
+   "displays": []
+  }, 
+  "3_ECU_Identification_1": {
+   "inputs": [], 
+   "color": "rgb(95,95,95)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Renault System Identification", 
+     "bbox": {
+      "width": 3450, 
+      "top": 600, 
+      "height": 375, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "StartDiagnosticSession.Default"
+    }
+   ], 
+   "height": 7260, 
+   "buttons": [], 
+   "width": 10260, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "vehicleManufacturerECUSoftwareNumber", 
+     "request": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+     "width": 4235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9480, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "systemSupplierIdentifier", 
+     "request": "DataRead.systemSupplierIdentifier", 
+     "width": 4235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9480, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "systemSupplierECUSoftwareVersionNumber", 
+     "request": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+     "width": 4235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9480, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "systemSupplierECUSoftwareNumber", 
+     "request": "DataRead.systemSupplierECUSoftwareNumber", 
+     "width": 4235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9480, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "diagnosticVersion", 
+     "request": "DataRead.diagnosticVersion", 
+     "width": 4235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9480, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECUSerialNumber", 
+     "request": "DataRead.ECUSerialNumber", 
+     "width": 4235, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 9480, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 120
+     }
+    }
+   ]
+  }, 
+  "4_Vehicle Identification Number": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VIN", 
+     "request": "DataWrite.VIN", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 5400
+     }
+    }
+   ], 
+   "color": "rgb(95,95,95)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Identification Number", 
+     "bbox": {
+      "width": 3450, 
+      "top": 600, 
+      "height": 375, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+    }
+   ], 
+   "height": 7500, 
+   "buttons": [
+    {
+     "text": "Write VIN", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "DataWrite.VIN"
+      }
+     ], 
+     "uniquename": "Write VIN_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 2040, 
+      "height": 360, 
+      "left": 6600
+     }
+    }
+   ], 
+   "width": 10020, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VIN", 
+     "request": "DataRead.VIN", 
+     "width": 1475, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 240
+     }
+    }
+   ]
+  }, 
+  "5_ECU_Reset": {
+   "inputs": [], 
+   "color": "rgb(95,95,95)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECU Reset", 
+     "bbox": {
+      "width": 3000, 
+      "top": 600, 
+      "height": 375, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+    }
+   ], 
+   "height": 7260, 
+   "buttons": [
+    {
+     "text": "Hardware reset", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "EcuReset.HardReset"
+      }
+     ], 
+     "uniquename": "Hardware reset_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 2760, 
+      "height": 600, 
+      "left": 3840
+     }
+    }, 
+    {
+     "text": "Software reset", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "EcuReset.SoftReset"
+      }
+     ], 
+     "uniquename": "Software reset_1", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 1680, 
+      "height": 600, 
+      "left": 3840
+     }
+    }
+   ], 
+   "width": 9660, 
+   "displays": []
+  }, 
+  "2_SR_Configuration": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EE Architecture Type", 
+     "request": "DataWrite.EE Architecture Type", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Transmission Type", 
+     "request": "DataWrite.Transmission Type", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Speed Diplay Type", 
+     "request": "DataWrite.Vehicle Speed Diplay Type", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 2520, 
+      "height": 480, 
+      "left": 6960
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for Main Green LED", 
+     "request": "DataWrite.LED Brightness for Main Green LED", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 10560, 
+      "height": 480, 
+      "left": 6840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for Main Orange LED", 
+     "request": "DataWrite.LED Brightness for Main Orange LED", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 9720, 
+      "height": 480, 
+      "left": 6840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for Pedestrian LED", 
+     "request": "DataWrite.LED Brightness for Pedestrian LED", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 9000, 
+      "height": 480, 
+      "left": 6840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for User Event Button LED", 
+     "request": "DataWrite.LED Brightness for User Event Button LED", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 8280, 
+      "height": 480, 
+      "left": 6840
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "GPS location information setting", 
+     "request": "DataWrite.GPS location information setting", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2080, 
+      "top": 3120, 
+      "height": 465, 
+      "left": 6960
+     }
+    }
+   ], 
+   "color": "rgb(79,79,79)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Scene recorder_Configuration", 
+     "bbox": {
+      "width": 3000, 
+      "top": 360, 
+      "height": 600, 
+      "left": 3480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "", 
+     "bbox": {
+      "width": 9300, 
+      "top": 1200, 
+      "height": 3120, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,0)", 
+     "text": "Vehicle configuration", 
+     "bbox": {
+      "width": 3150, 
+      "top": 1200, 
+      "height": 300, 
+      "left": 3480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,128,0)", 
+     "text": "SR Configuration", 
+     "bbox": {
+      "width": 3150, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 3480
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(0,255,0)", 
+     "text": "SR System Information", 
+     "bbox": {
+      "width": 3150, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 3360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "Calibri", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "", 
+     "bbox": {
+      "width": 9300, 
+      "top": 5760, 
+      "height": 6480, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "", 
+     "bbox": {
+      "width": 9300, 
+      "top": 4440, 
+      "height": 1200, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+    }
+   ], 
+   "height": 13020, 
+   "buttons": [
+    {
+     "text": "Write Vehicle information Configuration", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.EE Architecture Type"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Transmission Type"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.Vehicle Speed Diplay Type"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.GPS location information setting"
+      }
+     ], 
+     "uniquename": "Write Vehicle information Configuration_0", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 3720, 
+      "height": 480, 
+      "left": 6840
+     }
+    }, 
+    {
+     "text": "Write SR Configuration", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.LED Brightness for Main Green LED"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.LED Brightness for Main Orange LED"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.LED Brightness for Pedestrian LED"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.LED Brightness for User Event Button LED"
+      }
+     ], 
+     "uniquename": "Write SR Configuration_1", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2280, 
+      "top": 11400, 
+      "height": 300, 
+      "left": 6840
+     }
+    }
+   ], 
+   "width": 9900, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECU Supply Voltage", 
+     "request": "DataRead.ECU Supply Voltage", 
+     "width": 3065, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8760, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "EE Architecture Type", 
+     "request": "DataRead.EE Architecture Type", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Transmission Type", 
+     "request": "DataRead.Transmission Type", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Speed Diplay Type", 
+     "request": "DataRead.Vehicle Speed Diplay Type", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 2520, 
+      "height": 480, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for Main Green LED", 
+     "request": "DataRead.LED Brightness for Main Green LED", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 10560, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for Main Orange LED", 
+     "request": "DataRead.LED Brightness for Main Orange LED", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 9720, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for Pedestrian LED", 
+     "request": "DataRead.LED Brightness for Pedestrian LED", 
+     "width": 2885, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 9000, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LED Brightness for User Event Button LED", 
+     "request": "DataRead.LED Brightness for User Event Button LED", 
+     "width": 2885, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 8280, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "User Set Continuous Record Length State", 
+     "request": "DataRead.User Set Continuous Record Length State", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 7560, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "User Set Customer Record Length State", 
+     "request": "DataRead.User Set Customer Record Length State", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 6840, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "GPS location information setting", 
+     "request": "DataRead.GPS location information setting", 
+     "width": 2810, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5640, 
+      "top": 3120, 
+      "height": 480, 
+      "left": 720
+     }
+    }
+   ]
+  }, 
+  "6 Manual Controls": {
+   "inputs": [], 
+   "color": "rgb(95,95,95)", 
+   "labels": [
+    {
+     "color": "rgb(234,111,188)", 
+     "text": "Enter diag session", 
+     "bbox": {
+      "width": 9840, 
+      "top": 240, 
+      "height": 480, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(210,252,46)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "SR I/O Control Activation", 
+     "bbox": {
+      "width": 9840, 
+      "top": 1560, 
+      "height": 480, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "View Selection", 
+     "bbox": {
+      "width": 9840, 
+      "top": 2880, 
+      "height": 480, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Activate/Deactivate System", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 2880, 
+      "top": 2160, 
+      "height": 600, 
+      "left": 3120
+     }, 
+     "uniquename": "Activate/Deactivate System_0"
+    }, 
+    {
+     "text": "Enter Extended Diag Session", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartDiagnosticSession.ExtendedDiagnostic"
+      }
+     ], 
+     "uniquename": "Enter Extended Diag Session_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 2880, 
+      "top": 840, 
+      "height": 600, 
+      "left": 3120
+     }
+    }
+   ], 
+   "width": 9660, 
+   "displays": []
+  }
+ }, 
+ "categories": {
+  "Diagnostic": [
+   "1_Diag_Session", 
+   "2_SR_Configuration", 
+   "3_ECU_Identification_1", 
+   "4_Vehicle Identification Number", 
+   "5_ECU_Reset", 
+   "6 Manual Controls"
+  ]
+ }
+}

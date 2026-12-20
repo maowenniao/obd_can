@@ -1,0 +1,1091 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "760", 
+	"funcname": "ABS", 
+	"funcaddr": "01", 
+	"send_id": "740"
+}, 
+"devices": [
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"Front Right wheel speed": "0", 
+		"Vehicle speed": "0", 
+		"Front Left wheel speed": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "RDBLI - SpeedsFrame"
+	}, 
+	{
+	"dtc": 20867, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN - UCH"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"Maximum Tire Circonf": "0", 
+		"True Tire Circonf": "0", 
+		"Odometer Frame Index": "0", 
+		"Minimum Tire Circonf": "0", 
+		"Odometer": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "RDBLI - OdometerFrame"
+	}, 
+	{
+	"dtc": 20684, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Control Unit Supply"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "RDBLI - IndexTire"
+	}, 
+	{
+	"dtc": 20675, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Control unit"
+	}, 
+	{
+	"dtc": 20495, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front Right wheel speed sensor"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"Power supply": "0", 
+		"VSU Status": "0", 
+		"Locking Wheel Detection": "0", 
+		"Brake Pedal Info": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "RDBLI_SystemStatusFrame"
+	}, 
+	{
+	"dtc": 20685, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Wire Speed Output"
+	}, 
+	{
+	"dtc": 20511, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Front Left wheel speed sensor"
+	}
+], 
+"ecuname": "VSU_V1.6", 
+"autoidents": [
+	{
+	"diagversion": "12", 
+	"supplier": "ANC", 
+	"version": "0000", 
+	"soft": "0300"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "WMBA - Detect jamming Coefficient", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Write Detect jamming Coefficient": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3D0100003E0100"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Month": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Day": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Year": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 5, 
+	"sentbytes": "21B0", 
+	"name": "RDBLI_DateAfterSale"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Odometer Frame Index": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Odometer": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Maximum Tire Circonf": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Minimum Tire Circonf": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"True Tire Circonf": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 11, 
+	"sentbytes": "2103", 
+	"name": "RDBLI - OdometerFrame"
+	}, 
+	{
+	"name": "StartRBLI - StopPolesCounting", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Poles Number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "310200"
+	}, 
+	{
+	"name": "ReadFreezeFrame", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Front right wheel speed.": {
+		"firstbyte": 5
+		}, 
+		"Front left wheel speed.": {
+		"firstbyte": 4
+		}, 
+		"DTC Number": {
+		"firstbyte": 9
+		}, 
+		"Locking Wheel Detection": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"Power supply": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"VSU Status": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"Brake Pedal Info": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"Vehicle speed.": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"FirstDTC": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "1200040000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Module Mute Compter Parameter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"C_Mute Parameter": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Producer VSU Status": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Producer BCM Statut": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Bus Off Status Parameter": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CAN Messaging": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Producer VSU C_absent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Module Mute Statut Parameter": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Producer BCM Compter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Bus Off Compter Parameter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Producer BCM C_absent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"C_Bus Off Parameter": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Producer VSU Compter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 62, 
+	"sentbytes": "2182", 
+	"name": "RDBLI_NetworkDiag"
+	}, 
+	{
+	"name": "RMBA - Time out detect jamming Time", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Read Time out detect jamming Time": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "230100003C01"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Diagnostic Session": {
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "10FA", 
+	"name": "StartDiagnosticDevelopmentSession"
+	}, 
+	{
+	"name": "WDBLI - DateAfterSales", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Month": {
+		"firstbyte": 4
+		}, 
+		"Day": {
+		"firstbyte": 5
+		}, 
+		"Year": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BB0010101"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CRC VIN": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "RDBLI - VIN"
+	}, 
+	{
+	"name": "WMBA - Time out detect jamming Time", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Write Time out detect jamming Time": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3D0100003C0100"
+	}, 
+	{
+	"name": "IOCBLI - VSOonWire", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Activation Processus Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Activation Time Selection (Xx20ms)": {
+		"firstbyte": 4
+		}, 
+		"Activation Type Selection": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30010105"
+	}, 
+	{
+	"name": "RMBA - Detect jamming Time", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Read Detect jamming Time": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "230100003D01"
+	}, 
+	{
+	"name": "StartRBLI - StartPolesCounting", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Wheel Selection": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "31010001"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 3
+		}, 
+		"CRC VIN": {
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3B8100000000000000000000000000000000000000", 
+	"name": "WDBLI - VIN"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Software N\u00b0": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Hardware N\u00b0": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"MPR Code": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Vdiag": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ITG Code": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "RDBLI - Renault's system identification"
+	}, 
+	{
+	"name": "WMBA - Threshold of speed to detect the blocking", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Write threshold of speed": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3D010000350100"
+	}, 
+	{
+	"name": "WMBA - Detect jamming Time", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Write Detect jamming Time": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3D0100003D0100"
+	}, 
+	{
+	"name": "CDI_Failure", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Failure Group": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"name": "RMBA - Detect jamming Coefficient", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Read Detect jamming Coefficient": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "230100003E01"
+	}, 
+	{
+	"name": "RDBLI - IndexTire", 
+	"replybytes": "6101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Index": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "1081", 
+	"name": "StopDiagnosticSession"
+	}, 
+	{
+	"name": "RMBA - Threshold of speed to detect the blocking", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Read threshold of speed": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "230100003501"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Locking Wheel Detection": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"VSU Status": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Power supply": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Brake Pedal Info": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "2104", 
+	"name": "RDBLI_SystemStatusFrame"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Front Right wheel speed": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Vehicle speed": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Front Left wheel speed": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "2102", 
+	"name": "RDBLI - SpeedsFrame"
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Digital serial number": {
+		"firstbyte": 3
+		}, 
+		"Week number": {
+		"firstbyte": 8
+		}, 
+		"Year number": {
+		"firstbyte": 10
+		}, 
+		"Stamp final test": {
+		"firstbyte": 13
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "2184", 
+	"name": "RDBLI - Traceabilityinformation"
+	}, 
+	{
+	"name": "WDBLI - IndexTire", 
+	"replybytes": "7B01", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Index": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B0100"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Type Of Fault": {
+		"firstbyte": 5
+		}, 
+		"Standard Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}, 
+		"Specific Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}
+], 
+"data": {
+	"Wheel Selection": {
+	"lists": {
+		"1": "Front Left wheel", 
+		"2": "Front Right wheel"
+	}
+	}, 
+	"Index": {
+	"lists": {
+		"139": "185/60 R15", 
+		"236": "195/65 R15", 
+		"178": "185/70 R14", 
+		"115": "165/65 R15", 
+		"157": "175/65 R15", 
+		"255": "Valeur Invalide (FFh)"
+	}
+	}, 
+	"Vehicle speed": {
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"format": "000.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "Km/H"
+	}, 
+	"Read Detect jamming Coefficient": {
+	"byte": true
+	}, 
+	"Power supply": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"step": 8.0, 
+	"unit": "V", 
+	"format": "00.00"
+	}, 
+	"Odometer Frame Index": {
+	"lists": {
+		"139": "185/60 R15", 
+		"236": "195/65 R15", 
+		"178": "185/70 R14", 
+		"115": "165/65 R15", 
+		"157": "175/65 R15", 
+		"255": "Valeur Invalide (FFh)"
+	}
+	}, 
+	"DTC Number": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Odometer": {
+	"bitscount": 16, 
+	"format": "000000", 
+	"scaled": true, 
+	"step": 10.0, 
+	"bytescount": 2, 
+	"unit": "cm"
+	}, 
+	"Poles Number": {
+	"scaled": true, 
+	"format": "00"
+	}, 
+	"Activation Time Selection (Xx20ms)": {
+	"lists": {
+		"25": "0,5s", 
+		"50": "1s", 
+		"125": "2,5s", 
+		"250": "5s"
+	}
+	}, 
+	"Read Detect jamming Time": {
+	"byte": true
+	}, 
+	"CAN Messaging": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Software N\u00b0": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Write Time out detect jamming Time": {
+	"byte": true
+	}, 
+	"Producer BCM C_absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Absent = 255", 
+		"1": "C_Absent != 255"
+	}
+	}, 
+	"Producer VSU Compter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Bus Off Status Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Bus On", 
+		"1": "Bus Off"
+	}
+	}, 
+	"Bus Off Compter Parameter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Write Detect jamming Time": {
+	"byte": true
+	}, 
+	"Activation Processus Status": {
+	"lists": {
+		"128": "Trouble during actuation", 
+		"1": "Control in progress", 
+		"2": "Control terminated", 
+		"129": "Actuation aborted", 
+		"130": "Actuation available", 
+		"17": "Control Stopped"
+	}
+	}, 
+	"Producer BCM Statut": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Present", 
+		"1": "Absent"
+	}
+	}, 
+	"Producer BCM Compter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Maximum Tire Circonf": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "mm", 
+	"format": "000000"
+	}, 
+	"VSU Status": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "VSU Operational", 
+		"1": "VSU Failure", 
+		"2": "VSU Operational not programmed"
+	}
+	}, 
+	"Read threshold of speed": {
+	"byte": true
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ITG Code": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Brake Pedal Info": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not brake", 
+		"1": "Brake", 
+		"3": "Invalid"
+	}
+	}, 
+	"Producer VSU C_absent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Absent = 255", 
+		"1": "C_Absent != 255"
+	}
+	}, 
+	"Digital serial number": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Day": {
+	"byte": true
+	}, 
+	"Failure Group": {
+	"lists": {
+		"64": "Chassis Failure group", 
+		"255": "All Failure groups"
+	}
+	}, 
+	"Front right wheel speed.": {
+	"scaled": true, 
+	"unit": "Km/h", 
+	"format": "000"
+	}, 
+	"Write Detect jamming Coefficient": {
+	"byte": true
+	}, 
+	"Diagnostic Session": {
+	"lists": {
+		"250": "Development session"
+	}
+	}, 
+	"Producer VSU Status": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Present", 
+		"1": "Absent"
+	}
+	}, 
+	"Status failure": {
+	"bitscount": 3, 
+	"lists": {
+		"1": "Present", 
+		"2": "Memorised", 
+		"3": "Present and memorised", 
+		"5": "Present.", 
+		"6": "Memorised.", 
+		"7": "Present and memorised."
+	}
+	}, 
+	"Year": {
+	"byte": true
+	}, 
+	"Locking Wheel Detection": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not detection and normal mode", 
+		"1": "Not detection and degraded mode", 
+		"2": "Detection in normal mode", 
+		"3": "Detection in degraded mode"
+	}
+	}, 
+	"Type Of Fault": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Standard", 
+		"1": "Specific"
+	}
+	}, 
+	"Front Left wheel speed": {
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"format": "000.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "Km/H"
+	}, 
+	"Front Right wheel speed": {
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"format": "000.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "Km/H"
+	}, 
+	"Front left wheel speed.": {
+	"scaled": true, 
+	"unit": "Km/h", 
+	"format": "000"
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"20867": "CAN - UCH", 
+		"20684": "Control Unit Supply", 
+		"20685": "Wire Speed Output", 
+		"20495": "Front Right wheel speed sensor", 
+		"20675": "Control unit", 
+		"20511": "Front Left wheel speed sensor"
+	}
+	}, 
+	"CRC VIN": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Stamp final test": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Module Mute Statut Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Mute", 
+		"1": "Mute"
+	}
+	}, 
+	"Activation Type Selection": {
+	"lists": {
+		"0": "Start temporary control", 
+		"1": "Status request", 
+		"17": "Stop Control", 
+		"32": "Start permanent control"
+	}
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"Module Mute Compter Parameter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"MPR Code": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Read Time out detect jamming Time": {
+	"byte": true
+	}, 
+	"C_Mute Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Mute != 255", 
+		"1": "C_Mute = 255"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"Month": {
+	"byte": true
+	}, 
+	"Vdiag": {
+	"byte": true
+	}, 
+	"Write threshold of speed": {
+	"byte": true
+	}, 
+	"C_Bus Off Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Mute != 255", 
+		"1": "C_Mute = 255"
+	}
+	}, 
+	"Session Name": {
+	"lists": {
+		"192": "Apr\u00e8s vente", 
+		"250": "StartDiagnosticDevelopment"
+	}
+	}, 
+	"True Tire Circonf": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "mm", 
+	"format": "000000"
+	}, 
+	"Hardware N\u00b0": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Specific Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"1": "Speed_wheels_incoherency", 
+		"2": "Wheel_speed_continuity", 
+		"4": "Tire index initialisation missing", 
+		"5": "Disturbed signal"
+	}
+	}, 
+	"Vehicle speed.": {
+	"scaled": true, 
+	"unit": "Km/h", 
+	"format": "000"
+	}, 
+	"Week number": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"2": "Short_circuit_to_ground", 
+		"3": "Short_circuit_to_+bat", 
+		"7": "No_signal", 
+		"8": "Below_min_threshold", 
+		"9": "Above_max_threshold", 
+		"13": "Internal_electronic_anomaly"
+	}
+	}, 
+	"Minimum Tire Circonf": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "mm", 
+	"format": "000000"
+	}, 
+	"Year number": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}
+}
+}

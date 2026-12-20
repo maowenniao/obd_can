@@ -1,0 +1,3484 @@
+{
+ "screens": {
+  "Read/ Write - Enable / Disable Functions": {
+   "inputs": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "C_Functions_Enable_Disable", 
+     "request": "WDBLId - System Inhibition Flags Parameters Set", 
+     "width": 2435, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5400, 
+      "top": 480, 
+      "height": 240, 
+      "left": 360
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Valeurs des param\u00e8tres \u00e0 ecrire en m\u00e9moire", 
+     "bbox": {
+      "width": 11040, 
+      "top": -120, 
+      "height": 5040, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 4860, 
+   "buttons": [
+    {
+     "text": "Inhibition/Activation du 4RD", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Start Diagnostic Session"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "WDBLId - System Inhibition Flags Parameters Set"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset - HardReset"
+      }
+     ], 
+     "uniquename": "Inhibition/Activation du 4RD_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 1200, 
+      "height": 480, 
+      "left": 1440
+     }
+    }
+   ], 
+   "width": 10860, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "C_Functions_Enable_Disable", 
+     "request": "RDBLId - System Inhibition Flags Parameters Set", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2760, 
+      "top": 480, 
+      "height": 240, 
+      "left": 6120
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VehicleSpeed", 
+     "request": "DataRead.VehicleSpeed", 
+     "width": 2405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 4800
+     }
+    }
+   ]
+  }, 
+  "Read - CAN intersystem DATA": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(64,128,128)", 
+     "text": "4WS data", 
+     "bbox": {
+      "width": 15463, 
+      "top": 9000, 
+      "height": 1365, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Inputs from ESC", 
+     "bbox": {
+      "width": 15600, 
+      "top": 0, 
+      "height": 2400, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "Inputs from EPS", 
+     "bbox": {
+      "width": 15463, 
+      "top": 4200, 
+      "height": 1920, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,128,64)", 
+     "text": "Inputs from BCM", 
+     "bbox": {
+      "width": 15651, 
+      "top": 2400, 
+      "height": 1800, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(201,225,64)", 
+     "text": "Inputs from HFP", 
+     "bbox": {
+      "width": 15651, 
+      "top": 6120, 
+      "height": 1560, 
+      "left": -120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Inputs from Multidrive", 
+     "bbox": {
+      "width": 15651, 
+      "top": 7680, 
+      "height": 1320, 
+      "left": -240
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 10380, 
+   "buttons": [], 
+   "width": 15420, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VehicleSpeed", 
+     "request": "DataRead.VehicleSpeed", 
+     "width": 2405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Vehicle Speed Sign", 
+     "request": "DataRead.Vehicle Speed Sign", 
+     "width": 1965, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 600, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,128,64)", 
+     "text": "GenericApplicativeDiagEnable", 
+     "request": "DataRead.GenericApplicativeDiagEnable", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 2640, 
+      "height": 315, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(64,128,128)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position", 
+     "width": 2765, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 9360, 
+      "height": 300, 
+      "left": 1320
+     }
+    }, 
+    {
+     "color": "rgb(64,128,128)", 
+     "text": "Failure Lamp State", 
+     "request": "DataRead.Failure Lamp State", 
+     "width": 1985, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 9240, 
+      "height": 300, 
+      "left": 5880
+     }
+    }, 
+    {
+     "color": "rgb(64,128,128)", 
+     "text": "RWS Status", 
+     "request": "DataRead.RWS Status", 
+     "width": 1985, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 9600, 
+      "height": 300, 
+      "left": 5880
+     }
+    }, 
+    {
+     "color": "rgb(64,128,128)", 
+     "text": "System internal Status", 
+     "request": "DataRead.System internal Status", 
+     "width": 2000, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 9960, 
+      "height": 300, 
+      "left": 5880
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Angle Offset or Corrected", 
+     "request": "DataRead.Steering Wheel Angle Offset or Corrected", 
+     "width": 3290, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 720, 
+      "height": 480, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,128,64)", 
+     "text": "CAN Emitters Absent.BCM_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 2915, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 3360, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "AYC_StabilityMargin_CAN", 
+     "request": "DataRead.AYC_StabilityMargin_CAN", 
+     "width": 2705, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 960, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(255,128,64)", 
+     "text": "VehicleActivationState._C1R", 
+     "request": "DataRead.VehicleActivationState", 
+     "width": 2915, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "EPS_AngularVariation_CAN", 
+     "request": "DataRead.EPS_AngularVariation_CAN", 
+     "width": 2900, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "EPS_AngularPosition_CAN", 
+     "request": "DataRead.EPS_AngularPosition_CAN", 
+     "width": 2900, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(64,128,128)", 
+     "text": "RWS_StatusForHFP_CAN", 
+     "request": "DataRead.RWS_StatusForHFP_CAN", 
+     "width": 2375, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 9840, 
+      "height": 300, 
+      "left": 1320
+     }
+    }, 
+    {
+     "color": "rgb(201,225,64)", 
+     "text": "HFP_SteeringControlRequest", 
+     "request": "DataRead.HFP_SteeringControlRequest", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 6360, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(201,225,64)", 
+     "text": "HFP_RWARequest_CAN", 
+     "request": "DataRead.HFP_RWARequest_CAN", 
+     "width": 2885, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "MultiDriveMode_CAN.MultiDriveMode_R1_CAN", 
+     "request": "DataRead.MultiDriveMode_CAN", 
+     "width": 3500, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 8040, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "SwaSensorInternalStatus", 
+     "request": "DataRead.SwaSensorInternalStatus", 
+     "width": 3305, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "CAN Emitters Absent.BRAKE_WHEEL and SWA_Corrected_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 3305, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 840, 
+      "height": 480, 
+      "left": 10080
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "CAN Emitters Absent.BRAKE_SPEED_sign_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 2825, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1920, 
+      "height": 273, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "CAN Emitters Absent.BRAKE_SWA_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 3305, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 240, 
+      "height": 480, 
+      "left": 10080
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "CAN Emitters Absent.BRAKE_Speed_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 2840, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 1560, 
+      "height": 273, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "CAN Emitters Absent.Multidrive_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 3485, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6600, 
+      "top": 8400, 
+      "height": 480, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(201,225,64)", 
+     "text": "CAN Emitters Absent.HFP_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7680, 
+      "top": 7080, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "CAN Emitters Absent.EPS_absence flag", 
+     "request": "DataRead.CAN Emitters Absent", 
+     "width": 2915, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7560, 
+      "top": 5520, 
+      "height": 480, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Rotation Speed", 
+     "request": "DataRead.Steering Wheel Rotation Speed", 
+     "width": 3285, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1260, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Angle", 
+     "request": "DataRead.Steering Wheel Angle", 
+     "width": 3275, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 240, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(255,128,64)", 
+     "text": "VehicleActivationState.VehicleState_C1A", 
+     "request": "DataRead.VehicleActivationState", 
+     "width": 3615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2640, 
+      "height": 360, 
+      "left": 9000
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "MultiDriveMode_CAN.MultiDriveMode_4WS_C1A", 
+     "request": "DataRead.MultiDriveMode_CAN", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 8040, 
+      "height": 300, 
+      "left": 8280
+     }
+    }
+   ]
+  }, 
+  "Read - intersystem internal DATA": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Vehicle Speed", 
+     "bbox": {
+      "width": 12000, 
+      "top": 0, 
+      "height": 1080, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(192,192,192)", 
+     "text": "AYC Stability Margin", 
+     "bbox": {
+      "width": 12000, 
+      "top": 7320, 
+      "height": 960, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(15,15,15)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Multidrive", 
+     "bbox": {
+      "width": 12000, 
+      "top": 4320, 
+      "height": 3000, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA Plausibility", 
+     "bbox": {
+      "width": 12000, 
+      "top": 1080, 
+      "height": 3240, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8220, 
+   "buttons": [], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Brake Status.Vehicle Speed Gradient failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 2030, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 240, 
+      "height": 300, 
+      "left": 6600
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Brake Status.Vehicle Speed sign failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 2015, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 600, 
+      "height": 300, 
+      "left": 6600
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "Brake Status.SWA Gradient failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 1565, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "Brake Status.SWA Checksum or CRC failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 1565, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "Brake Status.SWA Clock failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 1565, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Brake Status.Vehicle Speed Checksum or CRC failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 2345, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Brake Status.Vehicle Speed Clock failure flag", 
+     "request": "DataRead.Brake Status", 
+     "width": 2345, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 600, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.EPS Gradient failure flag", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 1595, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4680, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 6240
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "MultidriveMode.TUNING_NUMBER_OLD", 
+     "request": "DataRead.MultidriveMode", 
+     "width": 3020, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "MultidriveMode.TUNING_NUMBER_NEXT", 
+     "request": "DataRead.MultidriveMode", 
+     "width": 3035, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "MultidriveMode.TUNING_NUMBER_SELECTED", 
+     "request": "DataRead.MultidriveMode", 
+     "width": 3020, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4080, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "RWAReq_Nominal_deg", 
+     "request": "DataRead.RWAReq_Nominal_deg", 
+     "width": 2840, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 4560, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "RWAReq_Nominal_deg_new", 
+     "request": "DataRead.RWAReq_Nominal_deg_new", 
+     "width": 2840, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "RWAReq_Nominal_deg_old", 
+     "request": "DataRead.RWAReq_Nominal_deg_old", 
+     "width": 2855, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Multidrive_Conditions.multimode_state", 
+     "request": "DataRead.Multidrive_Conditions", 
+     "width": 2915, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6600, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Multidrive_Conditions.multimode_flag_modechange_accept", 
+     "request": "DataRead.Multidrive_Conditions", 
+     "width": 3665, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Multidrive_Conditions.multimode_flag_condition_DFF", 
+     "request": "DataRead.Multidrive_Conditions", 
+     "width": 3665, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 6600, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Multidrive_Conditions.multimode_flag_condition_SWA_speed", 
+     "request": "DataRead.Multidrive_Conditions", 
+     "width": 3665, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 6240, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "Multidrive_Conditions.multimode_flag_condition_new_old", 
+     "request": "DataRead.Multidrive_Conditions", 
+     "width": 3665, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 5880, 
+      "height": 300, 
+      "left": 5760
+     }
+    }, 
+    {
+     "color": "rgb(225,64,68)", 
+     "text": "MultiDriveMode_CAN.MultiDriveMode_R1_CAN", 
+     "request": "DataRead.MultiDriveMode_CAN", 
+     "width": 2480, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(192,192,192)", 
+     "text": "AYC_StabilityMargin_CAN", 
+     "request": "DataRead.AYC_StabilityMargin_CAN", 
+     "width": 2705, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 7680, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(192,192,192)", 
+     "text": "Dynamic FFD RWA Request", 
+     "request": "DataRead.Dynamic FFD RWA Request", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 7560, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(192,192,192)", 
+     "text": "StabilityCoeff", 
+     "request": "DataRead.StabilityCoeff", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 7920, 
+      "height": 300, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.EPS Clock failure flag", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 1580, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 6240
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.EPS Checksum or CRC failure flag", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 1580, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4800, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 6240
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_Error_deg", 
+     "request": "DataRead.SWA_Error_deg", 
+     "width": 3005, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_Error_deg_filt1", 
+     "request": "DataRead.SWA_Error_deg_filt1", 
+     "width": 2990, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_Error_deg_filt2", 
+     "request": "DataRead.SWA_Error_deg_filt2", 
+     "width": 2975, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_Error_deg_filt3", 
+     "request": "DataRead.SWA_Error_deg_filt3", 
+     "width": 2975, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_Speed_Error_degs", 
+     "request": "DataRead.SWA_Speed_Error_degs", 
+     "width": 2975, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4920, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 120
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.SWA_plausibility_flag_SWA_Error", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 3665, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.SWA_plausibility_flag_SWA_filt1_Error", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 3680, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.SWA_plausibility_flag_SWA_filt2_Error", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 3695, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.SWA_plausibility_flag_SWA_filt3_Error", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 3710, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3600, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(0,0,255)", 
+     "text": "SWA_EPS_Plausibility.SWA_plausibility_flag_SWA_Speed_Error", 
+     "request": "DataRead.SWA_EPS_Plausibility", 
+     "width": 3710, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 5640
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MultiDriveMode_CAN.MultiDriveMode_4WS_C1A", 
+     "request": "DataRead.MultiDriveMode_CAN", 
+     "width": 2400, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5280, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 120
+     }
+    }
+   ]
+  }, 
+  "Tracability": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Traceability information", 
+     "bbox": {
+      "width": 8280, 
+      "top": 120, 
+      "height": 4680, 
+      "left": 480
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Month :", 
+     "bbox": {
+      "width": 3840, 
+      "top": 600, 
+      "height": 360, 
+      "left": 4440
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "A = Janv, B = Fev , C = March", 
+     "bbox": {
+      "width": 3000, 
+      "top": 840, 
+      "height": 255, 
+      "left": 5760
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "D = April, E = May , F = June", 
+     "bbox": {
+      "width": 3120, 
+      "top": 1080, 
+      "height": 270, 
+      "left": 5640
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "G = July, H = Aug , I = Sept", 
+     "bbox": {
+      "width": 3240, 
+      "top": 1320, 
+      "height": 270, 
+      "left": 5520
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "J = Oct, K = Nov , L = Dec", 
+     "bbox": {
+      "width": 3240, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 5520
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Tracability - Development part", 
+     "bbox": {
+      "width": 2640, 
+      "top": 2160, 
+      "height": 330, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Spare Part Number", 
+     "bbox": {
+      "width": 2640, 
+      "top": 2880, 
+      "height": 330, 
+      "left": 720
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 5220, 
+   "buttons": [], 
+   "width": 9540, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Year of production", 
+     "request": "RDBLId - Traceability information", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 660, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Production calendar month", 
+     "request": "RDBLId - Traceability information", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 960, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Production day of month", 
+     "request": "RDBLId - Traceability information", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 1260, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Production Serial number", 
+     "request": "RDBLId - Traceability information", 
+     "width": 2615, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 840
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Tracability", 
+     "request": "RDBLId - Traceability information", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2520, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 3480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VehiculeManufacturerSparPartNumber", 
+     "request": "DataRead.VehiculeManufacturerSparPartNumber", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2520, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 3480
+     }
+    }
+   ]
+  }, 
+  "Read - Internal DATA": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Control Logic", 
+     "bbox": {
+      "width": 8040, 
+      "top": 2040, 
+      "height": 4320, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Inputs", 
+     "bbox": {
+      "width": 8040, 
+      "top": 120, 
+      "height": 1800, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Hardware", 
+     "bbox": {
+      "width": 7920, 
+      "top": 6480, 
+      "height": 2400, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 9060, 
+   "buttons": [], 
+   "width": 8460, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Angle", 
+     "request": "DataRead.Steering Wheel Angle", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 480, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Failure Lamp State", 
+     "request": "DataRead.Failure Lamp State", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 7800, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RWS Status", 
+     "request": "DataRead.RWS Status", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 8160, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RearWheelAngleRequest", 
+     "request": "DataRead.RearWheelAngleRequest", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "System internal Status", 
+     "request": "DataRead.System internal Status", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 8520, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VehicleSpeed", 
+     "request": "DataRead.VehicleSpeed", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Vehicle Speed Sign", 
+     "request": "DataRead.Vehicle Speed Sign", 
+     "width": 2735, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 1200, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Motor Measured current", 
+     "request": "DataRead.Motor Measured current", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 7080, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Measured temperature", 
+     "request": "DataRead.ECU Measured temperature", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 7440, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Voltage", 
+     "request": "DataRead.ECU Voltage", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 6720, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Static FFD RWA Request", 
+     "request": "DataRead.Static FFD RWA Request", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Dynamic FFD RWA Request", 
+     "request": "DataRead.Dynamic FFD RWA Request", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Steering Wheel Angle Offset or Corrected", 
+     "request": "DataRead.Steering Wheel Angle Offset or Corrected", 
+     "width": 3830, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 840, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Absolute sensor position", 
+     "request": "DataRead.Absolute sensor position", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RWASaturationValue_deg", 
+     "request": "DataRead.RWASaturationValue_deg", 
+     "width": 3440, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 4440, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "SFF_Angle_Limitation_deg", 
+     "request": "DataRead.SFF_Angle_Limitation_deg", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "DFFLimitationCoeff", 
+     "request": "DataRead.DFFLimitationCoeff", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 5160, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "YawRate_model", 
+     "request": "DataRead.YawRate_model", 
+     "width": 3440, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 5760, 
+      "height": 300, 
+      "left": 360
+     }
+    }
+   ]
+  }, 
+  "System Test Routine - free parameters": {
+   "inputs": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RoutineEntryOption", 
+     "request": "StartRoutine - OscillationOfActuator", 
+     "width": 5045, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 240, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Max Value for actuator oscillation _while in start routine", 
+     "request": "StartRoutine - OscillationOfActuator", 
+     "width": 5045, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 600, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Speed of actuator for oscillation routine", 
+     "request": "StartRoutine - OscillationOfActuator", 
+     "width": 5045, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 960, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "number of cycles", 
+     "request": "StartRoutine - OscillationOfActuator", 
+     "width": 5045, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 480
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Oscillation of actuator Routine", 
+     "bbox": {
+      "width": 8760, 
+      "top": 3960, 
+      "height": 3240, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Oscillation of actuator Routine", 
+     "bbox": {
+      "width": 8760, 
+      "top": 0, 
+      "height": 2160, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Avant de lancer la routine (bouton start), il faut placer le v\u00e9hicule sur un pont roues arri\u00e8res pendantes", 
+     "bbox": {
+      "width": 8760, 
+      "top": 2160, 
+      "height": 1680, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 7380, 
+   "buttons": [
+    {
+     "text": "Start", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StartRoutine - OscillationOfActuator"
+      }
+     ], 
+     "uniquename": "Start_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "text": "Stop", 
+     "messages": [
+      "Attention !!!"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StopRoutine - OscillationOfActuator"
+      }
+     ], 
+     "uniquename": "Stop_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "text": "Status", 
+     "messages": [
+      "Attention !!!"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "StatusRoutine - OscillationOfActuator"
+      }
+     ], 
+     "uniquename": "Status_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 360
+     }
+    }
+   ], 
+   "width": 9420, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RoutineExitStatus", 
+     "request": "StopRoutine - OscillationOfActuator", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7800, 
+      "top": 4560, 
+      "height": 660, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RoutineEntryStatus", 
+     "request": "StatusRoutine - OscillationOfActuator", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 2520, 
+      "height": 660, 
+      "left": 600
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Speed", 
+     "request": "DataRead.Rear Wheel Angle Speed", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 6120, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Measured temperature", 
+     "request": "DataRead.ECU Measured temperature", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6720, 
+      "height": 360, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Voltage", 
+     "request": "DataRead.ECU Voltage", 
+     "width": 2585, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 5760, 
+      "height": 360, 
+      "left": 4800
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 5760, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Absolute sensor position", 
+     "request": "DataRead.Absolute sensor position", 
+     "width": 2900, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4440, 
+      "top": 6480, 
+      "height": 360, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Failure Lamp State", 
+     "request": "DataRead.Failure Lamp State", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7800, 
+      "top": 5280, 
+      "height": 360, 
+      "left": 720
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RWS Status", 
+     "request": "DataRead.RWS Status", 
+     "width": 2775, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 6840, 
+      "height": 360, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Motor Measured current", 
+     "request": "DataRead.Motor Measured current", 
+     "width": 2585, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3960, 
+      "top": 6240, 
+      "height": 360, 
+      "left": 4800
+     }
+    }
+   ]
+  }, 
+  "IOControl - Actuator Position": {
+   "inputs": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position Request_Short List", 
+     "request": "IO Control RWAPostionRequest Start", 
+     "width": 4505, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6120, 
+      "top": 480, 
+      "height": 300, 
+      "left": 1080
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Oscillation of actuator Routine", 
+     "bbox": {
+      "width": 8760, 
+      "top": 3120, 
+      "height": 3840, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Oscillation of actuator Routine", 
+     "bbox": {
+      "width": 8760, 
+      "top": 120, 
+      "height": 2640, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "Start Diagnostic Session"
+    }
+   ], 
+   "height": 7140, 
+   "buttons": [
+    {
+     "text": "Start IO", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "IO Control RWAPostionRequest Start"
+      }
+     ], 
+     "uniquename": "Start IO_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 1200, 
+      "height": 300, 
+      "left": 1680
+     }
+    }, 
+    {
+     "text": "Stop IO", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "IO Control RWAPostionRequest Stop"
+      }
+     ], 
+     "uniquename": "Stop IO_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 1680
+     }
+    }, 
+    {
+     "text": "Status IO", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "IO Control RWAPostionRequest Status"
+      }
+     ], 
+     "uniquename": "Status IO_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 5760, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 1680
+     }
+    }
+   ], 
+   "width": 9420, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "IO_ControlStatus", 
+     "request": "IO Control RWAPostionRequest Status", 
+     "width": 2525, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 8280, 
+      "top": 3480, 
+      "height": 840, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Measured temperature", 
+     "request": "DataRead.ECU Measured temperature", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 6480, 
+      "height": 360, 
+      "left": 1920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "ECU Voltage", 
+     "request": "DataRead.ECU Voltage", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 6000, 
+      "height": 360, 
+      "left": 1920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 5520, 
+      "height": 360, 
+      "left": 1920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Absolute sensor position", 
+     "request": "DataRead.Absolute sensor position", 
+     "width": 2930, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 5040, 
+      "height": 360, 
+      "left": 1920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Failure Lamp State", 
+     "request": "DataRead.Failure Lamp State", 
+     "width": 2540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6960, 
+      "top": 4560, 
+      "height": 360, 
+      "left": 1800
+     }
+    }
+   ]
+  }, 
+  "Read Tuning - Status": {
+   "inputs": [], 
+   "color": "rgb(223,223,223)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "TUNING PARAMETER", 
+     "bbox": {
+      "width": 1965, 
+      "top": 600, 
+      "height": 240, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Valeurs des param\u00e8tres \u00e0 ecrire en m\u00e9moire (Vitesse <2km/h!)", 
+     "bbox": {
+      "width": 9600, 
+      "top": 0, 
+      "height": 5640, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Read", 
+     "bbox": {
+      "width": 765, 
+      "top": 840, 
+      "height": 240, 
+      "left": 1200
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 8.25
+     }, 
+     "alignment": "1"
+    }
+   ], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [], 
+   "width": 9000, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "TUNING PARAMETER", 
+     "request": "DataRead.TUNING PARAMETER", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 480, 
+      "height": 360, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Failure Lamp State", 
+     "request": "DataRead.Failure Lamp State", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 1680, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "RWS Status", 
+     "request": "DataRead.RWS Status", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 240
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "System internal Status", 
+     "request": "DataRead.System internal Status", 
+     "width": 3425, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7080, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 240
+     }
+    }
+   ]
+  }, 
+  "Read/ Write - Tuning/VIN - Scenario error - Scenario error": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "TUNING PARAMETER", 
+     "request": "DataWrite.TUNING PARAMETER", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6840, 
+      "top": 2130, 
+      "height": 300, 
+      "left": 2400
+     }
+    }
+   ], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Valeurs des param\u00e8tres \u00e0 ecrire en m\u00e9moire (Vitesse <2km/h!)", 
+     "bbox": {
+      "width": 9600, 
+      "top": 0, 
+      "height": 5640, 
+      "left": 0
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VIN", 
+     "bbox": {
+      "width": 1965, 
+      "top": 480, 
+      "height": 240, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Write", 
+     "bbox": {
+      "width": 765, 
+      "top": 2400, 
+      "height": 240, 
+      "left": 1440
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 8.25
+     }, 
+     "alignment": "1"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "TUNING PARAMETER", 
+     "bbox": {
+      "width": 1965, 
+      "top": 2160, 
+      "height": 240, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Tuning Version", 
+     "bbox": {
+      "width": 1965, 
+      "top": 3120, 
+      "height": 240, 
+      "left": 1800
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "1", 
+      "size": 8.25
+     }, 
+     "alignment": "1"
+    }
+   ], 
+   "presend": [], 
+   "height": 5580, 
+   "buttons": [
+    {
+     "text": "Write Default VIN", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Start Diagnostic Session"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "RW-WDBLI - VIN"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset - HardReset"
+      }
+     ], 
+     "uniquename": "Write Default VIN_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 960, 
+      "height": 360, 
+      "left": 3000
+     }
+    }, 
+    {
+     "text": "Write TUNING PARAMETER", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Start Diagnostic Session"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataWrite.TUNING PARAMETER"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset - HardReset"
+      }
+     ], 
+     "uniquename": "Write TUNING PARAMETER_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 2640, 
+      "height": 360, 
+      "left": 2760
+     }
+    }
+   ], 
+   "width": 9540, 
+   "displays": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "VehicleSpeed", 
+     "request": "DataRead.VehicleSpeed", 
+     "width": 2405, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 360
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Rear Wheel Angle Position", 
+     "request": "DataRead.Rear Wheel Angle Position", 
+     "width": 2765, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 9.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 4920
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "TUNING VERSION NUMBER", 
+     "request": "DataRead.TUNING VERSION NUMBER", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1390, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 3960
+     }
+    }, 
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Code VIN Full", 
+     "request": "RDBLId - VIN", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 480, 
+      "height": 300, 
+      "left": 2400
+     }
+    }
+   ]
+  }, 
+  "RESET OF ECU": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(223,223,223)", 
+     "text": "Reset ECU permet : prise en compte d'une calibration ou r\u00e9activation du diagnostic apr\u00e8s un clear diag", 
+     "bbox": {
+      "width": 9240, 
+      "top": 120, 
+      "height": 1320, 
+      "left": 120
+     }, 
+     "fontcolor": "rgb(0,128,64)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Le reset calculateur ne s'effectuera qu'\u00e0 vitesse nulle : ", 
+     "bbox": {
+      "width": 8760, 
+      "top": 1680, 
+      "height": 480, 
+      "left": -840
+     }, 
+     "fontcolor": "rgb(255,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 2700, 
+   "buttons": [
+    {
+     "text": "RESET ECU", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "Start Diagnostic Session"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "ECUReset - HardReset"
+      }
+     ], 
+     "uniquename": "RESET ECU_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7920, 
+      "top": 720, 
+      "height": 480, 
+      "left": 600
+     }
+    }
+   ], 
+   "width": 9540, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "VehicleSpeed", 
+     "request": "DataRead.VehicleSpeed", 
+     "width": 2285, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 2160, 
+      "height": 300, 
+      "left": 1920
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "3 - System Identification": [
+   "Tracability"
+  ], 
+  "5- Configuration": [
+   "Read/ Write - Tuning/VIN - Scenario error - Scenario error", 
+   "Read Tuning - Status"
+  ], 
+  "2 - Diagnostic": [
+   "Read - CAN intersystem DATA", 
+   "Read - Internal DATA", 
+   "Read - intersystem internal DATA"
+  ], 
+  "1 - System activation / Deactivation": [
+   "Read/ Write - Enable / Disable Functions"
+  ], 
+  "4- Routines": [
+   "System Test Routine - free parameters", 
+   "IOControl - Actuator Position", 
+   "RESET OF ECU"
+  ]
+ }
+}

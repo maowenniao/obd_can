@@ -1,0 +1,3032 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "762", 
+	"funcname": "EPS", 
+	"funcaddr": "04", 
+	"send_id": "742"
+}, 
+"devices": [
+	{
+	"dtc": 22021, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Angle sensor"
+	}, 
+	{
+	"dtc": 61443, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Battery Voltage"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"Jour": "0", 
+		"Annee": "0", 
+		"Mois": "0", 
+		"CEM Number": "0", 
+		"Koyo_HPI serial number": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "DataRead.Traceability Information"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"ABS_ESP absent": "0", 
+		"BUS OFF parameter": "0", 
+		"MUX messaging reference": "0", 
+		"Mute module parameter": "0", 
+		"ECM_absent": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "DataRead.Intersystem multiplex network"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"HEPS Tuning Selection": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "DataRead.HEPS tuning selection"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-ECM"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {
+		"GADE": "0", 
+		"Default_vehicle_speed_mode": "0", 
+		"Ignition_off_delay_state": "0", 
+		"Consigned_torque_ST": "0", 
+		"Engine_stalled_function_state": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "DataRead.status of the system frame"
+	}, 
+	{
+	"dtc": 22025, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "HEPS_Fault _ Hall effect"
+	}, 
+	{
+	"dtc": 22024, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "HEPS_ECU_Fault"
+	}, 
+	{
+	"dtc": 53248, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN Bus Fault"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-ABS"
+	}, 
+	{
+	"dtc": 22036, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Derating"
+	}
+], 
+"ecuname": "GEP_J81ph4_V3", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "373", 
+	"version": "3734", 
+	"soft": "4453"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "DataRead.MAX_RPM", 
+	"replybytes": "61210007", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"MAX_RPM4": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"MAX_RPM5": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"MAX_RPM6": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"MAX_RPM0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"MAX_RPM1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MAX_RPM2": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"MAX_RPM3": {
+		"ref": true, 
+		"firstbyte": 11
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210007"
+	}, 
+	{
+	"name": "DataRead.Assistance_level", 
+	"replybytes": "62011500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Assistance_level": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220115"
+	}, 
+	{
+	"name": "Read memory Vitesse vehicule", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle_speed": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "230000085C0002"
+	}, 
+	{
+	"name": "DataWrite.Vsp", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vsp5": {
+		"firstbyte": 15
+		}, 
+		"Vsp4": {
+		"firstbyte": 13
+		}, 
+		"Vsp6": {
+		"firstbyte": 17
+		}, 
+		"Vsp1": {
+		"firstbyte": 7
+		}, 
+		"Vsp0": {
+		"firstbyte": 5
+		}, 
+		"Vsp3": {
+		"firstbyte": 11
+		}, 
+		"Vsp2": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B21000B0000000000000000000000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "DataRead.Identification.RenaultR2"
+	}, 
+	{
+	"name": "DataWrite.Oil_Viscosity_Compensation_Temperature", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Oil_Viscosity_Compensation_Temperature1": {
+		"firstbyte": 7
+		}, 
+		"Oil_Viscosity_Compensation_Temperature0": {
+		"firstbyte": 5
+		}, 
+		"Oil_Viscosity_Compensation_Temperature2": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B21000C000000000000"
+	}, 
+	{
+	"name": "Read memory Temperature ELEC", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Power_module_temperature": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "230000073A0002"
+	}, 
+	{
+	"name": "DataRead.Ignition_Status", 
+	"replybytes": "62013100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Ignition_Status": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220131"
+	}, 
+	{
+	"name": "DataWrite.DID_BOOST function activation", 
+	"replybytes": "6E0171", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DID_BOOST function activation": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E017100"
+	}, 
+	{
+	"name": "Read memory Tension", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Voltage_ST": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "23000007060002"
+	}, 
+	{
+	"name": "DataWrite.Date of AfterSales", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Jour": {
+		"firstbyte": 4
+		}, 
+		"Annee": {
+		"firstbyte": 3
+		}, 
+		"Mois": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BC0000000000000"
+	}, 
+	{
+	"name": "DataRead.Flag wheel steering angle sensor present", 
+	"replybytes": "62015A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Flag wheel steering angle sensor present": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22015A"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "50", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataRead.Oil_Viscosity_Compensation_factor", 
+	"replybytes": "61210008", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Oil_Viscosity_Compensation_factor5": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Oil_Viscosity_Compensation_factor4": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Oil_Viscosity_Compensation_factor6": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Oil_Viscosity_Compensation_factor1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Oil_Viscosity_Compensation_factor0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Oil_Viscosity_Compensation_factor3": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Oil_Viscosity_Compensation_factor2": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210008"
+	}, 
+	{
+	"name": "DataWrite.ignition off delay timer", 
+	"replybytes": "6E0000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Ignition off delay timer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E000000"
+	}, 
+	{
+	"name": "DataRead.Filtered_Vehicle_speed", 
+	"replybytes": "62011600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Filtered_Vehicle_speed": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220116"
+	}, 
+	{
+	"name": "DataRead.SparePartNumber", 
+	"replybytes": "62F18700000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.Consigned_Power_ST", 
+	"replybytes": "6201130000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Consigned_Power_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220113"
+	}, 
+	{
+	"name": "DataWrite.Oil_Viscosity_Compensation_Factor", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Oil_Viscosity_Compensation_factor5": {
+		"firstbyte": 15
+		}, 
+		"Oil_Viscosity_Compensation_factor4": {
+		"firstbyte": 13
+		}, 
+		"Oil_Viscosity_Compensation_factor6": {
+		"firstbyte": 17
+		}, 
+		"Oil_Viscosity_Compensation_factor1": {
+		"firstbyte": 7
+		}, 
+		"Oil_Viscosity_Compensation_factor0": {
+		"firstbyte": 5
+		}, 
+		"Oil_Viscosity_Compensation_factor3": {
+		"firstbyte": 11
+		}, 
+		"Oil_Viscosity_Compensation_factor2": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100080000000000000000000000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Mois": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Annee": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Jour": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CEM Number": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Koyo_HPI serial number": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 21, 
+	"sentbytes": "2184", 
+	"name": "DataRead.Traceability Information"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataWrite.DID_BOOST_MinimumVoltageBySteer", 
+	"replybytes": "6E0170", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DID_BOOST_MinimumVoltageBySteer.high_voltage_at_high_veh_speed": {
+		"firstbyte": 13
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.hold_duration_at_low_veh_speed": {
+		"firstbyte": 8
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.SW_speed_threshold_at_high_veh_speed": {
+		"firstbyte": 7
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.vehicle_speed_threshold_high": {
+		"firstbyte": 4
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.high_voltage_at_low_veh_speed": {
+		"firstbyte": 11
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.hold_duration_at_high_veh_speed": {
+		"firstbyte": 9
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.low_voltage_at_low_veh_speed": {
+		"firstbyte": 10
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.low_voltage_at_high_veh_speed": {
+		"firstbyte": 12
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.vehicle_speed_threshold_low": {
+		"firstbyte": 5
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.SW_speed_threshold_at_low_veh_speed": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E017000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "6181", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CRC VIN": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "DataRead.DID_BOOST function activation", 
+	"replybytes": "62017100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID_BOOST function activation": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220171"
+	}, 
+	{
+	"name": "DataRead Vit ang", 
+	"replybytes": "61210A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vit ang3": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Vit ang2": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Vit ang1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Vit ang0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Vit ang6": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Vit ang5": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Vit ang4": {
+		"ref": true, 
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "2121000A"
+	}, 
+	{
+	"name": "DataWrite.HEPS tuning selection", 
+	"replybytes": "7B02", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"HEPS Tuning Selection": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B0200"
+	}, 
+	{
+	"name": "DataWrite.Oil_Viscosity_Compensation_Value", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Oil_Viscosity_Compensation_Value0": {
+		"firstbyte": 5
+		}, 
+		"Oil_Viscosity_Compensation_Value1": {
+		"firstbyte": 7
+		}, 
+		"Oil_Viscosity_Compensation_Value2": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B210009000000000000"
+	}, 
+	{
+	"name": "DataRead.ECU_Temperature", 
+	"replybytes": "62012E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU_Temperature": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012E"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 2
+		}, 
+		"CRC VIN": {
+		"firstbyte": 19
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Supplier", 
+	"replybytes": "50FA", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10FA"
+	}, 
+	{
+	"name": "DataWrite.MAX_RPM", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MAX_RPM4": {
+		"firstbyte": 13
+		}, 
+		"MAX_RPM5": {
+		"firstbyte": 15
+		}, 
+		"MAX_RPM6": {
+		"firstbyte": 17
+		}, 
+		"MAX_RPM0": {
+		"firstbyte": 5
+		}, 
+		"MAX_RPM1": {
+		"firstbyte": 7
+		}, 
+		"MAX_RPM2": {
+		"firstbyte": 9
+		}, 
+		"MAX_RPM3": {
+		"firstbyte": 11
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100070000000000000000000000000000"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.DID_BOOST_MinimumVoltageBySteer", 
+	"replybytes": "6201704B501E1E0505282828280000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID_BOOST_MinimumVoltageBySteer.high_voltage_at_high_veh_speed": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.hold_duration_at_low_veh_speed": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.SW_speed_threshold_at_high_veh_speed": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.vehicle_speed_threshold_high": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.high_voltage_at_low_veh_speed": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.hold_duration_at_high_veh_speed": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.low_voltage_at_low_veh_speed": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.low_voltage_at_high_veh_speed": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.vehicle_speed_threshold_low": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DID_BOOST_MinimumVoltageBySteer.SW_speed_threshold_at_low_veh_speed": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "220170"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.Consigned_Speed_ST", 
+	"replybytes": "62011B0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Consigned_Speed_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22011B"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5085", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1085"
+	}, 
+	{
+	"name": "DataRead.Intersystem multiplex network", 
+	"replybytes": "6182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BUS OFF parameter": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ABS_ESP absent": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ECM_absent": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"MUX messaging reference": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Mute module parameter": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "DataRead.Boost curve3", 
+	"replybytes": "61210003", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 28": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RPM 23": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RPM 22": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RPM 25": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 24": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 27": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"RPM 26": {
+		"ref": true, 
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210003"
+	}, 
+	{
+	"name": "DataRead.Boost curve2", 
+	"replybytes": "61210002", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 15": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RPM 16": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RPM 17": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 18": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 19": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"RPM 21": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RPM 20": {
+		"ref": true, 
+		"firstbyte": 15
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210002"
+	}, 
+	{
+	"name": "DataRead.Boost curve1", 
+	"replybytes": "61210001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 14": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RPM 10": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 11": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 12": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"RPM 13": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"RPM 8": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RPM 9": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210001"
+	}, 
+	{
+	"name": "DataRead.Boost curve0", 
+	"replybytes": "61210000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RPM 3": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RPM 6": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"RPM 7": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RPM 4": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 5": {
+		"ref": true, 
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210000"
+	}, 
+	{
+	"name": "DataRead.Velocity_ST", 
+	"replybytes": "6201010000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Velocity_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220101"
+	}, 
+	{
+	"name": "DataRead.Boost curve6", 
+	"replybytes": "61210006", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 49": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RPM 48": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"RPM 47": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"RPM 46": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 45": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 44": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RPM 43": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210006"
+	}, 
+	{
+	"name": "DataRead.Boost curve5", 
+	"replybytes": "61210005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 37": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RPM 38": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 39": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 36": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RPM 42": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RPM 41": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"RPM 40": {
+		"ref": true, 
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210005"
+	}, 
+	{
+	"name": "DataRead.Boost curve4", 
+	"replybytes": "61210004", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RPM 29": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RPM 32": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RPM 33": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"RPM 30": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RPM 31": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"RPM 34": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"RPM 35": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21210004"
+	}, 
+	{
+	"name": "DataWrite.Boost curve3", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 28": {
+		"firstbyte": 17
+		}, 
+		"RPM 23": {
+		"firstbyte": 7
+		}, 
+		"RPM 22": {
+		"firstbyte": 5
+		}, 
+		"RPM 25": {
+		"firstbyte": 11
+		}, 
+		"RPM 24": {
+		"firstbyte": 9
+		}, 
+		"RPM 27": {
+		"firstbyte": 15
+		}, 
+		"RPM 26": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100030000000000000000000000000000"
+	}, 
+	{
+	"name": "Read memory PWM", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Assistance_level": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "23000007F40002"
+	}, 
+	{
+	"name": "DataRead Vsp", 
+	"replybytes": "61210B00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vsp5": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Vsp4": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Vsp6": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Vsp1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Vsp0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Vsp3": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Vsp2": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "2121000B"
+	}, 
+	{
+	"name": "DataRead.Power_ST", 
+	"replybytes": "62012C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Power_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22012C"
+	}, 
+	{
+	"name": "Read memory consigne rotation speed", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Consigned_Speed_ST": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "23000007BC0002"
+	}, 
+	{
+	"name": "DataRead.HEPS tuning selection", 
+	"replybytes": "61020000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HEPS Tuning Selection": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2102"
+	}, 
+	{
+	"name": "DataRead.Oil_Viscosity_Compensation_value", 
+	"replybytes": "61210005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Oil_Viscosity_Compensation_Value0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Oil_Viscosity_Compensation_Value1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Oil_Viscosity_Compensation_Value2": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "21210009"
+	}, 
+	{
+	"name": "DataWrite.Vit ang", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vit ang3": {
+		"firstbyte": 11
+		}, 
+		"Vit ang2": {
+		"firstbyte": 9
+		}, 
+		"Vit ang1": {
+		"firstbyte": 7
+		}, 
+		"Vit ang0": {
+		"firstbyte": 5
+		}, 
+		"Vit ang6": {
+		"firstbyte": 17
+		}, 
+		"Vit ang5": {
+		"firstbyte": 15
+		}, 
+		"Vit ang4": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B21000A0000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Boost curve1", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 14": {
+		"firstbyte": 17
+		}, 
+		"RPM 10": {
+		"firstbyte": 9
+		}, 
+		"RPM 11": {
+		"firstbyte": 11
+		}, 
+		"RPM 12": {
+		"firstbyte": 13
+		}, 
+		"RPM 13": {
+		"firstbyte": 15
+		}, 
+		"RPM 8": {
+		"firstbyte": 5
+		}, 
+		"RPM 9": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100010000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Power_module_temperature", 
+	"replybytes": "62011C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Power_module_temperature": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22011C"
+	}, 
+	{
+	"name": "DataWrite.Boost curve0", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 2": {
+		"firstbyte": 7
+		}, 
+		"RPM 3": {
+		"firstbyte": 9
+		}, 
+		"RPM 1": {
+		"firstbyte": 5
+		}, 
+		"RPM 6": {
+		"firstbyte": 15
+		}, 
+		"RPM 7": {
+		"firstbyte": 17
+		}, 
+		"RPM 4": {
+		"firstbyte": 11
+		}, 
+		"RPM 5": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100000000000000000000000000000000"
+	}, 
+	{
+	"name": "Read memory Vitesse angulaire", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Velocity_ST": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "230000074E0002"
+	}, 
+	{
+	"name": "DataRead.Motor_rotation_speed", 
+	"replybytes": "62011D0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Motor_rotation_speed": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22011D"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.Voltage_ST", 
+	"replybytes": "62012F0000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Voltage_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22012F"
+	}, 
+	{
+	"name": "DataRead.Engine_status", 
+	"replybytes": "62050100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engine_status": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220501"
+	}, 
+	{
+	"name": "DataRead.Oil_Viscosity_Compensation_Temperature", 
+	"replybytes": "61210005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Oil_Viscosity_Compensation_Temperature1": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Oil_Viscosity_Compensation_Temperature0": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Oil_Viscosity_Compensation_Temperature2": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "2121000C"
+	}, 
+	{
+	"name": "DataRead.status of the system frame", 
+	"replybytes": "6101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Ignition_Status": {
+		"bitoffset": 2, 
+		"firstbyte": 18
+		}, 
+		"Default_vehicle_speed_mode": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"ECU_Temperature": {
+		"firstbyte": 12
+		}, 
+		"Voltage_ST": {
+		"firstbyte": 3
+		}, 
+		"Flag wheel steering angle sensor present": {
+		"bitoffset": 5, 
+		"firstbyte": 19
+		}, 
+		"GADE": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Filtered_Vehicle_speed": {
+		"firstbyte": 17
+		}, 
+		"Power_module_temperature": {
+		"firstbyte": 13
+		}, 
+		"Fault_indicator_ST": {
+		"firstbyte": 18
+		}, 
+		"Power_ST": {
+		"firstbyte": 7
+		}, 
+		"Consigned_Speed_ST": {
+		"firstbyte": 10
+		}, 
+		"Engine_status": {
+		"bitoffset": 3, 
+		"firstbyte": 18
+		}, 
+		"Consigned_Power_ST": {
+		"firstbyte": 8
+		}, 
+		"Vehicle_speed": {
+		"firstbyte": 15
+		}, 
+		"Consigned_torque_ST": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Assistance_level": {
+		"firstbyte": 14
+		}, 
+		"Engine_stalled_function_state": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Velocity_ST": {
+		"firstbyte": 5
+		}, 
+		"Ignition_off_delay_state": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 19
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "DataRead.Fault_indicator_ST", 
+	"replybytes": "62011A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Fault_indicator_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22011A"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"name": "TesterPresent.WithResponse"
+	}, 
+	{
+	"name": "DataRead.Vehicle_speed", 
+	"replybytes": "6202040000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle_speed": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220204"
+	}, 
+	{
+	"name": "DataWrite.Boost curve2", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 15": {
+		"firstbyte": 5
+		}, 
+		"RPM 16": {
+		"firstbyte": 7
+		}, 
+		"RPM 17": {
+		"firstbyte": 9
+		}, 
+		"RPM 18": {
+		"firstbyte": 11
+		}, 
+		"RPM 19": {
+		"firstbyte": 13
+		}, 
+		"RPM 21": {
+		"firstbyte": 17
+		}, 
+		"RPM 20": {
+		"firstbyte": 15
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100020000000000000000000000000000"
+	}, 
+	{
+	"name": "Read memory rotation speed", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Motor_rotation_speed": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "23000008220002"
+	}, 
+	{
+	"name": "Read memory Temperature MOS", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU_Temperature": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "23000007380002"
+	}, 
+	{
+	"name": "DataWrite.Boost curve6", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 49": {
+		"firstbyte": 17
+		}, 
+		"RPM 48": {
+		"firstbyte": 15
+		}, 
+		"RPM 47": {
+		"firstbyte": 13
+		}, 
+		"RPM 46": {
+		"firstbyte": 11
+		}, 
+		"RPM 45": {
+		"firstbyte": 9
+		}, 
+		"RPM 44": {
+		"firstbyte": 7
+		}, 
+		"RPM 43": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100060000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Boost curve5", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 37": {
+		"firstbyte": 7
+		}, 
+		"RPM 38": {
+		"firstbyte": 9
+		}, 
+		"RPM 39": {
+		"firstbyte": 11
+		}, 
+		"RPM 36": {
+		"firstbyte": 5
+		}, 
+		"RPM 42": {
+		"firstbyte": 17
+		}, 
+		"RPM 41": {
+		"firstbyte": 15
+		}, 
+		"RPM 40": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100050000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Boost curve4", 
+	"replybytes": "7B21", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RPM 29": {
+		"firstbyte": 5
+		}, 
+		"RPM 32": {
+		"firstbyte": 11
+		}, 
+		"RPM 33": {
+		"firstbyte": 13
+		}, 
+		"RPM 30": {
+		"firstbyte": 7
+		}, 
+		"RPM 31": {
+		"firstbyte": 9
+		}, 
+		"RPM 34": {
+		"firstbyte": 15
+		}, 
+		"RPM 35": {
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B2100040000000000000000000000000000"
+	}
+], 
+"data": {
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "49110", 
+		"2": "285J6"
+	}
+	}, 
+	"Jour": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "day"
+	}, 
+	"RPM 45": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "28500"
+	}
+	}, 
+	"SparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"RPM 43": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53248": "CAN Bus Fault", 
+		"61443": "Battery Voltage", 
+		"22021": "Angle sensor", 
+		"22024": "HEPS_ECU_Fault", 
+		"22025": "HEPS_Fault _ Hall effect", 
+		"22036": "Derating"
+	}
+	}, 
+	"Oil_Viscosity_Compensation_Value0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.78125, 
+	"bitscount": 16, 
+	"offset": -25600.0
+	}, 
+	"Oil_Viscosity_Compensation_Value1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.78125, 
+	"bitscount": 16, 
+	"offset": -25600.0
+	}, 
+	"Oil_Viscosity_Compensation_Value2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.78125, 
+	"bitscount": 16, 
+	"offset": -25600.0
+	}, 
+	"RPM 19": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 49": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 48": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 47": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 46": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"Velocity_ST": {
+	"comment": "Steering wheel rotation speed", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "deg/s"
+	}, 
+	"RPM 44": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.vehicle_speed_threshold_low": {
+	"scaled": true, 
+	"comment": "DID - BOOST_vehicle_speed_threshold_low", 
+	"unit": "km/h"
+	}, 
+	"RPM 42": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 41": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 40": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number"
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Assistance_level": {
+	"scaled": true, 
+	"comment": "Pourcentage of assistance available", 
+	"unit": "%"
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.SW_speed_threshold_at_low_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_vehicle_speed_threshold_low", 
+	"step": 10.0, 
+	"unit": "\u00b0/s"
+	}, 
+	"Ignition_off_delay_state": {
+	"comment": "State of the ignition OFF delay mode", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not running", 
+		"1": "running"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Consigned_Power_ST": {
+	"scaled": true, 
+	"comment": "Value of the calculated motor current (current demand)", 
+	"unit": "A", 
+	"signed": true
+	}, 
+	"RPM 39": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"Vehicle_speed": {
+	"comment": "Vehicle speed signal", 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"SessionName": {
+	"lists": {
+		"128": "Defaut", 
+		"160": "Bureau d'\u00e9tude", 
+		"192": "Apr\u00e8s vente"
+	}
+	}, 
+	"RPM 32": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 33": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 30": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 31": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 36": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 37": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 34": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 35": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"Mois": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "Month"
+	}, 
+	"HEPS Tuning Selection": {
+	"comment": "HEPS EEPROM tuning selection 0 = downloaded 1 = JTEKT", 
+	"lists": {
+		"0": "tuning 0", 
+		"1": "tuning 1", 
+		"2": "tuning 2", 
+		"3": "tuning 3", 
+		"4": "tuning 4", 
+		"5": "tuning 5"
+	}
+	}, 
+	"Flag wheel steering angle sensor present": {
+	"comment": "Wheel angle sensor present after writing the boost curve", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.high_voltage_at_high_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_high_voltage_at_high_veh_speed", 
+	"step": 0.05, 
+	"unit": "V", 
+	"offset": 11.5
+	}, 
+	"CEM Number": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"MUX messaging reference": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Koyo_HPI serial number": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RPM 29": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 28": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RPM 21": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 20": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 23": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 22": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 25": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 24": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 27": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 26": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"ABS_ESP absent": {
+	"byte": true
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.hold_duration_at_low_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_hold_duration_at_low_veh_speed", 
+	"unit": "s"
+	}, 
+	"Power_module_temperature": {
+	"scaled": true, 
+	"comment": "Power module temperature measured", 
+	"unit": "\u00b0C"
+	}, 
+	"Ignition off delay timer": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "temps arr\u00eat GEP", 
+	"bitscount": 16, 
+	"unit": "s."
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"RPM 14": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 15": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 16": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 17": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 10": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 11": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 12": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 13": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 18": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.SW_speed_threshold_at_high_veh_speed": {
+	"scaled": true, 
+	"comment": "BOOST_vehicle_speed_threshold_high", 
+	"step": 10.0, 
+	"unit": "\u00b0/s"
+	}, 
+	"Consigned_Speed_ST": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "value of the motor rotation speed", 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.hold_duration_at_high_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_hold_duration_at_high_veh_speed", 
+	"unit": "s"
+	}, 
+	"Vit ang3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Vit ang2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Vit ang1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Vit ang0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Vit ang6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Vit ang5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Vit ang4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16
+	}, 
+	"Filtered_Vehicle_speed": {
+	"scaled": true, 
+	"comment": "Vehicle speed filtered", 
+	"unit": "km/h"
+	}, 
+	"Motor_rotation_speed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"BUS OFF parameter": {
+	"byte": true
+	}, 
+	"Mute module parameter": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Consigned_torque_ST": {
+	"scaled": true, 
+	"comment": "value of the calculated torque", 
+	"unit": "N.m", 
+	"signed": true
+	}, 
+	"Oil_Viscosity_Compensation_Temperature1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.003906, 
+	"bitscount": 16, 
+	"offset": -50.0
+	}, 
+	"Oil_Viscosity_Compensation_Temperature0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.003906, 
+	"bitscount": 16, 
+	"offset": -50.0
+	}, 
+	"Oil_Viscosity_Compensation_Temperature2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.003906, 
+	"bitscount": 16, 
+	"offset": -50.0
+	}, 
+	"ECM_absent": {
+	"byte": true
+	}, 
+	"Voltage_ST": {
+	"comment": "Battery voltage measured within ECU", 
+	"divideby": 256.0, 
+	"bitscount": 16, 
+	"format": "0.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.high_voltage_at_low_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_high_voltage_at_low_veh_speed", 
+	"step": 0.05, 
+	"unit": "V", 
+	"offset": 11.5
+	}, 
+	"CRC VIN": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "Check"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Engine_status": {
+	"comment": "State of vehicle engine", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "engine stopped", 
+		"1": "Reserved", 
+		"2": "Independant running engine", 
+		"3": "Running engine-driven"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "SignalBiasLevelOutofRange/ZeroAdjustmentFailure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component/system operation obstructed/blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"GADE": {
+	"comment": "General Applicative Diag Enable", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "FaultsReports.Alerts ActiveDuringCranking enabled", 
+		"1": "FaultsReports/Alerts NotRelatedTo APC enabled", 
+		"2": "Faults reports and alerts are enabled", 
+		"3": "unavailable"
+	}
+	}, 
+	"RPM 38": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Ignition_Status": {
+	"comment": "State of ignition signal", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Ignition is off", 
+		"1": "Ignition is on"
+	}
+	}, 
+	"Default_vehicle_speed_mode": {
+	"comment": "State of the default vehicle speed mode", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not running", 
+		"1": "running"
+	}
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"ECU_Temperature": {
+	"scaled": true, 
+	"comment": "ECU temperature measured", 
+	"unit": "\u00b0C"
+	}, 
+	"Fault_indicator_ST": {
+	"comment": "Status of the fault lamp requested", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "No failure", 
+		"1": "Minor failure", 
+		"2": "Major failure", 
+		"3": "Reserved"
+	}
+	}, 
+	"Power_ST": {
+	"scaled": true, 
+	"comment": "Value of the motor current supplied", 
+	"unit": "A", 
+	"signed": true
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.low_voltage_at_low_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_low_voltage_at_low_veh_speed", 
+	"step": 0.05, 
+	"unit": "V", 
+	"offset": 11.5
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"136": "BOMC", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.vehicle_speed_threshold_high": {
+	"scaled": true, 
+	"comment": "DID - BOOST_vehicle_speed_threshold_high", 
+	"unit": "km/h"
+	}, 
+	"DID_BOOST function activation": {
+	"comment": "BOOST function activation", 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"MAX_RPM4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"MAX_RPM5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"MAX_RPM6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"MAX_RPM0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"MAX_RPM1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"MAX_RPM2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"MAX_RPM3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"Oil_Viscosity_Compensation_factor5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"Oil_Viscosity_Compensation_factor4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"Annee": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "Year"
+	}, 
+	"Oil_Viscosity_Compensation_factor6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"Oil_Viscosity_Compensation_factor1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"Oil_Viscosity_Compensation_factor0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"Oil_Viscosity_Compensation_factor3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"Oil_Viscosity_Compensation_factor2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 3.05e-05, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"Engine_stalled_function_state": {
+	"comment": "State of the engine stalled mode", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not running", 
+		"1": "running"
+	}
+	}, 
+	"Vsp5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"Vsp4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"Vsp6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"Vsp1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"Vsp0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"Vsp3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"Vsp2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16
+	}, 
+	"RPM 2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 7": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 8": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"RPM 9": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 78125.0, 
+	"divideby": 100000.0, 
+	"bitscount": 16
+	}, 
+	"DID_BOOST_MinimumVoltageBySteer.low_voltage_at_high_veh_speed": {
+	"scaled": true, 
+	"comment": "DID - BOOST_low_voltage_at_low_veh_speed", 
+	"step": 0.05, 
+	"unit": "V", 
+	"offset": 11.5
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"byte": true
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

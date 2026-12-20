@@ -1,0 +1,2462 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "18DAF272", 
+	"funcname": "ADB-L", 
+	"funcaddr": "7B", 
+	"send_id": "18DA72F2"
+}, 
+"devices": [
+	{
+	"dtc": 38468, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Left_WdotsLEDFail"
+	}, 
+	{
+	"dtc": 38452, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Left_LEDModule"
+	}, 
+	{
+	"dtc": 38466, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Left_FANHighBeam-Fail"
+	}, 
+	{
+	"dtc": 38456, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Left_ADBDriverFail"
+	}, 
+	{
+	"dtc": 38464, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Left_FANLowBeam_Fail"
+	}
+], 
+"ecuname": "ADB-DriverLEFT_SW7", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "VALEO", 
+	"version": "0000", 
+	"soft": "V00.00"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "VALEO", 
+	"version": "1746", 
+	"soft": "V03.00"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "VALEO", 
+	"version": "1806", 
+	"soft": "V03.10"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "VALEO", 
+	"version": "1816", 
+	"soft": "V04.00"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "VALEO", 
+	"version": "1908", 
+	"soft": "V07.01"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataRead.LeftLEDsFail", 
+	"replybytes": "620329", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftLEDsFail.M3L3": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M4L4": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftLEDsFail.M4L3": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftLEDsFail.M4L2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M4L1": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M2L1": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M2L3": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M2L2": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M2L5": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M2L4": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M3L1": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M1L2": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M1L3": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M3L2": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M1L1": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDsFail.M3L4": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M3L5": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDsFail.M1L4": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "220329"
+	}, 
+	{
+	"name": "DataRead.LeftWdotsNbreLEDFailure", 
+	"replybytes": "620381", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftWdotsNbreLEDFailure": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220381"
+	}, 
+	{
+	"name": "OutputControl.Start.LeftLEDRef", 
+	"replybytes": "6F030000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F031603000000000000006400000000000000000000"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F188", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead.DTCExtendedData.Mileage", 
+	"replybytes": "62F0D0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F0D0"
+	}, 
+	{
+	"name": "DataRead.LeftADB_Current", 
+	"replybytes": "620463", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftADB_Current.Value1": {
+		"firstbyte": 4
+		}, 
+		"LeftADB_Current.Value2": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "220463"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "DataRead.Left_ADBDriver_Temp", 
+	"replybytes": "620472", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Left_ADBDriver_Temp.Value": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220472"
+	}, 
+	{
+	"name": "ECUReset", 
+	"replybytes": "5101", 
+	"deny_sds": [
+		"nosds", 
+		"plant"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "6F000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F0000000000"
+	}, 
+	{
+	"name": "OutputControl.StopLeftWDots", 
+	"replybytes": "6F032E00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F032F00"
+	}, 
+	{
+	"name": "DataRead.ResetCounter", 
+	"replybytes": "620360", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ResetCounter.TypeResetOcc1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ResetCounter.OdometerOcc14": {
+		"ref": true, 
+		"firstbyte": 58
+		}, 
+		"ResetCounter.TypeResetOcc3": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"ResetCounter.TypeResetOcc2": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"ResetCounter.TypeResetOcc5": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"ResetCounter.TypeResetOcc4": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"ResetCounter.TypeResetOcc7": {
+		"ref": true, 
+		"firstbyte": 29
+		}, 
+		"ResetCounter.TypeResetOcc6": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"ResetCounter.TypeResetOcc9": {
+		"ref": true, 
+		"firstbyte": 37
+		}, 
+		"ResetCounter.TypeResetOcc8": {
+		"ref": true, 
+		"firstbyte": 33
+		}, 
+		"ResetCounter.OdometerOcc15": {
+		"ref": true, 
+		"firstbyte": 62
+		}, 
+		"ResetCounter.OdometerOcc16": {
+		"ref": true, 
+		"firstbyte": 66
+		}, 
+		"ResetCounter.OdometerOcc10": {
+		"ref": true, 
+		"firstbyte": 42
+		}, 
+		"ResetCounter.OdometerOcc12": {
+		"ref": true, 
+		"firstbyte": 50
+		}, 
+		"ResetCounter.OdometerOcc11": {
+		"ref": true, 
+		"firstbyte": 46
+		}, 
+		"ResetCounter.OdometerOcc2": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ResetCounter.OdometerOcc3": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"ResetCounter.OdometerOcc1": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ResetCounter.OdometerOcc6": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ResetCounter.OdometerOcc7": {
+		"ref": true, 
+		"firstbyte": 30
+		}, 
+		"ResetCounter.OdometerOcc4": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"ResetCounter.OdometerOcc5": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"ResetCounter.OdometerOcc8": {
+		"ref": true, 
+		"firstbyte": 34
+		}, 
+		"ResetCounter.OdometerOcc9": {
+		"ref": true, 
+		"firstbyte": 38
+		}, 
+		"ResetCounter.OdometerOcc13": {
+		"ref": true, 
+		"firstbyte": 54
+		}, 
+		"ResetCounter.Number": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ResetCounter.TypeResetOcc15": {
+		"ref": true, 
+		"firstbyte": 61
+		}, 
+		"ResetCounter.TypeResetOcc14": {
+		"ref": true, 
+		"firstbyte": 57
+		}, 
+		"ResetCounter.TypeResetOcc16": {
+		"ref": true, 
+		"firstbyte": 65
+		}, 
+		"ResetCounter.TypeResetOcc11": {
+		"ref": true, 
+		"firstbyte": 45
+		}, 
+		"ResetCounter.TypeResetOcc10": {
+		"ref": true, 
+		"firstbyte": 41
+		}, 
+		"ResetCounter.TypeResetOcc13": {
+		"ref": true, 
+		"firstbyte": 53
+		}, 
+		"ResetCounter.TypeResetOcc12": {
+		"ref": true, 
+		"firstbyte": 49
+		}
+	}, 
+	"minbytes": 68, 
+	"sentbytes": "220360"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataRead.LeftNbreLEDsFailure", 
+	"replybytes": "620350", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftNbreLEDsFailure": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220350"
+	}, 
+	{
+	"name": "DataRead.LefttFAN_FAIL", 
+	"replybytes": "620356", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LefttFAN_FAIL.HB_FanStatus": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LefttFAN_FAIL.LB_FANStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220356"
+	}, 
+	{
+	"name": "DataRead.LeftADB_State", 
+	"replybytes": "620331", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftADB_State": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220331"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.LeftLEDs_PWM_Value", 
+	"replybytes": "620485", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftLEDs_PWM_Value.M3L3": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"LeftLEDs_PWM_Value.M3L2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"LeftLEDs_PWM_Value.M3L1": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"LeftLEDs_PWM_Value.M1L2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDs_PWM_Value.M3L5": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"LeftLEDs_PWM_Value.M3L4": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"LeftLEDs_PWM_Value.M2L2": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"LeftLEDs_PWM_Value.M2L3": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"LeftLEDs_PWM_Value.M2L1": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"LeftLEDs_PWM_Value.M4L1": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"LeftLEDs_PWM_Value.M2L4": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"LeftLEDs_PWM_Value.M4L3": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"LeftLEDs_PWM_Value.M4L4": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"LeftLEDs_PWM_Value.M4L2": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"LeftLEDs_PWM_Value.M1L1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDs_PWM_Value.M1L3": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftLEDs_PWM_Value.M2L5": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"LeftLEDs_PWM_Value.M1L4": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "220485"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 67, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "OutputControl.Stop.LeftHBFAN", 
+	"replybytes": "6F0328", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F032800"
+	}, 
+	{
+	"name": "OutputControl.Stop.LeftLBFAN", 
+	"replybytes": "6F0328", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F032B00"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F190", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead.Read.OutputControl.LeftWDots", 
+	"replybytes": "62032F00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "22032F"
+	}, 
+	{
+	"name": "DataRead.ConfigDataReferenceAfterConfigProcess", 
+	"replybytes": "62F1A2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ConfigDataReferenceAfterConfigProcess": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A2"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.Left_OutVoltage2", 
+	"replybytes": "620470", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Left_OutVoltage2": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220470"
+	}, 
+	{
+	"name": "DataRead.Left_OutVoltage1", 
+	"replybytes": "62046F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Left_OutVoltage1": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22046F"
+	}, 
+	{
+	"name": "OutputControl.Start.LeftLED", 
+	"replybytes": "6F030200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"LeftLED03PWM": {
+		"firstbyte": 7
+		}, 
+		"LeftLED04PWM": {
+		"firstbyte": 8
+		}, 
+		"LeftLED07PWM": {
+		"firstbyte": 11
+		}, 
+		"LeftLED06PWM": {
+		"firstbyte": 10
+		}, 
+		"LeftLED05PWM": {
+		"firstbyte": 9
+		}, 
+		"LeftLED14PWM": {
+		"firstbyte": 18
+		}, 
+		"LeftLED09PWM": {
+		"firstbyte": 13
+		}, 
+		"LeftLED12PWM": {
+		"firstbyte": 16
+		}, 
+		"LeftLED11PWM": {
+		"firstbyte": 15
+		}, 
+		"LeftLED13PWM": {
+		"firstbyte": 17
+		}, 
+		"LeftLED02PWM": {
+		"firstbyte": 6
+		}, 
+		"LeftLED16PWM": {
+		"firstbyte": 20
+		}, 
+		"LeftLED08PWM": {
+		"firstbyte": 12
+		}, 
+		"LeftLED18PWM": {
+		"firstbyte": 22
+		}, 
+		"LeftLED15PWM": {
+		"firstbyte": 19
+		}, 
+		"LeftLED10PWM": {
+		"firstbyte": 14
+		}, 
+		"LeftLED17PWM": {
+		"firstbyte": 21
+		}, 
+		"LeftLED01PWM": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F031603334B5E632D455B645B273F56635E39516161"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F194", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataRead.LeftWdotsLED_Fail", 
+	"replybytes": "620351", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftWdotsLED_Fail": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220351"
+	}, 
+	{
+	"name": "OutputControl.Stop.FullLeftHdlp", 
+	"replybytes": "6F0300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F030100"
+	}, 
+	{
+	"name": "DataRead.ADBLeft_Temp", 
+	"replybytes": "620465", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ADBLeft_Temp.Value2": {
+		"firstbyte": 5
+		}, 
+		"ADBLeft_Temp.Value1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220465"
+	}, 
+	{
+	"name": "DataRead.IndexSrvData", 
+	"replybytes": "62F011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IndexSrvData": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F011"
+	}, 
+	{
+	"name": "DataRead.Read.OutputControl.LeftLED", 
+	"replybytes": "62031600", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "220316"
+	}, 
+	{
+	"name": "DataRead.OperationalReference", 
+	"replybytes": "62F012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OperationalReference": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F012"
+	}, 
+	{
+	"name": "DataRead.FailureLeftLED_Unavailable", 
+	"replybytes": "620354", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"FailureLeftLED_Unavailable": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220354"
+	}, 
+	{
+	"name": "DataRead.BootVersion", 
+	"replybytes": "62F180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BootVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "22F180"
+	}, 
+	{
+	"name": "DataRead.Read.OutputControl.LeftHBFAN", 
+	"replybytes": "62032800", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "220328"
+	}, 
+	{
+	"name": "DataRead.DTCOccurenceCounter", 
+	"replybytes": "62F0D1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCOccurenceCounter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F0D1"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "OutputControl.Stop.LeftLED", 
+	"replybytes": "6F0305", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F031600"
+	}, 
+	{
+	"name": "DataRead.Read.OutputControl.LeftLBFAN", 
+	"replybytes": "62032B00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "22032B"
+	}, 
+	{
+	"name": "OutputControl.Start.LeftWDots", 
+	"replybytes": "6F032E00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F032F0301"
+	}, 
+	{
+	"name": "DataRead.Read.OutputControl.FullLeftHdlp", 
+	"replybytes": "62030100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "220301"
+	}, 
+	{
+	"name": "DataRead.Left_ADBBIN", 
+	"replybytes": "620467", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Left_ADBBIN.Value1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Left_ADBBIN.Value2": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220467"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F195", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.LeftADBDriver_Supply", 
+	"replybytes": "620461", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftADBDriver_Supply": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220461"
+	}, 
+	{
+	"name": "DataRead.ADB_LeftTunnel", 
+	"replybytes": "620305", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ADB_LeftTunnel.RightBoundaryTrafficSign1": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ADB_LeftTunnel.RightBoundaryTrafficSign2": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ADB_LeftTunnel.LeftBoundaryTrafficSign1": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ADB_LeftTunnel.LeftBoundaryVehicule": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ADB_LeftTunnel.LeftBoundaryTrafficSign2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"ADB_LeftTunnel.RightBoundaryVehicule": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "220305"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataRead.LeftWdots_Current", 
+	"replybytes": "62046C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftWdots_Current": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22046C"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F191", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "DataWrite.ConfigDataReferenceAfterConfigProcess", 
+	"replybytes": "6EF1A2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ConfigDataReferenceAfterConfigProcess": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1A200000000000000000000"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.applicationDataIdentification", 
+	"replybytes": "62F182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"applicationDataIdentification": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 14, 
+	"sentbytes": "22F182"
+	}, 
+	{
+	"name": "OutputControl.Start.FullLeftHdlp", 
+	"replybytes": "6F030000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F03010301"
+	}, 
+	{
+	"name": "OutputControl.Start.LeftLBFAN", 
+	"replybytes": "6F032A00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F032B0301"
+	}, 
+	{
+	"name": "DataRead.LeftLEDStatus", 
+	"replybytes": "620498", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LeftLEDStatus.M2L1": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M2L3": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M4L4": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftLEDStatus.M4L3": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftLEDStatus.M4L2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M4L1": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M2L5": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M3L1": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M3L2": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M3L3": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M3L4": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M3L5": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftLEDStatus.M1L2": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M1L3": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M1L1": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M2L2": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M1L4": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftLEDStatus.M2L4": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "220498"
+	}, 
+	{
+	"name": "OutputControl.Start.LeftHBFAN", 
+	"replybytes": "6F032800", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"IOCTL.DataIdentifier": {
+		"firstbyte": 2
+		}, 
+		"IOCTL.StatusRecord.Parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2F03280301"
+	}
+], 
+"data": {
+	"ResetCounter.OdometerOcc14": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc15": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc16": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"LefttFAN_FAIL.HB_FanStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Failure", 
+		"1": "Failure"
+	}
+	}, 
+	"ResetCounter.OdometerOcc10": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc11": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc12": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc13": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"applicationDataIdentification": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Calibration Number"
+	}, 
+	"LeftLEDs_PWM_Value.M1L1": {
+	"scaled": true, 
+	"comment": "PWM value for each ADB LED module"
+	}, 
+	"LeftLEDs_PWM_Value.M1L3": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M1L2": {
+	"scaled": true
+	}, 
+	"LeftNbreLEDsFailure": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M1L4": {
+	"scaled": true
+	}, 
+	"LeftWdots_Current": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "ADB LED Ouput Current", 
+	"bitscount": 16, 
+	"unit": "mA"
+	}, 
+	"ResetCounter.TypeResetOcc6": {
+	"scaled": true
+	}, 
+	"OperationalReference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "OperationalReference"
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"LeftWdotsLED_Fail": {
+	"lists": {
+		"0": "No Failure", 
+		"1": "Failure"
+	}
+	}, 
+	"LeftADB_Current.Value2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "ADB LED Ouput Current", 
+	"bitscount": 16, 
+	"unit": "mA"
+	}, 
+	"LeftLEDStatus.M2L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M2L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M2L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M2L5": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M2L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDs_PWM_Value.M4L4": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M4L1": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M4L2": {
+	"scaled": true
+	}, 
+	"LeftLED09PWM": {
+	"scaled": true
+	}, 
+	"ADBLeft_Temp.Value2": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"offset": -40.0
+	}, 
+	"ADBLeft_Temp.Value1": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"offset": -40.0
+	}, 
+	"LeftLEDStatus.M1L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M1L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"LeftLEDStatus.M1L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M1L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"38456": "Left_ADBDriverFail", 
+		"38464": "Left_FANLowBeam_Fail", 
+		"38466": "Left_FANHighBeam-Fail", 
+		"38452": "Left_LEDModule", 
+		"38468": "Left_WdotsLEDFail"
+	}
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM"
+	}, 
+	"LeftLEDs_PWM_Value.M3L5": {
+	"scaled": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number"
+	}, 
+	"LeftLEDsFail.M2L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M2L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M2L5": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M2L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLED04PWM": {
+	"scaled": true
+	}, 
+	"LeftLEDsFail.M3L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M3L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M3L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M3L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M3L5": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IndexSrvData": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"LeftLED06PWM": {
+	"scaled": true
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"ADB_LeftTunnel.LeftBoundaryTrafficSign1": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"SessionName": {
+	"comment": "Diagnostic session values. See documentation for more information.", 
+	"lists": {
+		"1": "DefaultSession", 
+		"2": "ProgrammingSession", 
+		"3": "ExtendedDiagnosticSession", 
+		"4": "SafetySystemDiagnosticSession"
+	}
+	}, 
+	"ADB_LeftTunnel.LeftBoundaryTrafficSign2": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftWdotsNbreLEDFailure": {
+	"scaled": true
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "ECU serial number"
+	}, 
+	"LeftLED11PWM": {
+	"scaled": true
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48, 
+	"comment": "Software Number (Supplier)"
+	}, 
+	"LeftLED02PWM": {
+	"scaled": true
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Left_ADBBIN.Value1": {
+	"scaled": true
+	}, 
+	"Left_ADBBIN.Value2": {
+	"scaled": true
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"LeftLED14PWM": {
+	"scaled": true
+	}, 
+	"LefttFAN_FAIL.LB_FANStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Failure", 
+		"1": "Failure"
+	}
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ConfigDataReferenceAfterConfigProcess": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"LeftADBDriver_Supply": {
+	"comment": "ADB Driver Voltage Supply", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Left_ADBDriver_Temp.Value": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"offset": -40.0
+	}, 
+	"LeftLED15PWM": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"LeftLEDsFail.M2L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"diagnosticVersion": {
+	"comment": "VDIAG", 
+	"byte": true
+	}, 
+	"ResetCounter.TypeResetOcc1": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc3": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc2": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc5": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc4": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc7": {
+	"scaled": true
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Hardware Number"
+	}, 
+	"ResetCounter.TypeResetOcc9": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc8": {
+	"scaled": true
+	}, 
+	"LeftADB_State": {
+	"lists": {
+		"0": "ADB Operationnel", 
+		"1": "ADB in defect"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"10": "General Electrical Failures - 2", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"LeftLED01PWM": {
+	"scaled": true
+	}, 
+	"LeftLED10PWM": {
+	"scaled": true
+	}, 
+	"ResetCounter.OdometerOcc2": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc3": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc1": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc6": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc7": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc4": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc5": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc8": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"ResetCounter.OdometerOcc9": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "Software Version (Supplier)"
+	}, 
+	"OutputControlCommand": {
+	"comment": "Input Output control parameter list", 
+	"lists": {
+		"0": "Stop", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "Start Permanent"
+	}
+	}, 
+	"LeftLEDsFail.M1L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M1L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M1L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M1L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLED05PWM": {
+	"scaled": true
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"scaled": true, 
+	"comment": "Not applicable", 
+	"bitscount": 4
+	}, 
+	"BootVersion": {
+	"bytesascii": true, 
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48, 
+	"comment": "BootSoftwareIdentificationDataIdentifier"
+	}, 
+	"LeftLEDsFail.M4L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M4L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDsFail.M4L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDStatus.M3L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M3L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M3L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M3L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLED16PWM": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"LeftLED18PWM": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLEDs_PWM_Value.M3L3": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M3L2": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M3L1": {
+	"scaled": true
+	}, 
+	"LeftLEDStatus.M4L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M4L3": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M4L2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDStatus.M4L1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"LeftLEDs_PWM_Value.M3L4": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M2L2": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M2L3": {
+	"scaled": true
+	}, 
+	"IOCTL.DataIdentifier": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Data Identifier received in reply to InputOutputControl request"
+	}, 
+	"LeftLEDs_PWM_Value.M2L1": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M2L4": {
+	"scaled": true
+	}, 
+	"LeftLEDs_PWM_Value.M2L5": {
+	"scaled": true
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Left_OutVoltage1": {
+	"comment": "ADB LED Ouput Voltage", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Left_OutVoltage2": {
+	"comment": "ADB LED Ouput Voltage", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "List of Data Identifiers for Input Output Control - The list defined here is AN EXAMPLE.", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"808": "Left_HighBeam_FAN", 
+		"769": "Left_HighBeam", 
+		"811": "Left_LowBeam_FAN", 
+		"790": "Left_LEDs", 
+		"815": "Left_WDots"
+	}
+	}, 
+	"LeftLED17PWM": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"FailureLeftLED_Unavailable": {
+	"lists": {
+		"0": "No Failure", 
+		"1": "Failure"
+	}
+	}, 
+	"ADB_LeftTunnel.LeftBoundaryVehicule": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"LeftLED12PWM": {
+	"scaled": true
+	}, 
+	"LeftLED03PWM": {
+	"scaled": true
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"10": "General Electrical Failures - 2", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adj. failure", 
+		"41": "signal signal invalid", 
+		"42": "signal stuck in range", 
+		"43": "signal cross coupled", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"86": "invalid or incompatible configuration", 
+		"87": "invalid or incompatible software component", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"124": "Slow Response", 
+		"125": "Actuator Stuck On", 
+		"127": "Actuator Stuck Off", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or sys. operation obstructed or blocked", 
+		"152": "component or system over temperature", 
+		"153": "Exceeded Learning Limit", 
+		"154": "component or system operating conditions", 
+		"155": "High/Excessive Flow", 
+		"156": "Low/Insufficient Flow", 
+		"158": "Stuck On", 
+		"159": "Stuck Off", 
+		"161": "System Voltage", 
+		"162": "System Voltage Low", 
+		"163": "System Voltage High"
+	}
+	}, 
+	"OutputControlStatus": {
+	"comment": "Testing output : Status", 
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually Stopped"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Not applicable"
+	}, 
+	"ResetCounter.Number": {
+	"scaled": true
+	}, 
+	"LeftLED13PWM": {
+	"scaled": true
+	}, 
+	"LeftADB_Current.Value1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "ADB LED Ouput Current", 
+	"bitscount": 16, 
+	"unit": "mA"
+	}, 
+	"IOCTL.StatusRecord.Parameter": {
+	"comment": "Input Output control status", 
+	"lists": {
+		"0": "returnControlToECU", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "shortTermAdjustment"
+	}
+	}, 
+	"LeftLEDsFail.M4L4": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ADB_LeftTunnel.RightBoundaryTrafficSign1": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"ADB_LeftTunnel.RightBoundaryTrafficSign2": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "DTC count"
+	}, 
+	"LeftLEDs_PWM_Value.M4L3": {
+	"scaled": true
+	}, 
+	"LeftLED07PWM": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc15": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc14": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc16": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc11": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc10": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc13": {
+	"scaled": true
+	}, 
+	"ResetCounter.TypeResetOcc12": {
+	"scaled": true
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LeftLED08PWM": {
+	"scaled": true
+	}, 
+	"DTCOccurenceCounter": {
+	"scaled": true
+	}, 
+	"ADB_LeftTunnel.RightBoundaryVehicule": {
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"LeftLEDStatus.M3L5": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}
+}
+}

@@ -1,0 +1,1753 @@
+{
+"obd": {
+	"baudrate": 250000, 
+	"protocol": "CAN", 
+	"recv_id": "5B7", 
+	"funcname": "TPAD", 
+	"funcaddr": "EC", 
+	"send_id": "637"
+}, 
+"devices": [
+	{
+	"dtc": 50215, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D50215"
+	}, 
+	{
+	"dtc": 53312, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D53312"
+	}, 
+	{
+	"dtc": 38059, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D38059"
+	}, 
+	{
+	"dtc": 49512, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D49512"
+	}, 
+	{
+	"dtc": 40806, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D40806"
+	}, 
+	{
+	"dtc": 38251, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D38251"
+	}, 
+	{
+	"dtc": 41229, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D41229"
+	}, 
+	{
+	"dtc": 49493, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D49493"
+	}, 
+	{
+	"dtc": 49479, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D49479"
+	}, 
+	{
+	"dtc": 41227, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D41227"
+	}, 
+	{
+	"dtc": 38313, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D38313"
+	}, 
+	{
+	"dtc": 41226, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D41226"
+	}, 
+	{
+	"dtc": 38314, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D38314"
+	}, 
+	{
+	"dtc": 41230, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D41230"
+	}, 
+	{
+	"dtc": 50211, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D50211"
+	}
+], 
+"ecuname": "TPAD470_00.00.03_Variant_Series_007_X_14_20170421", 
+"autoidents": [
+	{
+	"diagversion": "007", 
+	"supplier": "1111", 
+	"version": "0000", 
+	"soft": "2222"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCOccurrenceCounter", 
+	"replybytes": "5906000000008200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000082"
+	}, 
+	{
+	"name": "Hard Reset.1", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "1101", 
+	"replybytes": "5101"
+	}, 
+	{
+	"name": "DataRead.Hardware Supplier Identification Read", 
+	"replybytes": "62F1540000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Hardware Supplier Identification": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F154"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Default Start.1", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "1001", 
+	"replybytes": "5001"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "19020C", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "Erase Mirror Memory Start", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3101FF02", 
+	"replybytes": "71FF02"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.Active Diagnostic Information Read", 
+	"replybytes": "62F10000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Active Diagnostic Session": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"ECU Software Mode": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Identification": {
+		"firstbyte": 4
+		}, 
+		"Active Diagnostic Variant": {
+		"firstbyte": 5
+		}, 
+		"Active Diagnostic Version": {
+		"firstbyte": 6
+		}, 
+		"Gateway": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F100"
+	}, 
+	{
+	"name": "DataRead.ECU Serial Number Read", 
+	"replybytes": "62F18C00000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU Serial Number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.Finger Coordinates Read", 
+	"replybytes": "6221180000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"a5th Finger x": {
+		"firstbyte": 20
+		}, 
+		"a4th Finger y": {
+		"firstbyte": 18
+		}, 
+		"a5th Finger y": {
+		"firstbyte": 22
+		}, 
+		"a1st Finger y": {
+		"firstbyte": 6
+		}, 
+		"a4th Finger x": {
+		"firstbyte": 16
+		}, 
+		"a3rd Finger x": {
+		"firstbyte": 12
+		}, 
+		"a3rd Finger y": {
+		"firstbyte": 14
+		}, 
+		"a1st Finger x": {
+		"firstbyte": 4
+		}, 
+		"a2nd Finger y": {
+		"firstbyte": 10
+		}, 
+		"a2nd Finger x": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "222118"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Extended Start.1", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "1003", 
+	"replybytes": "5003"
+	}, 
+	{
+	"name": "DataRead.MBC ECU Identification - Software Logical Block Part Number(s) Read", 
+	"replybytes": "62F121000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Software Logical Block 1 Part Number": {
+		"firstbyte": 14
+		}, 
+		"Software Logical Block 0 Part Number": {
+		"firstbyte": 4
+		}, 
+		"Software Logical Block 2 Part Number": {
+		"firstbyte": 24
+		}
+	}, 
+	"minbytes": 33, 
+	"sentbytes": "22F121"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.Software Supplier Identification Read", 
+	"replybytes": "62F155000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Software Logical Block 0 Supplier Identification": {
+		"firstbyte": 4
+		}, 
+		"Software Logical Block 0 Supplier Identification 1": {
+		"firstbyte": 6
+		}, 
+		"Software Logical Block 0 Supplier Identification 2": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "22F155"
+	}, 
+	{
+	"name": "Active Haptic - Funcion Test Start", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31010610", 
+	"replybytes": "710610"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.Actual E-Stand Read", 
+	"replybytes": "620800000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"String E-Stand": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "220800"
+	}, 
+	{
+	"name": "DataRead.MBC ECU Identification - Hardware Part Number Read", 
+	"replybytes": "62F11100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Hardware Part Number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F111"
+	}
+], 
+"data": {
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "VIN lu dans la trameg\u00e9n\u00e9rique $2181"
+	}, 
+	"ECU Serial Number": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Active Diagnostic Version": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"CrcOfLogSave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"a5th Finger y": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB coding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually stopped"
+	}
+	}, 
+	"Identification": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"signed": true
+	}, 
+	"Active Diagnostic Variant": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"SessionName": {
+	"lists": {
+		"192": "ExtendedDiagnosticSession", 
+		"129": "DefaultSession", 
+		"133": "ProgrammingSession", 
+		"134": "DevelopmentSession"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"ProgrammingToolReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Software Logical Block 0 Supplier Identification 2": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "Reserved (Value '0')", 
+		"1": "Becker", 
+		"2": "Blaupunkt", 
+		"3": "Bosch", 
+		"4": "MB", 
+		"5": "HuF", 
+		"6": "Kammerer", 
+		"7": "Kostal", 
+		"8": "Siemens", 
+		"9": "Stribel", 
+		"10": "MicroHeat", 
+		"11": "JATCO", 
+		"12": "Cummins", 
+		"13": "ZF Lenksysteme", 
+		"14": "Nidec Motors & Actuators", 
+		"15": "S&T Daewoo (Science & Technology Deawoo)", 
+		"16": "SWF", 
+		"17": "VDO", 
+		"18": "Webasto", 
+		"19": "Dornier", 
+		"20": "TEG", 
+		"21": "Hella", 
+		"22": "Lucas", 
+		"23": "GKR", 
+		"24": "MBB", 
+		"25": "Motometer", 
+		"26": "Daimler", 
+		"27": "Sanden", 
+		"28": "IEE", 
+		"29": "ASK", 
+		"30": "U-Shin", 
+		"31": "Volkswagen", 
+		"32": "Borg", 
+		"33": "Temic", 
+		"34": "Teves", 
+		"35": "BorgWarner", 
+		"36": "MED S.P.A", 
+		"37": "DENSO", 
+		"38": "ZF", 
+		"39": "TRW", 
+		"40": "Dunlop", 
+		"41": "LUK", 
+		"42": "Hyundai Autonet", 
+		"43": "Freightliner", 
+		"44": "TAKATA-PETRI", 
+		"45": "Haldex", 
+		"46": "Hirschmann", 
+		"47": "e2v Technology", 
+		"48": "Magneti Marelli", 
+		"49": "DODUCO", 
+		"50": "Alpine", 
+		"51": "AMC (AEG Mobile Com.)", 
+		"52": "Bose", 
+		"53": "Dasa", 
+		"54": "Motorola", 
+		"55": "Nokia", 
+		"56": "Panasonic", 
+		"57": "APAG", 
+		"58": "Rialtosoft", 
+		"59": "Applicom", 
+		"60": "Conti Temic", 
+		"61": "Cherry", 
+		"62": "TI Automotive", 
+		"63": "Kongsberg Automotive", 
+		"64": "Delphi", 
+		"65": "Alfmeier", 
+		"66": "Sidler", 
+		"67": "Marquardt", 
+		"68": "Wehrle", 
+		"69": "megamos", 
+		"70": "ADC", 
+		"71": "BERU", 
+		"72": "Valeo", 
+		"73": "Magna", 
+		"74": "Allison", 
+		"75": "Isringhausen", 
+		"76": "Grammer", 
+		"77": "Funkwerk Dabendorf", 
+		"78": "Hella-Behr", 
+		"79": "Pollak", 
+		"80": "AKG", 
+		"81": "Automotive Lighting", 
+		"82": "TAG", 
+		"83": "UNITED PARTS", 
+		"84": "catem", 
+		"85": "Alge", 
+		"86": "Pierburg", 
+		"87": "Brusa", 
+		"88": "Ecostar", 
+		"89": "XCELLSIS", 
+		"90": "Wabco Automotive", 
+		"91": "Voith", 
+		"92": "Knorr", 
+		"93": "TVI", 
+		"94": "Stoneridge", 
+		"95": "Telma", 
+		"96": "STW", 
+		"97": "Koyo", 
+		"98": "Ebersp\u00e4cher", 
+		"99": "ADVICS", 
+		"100": "OMRON", 
+		"101": "Mitsubishi Heavy Industry", 
+		"102": "Methode", 
+		"103": "UNISIAJECS", 
+		"104": "UNISIA JKC Steering Systems", 
+		"105": "AISIN", 
+		"106": "Zexel Valeo", 
+		"107": "Schrader", 
+		"108": "Ballard", 
+		"109": "Alcoa Fujikura", 
+		"110": "Transtron", 
+		"111": "Iteris", 
+		"112": "SFT", 
+		"113": "Kieckert AG", 
+		"114": "Behr", 
+		"115": "MB Lenkungen", 
+		"116": "Sachs Automotive", 
+		"117": "Peiker", 
+		"118": "Petri", 
+		"119": "Autoliv", 
+		"120": "Thien electronic", 
+		"121": "Siemens VDO", 
+		"122": "Dornier Consulting GmbH", 
+		"123": "Alps", 
+		"124": "PREH", 
+		"125": "Hitachi Unisia", 
+		"126": "Hitachi", 
+		"127": "Reserved (Value '127')", 
+		"128": "Huntsville", 
+		"129": "Yazaki", 
+		"130": "Lear", 
+		"131": "Johnson Controls", 
+		"132": "Harman / Becker", 
+		"133": "Mitsubishi Electric", 
+		"134": "Tokico USA Inc.", 
+		"135": "Nippon Seiki (NS Intl)", 
+		"136": "Inalfa", 
+		"137": "Nippon Seiki (UK)", 
+		"138": "GHSP", 
+		"139": "Vector", 
+		"140": "Gentex", 
+		"141": "Visteon", 
+		"142": "Tochigi Fuji", 
+		"143": "Chrysler", 
+		"144": "May and Scofield", 
+		"145": "Mercedes-Benz Hamburg Plant", 
+		"146": "AISIN AW", 
+		"147": "TOYODA MACHINE WORKS", 
+		"148": "Solectron-Invotronics", 
+		"149": "Kicker", 
+		"150": "American Axle Company", 
+		"151": "GETRAG", 
+		"152": "Promate", 
+		"153": "ArvinMeritor", 
+		"154": "Autometer", 
+		"155": "Valeo Sylvania", 
+		"156": "Cobasys", 
+		"157": "Helbako", 
+		"158": "Continental", 
+		"159": "Reserved (Value '159')", 
+		"160": "Reserved by MMC", 
+		"161": "Reserved by MCC-SMART", 
+		"162": "FUSO", 
+		"163": "Autokabel", 
+		"164": "Hyundai Mobis", 
+		"165": "Festo", 
+		"166": "Schmidhauser", 
+		"167": "Reserved (Value '167')", 
+		"176": "M/A-COM", 
+		"177": "TBK (Tokai Bussan Corp)", 
+		"178": "DDC", 
+		"179": "3Soft", 
+		"180": "MB-Tech", 
+		"181": "E-T-A", 
+		"182": "Ssangyong", 
+		"183": "Paragon", 
+		"184": "ThyssenKrupp", 
+		"185": "Hoerbiger", 
+		"186": "Bang and Olufsen", 
+		"187": "Hughes", 
+		"188": "Flextronics", 
+		"189": "Reserved (Value '189')", 
+		"32768": "Reserved for CVD CDS approach (Value '32768')", 
+		"28672": "Reserved (Value '28672')", 
+		"61440": "Reserved (Value '61440')", 
+		"28670": "Reserved for CVD CDS approach (Value '28670')", 
+		"61438": "After Market Supplier", 
+		"61439": "Unidentified"
+	}, 
+	"signed": true
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"0": "Stop", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "Start Permanent"
+	}
+	}, 
+	"a1st Finger x": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Output Control Command.r": {
+	"lists": {
+		"0": "Stop", 
+		"1": "resetToDefault", 
+		"2": "freezeCurrentState", 
+		"3": "Start Permanent"
+	}
+	}, 
+	"SaveMarking": {
+	"byte": true
+	}, 
+	"Output Permanent Control List": {}, 
+	"Software Logical Block 0 Supplier Identification": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "Reserved (Value '0')", 
+		"1": "Becker", 
+		"2": "Blaupunkt", 
+		"3": "Bosch", 
+		"4": "MB", 
+		"5": "HuF", 
+		"6": "Kammerer", 
+		"7": "Kostal", 
+		"8": "Siemens", 
+		"9": "Stribel", 
+		"10": "MicroHeat", 
+		"11": "JATCO", 
+		"12": "Cummins", 
+		"13": "ZF Lenksysteme", 
+		"14": "Nidec Motors & Actuators", 
+		"15": "S&T Daewoo (Science & Technology Deawoo)", 
+		"16": "SWF", 
+		"17": "VDO", 
+		"18": "Webasto", 
+		"19": "Dornier", 
+		"20": "TEG", 
+		"21": "Hella", 
+		"22": "Lucas", 
+		"23": "GKR", 
+		"24": "MBB", 
+		"25": "Motometer", 
+		"26": "Daimler", 
+		"27": "Sanden", 
+		"28": "IEE", 
+		"29": "ASK", 
+		"30": "U-Shin", 
+		"31": "Volkswagen", 
+		"32": "Borg", 
+		"33": "Temic", 
+		"34": "Teves", 
+		"35": "BorgWarner", 
+		"36": "MED S.P.A", 
+		"37": "DENSO", 
+		"38": "ZF", 
+		"39": "TRW", 
+		"40": "Dunlop", 
+		"41": "LUK", 
+		"42": "Hyundai Autonet", 
+		"43": "Freightliner", 
+		"44": "TAKATA-PETRI", 
+		"45": "Haldex", 
+		"46": "Hirschmann", 
+		"47": "e2v Technology", 
+		"48": "Magneti Marelli", 
+		"49": "DODUCO", 
+		"50": "Alpine", 
+		"51": "AMC (AEG Mobile Com.)", 
+		"52": "Bose", 
+		"53": "Dasa", 
+		"54": "Motorola", 
+		"55": "Nokia", 
+		"56": "Panasonic", 
+		"57": "APAG", 
+		"58": "Rialtosoft", 
+		"59": "Applicom", 
+		"60": "Conti Temic", 
+		"61": "Cherry", 
+		"62": "TI Automotive", 
+		"63": "Kongsberg Automotive", 
+		"64": "Delphi", 
+		"65": "Alfmeier", 
+		"66": "Sidler", 
+		"67": "Marquardt", 
+		"68": "Wehrle", 
+		"69": "megamos", 
+		"70": "ADC", 
+		"71": "BERU", 
+		"72": "Valeo", 
+		"73": "Magna", 
+		"74": "Allison", 
+		"75": "Isringhausen", 
+		"76": "Grammer", 
+		"77": "Funkwerk Dabendorf", 
+		"78": "Hella-Behr", 
+		"79": "Pollak", 
+		"80": "AKG", 
+		"81": "Automotive Lighting", 
+		"82": "TAG", 
+		"83": "UNITED PARTS", 
+		"84": "catem", 
+		"85": "Alge", 
+		"86": "Pierburg", 
+		"87": "Brusa", 
+		"88": "Ecostar", 
+		"89": "XCELLSIS", 
+		"90": "Wabco Automotive", 
+		"91": "Voith", 
+		"92": "Knorr", 
+		"93": "TVI", 
+		"94": "Stoneridge", 
+		"95": "Telma", 
+		"96": "STW", 
+		"97": "Koyo", 
+		"98": "Ebersp\u00e4cher", 
+		"99": "ADVICS", 
+		"100": "OMRON", 
+		"101": "Mitsubishi Heavy Industry", 
+		"102": "Methode", 
+		"103": "UNISIAJECS", 
+		"104": "UNISIA JKC Steering Systems", 
+		"105": "AISIN", 
+		"106": "Zexel Valeo", 
+		"107": "Schrader", 
+		"108": "Ballard", 
+		"109": "Alcoa Fujikura", 
+		"110": "Transtron", 
+		"111": "Iteris", 
+		"112": "SFT", 
+		"113": "Kieckert AG", 
+		"114": "Behr", 
+		"115": "MB Lenkungen", 
+		"116": "Sachs Automotive", 
+		"117": "Peiker", 
+		"118": "Petri", 
+		"119": "Autoliv", 
+		"120": "Thien electronic", 
+		"121": "Siemens VDO", 
+		"122": "Dornier Consulting GmbH", 
+		"123": "Alps", 
+		"124": "PREH", 
+		"125": "Hitachi Unisia", 
+		"126": "Hitachi", 
+		"127": "Reserved (Value '127')", 
+		"128": "Huntsville", 
+		"129": "Yazaki", 
+		"130": "Lear", 
+		"131": "Johnson Controls", 
+		"132": "Harman / Becker", 
+		"133": "Mitsubishi Electric", 
+		"134": "Tokico USA Inc.", 
+		"135": "Nippon Seiki (NS Intl)", 
+		"136": "Inalfa", 
+		"137": "Nippon Seiki (UK)", 
+		"138": "GHSP", 
+		"139": "Vector", 
+		"140": "Gentex", 
+		"141": "Visteon", 
+		"142": "Tochigi Fuji", 
+		"143": "Chrysler", 
+		"144": "May and Scofield", 
+		"145": "Mercedes-Benz Hamburg Plant", 
+		"146": "AISIN AW", 
+		"147": "TOYODA MACHINE WORKS", 
+		"148": "Solectron-Invotronics", 
+		"149": "Kicker", 
+		"150": "American Axle Company", 
+		"151": "GETRAG", 
+		"152": "Promate", 
+		"153": "ArvinMeritor", 
+		"154": "Autometer", 
+		"155": "Valeo Sylvania", 
+		"156": "Cobasys", 
+		"157": "Helbako", 
+		"158": "Continental", 
+		"159": "Reserved (Value '159')", 
+		"160": "Reserved by MMC", 
+		"161": "Reserved by MCC-SMART", 
+		"162": "FUSO", 
+		"163": "Autokabel", 
+		"164": "Hyundai Mobis", 
+		"165": "Festo", 
+		"166": "Schmidhauser", 
+		"167": "Reserved (Value '167')", 
+		"176": "M/A-COM", 
+		"177": "TBK (Tokai Bussan Corp)", 
+		"178": "DDC", 
+		"179": "3Soft", 
+		"180": "MB-Tech", 
+		"181": "E-T-A", 
+		"182": "Ssangyong", 
+		"183": "Paragon", 
+		"184": "ThyssenKrupp", 
+		"185": "Hoerbiger", 
+		"186": "Bang and Olufsen", 
+		"187": "Hughes", 
+		"188": "Flextronics", 
+		"189": "Reserved (Value '189')", 
+		"32768": "Reserved for CVD CDS approach (Value '32768')", 
+		"28672": "Reserved (Value '28672')", 
+		"61440": "Reserved (Value '61440')", 
+		"28670": "Reserved for CVD CDS approach (Value '28670')", 
+		"61438": "After Market Supplier", 
+		"61439": "Unidentified"
+	}, 
+	"signed": true
+	}, 
+	"TimeOfReprogramming": {
+	"comment": "Cod\u00e9 en BCD", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DateOfReprogramming": {
+	"comment": "Cod\u00e9 en BCD", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurrenceCounter (use by Failure Page to decode data)"
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"ProgrammingSiteReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"a3rd Finger x": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"a3rd Finger y": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"Hardware Part Number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Software Logical Block 0 Supplier Identification 1": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "Reserved (Value '0')", 
+		"1": "Becker", 
+		"2": "Blaupunkt", 
+		"3": "Bosch", 
+		"4": "MB", 
+		"5": "HuF", 
+		"6": "Kammerer", 
+		"7": "Kostal", 
+		"8": "Siemens", 
+		"9": "Stribel", 
+		"10": "MicroHeat", 
+		"11": "JATCO", 
+		"12": "Cummins", 
+		"13": "ZF Lenksysteme", 
+		"14": "Nidec Motors & Actuators", 
+		"15": "S&T Daewoo (Science & Technology Deawoo)", 
+		"16": "SWF", 
+		"17": "VDO", 
+		"18": "Webasto", 
+		"19": "Dornier", 
+		"20": "TEG", 
+		"21": "Hella", 
+		"22": "Lucas", 
+		"23": "GKR", 
+		"24": "MBB", 
+		"25": "Motometer", 
+		"26": "Daimler", 
+		"27": "Sanden", 
+		"28": "IEE", 
+		"29": "ASK", 
+		"30": "U-Shin", 
+		"31": "Volkswagen", 
+		"32": "Borg", 
+		"33": "Temic", 
+		"34": "Teves", 
+		"35": "BorgWarner", 
+		"36": "MED S.P.A", 
+		"37": "DENSO", 
+		"38": "ZF", 
+		"39": "TRW", 
+		"40": "Dunlop", 
+		"41": "LUK", 
+		"42": "Hyundai Autonet", 
+		"43": "Freightliner", 
+		"44": "TAKATA-PETRI", 
+		"45": "Haldex", 
+		"46": "Hirschmann", 
+		"47": "e2v Technology", 
+		"48": "Magneti Marelli", 
+		"49": "DODUCO", 
+		"50": "Alpine", 
+		"51": "AMC (AEG Mobile Com.)", 
+		"52": "Bose", 
+		"53": "Dasa", 
+		"54": "Motorola", 
+		"55": "Nokia", 
+		"56": "Panasonic", 
+		"57": "APAG", 
+		"58": "Rialtosoft", 
+		"59": "Applicom", 
+		"60": "Conti Temic", 
+		"61": "Cherry", 
+		"62": "TI Automotive", 
+		"63": "Kongsberg Automotive", 
+		"64": "Delphi", 
+		"65": "Alfmeier", 
+		"66": "Sidler", 
+		"67": "Marquardt", 
+		"68": "Wehrle", 
+		"69": "megamos", 
+		"70": "ADC", 
+		"71": "BERU", 
+		"72": "Valeo", 
+		"73": "Magna", 
+		"74": "Allison", 
+		"75": "Isringhausen", 
+		"76": "Grammer", 
+		"77": "Funkwerk Dabendorf", 
+		"78": "Hella-Behr", 
+		"79": "Pollak", 
+		"80": "AKG", 
+		"81": "Automotive Lighting", 
+		"82": "TAG", 
+		"83": "UNITED PARTS", 
+		"84": "catem", 
+		"85": "Alge", 
+		"86": "Pierburg", 
+		"87": "Brusa", 
+		"88": "Ecostar", 
+		"89": "XCELLSIS", 
+		"90": "Wabco Automotive", 
+		"91": "Voith", 
+		"92": "Knorr", 
+		"93": "TVI", 
+		"94": "Stoneridge", 
+		"95": "Telma", 
+		"96": "STW", 
+		"97": "Koyo", 
+		"98": "Ebersp\u00e4cher", 
+		"99": "ADVICS", 
+		"100": "OMRON", 
+		"101": "Mitsubishi Heavy Industry", 
+		"102": "Methode", 
+		"103": "UNISIAJECS", 
+		"104": "UNISIA JKC Steering Systems", 
+		"105": "AISIN", 
+		"106": "Zexel Valeo", 
+		"107": "Schrader", 
+		"108": "Ballard", 
+		"109": "Alcoa Fujikura", 
+		"110": "Transtron", 
+		"111": "Iteris", 
+		"112": "SFT", 
+		"113": "Kieckert AG", 
+		"114": "Behr", 
+		"115": "MB Lenkungen", 
+		"116": "Sachs Automotive", 
+		"117": "Peiker", 
+		"118": "Petri", 
+		"119": "Autoliv", 
+		"120": "Thien electronic", 
+		"121": "Siemens VDO", 
+		"122": "Dornier Consulting GmbH", 
+		"123": "Alps", 
+		"124": "PREH", 
+		"125": "Hitachi Unisia", 
+		"126": "Hitachi", 
+		"127": "Reserved (Value '127')", 
+		"128": "Huntsville", 
+		"129": "Yazaki", 
+		"130": "Lear", 
+		"131": "Johnson Controls", 
+		"132": "Harman / Becker", 
+		"133": "Mitsubishi Electric", 
+		"134": "Tokico USA Inc.", 
+		"135": "Nippon Seiki (NS Intl)", 
+		"136": "Inalfa", 
+		"137": "Nippon Seiki (UK)", 
+		"138": "GHSP", 
+		"139": "Vector", 
+		"140": "Gentex", 
+		"141": "Visteon", 
+		"142": "Tochigi Fuji", 
+		"143": "Chrysler", 
+		"144": "May and Scofield", 
+		"145": "Mercedes-Benz Hamburg Plant", 
+		"146": "AISIN AW", 
+		"147": "TOYODA MACHINE WORKS", 
+		"148": "Solectron-Invotronics", 
+		"149": "Kicker", 
+		"150": "American Axle Company", 
+		"151": "GETRAG", 
+		"152": "Promate", 
+		"153": "ArvinMeritor", 
+		"154": "Autometer", 
+		"155": "Valeo Sylvania", 
+		"156": "Cobasys", 
+		"157": "Helbako", 
+		"158": "Continental", 
+		"159": "Reserved (Value '159')", 
+		"160": "Reserved by MMC", 
+		"161": "Reserved by MCC-SMART", 
+		"162": "FUSO", 
+		"163": "Autokabel", 
+		"164": "Hyundai Mobis", 
+		"165": "Festo", 
+		"166": "Schmidhauser", 
+		"167": "Reserved (Value '167')", 
+		"176": "M/A-COM", 
+		"177": "TBK (Tokai Bussan Corp)", 
+		"178": "DDC", 
+		"179": "3Soft", 
+		"180": "MB-Tech", 
+		"181": "E-T-A", 
+		"182": "Ssangyong", 
+		"183": "Paragon", 
+		"184": "ThyssenKrupp", 
+		"185": "Hoerbiger", 
+		"186": "Bang and Olufsen", 
+		"187": "Hughes", 
+		"188": "Flextronics", 
+		"189": "Reserved (Value '189')", 
+		"32768": "Reserved for CVD CDS approach (Value '32768')", 
+		"28672": "Reserved (Value '28672')", 
+		"61440": "Reserved (Value '61440')", 
+		"28670": "Reserved for CVD CDS approach (Value '28670')", 
+		"61438": "After Market Supplier", 
+		"61439": "Unidentified"
+	}, 
+	"signed": true
+	}, 
+	"Software Logical Block 1 Part Number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VIN CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53312": "D53312", 
+		"38059": "D38059", 
+		"40806": "D40806", 
+		"49479": "D49479", 
+		"49512": "D49512", 
+		"38313": "D38313", 
+		"38314": "D38314", 
+		"38251": "D38251", 
+		"41229": "D41229", 
+		"41230": "D41230", 
+		"50211": "D50211", 
+		"49493": "D49493", 
+		"41227": "D41227", 
+		"50215": "D50215", 
+		"41226": "D41226"
+	}
+	}, 
+	"ApprovalNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"a2nd Finger x": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Active Diagnostic Session": {
+	"bitscount": 7, 
+	"lists": {
+		"96": "Supplier Manufacturing", 
+		"1": "Default", 
+		"2": "Programming", 
+		"3": "Extended", 
+		"4": "Safety System Diagnostic Session", 
+		"73": "StandBy"
+	}, 
+	"signed": true
+	}, 
+	"a4th Finger y": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"NumberOfReprogrammings": {
+	"byte": true
+	}, 
+	"a5th Finger x": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"Software Logical Block 2 Part Number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Output Permanent Control List.r": {}, 
+	"a1st Finger y": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"a4th Finger x": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"Hardware Supplier Identification": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "Reserved (Value '0')", 
+		"1": "Becker", 
+		"2": "Blaupunkt", 
+		"3": "Bosch", 
+		"4": "MB", 
+		"5": "HuF", 
+		"6": "Kammerer", 
+		"7": "Kostal", 
+		"8": "Siemens", 
+		"9": "Stribel", 
+		"10": "MicroHeat", 
+		"11": "JATCO", 
+		"12": "Cummins", 
+		"13": "ZF Lenksysteme", 
+		"14": "Nidec Motors & Actuators", 
+		"15": "S&T Daewoo (Science & Technology Deawoo)", 
+		"16": "SWF", 
+		"17": "VDO", 
+		"18": "Webasto", 
+		"19": "Dornier", 
+		"20": "TEG", 
+		"21": "Hella", 
+		"22": "Lucas", 
+		"23": "GKR", 
+		"24": "MBB", 
+		"25": "Motometer", 
+		"26": "Daimler", 
+		"27": "Sanden", 
+		"28": "IEE", 
+		"29": "ASK", 
+		"30": "U-Shin", 
+		"31": "Volkswagen", 
+		"32": "Borg", 
+		"33": "Temic", 
+		"34": "Teves", 
+		"35": "BorgWarner", 
+		"36": "MED S.P.A", 
+		"37": "DENSO", 
+		"38": "ZF", 
+		"39": "TRW", 
+		"40": "Dunlop", 
+		"41": "LUK", 
+		"42": "Hyundai Autonet", 
+		"43": "Freightliner", 
+		"44": "TAKATA-PETRI", 
+		"45": "Haldex", 
+		"46": "Hirschmann", 
+		"47": "e2v Technology", 
+		"48": "Magneti Marelli", 
+		"49": "DODUCO", 
+		"50": "Alpine", 
+		"51": "AMC (AEG Mobile Com.)", 
+		"52": "Bose", 
+		"53": "Dasa", 
+		"54": "Motorola", 
+		"55": "Nokia", 
+		"56": "Panasonic", 
+		"57": "APAG", 
+		"58": "Rialtosoft", 
+		"59": "Applicom", 
+		"60": "Conti Temic", 
+		"61": "Cherry", 
+		"62": "TI Automotive", 
+		"63": "Kongsberg Automotive", 
+		"64": "Delphi", 
+		"65": "Alfmeier", 
+		"66": "Sidler", 
+		"67": "Marquardt", 
+		"68": "Wehrle", 
+		"69": "megamos", 
+		"70": "ADC", 
+		"71": "BERU", 
+		"72": "Valeo", 
+		"73": "Magna", 
+		"74": "Allison", 
+		"75": "Isringhausen", 
+		"76": "Grammer", 
+		"77": "Funkwerk Dabendorf", 
+		"78": "Hella-Behr", 
+		"79": "Pollak", 
+		"80": "AKG", 
+		"81": "Automotive Lighting", 
+		"82": "TAG", 
+		"83": "UNITED PARTS", 
+		"84": "catem", 
+		"85": "Alge", 
+		"86": "Pierburg", 
+		"87": "Brusa", 
+		"88": "Ecostar", 
+		"89": "XCELLSIS", 
+		"90": "Wabco Automotive", 
+		"91": "Voith", 
+		"92": "Knorr", 
+		"93": "TVI", 
+		"94": "Stoneridge", 
+		"95": "Telma", 
+		"96": "STW", 
+		"97": "Koyo", 
+		"98": "Ebersp\u00e4cher", 
+		"99": "ADVICS", 
+		"100": "OMRON", 
+		"101": "Mitsubishi Heavy Industry", 
+		"102": "Methode", 
+		"103": "UNISIAJECS", 
+		"104": "UNISIA JKC Steering Systems", 
+		"105": "AISIN", 
+		"106": "Zexel Valeo", 
+		"107": "Schrader", 
+		"108": "Ballard", 
+		"109": "Alcoa Fujikura", 
+		"110": "Transtron", 
+		"111": "Iteris", 
+		"112": "SFT", 
+		"113": "Kieckert AG", 
+		"114": "Behr", 
+		"115": "MB Lenkungen", 
+		"116": "Sachs Automotive", 
+		"117": "Peiker", 
+		"118": "Petri", 
+		"119": "Autoliv", 
+		"120": "Thien electronic", 
+		"121": "Siemens VDO", 
+		"122": "Dornier Consulting GmbH", 
+		"123": "Alps", 
+		"124": "PREH", 
+		"125": "Hitachi Unisia", 
+		"126": "Hitachi", 
+		"127": "Reserved (Value '127')", 
+		"128": "Huntsville", 
+		"129": "Yazaki", 
+		"130": "Lear", 
+		"131": "Johnson Controls", 
+		"132": "Harman / Becker", 
+		"133": "Mitsubishi Electric", 
+		"134": "Tokico USA Inc.", 
+		"135": "Nippon Seiki (NS Intl)", 
+		"136": "Inalfa", 
+		"137": "Nippon Seiki (UK)", 
+		"138": "GHSP", 
+		"139": "Vector", 
+		"140": "Gentex", 
+		"141": "Visteon", 
+		"142": "Tochigi Fuji", 
+		"143": "Chrysler", 
+		"144": "May and Scofield", 
+		"145": "Mercedes-Benz Hamburg Plant", 
+		"146": "AISIN AW", 
+		"147": "TOYODA MACHINE WORKS", 
+		"148": "Solectron-Invotronics", 
+		"149": "Kicker", 
+		"150": "American Axle Company", 
+		"151": "GETRAG", 
+		"152": "Promate", 
+		"153": "ArvinMeritor", 
+		"154": "Autometer", 
+		"155": "Valeo Sylvania", 
+		"156": "Cobasys", 
+		"157": "Helbako", 
+		"158": "Continental", 
+		"159": "Reserved (Value '159')", 
+		"160": "Reserved by MMC", 
+		"161": "Reserved by MCC-SMART", 
+		"162": "FUSO", 
+		"163": "Autokabel", 
+		"164": "Hyundai Mobis", 
+		"165": "Festo", 
+		"166": "Schmidhauser", 
+		"167": "Reserved (Value '167')", 
+		"176": "M/A-COM", 
+		"177": "TBK (Tokai Bussan Corp)", 
+		"178": "DDC", 
+		"179": "3Soft", 
+		"180": "MB-Tech", 
+		"181": "E-T-A", 
+		"182": "Ssangyong", 
+		"183": "Paragon", 
+		"184": "ThyssenKrupp", 
+		"185": "Hoerbiger", 
+		"186": "Bang and Olufsen", 
+		"187": "Hughes", 
+		"188": "Flextronics", 
+		"189": "Reserved (Value '189')", 
+		"32768": "Reserved for CVD CDS approach (Value '32768')", 
+		"28672": "Reserved (Value '28672')", 
+		"61440": "Reserved (Value '61440')", 
+		"28670": "Reserved for CVD CDS approach (Value '28670')", 
+		"61438": "After Market Supplier", 
+		"61439": "Unidentified"
+	}, 
+	"signed": true
+	}, 
+	"ECU Software Mode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Running in Application", 
+		"1": "Running in Boot"
+	}, 
+	"signed": true
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"a2nd Finger y": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"Software Logical Block 0 Part Number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Gateway": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "false", 
+		"1": "true"
+	}, 
+	"signed": true
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"String E-Stand": {
+	"bytesascii": true, 
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}
+}
+}

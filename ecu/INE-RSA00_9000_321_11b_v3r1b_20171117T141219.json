@@ -1,0 +1,6389 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "7EE", 
+	"funcname": "UDM", 
+	"funcaddr": "D3", 
+	"send_id": "7E6"
+}, 
+"devices": [
+	{
+	"dtc": 8436, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Consumption Too Low"
+	}, 
+	{
+	"dtc": 8377, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Heater \"A\" Control"
+	}, 
+	{
+	"dtc": 49408, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Lost Communication With ECM/PCM \"A\" RX"
+	}, 
+	{
+	"dtc": 1712, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Sensor Power Supply \"A\""
+	}, 
+	{
+	"dtc": 54273, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Invalid Data Received From ECM/PCM \"A\" No MIL"
+	}, 
+	{
+	"dtc": 8425, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Pressure Too High"
+	}, 
+	{
+	"dtc": 8250, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Reductant Level Sensor \"A\""
+	}, 
+	{
+	"dtc": 1546, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Internal Control Module Monitoring Processor Performance"
+	}, 
+	{
+	"dtc": 8424, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Pressure Too Low"
+	}, 
+	{
+	"dtc": 8263, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Injection Valve Control Bank 1 Unit 1"
+	}, 
+	{
+	"dtc": 1543, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Control Module Performance"
+	}, 
+	{
+	"dtc": 8282, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Reductant Tank Temperature Sensor"
+	}, 
+	{
+	"dtc": 1376, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "System Voltage"
+	}, 
+	{
+	"dtc": 50176, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Invalid Data Received From ECM/PCM \"A\""
+	}, 
+	{
+	"dtc": 49267, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Control Module Communication Bus \"A\" Off"
+	}, 
+	{
+	"dtc": 8298, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Reductant Quality"
+	}, 
+	{
+	"dtc": 50177, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Invalid Data Received"
+	}, 
+	{
+	"dtc": 8234, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Tank Heater Control"
+	}, 
+	{
+	"dtc": 8266, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Reductant Pressure Sensor"
+	}, 
+	{
+	"dtc": 8237, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Leakage"
+	}, 
+	{
+	"dtc": 9471, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Reductant Temperature Too High"
+	}, 
+	{
+	"dtc": 8437, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Consumption Too High"
+	}, 
+	{
+	"dtc": 8330, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Reductant Pump \"A\" Control"
+	}
+], 
+"ecuname": "INE-RSA00_9000_321_11b_v3r1b", 
+"autoidents": [
+	{
+	"diagversion": "1", 
+	"supplier": "PLASTIC OMNIUM", 
+	"version": "321", 
+	"soft": "9000"
+	}, 
+	{
+	"diagversion": "1", 
+	"supplier": "PLASTIC OMNIUM", 
+	"version": "322", 
+	"soft": "9000"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.DID_UREA_INJR_STUCK_DET", 
+	"replybytes": "62FDB2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_STUCK_DET": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDB2"
+	}, 
+	{
+	"name": "DataRead.Urea injector flow rate limitation", 
+	"replybytes": "62FE19", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea injector flow rate limitation": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE19"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCFirstAppearMileage", 
+	"replybytes": "59060000000087000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCFirstAppearMileage": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "190600000087"
+	}, 
+	{
+	"name": "DataRead.Low byte of identifier supporter for F1xx", 
+	"replybytes": "62DFF1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Low byte of identifier supporter for F1xx": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22DFF1"
+	}, 
+	{
+	"name": "DataRead.Tank urea temperature", 
+	"replybytes": "62FDF1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank urea temperature": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDF1"
+	}, 
+	{
+	"name": "DataRead.Vehicle engine speed", 
+	"replybytes": "62FE4C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle engine speed": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE4C"
+	}, 
+	{
+	"name": "DataRead.Tank heating power consumption", 
+	"replybytes": "62FE05", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank heating power consumption": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE05"
+	}, 
+	{
+	"name": "DataRead.Reset urea volume stored in the NVM", 
+	"replybytes": "62FD8B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset urea volume stored in the NVM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD8B"
+	}, 
+	{
+	"name": "DataRead.Pump heating power limitation.", 
+	"replybytes": "62FE31", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump heating power limitation.": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE31"
+	}, 
+	{
+	"name": "DataRead.ECU power supply", 
+	"replybytes": "62FE40", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU power supply": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE40"
+	}, 
+	{
+	"name": "DataRead.Reset cumulated flow rate injected volume stored in the NVM in the previous driving cycle.", 
+	"replybytes": "62FD89", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset cumulated flow rate injected volume stored in the NVM in the previous driving cycle.": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD89"
+	}, 
+	{
+	"name": "DataRead.Urea volume", 
+	"replybytes": "62FDEA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea volume": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDEA"
+	}, 
+	{
+	"name": "DataRead.External line heating authorization", 
+	"replybytes": "62FDF8", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"External line heating authorization": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDF8"
+	}, 
+	{
+	"name": "DataRead.Vehicle intake air temperature", 
+	"replybytes": "62FE4F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle intake air temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE4F"
+	}, 
+	{
+	"name": "DataRead.Low byte of identifier supporter for FDxx", 
+	"replybytes": "62DFFD", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Low byte of identifier supporter for FDxx": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22DFFD"
+	}, 
+	{
+	"name": "DataRead.PID_00_SUPPORTED_PID", 
+	"replybytes": "62F400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_00_SUPPORTED_PID": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F400"
+	}, 
+	{
+	"name": "DataRead.CTL_TANK_HEATR_PWR_SP", 
+	"replybytes": "62FEA1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_TANK_HEATR_PWR_SP": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA1"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_TANK_HEATG_ST", 
+	"replybytes": "6FFEA30300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA30301"
+	}, 
+	{
+	"name": "DataRead.Slope detection state", 
+	"replybytes": "62FDE7", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Slope detection state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE7"
+	}, 
+	{
+	"name": "DataRead.Service mode activation", 
+	"replybytes": "62FE48", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Service mode activation": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE48"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 67, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "DataRead.Line Heating Duty Cycle Command", 
+	"replybytes": "62FDF9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line Heating Duty Cycle Command": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDF9"
+	}, 
+	{
+	"name": "DataRead.DID_SUPPORTED_INFO_TYPE", 
+	"replybytes": "62F800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID_SUPPORTED_INFO_TYPE": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F800"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_PIN_CBL_R_ADPT_FINSHD", 
+	"replybytes": "62FDBB", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_PIN_CBL_R_ADPT_FINSHD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDBB"
+	}, 
+	{
+	"name": "DataWrite.Reset last value of the modelized urea level used for the level sensor plausibility check", 
+	"replybytes": "6EFD85", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset last value of the modelized urea level used for the level sensor plausibility check": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8500"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F1900000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead.Vehicle heating stop and start request", 
+	"replybytes": "62FDF6", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle heating stop and start request": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDF6"
+	}, 
+	{
+	"name": "DataRead.Reset last value of the state of the level measure after qualification from the NVM", 
+	"replybytes": "62FD87", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset last value of the state of the level measure after qualification from the NVM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD87"
+	}, 
+	{
+	"name": "DataRead.Filtered urea volume", 
+	"replybytes": "62FDEF", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Filtered urea volume": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDEF"
+	}, 
+	{
+	"name": "DataRead.Urea injector flow rate", 
+	"replybytes": "62FDD3", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Urea injector flow rate": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD3"
+	}, 
+	{
+	"name": "DataRead.Low byte of identifier supporter for FExx", 
+	"replybytes": "62DFFE", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Low byte of identifier supporter for FExx": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22DFFE"
+	}, 
+	{
+	"name": "DataRead.Vehicle speed SCR", 
+	"replybytes": "622003", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle speed SCR": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222003"
+	}, 
+	{
+	"name": "DataRead.Pump speed", 
+	"replybytes": "62FE2600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump speed": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE26"
+	}, 
+	{
+	"name": "DataRead.PID_1C_OBD_REQ_TO_WHCH_VEH_OR_ENG_CERTFD", 
+	"replybytes": "62F41C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_1C_OBD_REQ_TO_WHCH_VEH_OR_ENG_CERTFD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F41C"
+	}, 
+	{
+	"name": "DataRead.Reset number of recalibration done by the leak detection stored in the NVRAM", 
+	"replybytes": "62FD8D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset number of recalibration done by the leak detection stored in the NVRAM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD8D"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_UREA_INJR_TEST", 
+	"replybytes": "6FFEA000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA000"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "2F000000", 
+	"name": "OutputControl"
+	}, 
+	{
+	"name": "DataRead.Tank Heating Power Set Point", 
+	"replybytes": "62FE07", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank Heating Power Set Point": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE07", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "DataRead.Actuator electrical check routine return result", 
+	"replybytes": "62FE67", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Actuator electrical check routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE67"
+	}, 
+	{
+	"name": "DataRead.System Defrosting State", 
+	"replybytes": "62FDF4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System Defrosting State.": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDF4"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"shiftbytescount": 2
+	}, 
+	{
+	"name": "DataRead.PID_45_REL_TRTL_POSN", 
+	"replybytes": "62F445", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_45_REL_TRTL_POSN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F445"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_LINE_HEATR_PWR_SP", 
+	"replybytes": "6FFEA400", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA400"
+	}, 
+	{
+	"name": "DataRead.CTL_TANK_HEATG_ST", 
+	"replybytes": "62FEA3", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_TANK_HEATG_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FEA3"
+	}, 
+	{
+	"name": "DataRead.Number of hardware reset stored in NVM", 
+	"replybytes": "62FE57", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Number of hardware reset stored in NVM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE57"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCOccurrenceCounter", 
+	"replybytes": "5906000000008200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000082"
+	}, 
+	{
+	"name": "DataRead.Pump voltage command", 
+	"replybytes": "62FE22", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump voltage command": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE22"
+	}, 
+	{
+	"name": "DataRead.Cold start IUPR of the dosing unit", 
+	"replybytes": "62FD91", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cold start IUPR of the dosing unit": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FD91"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F191", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "DataRead.Tank heating power command", 
+	"replybytes": "62FE04", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank heating power command": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE04"
+	}, 
+	{
+	"name": "DataRead.Cumulated flow rate injected volume", 
+	"replybytes": "62FDD0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cumulated flow rate injected volume": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD0"
+	}, 
+	{
+	"name": "DataRead.Pump driver current measurement", 
+	"replybytes": "62FE2F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump driver current measurement": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE2F"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_ECP_T", 
+	"replybytes": "62FDC2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_ECP_T": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC2"
+	}, 
+	{
+	"name": "DataRead.Urea level", 
+	"replybytes": "62FDE9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea level": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDE9"
+	}, 
+	{
+	"name": "DataRead.Urea injector driver temperature", 
+	"replybytes": "62FDD2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea injector driver temperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDD2"
+	}, 
+	{
+	"name": "DataRead.PID_40_SUPPORTED_PID", 
+	"replybytes": "62F440", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_40_SUPPORTED_PID": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F440"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_AFT_RUN_COG_TI", 
+	"replybytes": "62FDC0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_AFT_RUN_COG_TI": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC0"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCLastDiseappearMileage", 
+	"replybytes": "59060000000085000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCLastDiseappearMileage": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "190600000085"
+	}, 
+	{
+	"name": "DataRead.Fingerprint", 
+	"replybytes": "62F010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Fingerprint": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "22F010"
+	}, 
+	{
+	"name": "DataRead.CTL_PMP_SPD_FWD", 
+	"replybytes": "62FEA7", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_PMP_SPD_FWD": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA7"
+	}, 
+	{
+	"name": "DataRead.Reset system defrosting remaining time stored in the NVM in the previous driving cycle", 
+	"replybytes": "62FD84", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset system defrosting remaining time stored in the NVM in the previous driving cycle": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD84"
+	}, 
+	{
+	"name": "DataWrite.Reset cumulated flow rate injected volume stored in the NVM in the previous driving cycle.", 
+	"replybytes": "6EFD89", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset cumulated flow rate injected volume stored in the NVM in the previous driving cycle.": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8900"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_I_PWM_ON", 
+	"replybytes": "62FDB1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_I_PWM_ON": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB1"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_TANK_HEATR_DU_CY", 
+	"replybytes": "6FFEA200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA200"
+	}, 
+	{
+	"name": "DataRead.Tank urea refill state", 
+	"replybytes": "62FDE5", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank urea refill state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE5"
+	}, 
+	{
+	"name": "DataRead.Engine speed", 
+	"replybytes": "622002", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engine speed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222002"
+	}, 
+	{
+	"name": "DataRead.Line heater average current", 
+	"replybytes": "62FE00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line heater average current": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE00"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataRead.Tank Heater driver temperature", 
+	"replybytes": "62FE09", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank Heater driver temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE09"
+	}, 
+	{
+	"name": "DataRead.Vehicel Speed", 
+	"replybytes": "62FE51", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicel Speed": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE51"
+	}, 
+	{
+	"name": "DataRead.Heater power supply", 
+	"replybytes": "62FDF3", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Heater power supply": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDF3"
+	}, 
+	{
+	"name": "DataWrite.Reset temperature at the recalibration of the leak detection stored in the NVRAM", 
+	"replybytes": "6EFD88", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset temperature at the recalibration of the leak detection stored in the NVRAM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8800"
+	}, 
+	{
+	"name": "DataRead.System name or engine type", 
+	"replybytes": "62F197", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System name or engine type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F197"
+	}, 
+	{
+	"name": "DataRead.CTL_TANK_HEATR_DU_CY", 
+	"replybytes": "62FEA2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_TANK_HEATR_DU_CY": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA2"
+	}, 
+	{
+	"name": "DataRead.PID_41_MONR_STS_THIS_DRVG_CYC", 
+	"replybytes": "62F441", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_41_MONR_STS_THIS_DRVG_CYC": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F441"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_HI_SIDE_U", 
+	"replybytes": "62FDC5", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_HI_SIDE_U": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC5"
+	}, 
+	{
+	"name": "DataRead.Reset temperature at the recalibration of the leak detection stored in the NVRAM", 
+	"replybytes": "62FD88", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset temperature at the recalibration of the leak detection stored in the NVRAM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD88"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F194", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataRead.Estimated pressure loss from the Pressure sensor to the injector", 
+	"replybytes": "62FE18", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Estimated pressure loss from the Pressure sensor to the injector": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE18"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataRead.Vehicle manufacturer kit aseembly part number", 
+	"replybytes": "62F18E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle manufacturer kit aseembly part number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18E"
+	}, 
+	{
+	"name": "DataRead.Calibration number", 
+	"replybytes": "62F182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Calibration number": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F182"
+	}, 
+	{
+	"name": "DataRead.Overall injected reducing agent quantity", 
+	"replybytes": "62FD68", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Overall injected reducing agent quantity": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD68"
+	}, 
+	{
+	"name": "DataWrite.Injector parasitic resistance reset", 
+	"replybytes": "6EFD65", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Injector parasitic resistance reset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD6500"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F188", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead.Average temperature from vehicle information", 
+	"replybytes": "62FE74", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Average temperature from vehicle information": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE74"
+	}, 
+	{
+	"name": "DataRead.Reset non expected ECU reset detection stored in the NVM", 
+	"replybytes": "62FD80", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset non expected ECU reset detection stored in the NVM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD80"
+	}, 
+	{
+	"name": "DataRead.Ignition cycle started", 
+	"replybytes": "62FE55", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Ignition cycle started": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE55"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_PMP_P_SP", 
+	"replybytes": "6FFEAA0300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEAA030000DA45"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataRead.DID_SRV_MOD_UREA_INJ_FLOW_RATE_CTL_RTN_RES", 
+	"replybytes": "62FDCE", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_SRV_MOD_UREA_INJ_FLOW_RATE_CTL_RTN_RES": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDCE"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_COIL_T_ESTIM", 
+	"replybytes": "62FDA6", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_COIL_T_ESTIM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA6"
+	}, 
+	{
+	"name": "DataRead.Command signal for motor drive block", 
+	"replybytes": "62FE21", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Command signal for motor drive block": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE21"
+	}, 
+	{
+	"name": "DataRead.PID_31_MILG_SINC_DTC_CLRD", 
+	"replybytes": "62F431", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_31_MILG_SINC_DTC_CLRD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F431"
+	}, 
+	{
+	"name": "DataRead.Software current version parameter", 
+	"replybytes": "62FD7B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Software current version parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22FD7B"
+	}, 
+	{
+	"name": "DataWrite.Reset zero consumption Pump speed computed by the consumption monitoring algorithm stored in the nonvolatile memory", 
+	"replybytes": "6EFD83", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset zero consumption Pump speed computed by the consumption monitoring algorithm stored in the nonvolatile memory": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8300"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_UREA_INJR_TEST", 
+	"replybytes": "6FFEA00300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CTL_UREA_INJR_TEST": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA00300000000"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_DU_CY_CMD", 
+	"replybytes": "62FDA1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_DU_CY_CMD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA1"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_ASA_ENA_CDN", 
+	"replybytes": "62FDC7", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_ASA_ENA_CDN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC7"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_PMP_SPD_FWD", 
+	"replybytes": "6FFEA700", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA700"
+	}, 
+	{
+	"name": "DataRead.High byte of identifier supported", 
+	"replybytes": "62DFDF", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"High byte of identifier supported": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22DFDF"
+	}, 
+	{
+	"name": "DataRead.Pump heating power consumption", 
+	"replybytes": "62FE32", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump heating power consumption": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE32"
+	}, 
+	{
+	"name": "DataRead.Reference temperature for tank urea temperature sensor diagnostique", 
+	"replybytes": "62FE73", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reference temperature for tank urea temperature sensor diagnostique": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE73"
+	}, 
+	{
+	"name": "DataRead.Variance of the pump speed value of all the recalibration done by the leak detection algorithm", 
+	"replybytes": "62FE14", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Variance of the pump speed value of all the recalibration done by the leak detection algorithm": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE14"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_LINE_HEATG_ST", 
+	"replybytes": "6FFEA600", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA600"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_PMP_HEATG", 
+	"replybytes": "6FFEA90300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 6, 
+	"sentbytes": "2FFEA9030014"
+	}, 
+	{
+	"name": "DataRead.System observers wake up", 
+	"replybytes": "62FE46", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System observers wake up": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE46"
+	}, 
+	{
+	"name": "DataRead.DID_SRV_MOD_UREA_INJR_ANTI_STICKG_RTN_RES", 
+	"replybytes": "62FDCF", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_SRV_MOD_UREA_INJR_ANTI_STICKG_RTN_RES": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDCF"
+	}, 
+	{
+	"name": "DataRead.DID_SYS_ENG_RSTRT_REQ", 
+	"replybytes": "62FDBD", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_SYS_ENG_RSTRT_REQ": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDBD"
+	}, 
+	{
+	"name": "DataRead.CTL_LINE_HEATG_ST", 
+	"replybytes": "62FEA6", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_LINE_HEATG_ST": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FEA6"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_TEMP_PROT_INTV", 
+	"replybytes": "62FDB4", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_TEMP_PROT_INTV": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDB4"
+	}, 
+	{
+	"name": "DataRead.Reset scaling factor of the leak detection residue generator stored in the NVRAM", 
+	"replybytes": "62FD81", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset scaling factor of the leak detection residue generator stored in the NVRAM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD81"
+	}, 
+	{
+	"name": "DataRead.Reset variance of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM", 
+	"replybytes": "62FD8E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset variance of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD8E"
+	}, 
+	{
+	"name": "DataWrite.Reset average of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM", 
+	"replybytes": "6EFD8C", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset average of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8C00"
+	}, 
+	{
+	"name": "DataRead.Urea injector flow rate request from the vehicle", 
+	"replybytes": "62FDD8", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea injector flow rate request from the vehicle": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD8"
+	}, 
+	{
+	"name": "DataRead.PID_30_NB_OF_WRM_UP_SINC_DTC_CLRD", 
+	"replybytes": "62F430", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_30_NB_OF_WRM_UP_SINC_DTC_CLRD": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F430"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_TANK_HEATR_DU_CY", 
+	"replybytes": "6FFEA20300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA2030000003F"
+	}, 
+	{
+	"name": "DataWrite.Anti sticking heating counter measure active time reset", 
+	"replybytes": "6EFD67", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Anti sticking heating counter measure active time reset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD6700"
+	}, 
+	{
+	"name": "DataRead.Pumping function status", 
+	"replybytes": "62FE2D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pumping function status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE2D"
+	}, 
+	{
+	"name": "DataRead.Line heater consumption power", 
+	"replybytes": "62FDFB", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line heater consumption power": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDFB"
+	}, 
+	{
+	"name": "DataRead.Tank Heating State", 
+	"replybytes": "62FE08", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank Heating State": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE08"
+	}, 
+	{
+	"name": "DataRead.Low byte of identifier supporter for 20xx", 
+	"replybytes": "62DF20", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Low byte of identifier supporter for 20xx": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22DF20"
+	}, 
+	{
+	"name": "DataRead.Urea injector power limitation", 
+	"replybytes": "62FDD7", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea injector power limitation": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD7"
+	}, 
+	{
+	"name": "DataRead.Battery power supply", 
+	"replybytes": "622005", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Battery power supply": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222005"
+	}, 
+	{
+	"name": "DataRead.CTL_LINE_HEATR_DU_CY", 
+	"replybytes": "62FEA5", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_LINE_HEATR_DU_CY": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA5"
+	}, 
+	{
+	"name": "DataRead.PID_05_ENG_CO_T", 
+	"replybytes": "62F405", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_05_ENG_CO_T": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F405"
+	}, 
+	{
+	"name": "DataRead.PID_1F_TI_SINC_ENG_STRT", 
+	"replybytes": "62F41F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_1F_TI_SINC_ENG_STRT": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F41F"
+	}, 
+	{
+	"name": "DataRead.Number of recalibration done by the leak detection", 
+	"replybytes": "62FE13", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Number of recalibration done by the leak detection": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE13"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_PIN_CBL_R", 
+	"replybytes": "62FDA7", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_PIN_CBL_R": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDA7"
+	}, 
+	{
+	"name": "DataRead.Ambient air temperature", 
+	"replybytes": "62FE53", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Ambient air temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE53"
+	}, 
+	{
+	"name": "DataRead.Percentage of remaining urea", 
+	"replybytes": "62FDEC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Percentage of remaining urea": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDEC"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_FLOW_RATE_REQ", 
+	"replybytes": "62FDB5", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_FLOW_RATE_REQ": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB5"
+	}, 
+	{
+	"name": "DataRead.Tank urea phase state", 
+	"replybytes": "62FDF0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank urea phase state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDF0"
+	}, 
+	{
+	"name": "DataRead.Vehicle exhaust gas massflow", 
+	"replybytes": "62FE4E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle exhaust gas massflow": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE4E"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_T", 
+	"replybytes": "62FDC3", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_T": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC3"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_PIN_CBL_R_ADPT_ACTV", 
+	"replybytes": "62FDBA", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_PIN_CBL_R_ADPT_ACTV": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDBA"
+	}, 
+	{
+	"name": "DataRead.Line heater current when PWM is ON", 
+	"replybytes": "62FE01", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line heater current when PWM is ON": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE01"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.Vehicle engine off time", 
+	"replybytes": "62FE4B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle engine off time": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE4B"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F195", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_TANK_HEATG_ST", 
+	"replybytes": "6FFEA300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA300"
+	}, 
+	{
+	"name": "DataRead.Tank heater current when PWM is ON", 
+	"replybytes": "62FE0B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank heater current when PWM is ON": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE0B"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_FLOW_RATE_LIM_MAX", 
+	"replybytes": "62FDA5", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_FLOW_RATE_LIM_MAX": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA5"
+	}, 
+	{
+	"name": "DataRead.Engine estimated torque", 
+	"replybytes": "622004", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engine estimated torque": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222004"
+	}, 
+	{
+	"name": "DataRead.PID_02_DTC_CAUSD_FRZ_FRM_DATA_STORG", 
+	"replybytes": "62F402", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_02_DTC_CAUSD_FRZ_FRM_DATA_STORG": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F402"
+	}, 
+	{
+	"name": "DataRead.Injector control routine return result", 
+	"replybytes": "62FE63", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Injector control routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE63"
+	}, 
+	{
+	"name": "DataRead.System control wake up", 
+	"replybytes": "62FE43", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System control wake up": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE43"
+	}, 
+	{
+	"name": "DataRead.Tank urea consumption deviation state", 
+	"replybytes": "62FE16", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank urea consumption deviation state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE16"
+	}, 
+	{
+	"name": "DataRead.CTL_PMP_P_SP", 
+	"replybytes": "62FEAA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_PMP_P_SP": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FEAA"
+	}, 
+	{
+	"name": "DataRead.Consumption Monitoring Algorithm Status", 
+	"replybytes": "62FE15", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Consumption Monitoring Algorithm Status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE15"
+	}, 
+	{
+	"name": "DataWrite.Reset last value of the state of the level measure after qualification from the NVM", 
+	"replybytes": "6EFD87", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset last value of the state of the level measure after qualification from the NVM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8700"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_PIN_CBL", 
+	"replybytes": "62FDB0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_PIN_CBL": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB0"
+	}, 
+	{
+	"name": "DataRead.IUPR of the dosing unit", 
+	"replybytes": "62FD90", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IUPR of the dosing unit": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22FD90"
+	}, 
+	{
+	"name": "DataRead.Reset measured urea volume stored in the NVM", 
+	"replybytes": "62FD8A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset measured urea volume stored in the NVM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD8A"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCTravelledDistanceFailureType", 
+	"replybytes": "59060000000086000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.DTCTravelledDistanceFailurePresent": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "190600000086"
+	}, 
+	{
+	"name": "DataWrite.Reset variance of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM", 
+	"replybytes": "6EFD8E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset variance of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8E00"
+	}, 
+	{
+	"name": "DataRead.Urea injector protection state", 
+	"replybytes": "62FDD6", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea injector protection state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDD6"
+	}, 
+	{
+	"name": "DataRead.DID_CAL_IDN_NB", 
+	"replybytes": "62F804", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID_CAL_IDN_NB": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 36, 
+	"sentbytes": "22F804"
+	}, 
+	{
+	"name": "DataRead.Vehicle engine coolant temperature", 
+	"replybytes": "62FE4A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle engine coolant temperature": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE4A"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_FLOW_RATE_SP", 
+	"replybytes": "62FDB7", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_FLOW_RATE_SP": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB7"
+	}, 
+	{
+	"name": "DataRead.Maximum coil temperature reset", 
+	"replybytes": "62FD66", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Maximum coil temperature reset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD66"
+	}, 
+	{
+	"name": "DataRead.Operationnal reference", 
+	"replybytes": "62F012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Operationnal reference": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F012"
+	}, 
+	{
+	"name": "DataRead.Line leak Detection Status", 
+	"replybytes": "62FE02", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line leak Detection Status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE02"
+	}, 
+	{
+	"name": "DataRead.Current status of the pumping priming manager", 
+	"replybytes": "62FE28", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current status of the pumping priming manager": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE28"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_T_OVER_MAX_TI", 
+	"replybytes": "62FDC9", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_T_OVER_MAX_TI": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDC9"
+	}, 
+	{
+	"name": "DataRead.PID_01_MONR_STS_SINC_DTC_CLRD", 
+	"replybytes": "62F401", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_01_MONR_STS_SINC_DTC_CLRD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F401"
+	}, 
+	{
+	"name": "DataRead.Tank heater high side voltage when PWM is ON", 
+	"replybytes": "62FE0C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank heater high side voltage when PWM is ON": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE0C"
+	}, 
+	{
+	"name": "DataRead.Tank Heating Duty Cycle Command", 
+	"replybytes": "62FE03", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank Heating Duty Cycle Command": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE03"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_M_REIZD", 
+	"replybytes": "62FDA4", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_M_REIZD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA4"
+	}, 
+	{
+	"name": "DataRead.Vehicle Key On", 
+	"replybytes": "62FE50", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Key On": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE50"
+	}, 
+	{
+	"name": "DataRead.Signal that corresponds to the arbitrated speed setpoint", 
+	"replybytes": "62FE2400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Signal that corresponds to the arbitrated speed setpoint": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE24"
+	}, 
+	{
+	"name": "DataRead.Engine coolant temperature", 
+	"replybytes": "622001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engine coolant temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222001"
+	}, 
+	{
+	"name": "DataRead.Number of watchdog reset stored in NVM", 
+	"replybytes": "62FE58", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Number of watchdog reset stored in NVM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE58"
+	}, 
+	{
+	"name": "DataRead.Low byte of identifier supporter for F0xx", 
+	"replybytes": "62DFF0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Low byte of identifier supporter for F0xx": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22DFF0"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_LINE_HEATR_PWR_SP", 
+	"replybytes": "6FFEA40300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA40300004842"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTCSnapshotIdentification", 
+	"replybytes": "5903", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1903000000FF"
+	}, 
+	{
+	"name": "DataRead.OBD Cycle Started", 
+	"replybytes": "62FE56", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBD Cycle Started": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE56"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_LINE_HEATG_ST", 
+	"replybytes": "6FFEA60300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA60301"
+	}, 
+	{
+	"name": "DataWrite.Reset the urea quality estimation value stored in the NVM.Reset the urea quality estimation value stored in the NVM", 
+	"replybytes": "6EFD92", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset the urea quality estimation value stored in the NVM.Reset the urea quality estimation value stored in the NVM": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD9200"
+	}, 
+	{
+	"name": "DataRead.Status of urea injections", 
+	"replybytes": "62FDD1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Status of urea injections": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDD1"
+	}, 
+	{
+	"name": "DataRead.Gauging mode", 
+	"replybytes": "62FDE0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Gauging mode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE0"
+	}, 
+	{
+	"name": "DataRead.Exhaust regulation or type approval number data identifier", 
+	"replybytes": "62F196", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Exhaust regulation or type approval number data identifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F196"
+	}, 
+	{
+	"name": "DataRead.Zero consumption Pump speed computed by the leak detection algorithm", 
+	"replybytes": "62FE11", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Zero consumption Pump speed computed by the leak detection algorithm": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE11"
+	}, 
+	{
+	"name": "DataRead.DID_SRV_MOD_UREA_INJR_CTL_RTN_RES", 
+	"replybytes": "62FDCD", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_SRV_MOD_UREA_INJR_CTL_RTN_RES": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDCD"
+	}, 
+	{
+	"name": "DataRead.DID_SYS_UREA_INJ_AUTHN", 
+	"replybytes": "62FDB9", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_SYS_UREA_INJ_AUTHN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDB9"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_LINE_HEATR_DU_CY", 
+	"replybytes": "6FFEA50300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA5030000003F"
+	}, 
+	{
+	"name": "DataRead.Injector request quantity routine return result", 
+	"replybytes": "62FE61", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Injector request quantity routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE61"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.System injection readiness state", 
+	"replybytes": "62FE44", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"System injection readiness state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE44"
+	}, 
+	{
+	"name": "DataRead.Reset zero consumption Pump speed computed by the consumption monitoring algorithm stored in the nonvolatile memory", 
+	"replybytes": "62FD83", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset zero consumption Pump speed computed by the consumption monitoring algorithm stored in the nonvolatile memory": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD83"
+	}, 
+	{
+	"name": "DataRead.Injector parasitic resistance reset", 
+	"replybytes": "62FD65", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Injector parasitic resistance reset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD65"
+	}, 
+	{
+	"name": "DataRead.CTL_LINE_HEATR_PWR_SP", 
+	"replybytes": "62FEA4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_LINE_HEATR_PWR_SP": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA4"
+	}, 
+	{
+	"name": "DataRead.SrvModNrc", 
+	"replybytes": "62FE60", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SrvModNrc": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE60"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_FLOW_RATE_REQ_BK_1", 
+	"replybytes": "62FDA3", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_FLOW_RATE_REQ_BK_1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA3"
+	}, 
+	{
+	"name": "DataRead.ECU PCB temperature", 
+	"replybytes": "62FE70", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU PCB temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE70"
+	}, 
+	{
+	"name": "DataRead.CTL_PMP_SPD_RVS", 
+	"replybytes": "62FEA8", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_PMP_SPD_RVS": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA8"
+	}, 
+	{
+	"name": "DataRead.Urea injector current", 
+	"replybytes": "62FDD5", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Urea injector current": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD5"
+	}, 
+	{
+	"name": "DataRead.System power supply off request", 
+	"replybytes": "62FE47", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System power supply off request": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE47"
+	}, 
+	{
+	"name": "DataRead.Gas pressure at the injector nozzle", 
+	"replybytes": "62FDD4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Gas pressure at the injector nozzle": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD4"
+	}, 
+	{
+	"name": "DataRead.Arbitrated pressure setpoint", 
+	"replybytes": "62FE2A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Arbitrated pressure setpoint": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE2A"
+	}, 
+	{
+	"name": "DataRead.Tank slope state", 
+	"replybytes": "62FDE8", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank slope state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE8"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_PMP_HEATG", 
+	"replybytes": "6FFEA900", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA900"
+	}, 
+	{
+	"name": "DataRead.Anti sticking heating counter measure active time reset", 
+	"replybytes": "62FD67", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Anti sticking heating counter measure active time reset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD67"
+	}, 
+	{
+	"name": "DataRead.Urea quality type", 
+	"replybytes": "62FDE4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea quality type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE4"
+	}, 
+	{
+	"name": "DataRead.Urea injector upstream temperature from the vehicle", 
+	"replybytes": "62FDD9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea injector upstream temperature from the vehicle": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDD9"
+	}, 
+	{
+	"name": "DataRead.BootVersion", 
+	"replybytes": "62F180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BootVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 35, 
+	"sentbytes": "22F180"
+	}, 
+	{
+	"name": "DataRead.Reset last value of the state of the level measure from the NVM", 
+	"replybytes": "62FD86", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset last value of the state of the level measure from the NVM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD86"
+	}, 
+	{
+	"name": "DataWrite.Reset measured urea volume stored in the NVM", 
+	"replybytes": "6EFD8A", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset measured urea volume stored in the NVM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8A00"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_DI_STT_REQ", 
+	"replybytes": "62FDBE", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_DI_STT_REQ": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDBE"
+	}, 
+	{
+	"name": "DataRead.Measurement of the power supply", 
+	"replybytes": "62FE30", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Measurement of the power supply": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE30"
+	}, 
+	{
+	"name": "DataWrite.Reset urea volume stored in the NVM", 
+	"replybytes": "6EFD8B", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset urea volume stored in the NVM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8B00"
+	}, 
+	{
+	"name": "DataRead.Tank heater average current", 
+	"replybytes": "62FE0A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank heater average current": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE0A"
+	}, 
+	{
+	"name": "DataRead.Vehicle emergency stop request", 
+	"replybytes": "62FE49", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle emergency stop request": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE49"
+	}, 
+	{
+	"name": "DataRead.Current status of the pumping afterrun manager", 
+	"replybytes": "62FE27", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current status of the pumping afterrun manager": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE27"
+	}, 
+	{
+	"name": "DataRead.Fast filtered urea volume", 
+	"replybytes": "62FDED", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Fast filtered urea volume": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDED"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_CRIT_PROT_T", 
+	"replybytes": "62FDC4", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_CRIT_PROT_T": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC4"
+	}, 
+	{
+	"name": "DataRead.Current status of the pumping startup manager", 
+	"replybytes": "62FE2C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current status of the pumping startup manager": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE2C"
+	}, 
+	{
+	"name": "DataRead.Pump PWM duty cycle command", 
+	"replybytes": "62FE23", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump PWM duty cycle command": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE23"
+	}, 
+	{
+	"name": "DataRead.PID_0D_VEH_SPD_SNSR", 
+	"replybytes": "62F40D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_0D_VEH_SPD_SNSR": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F40D"
+	}, 
+	{
+	"name": "DataRead.PID_20_SUPPORTED_PID", 
+	"replybytes": "62F420", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_20_SUPPORTED_PID": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F420"
+	}, 
+	{
+	"name": "DataRead.Average of the PCB temperature", 
+	"replybytes": "62FE72", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Average of the PCB temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE72"
+	}, 
+	{
+	"name": "DataWrite.Reset non expected ECU reset detection stored in the NVM", 
+	"replybytes": "6EFD80", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset non expected ECU reset detection stored in the NVM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCOccurrenceCounter_2", 
+	"replybytes": "5906000000008400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter_2": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000084"
+	}, 
+	{
+	"name": "DataWrite.Maximum coil temperature reset", 
+	"replybytes": "6EFD66", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Maximum coil temperature reset": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD6600"
+	}, 
+	{
+	"name": "DataRead.Vehicle engine state", 
+	"replybytes": "62FE4D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle engine state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE4D"
+	}, 
+	{
+	"name": "DataRead.Cold soak status", 
+	"replybytes": "62FE71", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cold soak status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE71"
+	}, 
+	{
+	"name": "DataRead.Pump authorization manager state", 
+	"replybytes": "62FE34", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump authorization manager state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE34"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_COIL_T_MAX", 
+	"replybytes": "62FDB8", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_COIL_T_MAX": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB8"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_FLOW_RATE_REIZD", 
+	"replybytes": "62FDBF", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_FLOW_RATE_REIZD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDBF"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E00"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_SWT_MODE_ST", 
+	"replybytes": "62FDBC", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_SWT_MODE_ST": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDBC"
+	}, 
+	{
+	"name": "DataRead.Line heating power limitation", 
+	"replybytes": "62FDFC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line heating power limitation": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDFC"
+	}, 
+	{
+	"name": "DataRead.Urea quality", 
+	"replybytes": "62FDE3", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea quality": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE3"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_PMP_P_SP", 
+	"replybytes": "6FFEAA00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEAA00"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_PIN_CBL_R_RAW", 
+	"replybytes": "62FDA0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_PIN_CBL_R_RAW": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA0"
+	}, 
+	{
+	"name": "DataRead.Line heater high side voltage when PWM is ON", 
+	"replybytes": "62FDF7", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line heater high side voltage when PWM is ON": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDF7"
+	}, 
+	{
+	"name": "DataRead.DID_CAL_VRFN_NB", 
+	"replybytes": "62F806", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID_CAL_VRFN_NB": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "22F806"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_PMP_SPD_RVS", 
+	"replybytes": "6FFEA800", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA800"
+	}, 
+	{
+	"name": "DataRead.Cause and milage of reset in NVM", 
+	"replybytes": "62FE59", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cause and milage of reset in NVM": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE59"
+	}, 
+	{
+	"name": "DataRead.Reset the urea quality estimation value stored in the NVM.Reset the urea quality estimation value stored in the NVM", 
+	"replybytes": "62FD92", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset the urea quality estimation value stored in the NVM.Reset the urea quality estimation value stored in the NVM": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD92"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_LINE_HEATR_DU_CY", 
+	"replybytes": "6FFEA500", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA500"
+	}, 
+	{
+	"name": "DataRead.Heating power limitation from the vehicle", 
+	"replybytes": "62FDF5", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Heating power limitation from the vehicle.": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDF5"
+	}, 
+	{
+	"name": "DataRead.Index server data", 
+	"replybytes": "62F011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Index server data": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F011"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_PMP_SPD_RVS", 
+	"replybytes": "6FFEA80300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA8030000BBC4"
+	}, 
+	{
+	"name": "DataRead.Reset the hardware and watchdog number of rest counter", 
+	"replybytes": "62FD8F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset the hardware and watchdog number of rest counter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD8F"
+	}, 
+	{
+	"name": "InpoutOutput_Disable_CTL_TANK_HEATR_PWR_SP", 
+	"replybytes": "6FFEA100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 4, 
+	"sentbytes": "2FFEA100"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_COG_PMP_PWR_LTCH_EXTD_TI_REQ", 
+	"replybytes": "62FDC1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_COG_PMP_PWR_LTCH_EXTD_TI_REQ": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC1"
+	}, 
+	{
+	"name": "DataRead.Reset pump speed at the recalibration of the leak detection stored in the NVRAM", 
+	"replybytes": "62FD82", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset pump speed at the recalibration of the leak detection stored in the NVRAM": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD82"
+	}, 
+	{
+	"name": "DataRead.Arbitrated control mode for the pump pressure control", 
+	"replybytes": "62FE2E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Arbitrated control mode for the pump pressure control": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE2E"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_CUR_MASS", 
+	"replybytes": "62FDB6", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_CUR_MASS": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB6"
+	}, 
+	{
+	"name": "DataWrite.Reset last value of the state of the level measure from the NVM", 
+	"replybytes": "6EFD86", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset last value of the state of the level measure from the NVM": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8600"
+	}, 
+	{
+	"name": "DataWrite.Reset system defrosting remaining time stored in the NVM in the previous driving cycle", 
+	"replybytes": "6EFD84", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset system defrosting remaining time stored in the NVM in the previous driving cycle": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8400"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_NEW_TEST_EXT_REQ", 
+	"replybytes": "62FDCA", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_NEW_TEST_EXT_REQ": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDCA"
+	}, 
+	{
+	"name": "DataRead.Vehicle manufacturer spare part number N", 
+	"replybytes": "62F1A1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle manufacturer spare part number N": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A1"
+	}, 
+	{
+	"name": "DataRead.Tank urea slosh state detection state", 
+	"replybytes": "62FDE6", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank urea slosh state detection state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE6"
+	}, 
+	{
+	"name": "DataRead.Signal indicating the selected pump task", 
+	"replybytes": "62FE2B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Signal indicating the selected pump task": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE2B"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "59060000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.DTCLastDiseappearMileage": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.DTCTravelledDistanceFailurePresent": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.DTCFirstAppearMileage": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter_2": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.Heating status", 
+	"replybytes": "62FDF2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Heating status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDF2"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "DataRead.Sensors ground supply", 
+	"replybytes": "62FE41", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Sensors ground supply": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE41"
+	}, 
+	{
+	"name": "DataWrite.Reset the hardware and watchdog number of rest counter", 
+	"replybytes": "6EFD8F", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Reset the hardware and watchdog number of rest counter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD8F00"
+	}, 
+	{
+	"name": "DataRead.Pumping rotor stall test routine return result", 
+	"replybytes": "62FE64", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pumping rotor stall test routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE64"
+	}, 
+	{
+	"name": "DataRead.CTL_PMP_HEATG", 
+	"replybytes": "62FEA9", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_PMP_HEATG": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA9"
+	}, 
+	{
+	"name": "DataRead.Injector anti sticking routine return result", 
+	"replybytes": "62FE62", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Injector anti sticking routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE62"
+	}, 
+	{
+	"name": "StopRoutine_0x31", 
+	"replybytes": "710200", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "31020304"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "6EF190", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1900000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Pump outlet urea pressure", 
+	"replybytes": "62FE33", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump outlet urea pressure": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE33"
+	}, 
+	{
+	"name": "DataRead.Line Heating State", 
+	"replybytes": "62FDFE", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line Heating State": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDFE"
+	}, 
+	{
+	"name": "DataWrite.Overall injected reducing agent quantity", 
+	"replybytes": "6EFD68", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Overall injected reducing agent quantity": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EFD6800"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_COIL_T_REF", 
+	"replybytes": "62FDC6", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_COIL_T_REF": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDC6"
+	}, 
+	{
+	"name": "DataRead.Urea volume state", 
+	"replybytes": "62FDEB", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea volume state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDEB"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.Reset average of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM", 
+	"replybytes": "62FD8C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset average of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD8C"
+	}, 
+	{
+	"name": "DataRead.PID_04_CLC_LD_VAL", 
+	"replybytes": "62F404", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_04_CLC_LD_VAL": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F404"
+	}, 
+	{
+	"name": "DataRead.Pump driver temperature", 
+	"replybytes": "62FE25", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pump driver temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE25"
+	}, 
+	{
+	"name": "DataRead.Urea state from Maximum Flow Rate function", 
+	"replybytes": "62FE1A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea state from Maximum Flow Rate function": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE1A"
+	}, 
+	{
+	"name": "DataRead.PID_21_MILG_WTH_MIL_ACTVD", 
+	"replybytes": "62F421", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_21_MILG_WTH_MIL_ACTVD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F421"
+	}, 
+	{
+	"name": "DataRead.Estimated pressure at injector side", 
+	"replybytes": "62FE17", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Estimated pressure at injector side": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE17"
+	}, 
+	{
+	"name": "DataRead.Sensors power supply", 
+	"replybytes": "62FE42", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Sensors power supply": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE42"
+	}, 
+	{
+	"name": "DataRead.ECU power limitation", 
+	"replybytes": "62FE54", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU power limitation": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE54"
+	}, 
+	{
+	"name": "StartRoutineByID", 
+	"replybytes": "71000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"NegativeAnswer": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineIdentifier": {
+		"firstbyte": 3
+		}, 
+		"RoutineControlType": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "31000000"
+	}, 
+	{
+	"name": "DataRead.Vehicle pumping stop request", 
+	"replybytes": "62FE35", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle pumping stop request": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE35"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_FREQ_CMD", 
+	"replybytes": "62FDB3", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_FREQ_CMD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDB3"
+	}, 
+	{
+	"name": "DataRead.Current status of the pumping run manager", 
+	"replybytes": "62FE29", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current status of the pumping run manager": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE29"
+	}, 
+	{
+	"name": "DataRead.Urea misfilled detection state.", 
+	"replybytes": "62FDE2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Urea misfilled detection state.": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FDE2"
+	}, 
+	{
+	"name": "DataRead.System manager state", 
+	"replybytes": "62FE45", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"System manager state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE45"
+	}, 
+	{
+	"name": "DataRead.Tank heating power limitation", 
+	"replybytes": "62FE06", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tank heating power limitation": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FE06"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_TANK_HEATR_PWR_SP", 
+	"replybytes": "6FFEA10300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA10300004842"
+	}, 
+	{
+	"name": "DataRead.Current version of the dataset parameter", 
+	"replybytes": "62FD7A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Current version of the dataset parameter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22FD7A"
+	}, 
+	{
+	"name": "DataRead.PID_33_BARO_P", 
+	"replybytes": "62F433", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_33_BARO_P": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F433"
+	}, 
+	{
+	"name": "DataRead.Ambient air pressure", 
+	"replybytes": "62FE52", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Ambient air pressure": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE52"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_CNS_TOT", 
+	"replybytes": "62FDC8", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_CNS_TOT": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDC8"
+	}, 
+	{
+	"name": "DataRead.PID_0C_ENG_SPD", 
+	"replybytes": "62F40C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PID_0C_ENG_SPD": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22F40C"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902AF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.First filling of urea routine return result", 
+	"replybytes": "62FE66", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"First filling of urea routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE66"
+	}, 
+	{
+	"name": "DataRead.Pumping purge routine return result", 
+	"replybytes": "62FE65", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pumping purge routine return result": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FE65"
+	}, 
+	{
+	"name": "DataRead.Intermediate filtered urea volume", 
+	"replybytes": "62FDEE", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Intermediate filtered urea volume": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDEE"
+	}, 
+	{
+	"name": "DataRead.Line Heater driver temperature", 
+	"replybytes": "62FDFF", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line Heater driver temperature": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDFF"
+	}, 
+	{
+	"name": "DataRead.CTL_UREA_INJR_TEST", 
+	"replybytes": "62FEA0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CTL_UREA_INJR_TEST": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FEA0"
+	}, 
+	{
+	"name": "DataWrite.AVS Routine to set total distance counter for vehicle at last change of ECU", 
+	"replybytes": "6E0327", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "2E032700000000"
+	}, 
+	{
+	"name": "DataRead.DID_UREA_INJR_CUR_DU_CY", 
+	"replybytes": "62FDA2", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DID_UREA_INJR_CUR_DU_CY": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDA2"
+	}, 
+	{
+	"name": "StartRoutineByID_PressureSetpoint", 
+	"replybytes": "71010000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"NegativeAnswer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3101FEB0"
+	}, 
+	{
+	"name": "InputOutputControlByIdentifier_CTL_PMP_SPD_FWD", 
+	"replybytes": "6FFEA70300", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 5, 
+	"sentbytes": "2FFEA7030020BB44"
+	}, 
+	{
+	"name": "DataRead.Zero consumption Pump speed computed by the consumption monitoring algorithm", 
+	"replybytes": "62FE10", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Zero consumption Pump speed computed by the consumption monitoring algorithm": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FE10"
+	}, 
+	{
+	"name": "DataRead.DID_ECU_NAME", 
+	"replybytes": "62F80A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DID_ECU_NAME": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "22F80A"
+	}, 
+	{
+	"name": "DataRead.Line Heating Power Set Point", 
+	"replybytes": "62FDFD", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Line Heating Power Set Point": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22FDFD", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "DataRead.Reset last value of the modelized urea level used for the level sensor plausibility check", 
+	"replybytes": "62FD85", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Reset last value of the modelized urea level used for the level sensor plausibility check": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22FD85"
+	}, 
+	{
+	"name": "DataRead.Power command of line heater", 
+	"replybytes": "62FDFA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Power command of line heater": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22FDFA"
+	}
+], 
+"data": {
+	"Vehicle intake air temperature": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Vehicle intake air temperature", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Reset average of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM": {
+	"comment": "\"Reset average of the pump speed value of all the recalibration done by the leak detection algorithm", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Estimated pressure at injector side": {
+	"comment": "Estimated pressure at injector side", 
+	"bitscount": 32, 
+	"format": "0.0000", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4
+	}, 
+	"Line Heating State": {
+	"scaled": true, 
+	"comment": "Line Heating State"
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter", 
+		"132": "DTCOccurrenceCounter_2", 
+		"133": "DTCLastDiseappearMileage", 
+		"134": "DTCTravelledDistanceFailurePresent", 
+		"135": "DTCFirstAppearMileage"
+	}
+	}, 
+	"Reset cumulated flow rate injected volume stored in the NVM in the previous driving cycle.": {
+	"comment": "\"Reset  cumulated flow rate injected volume stored in the NVM in the previous driving cycle.\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Urea quality type": {
+	"scaled": true, 
+	"comment": "Urea quality type"
+	}, 
+	"Maximum coil temperature reset": {
+	"comment": "\"Maximum coil temperature reset\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"IUPR of the dosing unit": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "\"IUPR of the dosing unit\"", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Vehicle manufacturer spare part number N": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Vehicle manufacturer spare part number N\""
+	}, 
+	"Tank heating power consumption": {
+	"comment": "Tank heating power consumption", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "W"
+	}, 
+	"Pump authorization manager state": {
+	"scaled": true, 
+	"comment": "Pump authorization manager state"
+	}, 
+	"Line heater current when PWM is ON": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Line heater current when PWM is ON", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Power command of line heater": {
+	"comment": "Power command of line heater", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "W"
+	}, 
+	"Urea injector flow rate limitation": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Urea injector flow rate limitation", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"RoutineIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65200": "Signal activating the flow rate service mode", 
+		"65201": "Signal activating the requested mass service mode", 
+		"65202": "Signal activating the anti-sticking service mode", 
+		"65203": "Signal requesting a noizing test", 
+		"65205": "Purging", 
+		"65206": "First filling of urea", 
+		"65207": "Electrical check", 
+		"65208": "First filling of urea end of line"
+	}
+	}, 
+	"Cause and milage of reset in NVM": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Cause and milage of reset in NVM\u00a0\u00a0", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Vehicle manufacturer kit aseembly part number": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Vehicle manufacturer kit aseembly part number\""
+	}, 
+	"Estimated pressure loss from the Pressure sensor to the injector": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Estimated pressure loss from the Pressure sensor to the injector", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Tank Heating State": {
+	"scaled": true, 
+	"comment": "Tank Heating State"
+	}, 
+	"Reset measured urea volume stored in the NVM": {
+	"comment": "\"Reset  measured urea volume stored in the NVM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"DID_ECU_NAME": {
+	"bytesascii": true, 
+	"bytescount": 19, 
+	"byte": true, 
+	"bitscount": 152, 
+	"comment": "ECU name"
+	}, 
+	"Vehicle speed SCR": {
+	"scaled": true, 
+	"comment": "Vehicle speed SCR"
+	}, 
+	"System manager state": {
+	"scaled": true, 
+	"comment": "System manager state"
+	}, 
+	"DID_UREA_INJR_SWT_MODE_ST": {
+	"scaled": true, 
+	"comment": "\"HS_OFF_LS_OFF-\nHS_ON_LS_OFF-\nHS_OFF_LS_ON-\nHS_ON_LS_ON \"", 
+	"bitscount": 4
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Configuration file reference link\""
+	}, 
+	"Reference temperature for tank urea temperature sensor diagnostique": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Reference temperature for tank urea temperature sensor diagnostique", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"BootVersion": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256, 
+	"comment": "\"BootVersion\""
+	}, 
+	"DID_UREA_INJR_STUCK_DET": {
+	"comment": "DID_UREA_INJR_STUCK_DET", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not Stuck", 
+		"1": "Stuck"
+	}
+	}, 
+	"Line leak Detection Status": {
+	"scaled": true, 
+	"comment": "Line leak  Detection Status"
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"50176": "Invalid Data Received From ECM/PCM \"A\"", 
+		"50177": "Invalid Data Received", 
+		"54273": "Invalid Data Received From ECM/PCM \"A\" No MIL", 
+		"1546": "Internal Control Module Monitoring Processor Performance", 
+		"49408": "Lost Communication With ECM/PCM \"A\" RX", 
+		"8234": "Reductant Tank Heater Control", 
+		"1543": "Control Module Performance", 
+		"8237": "Reductant Leakage", 
+		"1712": "Sensor Power Supply \"A\"", 
+		"8377": "Reductant Heater \"A\" Control", 
+		"8250": "Reductant Level Sensor \"A\"", 
+		"8330": "Reductant Pump \"A\" Control", 
+		"8263": "Reductant Injection Valve Control Bank 1 Unit 1", 
+		"8266": "Reductant Pressure Sensor", 
+		"8282": "Reductant Tank Temperature Sensor", 
+		"1376": "System Voltage", 
+		"8424": "Reductant Pressure Too Low", 
+		"8425": "Reductant Pressure Too High", 
+		"8298": "Reductant Quality", 
+		"49267": "Control Module Communication Bus \"A\" Off", 
+		"8436": "Reductant Consumption Too Low", 
+		"8437": "Reductant Consumption Too High", 
+		"9471": "Reductant Temperature Too High"
+	}
+	}, 
+	"Tank urea temperature": {
+	"comment": "Tank urea temperature", 
+	"divideby": 400.0, 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "\u00b0C"
+	}, 
+	"DID_SRV_MOD_UREA_INJ_FLOW_RATE_CTL_RTN_RES": {
+	"comment": "\"Current state of the reducing agent injector performance test", 
+	"lists": {
+		"0": "No test", 
+		"1": "System prep", 
+		"2": "STOP - System failure", 
+		"3": "Running", 
+		"4": "System pressure not ok", 
+		"5": "STOP - Test condition lost", 
+		"6": "Finished ok", 
+		"7": "Finished not ok"
+	}
+	}, 
+	"Actuator electrical check routine return result": {
+	"scaled": true, 
+	"comment": "Actuator electrical check routine return result"
+	}, 
+	"PID_21_MILG_WTH_MIL_ACTVD": {
+	"comment": "Distance Traveled While Mil is Activated", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Reset temperature at the recalibration of the leak detection stored in the NVRAM": {
+	"comment": "\"Reset  temperature at the recalibration of the leak detection stored in the NVRAM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Ambient air temperature": {
+	"scaled": true, 
+	"comment": "Ambient air temperature", 
+	"signed": true, 
+	"offset": 68.0
+	}, 
+	"DID_UREA_INJR_T_OVER_MAX_TI": {
+	"comment": "\"DID_UREA_INJR_T_OVER_MAX_TI\"", 
+	"bitscount": 31, 
+	"format": "0.0", 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "s"
+	}, 
+	"System power supply off request": {
+	"comment": "System power supply off request", 
+	"lists": {
+		"0": "System off", 
+		"1": "System on"
+	}
+	}, 
+	"Gauging mode": {
+	"scaled": true, 
+	"comment": "Gauging mode"
+	}, 
+	"Current status of the pumping afterrun manager": {
+	"scaled": true, 
+	"comment": "Current status of the pumping afterrun manager"
+	}, 
+	"Vehicel Speed": {
+	"scaled": true, 
+	"comment": "Vehicel Speed"
+	}, 
+	"Signal indicating the selected pump task": {
+	"scaled": true, 
+	"comment": "Signal indicating the selected pump task"
+	}, 
+	"Heating status": {
+	"scaled": true, 
+	"comment": "Heating status"
+	}, 
+	"DID_UREA_INJR_COIL_T_MAX": {
+	"comment": "DID_UREA_INJR_COIL_T_MAX", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"offset": -273.15, 
+	"unit": "\u00b0C"
+	}, 
+	"SrvModNrc": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "SrvModNrc"
+	}, 
+	"PID_0D_VEH_SPD_SNSR": {
+	"comment": "Vehicle Speed Sensor", 
+	"byte": true
+	}, 
+	"Injector control routine return result": {
+	"scaled": true, 
+	"comment": "Injector control routine return result"
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 14, 
+	"byte": true, 
+	"bitscount": 112, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"System observers wake up": {
+	"comment": "System observers wake up", 
+	"lists": {
+		"0": "No wake up", 
+		"1": "Wake up"
+	}
+	}, 
+	"Zero consumption Pump speed computed by the leak detection algorithm": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Zero consumption Pump speed computed by the leak detection algorithm"
+	}, 
+	"Reset number of recalibration done by the leak detection stored in the NVRAM": {
+	"comment": "\"Reset number of recalibration done by the leak detection stored in the NVRAM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"System name or engine type": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256, 
+	"comment": "\"System name or engine type\""
+	}, 
+	"DID_UREA_INJR_CUR_DU_CY": {
+	"comment": "Active duty cycle to control the reducing agent injector", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.00610352, 
+	"bytescount": 2, 
+	"unit": "%"
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Tank Heating Power Set Point": {
+	"comment": "Tank Heating Power Set Point", 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "W"
+	}, 
+	"DID_UREA_INJR_PIN_CBL_R_ADPT_FINSHD": {
+	"comment": "Reducing agent injector PIN and cable resistance adaption is finished", 
+	"lists": {
+		"0": "Not finished", 
+		"1": "Finished"
+	}
+	}, 
+	"CTL_PMP_SPD_RVS": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Pump speed reverse"
+	}, 
+	"Status of urea injections": {
+	"comment": "Status of urea injections", 
+	"lists": {
+		"0": "No injection", 
+		"1": "Injections occuring"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "\"VIN\""
+	}, 
+	"Vehicle engine state": {
+	"scaled": true, 
+	"comment": "Vehicle engine state"
+	}, 
+	"Reset last value of the state of the level measure after qualification from the NVM": {
+	"comment": "\"Reset last value of the state of the level measure after qualification from the NVM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Exhaust regulation or type approval number data identifier": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Exhaust regulation or type approval number data identifier\""
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Pump outlet urea pressure": {
+	"comment": "Pump outlet urea pressure", 
+	"bitscount": 16, 
+	"format": "0", 
+	"scaled": true, 
+	"step": 0.2, 
+	"bytescount": 2, 
+	"offset": -1000.0, 
+	"unit": "mbar"
+	}, 
+	"Current status of the pumping run manager": {
+	"scaled": true, 
+	"comment": "Current status of the pumping run manager"
+	}, 
+	"Pumping purge routine return result": {
+	"scaled": true, 
+	"comment": "Pumping purge routine return result"
+	}, 
+	"RoutineControlType": {
+	"lists": {
+		"1": "Start", 
+		"2": "Stop"
+	}
+	}, 
+	"CTL_LINE_HEATR_DU_CY": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Line Heater 1 duty cycle activation"
+	}, 
+	"Vehicle exhaust gas massflow": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Vehicle exhaust gas massflow", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Tank urea refill state": {
+	"scaled": true, 
+	"comment": "Tank urea refill state"
+	}, 
+	"Gas pressure at the injector nozzle": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Gas pressure at the injector's nozzle", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Measurement of the power supply": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Measurement of the power supply", 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"Average temperature from vehicle information": {
+	"scaled": true, 
+	"comment": "Average temperature from vehicle information", 
+	"signed": true, 
+	"offset": 68.0
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"DID_UREA_INJR_T": {
+	"comment": "DID_UREA_INJR_T", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"offset": -273.15, 
+	"unit": "\u00b0C"
+	}, 
+	"CTL_UREA_INJR_TEST": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Urea injector actuator test"
+	}, 
+	"RoutineIdentifier_0xFEB1": {
+	"comment": "RID_UREA_INJR_MASS", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65201": "Signal activating the requested mass service mode"
+	}
+	}, 
+	"DID_SUPPORTED_INFO_TYPE": {
+	"comment": "Supported info type", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Calibration number": {
+	"comment": "\"Calibration number\"", 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Sensors ground supply": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Sensors ground supply", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Vehicle heating stop and start request": {
+	"comment": "Vehicle heating stop&start request", 
+	"lists": {
+		"0": "STT not requested", 
+		"1": "STT requested"
+	}
+	}, 
+	"DID_UREA_INJR_PIN_CBL_R": {
+	"comment": "Reducing agent injector PIN and cable resistance adaption is active", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not Active", 
+		"1": "Active"
+	}
+	}, 
+	"DID_UREA_INJR_FLOW_RATE_REQ_BK_1": {
+	"comment": "Target massflow of reducing agent through injector for cylinder bank 1", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.015625, 
+	"bytescount": 2, 
+	"unit": "mg/s"
+	}, 
+	"Pump voltage command": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Pump voltage command", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Pump heating power consumption": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Pump heating power consumption", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Reset the urea quality estimation value stored in the NVM.Reset the urea quality estimation value stored in the NVM": {
+	"comment": "\"Reset the urea quality estimation value stored in the NVM\"", 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Urea volume": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Urea volume", 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"Tank urea phase state": {
+	"scaled": true, 
+	"comment": "Tank urea phase state"
+	}, 
+	"RoutineIdentifier_0xFEB6": {
+	"comment": "RID_FIRST_FILG_OF_UREA", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65206": "First filling of urea"
+	}
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "\"ECUSerialNumberDataIdentifier\""
+	}, 
+	"DID_UREA_INJR_HI_SIDE_U": {
+	"comment": "Reducing agent supply voltage from acquisition", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.01953125, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"DID_UREA_INJR_FLOW_RATE_SP": {
+	"comment": "Target massflow of reducing agent through injector including all setpoint interventions", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"unit": "mg/s"
+	}, 
+	"Urea injector power limitation": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Urea injector power limitation.", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"CTL_TANK_HEATG_ST": {
+	"scaled": true, 
+	"comment": "Tank Heating state"
+	}, 
+	"RoutineIdentifier_0xFEB0": {
+	"comment": "RID_UREA_INJR_FLOW_RATE", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65200": "Signal activating the flow rate service mode"
+	}
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "\"System supplier ECU software number\""
+	}, 
+	"CTL_PMP_HEATG": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Pump heating"
+	}, 
+	"Vehicle pumping stop request": {
+	"comment": "Vehicle's pumping stop request", 
+	"lists": {
+		"0": "No stop request", 
+		"1": "Stop request"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DID_SRV_MOD_UREA_INJR_ANTI_STICKG_RTN_RES": {
+	"comment": "\"Current state of the reducing agent injector anti sticking test", 
+	"lists": {
+		"0": "No test", 
+		"1": "System prep", 
+		"2": "STOP - System failure", 
+		"3": "Running", 
+		"4": "System pressure not ok", 
+		"5": "STOP - Test condition lost", 
+		"6": "Finished ok", 
+		"7": "Finished not ok"
+	}
+	}, 
+	"Current status of the pumping priming manager": {
+	"scaled": true, 
+	"comment": "Current status of the pumping priming manager"
+	}, 
+	"Overall injected reducing agent quantity": {
+	"scaled": true, 
+	"comment": "\"Overall injected reducing agent quantity\"", 
+	"unit": "mg", 
+	"format": "0.0"
+	}, 
+	"Urea injector flow rate": {
+	"comment": "Urea injector flow rate", 
+	"bitscount": 32, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "mg/s"
+	}, 
+	"Number of recalibration done by the leak detection": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Number of recalibration done by the leak detection"
+	}, 
+	"Heating power limitation from the vehicle.": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Heating power limitation from the vehicle.", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Urea volume state": {
+	"comment": "Urea volume state", 
+	"lists": {
+		"0": "Empty", 
+		"1": "Not empty"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter_2": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"Urea quality": {
+	"scaled": true, 
+	"comment": "Urea quality (%)", 
+	"step": 0.4, 
+	"unit": "%"
+	}, 
+	"CTL_PMP_SPD_FWD": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Pump speed forward"
+	}, 
+	"Urea injector current": {
+	"comment": "Urea injector current", 
+	"bitscount": 32, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "A"
+	}, 
+	"Tank heating power limitation": {
+	"comment": "Tank heating power limitation", 
+	"bitscount": 32, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "W"
+	}, 
+	"Average of the PCB temperature": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Average of the PCB temperature", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Zero consumption Pump speed computed by the consumption monitoring algorithm": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Zero consumption Pump speed computed by the consumption monitoring algorithm"
+	}, 
+	"Reset zero consumption Pump speed computed by the consumption monitoring algorithm stored in the nonvolatile memory": {
+	"comment": "\"Reset  zero consumption Pump speed computed by the consumption monitoring algorithm stored in the n", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Engine estimated torque": {
+	"comment": "Engine estimated torque", 
+	"bitscount": 16, 
+	"scaled": true, 
+	"step": 0.5, 
+	"bytescount": 2, 
+	"offset": -400.0
+	}, 
+	"Injector request quantity routine return result": {
+	"scaled": true, 
+	"comment": "Injector request quantity routine return result"
+	}, 
+	"PID_40_SUPPORTED_PID": {
+	"comment": "Supported PID", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Variance of the pump speed value of all the recalibration done by the leak detection algorithm": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Variance of the pump speed value of all the recalibration done by the leak detection algorithm"
+	}, 
+	"Tank Heating Duty Cycle Command": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Tank Heating Duty Cycle Command", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Pumping rotor stall test routine return result": {
+	"scaled": true, 
+	"comment": "Pumping rotor stall test routine return result"
+	}, 
+	"DID_UREA_INJR_PIN_CBL": {
+	"comment": "DID_UREA_INJR_PIN_CBL", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.00195313, 
+	"bytescount": 2, 
+	"unit": "Ohm"
+	}, 
+	"Index server data": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Index server data\""
+	}, 
+	"Cold soak status": {
+	"comment": "Cold soak status", 
+	"lists": {
+		"0": "Cold soak not detected", 
+		"1": "Cold soak detected"
+	}
+	}, 
+	"Consumption Monitoring Algorithm Status": {
+	"scaled": true, 
+	"comment": "Consumption Monitoring Algorithm Status"
+	}, 
+	"Pump PWM duty cycle command": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Pump PWM duty cycle command", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"DTCExtendedData.DTCFirstAppearMileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Line Heating Power Set Point": {
+	"comment": "Line Heating Power Set Point", 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "W"
+	}, 
+	"DID_UREA_INJR_I_PWM_ON": {
+	"comment": "Measured current feedback of reducing agent injector", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.000977, 
+	"bytescount": 2, 
+	"unit": "A"
+	}, 
+	"Low byte of identifier supporter for F1xx": {
+	"comment": "\"Low byte of identifier supporter for F1xx\"", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"External line heating authorization": {
+	"comment": "External line heating authorization", 
+	"lists": {
+		"0": "Not authorized", 
+		"1": "Authorized"
+	}
+	}, 
+	"Engine speed": {
+	"comment": "Engine speed", 
+	"bitscount": 16, 
+	"scaled": true, 
+	"step": 0.5, 
+	"bytescount": 2, 
+	"unit": "Rpm"
+	}, 
+	"Slope detection state": {
+	"scaled": true, 
+	"comment": "Slope detection state"
+	}, 
+	"Command signal for motor drive block": {
+	"scaled": true, 
+	"comment": "Command signal for motor drive block"
+	}, 
+	"Vehicle engine coolant temperature": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Vehicle engine coolant temperature", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"43981": "Olivier gontier test"
+	}
+	}, 
+	"Number of watchdog reset stored in NVM": {
+	"scaled": true, 
+	"comment": "Number of watchdog reset stored in NVM\u00a0\u00a0\u00a0"
+	}, 
+	"PID_1F_TI_SINC_ENG_STRT": {
+	"comment": "Time Since Engine Start", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Vehicle manufacturer ECU hardware number"
+	}, 
+	"Engine coolant temperature": {
+	"scaled": true, 
+	"comment": "Engine coolant temperature", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"Reset variance of the pump speed value of all the recalibration done by the leak detection algorithm stored in the NVRAM": {
+	"comment": "\"Reset  variance of the pump speed value of all the recalibration done by the leak detection algorit", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Line Heating Duty Cycle Command": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Line Heating Duty Cycle Command", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Pumping function status": {
+	"scaled": true, 
+	"comment": "Pumping function status"
+	}, 
+	"Injector anti sticking routine return result": {
+	"scaled": true, 
+	"comment": "Injector anti sticking routine return result"
+	}, 
+	"DID_UREA_INJR_TEMP_PROT_INTV": {
+	"comment": "Intervention for the injector protection in case of high exhaust gas temperature for SCR interface", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Injector Not in protection Mode", 
+		"1": "Injector in protection Mode"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DID_UREA_INJR_FLOW_RATE_REIZD": {
+	"comment": "DID_UREA_INJR_FLOW_RATE_REIZD", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.015625, 
+	"bytescount": 2, 
+	"unit": "mg/s"
+	}, 
+	"PID_33_BARO_P": {
+	"comment": "Barometric Pressure", 
+	"byte": true
+	}, 
+	"Urea level": {
+	"comment": "Urea level", 
+	"divideby": 60.0, 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"DID_UREA_INJR_FREQ_CMD": {
+	"comment": "Frequency of the PWM signal to control the reducing agent injector", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.015625, 
+	"bytescount": 2, 
+	"unit": "Hz"
+	}, 
+	"First filling of urea routine return result": {
+	"scaled": true, 
+	"comment": "First filling of urea routine return result"
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Tank heater high side voltage when PWM is ON": {
+	"comment": "Tank heater high side voltage when PWM is ON", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "V"
+	}, 
+	"PID_01_MONR_STS_SINC_DTC_CLRD": {
+	"scaled": true
+	}, 
+	"Tank slope state": {
+	"scaled": true, 
+	"comment": "Tank slope state"
+	}, 
+	"Ignition cycle started": {
+	"comment": "Ignition cycle started", 
+	"lists": {
+		"0": "Not detected", 
+		"1": "Detected"
+	}
+	}, 
+	"Pump heating power limitation.": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Pump heating power limitation.", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "\"System supplier ECU software version number\""
+	}, 
+	"PID_00_SUPPORTED_PID": {
+	"comment": "PID_00_SUPPORTED_PID", 
+	"byte": true
+	}, 
+	"CTL_TANK_HEATR_DU_CY": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Tank Heater 1 duty cycle activation"
+	}, 
+	"Urea misfilled detection state.": {
+	"scaled": true, 
+	"comment": "Urea misfilled detection state."
+	}, 
+	"Fingerprint": {
+	"bytesascii": true, 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128, 
+	"comment": "\"Fingerprint\""
+	}, 
+	"PID_20_SUPPORTED_PID": {
+	"comment": "Supported PID", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Reset pump speed at the recalibration of the leak detection stored in the NVRAM": {
+	"comment": "\"Reset  pump speed at the recalibration of the leak detection stored in the NVRAM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"PID_45_REL_TRTL_POSN": {
+	"comment": "Relative Throttle Position", 
+	"byte": true
+	}, 
+	"DID_UREA_INJR_FLOW_RATE_REQ": {
+	"comment": "DID_UREA_INJR_FLOW_RATE_REQ", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"unit": "mg/s"
+	}, 
+	"PID_41_MONR_STS_THIS_DRVG_CYC": {
+	"comment": "Monitor Status This Driving Cycle", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DID_UREA_INJR_CRIT_PROT_T": {
+	"comment": "DID_UREA_INJR_CRIT_PROT_T", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"offset": -273.15, 
+	"unit": "\u00b0C"
+	}, 
+	"DID_UREA_INJR_COIL_T_REF": {
+	"comment": "DID_UREA_INJR_COIL_T_REF", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"offset": -273.15, 
+	"unit": "\u00b0C"
+	}, 
+	"DID_UREA_INJR_PIN_CBL_R_RAW": {
+	"comment": "Raw value of the reducing agent injector PIN and cable resistance", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.00195313, 
+	"bytescount": 2, 
+	"unit": "Ohm"
+	}, 
+	"DTCExtendedData.DTCTravelledDistanceFailurePresent": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"Number of hardware reset stored in NVM": {
+	"scaled": true, 
+	"comment": "Number of hardware reset stored in NVM"
+	}, 
+	"NegativeAnswer": {
+	"lists": {
+		"34": "Condition not correct"
+	}
+	}, 
+	"Reset the hardware and watchdog number of rest counter": {
+	"comment": "\"Reset the hardware and watchdog number of rest counter\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Tank heating power command": {
+	"comment": "Tank heating power command", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "W"
+	}, 
+	"System Defrosting State.": {
+	"scaled": true, 
+	"comment": "System Defrosting State."
+	}, 
+	"Urea state from Maximum Flow Rate function": {
+	"scaled": true, 
+	"comment": "Urea state from Maximum Flow Rate function"
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"Operationnal reference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Operationnal reference\""
+	}, 
+	"Reset system defrosting remaining time stored in the NVM in the previous driving cycle": {
+	"comment": "\"Reset  system defrosting remaining time stored in the NVM in the previous driving cycle.\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Tank urea slosh state detection state": {
+	"scaled": true, 
+	"comment": "Tank urea slosh state detection state"
+	}, 
+	"DID_UREA_INJR_AFT_RUN_COG_TI": {
+	"comment": "Safeguard delay to release the power latch", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "s"
+	}, 
+	"ECU PCB temperature": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "ECU PCB temperature", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Low byte of identifier supporter for FDxx": {
+	"comment": "\"Low byte of identifier supporter for FDxx\"", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"CTL_LINE_HEATR_PWR_SP": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Line Heater 1 power activation"
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Vehicle manufacturer spare part number R"
+	}, 
+	"Reset urea volume stored in the NVM": {
+	"comment": "\"Reset  urea volume stored in the NVM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Tank heater current when PWM is ON": {
+	"comment": "Tank heater current when PWM is ON", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "A"
+	}, 
+	"Vehicle engine off time": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Vehicle engine off time", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Line heater average current": {
+	"scaled": true, 
+	"comment": "Line heater average current", 
+	"step": 0.1, 
+	"unit": "A"
+	}, 
+	"DID_CAL_IDN_NB": {
+	"bytesascii": true, 
+	"bytescount": 33, 
+	"byte": true, 
+	"bitscount": 264, 
+	"comment": "Calibration Identifications"
+	}, 
+	"Pump driver current measurement": {
+	"comment": "Pump driver current measurement", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "A"
+	}, 
+	"Vehicle engine speed": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Vehicle engine speed", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"CTL_TANK_HEATR_PWR_SP": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "Tank Heater 1 power activation"
+	}, 
+	"DID_CAL_VRFN_NB": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Calibration Verification Number"
+	}, 
+	"Percentage of remaining urea": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Percentage of remaining urea", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Line heater high side voltage when PWM is ON": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Line heater high side voltage when PWM is ON", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"CTL_LINE_HEATG_ST": {
+	"scaled": true, 
+	"comment": "Line Heating state"
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "Output Permanent Control List", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65184": "CTL_UREA_INJR_TEST", 
+		"65185": "CTL_TANK_HEATR_PWR_SP", 
+		"65186": "CTL_TANK_HEATR_DU_CY", 
+		"65187": "CTL_TANK_HEATG_ST", 
+		"65188": "CTL_LINE_HEATR_PWR_SP", 
+		"65189": "CTL_LINE_HEATR_DU_CY", 
+		"65190": "CTL_LINE_HEATG_ST", 
+		"65191": "CTL_PMP_SPD_FWD", 
+		"65192": "CTL_PMP_SPD_RVS", 
+		"65193": "CTL_PMP_HEATG", 
+		"65194": "CTL_PMP_P_SP"
+	}
+	}, 
+	"Low byte of identifier supporter for FExx": {
+	"comment": "\"Low byte of identifier supporter for FExx\"", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"PID_02_DTC_CAUSD_FRZ_FRM_DATA_STORG": {
+	"comment": "Dtc That Caused Required Freeze Frame Data Storage", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCExtendedData.DTCLastDiseappearMileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"DID_UREA_INJR_CUR_MASS": {
+	"comment": "DID_UREA_INJR_CUR_MASS", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.00390625, 
+	"bytescount": 2, 
+	"unit": "?"
+	}, 
+	"PID_0C_ENG_SPD": {
+	"comment": "Engine Speed", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DID_UREA_INJR_COIL_T_ESTIM": {
+	"comment": "Measured reducing agent injector coil temperature (based on current feedback)", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"offset": -273.15, 
+	"unit": "\u00b0C"
+	}, 
+	"OutputControlCommand": {
+	"comment": "Output Control Command", 
+	"lists": {
+		"0": "Return Control To ECU", 
+		"1": "Reset To Default"
+	}
+	}, 
+	"Reset last value of the state of the level measure from the NVM": {
+	"comment": "\"Reset last value of the state of the level measure from the NVM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Cumulated flow rate injected volume": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Cumulated flow rate injected volume", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Battery power supply": {
+	"scaled": true, 
+	"comment": "Battery power supply", 
+	"step": 0.125, 
+	"unit": "V"
+	}, 
+	"DID_UREA_INJR_CNS_TOT": {
+	"comment": "Overall injected reducing agent quantity", 
+	"bitscount": 31, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 4, 
+	"unit": "g"
+	}, 
+	"DID_UREA_INJR_COG_PMP_PWR_LTCH_EXTD_TI_REQ": {
+	"comment": "Powerlatch enlargement for reducing dosing unit protection by cooling pump", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.1, 
+	"bytescount": 2, 
+	"unit": "s"
+	}, 
+	"DTCFailureType": {
+	"comment": "DTCFailureType", 
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature", 
+		"161": "System Voltage", 
+		"162": "System Voltage Low", 
+		"163": "System Voltage High", 
+		"241": "Safety Case 1", 
+		"242": "Safety Case 2", 
+		"243": "Multiple Failure", 
+		"244": "Temperature too Low", 
+		"245": "Negative Loop Error", 
+		"246": "Positive Loop Error", 
+		"247": "Initialisation not valid", 
+		"248": "Catalyst Destructive", 
+		"249": "Limp Home", 
+		"250": "Specific Supplier", 
+		"251": "Upstream lambda sensor pumping current", 
+		"252": "Downstream lambda sensor pumping current"
+	}
+	}, 
+	"Current status of the pumping startup manager": {
+	"scaled": true, 
+	"comment": "Current status of the pumping startup manager"
+	}, 
+	"System control wake up": {
+	"comment": "System control wake up", 
+	"lists": {
+		"0": "No wake up", 
+		"1": "Wake up"
+	}
+	}, 
+	"DID_UREA_INJR_ECP_T": {
+	"comment": "DID_UREA_INJR_ECP_T", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"offset": -273.15, 
+	"unit": "\u00b0C"
+	}, 
+	"Fast filtered urea volume": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Fast filtered urea volume", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Pump speed": {
+	"comment": "Pump speed (Rpm)", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.4, 
+	"bytescount": 2, 
+	"unit": "Rpm"
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"Line heating power limitation": {
+	"comment": "Line heating power limitation.", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "W"
+	}, 
+	"Pump driver temperature": {
+	"comment": "Pump driver temperature", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "\u00b0C"
+	}, 
+	"Tank Heater driver temperature": {
+	"comment": "Tank Heater driver temperature", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "\u00b0C"
+	}, 
+	"Tank urea consumption deviation state": {
+	"comment": "Tank urea consumption deviation state", 
+	"lists": {
+		"0": "No consumption deviation", 
+		"1": "Consumption deviation"
+	}
+	}, 
+	"DID_UREA_INJR_ASA_ENA_CDN": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "\"Engine Running in idle speed\nEngine not running\nIgnition Key On\nBattery ok\nReserved\nReserved\n"
+	}, 
+	"PID_30_NB_OF_WRM_UP_SINC_DTC_CLRD": {
+	"comment": "Number of warm-ups since Dtc Cleared", 
+	"byte": true
+	}, 
+	"Vehicle Key On": {
+	"comment": "Vehicle Key On", 
+	"lists": {
+		"0": "Key off", 
+		"1": "Key on"
+	}
+	}, 
+	"Service mode activation": {
+	"comment": "Service mode activation", 
+	"lists": {
+		"0": "No service mode requested", 
+		"1": "Service mode requested"
+	}
+	}, 
+	"Line Heater driver temperature": {
+	"comment": "Line Heater driver temperature", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "\u00b0C"
+	}, 
+	"DID_UREA_INJR_M_REIZD": {
+	"comment": "Reducing agent realized injected mass", 
+	"bitscount": 16, 
+	"format": "0.000", 
+	"scaled": true, 
+	"step": 0.001, 
+	"bytescount": 2, 
+	"unit": "g"
+	}, 
+	"PID_05_ENG_CO_T": {
+	"comment": "Engine Coolant Temperature", 
+	"byte": true
+	}, 
+	"Filtered urea volume": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Filtered urea volume", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Line heater consumption power": {
+	"comment": "Line heater consumption power", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "W"
+	}, 
+	"PID_04_CLC_LD_VAL": {
+	"comment": "Calculated Load Value", 
+	"byte": true
+	}, 
+	"DID_SYS_ENG_RSTRT_REQ": {
+	"comment": "Logical variable indicating engine (re)start request from SCR", 
+	"lists": {
+		"0": "No request to (re)start engine", 
+		"1": "Engine restart request"
+	}
+	}, 
+	"Arbitrated control mode for the pump pressure control": {
+	"scaled": true, 
+	"comment": "Arbitrated control mode for the pump pressure control"
+	}, 
+	"CTL_PMP_P_SP": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Pump pressure set point", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"diagnosticVersion": {
+	"comment": "Cxx_diag_nr", 
+	"byte": true
+	}, 
+	"DID_UREA_INJR_PIN_CBL_R_ADPT_ACTV": {
+	"comment": "Reducing agent injector PIN and cable resistance adaption is active", 
+	"lists": {
+		"0": "Not active", 
+		"1": "Active"
+	}
+	}, 
+	"Current version of the dataset parameter": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Current version of the dataset parameter\""
+	}, 
+	"Urea injector driver temperature": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Urea injector driver temperature", 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"Vehicle emergency stop request": {
+	"comment": "Vehicle's emergency stop request", 
+	"lists": {
+		"0": "No stop request", 
+		"1": "Stop request"
+	}
+	}, 
+	"Ambient air pressure": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.02, 
+	"bitscount": 16, 
+	"comment": "Ambient air pressure"
+	}, 
+	"RoutineIdentifier_0xFEB3": {
+	"comment": "RID_UREA_INJR_NOIZING", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65203": "Signal requesting a noizing test"
+	}
+	}, 
+	"RoutineIdentifier_0xFEB2": {
+	"comment": "RID_UREA_INJR_ANTI_STICKG", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65202": "Signal activating the anti-sticking service mode"
+	}
+	}, 
+	"RoutineIdentifier_0xFEB5": {
+	"comment": "RID_PMP_PURG", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65205": "Purging"
+	}
+	}, 
+	"Software current version parameter": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "\"Software current version parameter\""
+	}, 
+	"RoutineIdentifier_0xFEB7": {
+	"comment": "RID_ELECL_CHK", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65207": "Electrical check"
+	}
+	}, 
+	"Anti sticking heating counter measure active time reset": {
+	"comment": "Anti sticking heating counter measure active time reset", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"RoutineIdentifier_0xFEB8": {
+	"comment": "RID_FIRST_FILG_OF_UREA_EOL", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"65208": "First filling of urea end of line"
+	}
+	}, 
+	"DID_UREA_INJR_DI_STT_REQ": {
+	"comment": "Logical variable indicating request for engine-stop inhibition from SCR", 
+	"lists": {
+		"0": "Engine start/stop functionality enabled", 
+		"1": "Engine start/stop functionality disabled"
+	}
+	}, 
+	"PID_1C_OBD_REQ_TO_WHCH_VEH_OR_ENG_CERTFD": {
+	"comment": "ObdRequirementToWhichVehicleOrEngineIsCertified", 
+	"byte": true
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"DID_UREA_INJR_NEW_TEST_EXT_REQ": {
+	"comment": "Reset of injector NVM variables in case of injector replacement", 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"Injector parasitic resistance reset": {
+	"comment": "\"Injector parasitic resistance reset\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "DTC count"
+	}, 
+	"DID_UREA_INJR_FLOW_RATE_LIM_MAX": {
+	"comment": "Maximum allowed reducing agent mass flow for dosing", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.0625, 
+	"bytescount": 2, 
+	"unit": "mg/s"
+	}, 
+	"Reset last value of the modelized urea level used for the level sensor plausibility check": {
+	"comment": "\"Reset last value of the modelized urea level used for the level sensor plausibility check\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"PID_31_MILG_SINC_DTC_CLRD": {
+	"comment": "Distance traveled since Dtc Cleared", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ECU power limitation": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "ECU power limitation.", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Sensors power supply": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 1000.0, 
+	"bitscount": 16, 
+	"comment": "Sensors power supply (V)"
+	}, 
+	"DID_SYS_UREA_INJ_AUTHN": {
+	"comment": "Flag which indicates all enabling conditions for reducing agent injection", 
+	"lists": {
+		"0": "Injection not allowed", 
+		"1": "Injection allowed"
+	}
+	}, 
+	"Urea injector upstream temperature from the vehicle": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Urea injector upstream temperature from the vehicle", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Intermediate filtered urea volume": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Intermediate filtered urea volume", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Low byte of identifier supporter for 20xx": {
+	"comment": "\"Low byte of identifier supporter for 20xx\"", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"High byte of identifier supported": {
+	"comment": "\"High byte of identifier supported\"", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"Low byte of identifier supporter for F0xx": {
+	"comment": "\"Low byte of identifier supporter for F0xx\"", 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256
+	}, 
+	"Urea injector flow rate request from the vehicle": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "Urea injector flow rate request from the vehicle", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"Heater power supply": {
+	"comment": "Heater power supply", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "V"
+	}, 
+	"OBD Cycle Started": {
+	"comment": "OBD Cycle Started", 
+	"lists": {
+		"0": "Not detected", 
+		"1": "Detected"
+	}
+	}, 
+	"Cold start IUPR of the dosing unit": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "\"Cold start IUPR of the dosing unit\"", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"ECU power supply": {
+	"comment": "ECU power supply (V)", 
+	"divideby": 1000.0, 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "V"
+	}, 
+	"Reset non expected ECU reset detection stored in the NVM": {
+	"comment": "\"Reset non expected ECU reset detection stored in the NVM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Tank heater average current": {
+	"scaled": true, 
+	"comment": "Tank heater average current", 
+	"step": 0.1, 
+	"unit": "A"
+	}, 
+	"Urea injector protection state": {
+	"comment": "Urea injector protection state", 
+	"lists": {
+		"0": "Injector protection not activated", 
+		"1": "Injector protection activated"
+	}
+	}, 
+	"Arbitrated pressure setpoint": {
+	"comment": "Arbitrated pressure set-point", 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "mbar"
+	}, 
+	"Reset scaling factor of the leak detection residue generator stored in the NVRAM": {
+	"comment": "\"Reset scaling factor of the leak detection residue generator stored in the NVRAM\"", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No reset", 
+		"1": "Reset"
+	}
+	}, 
+	"System injection readiness state": {
+	"comment": "System injection readiness state", 
+	"lists": {
+		"0": "Not ready to inject", 
+		"1": "Ready to inject"
+	}
+	}, 
+	"Signal that corresponds to the arbitrated speed setpoint": {
+	"comment": "Signal that corresponds to the arbitrated speed set-point", 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.4, 
+	"bytescount": 2, 
+	"unit": "rpm"
+	}, 
+	"DID_SRV_MOD_UREA_INJR_CTL_RTN_RES": {
+	"comment": "\"Current state of the reducing agent injector noise test", 
+	"lists": {
+		"0": "No test", 
+		"1": "System prep", 
+		"2": "STOP - System failure", 
+		"3": "Running", 
+		"4": "System pressure not ok", 
+		"5": "STOP - Test condition lost", 
+		"6": "Finished ok", 
+		"7": "Finished not ok"
+	}
+	}, 
+	"DID_UREA_INJR_DU_CY_CMD": {
+	"comment": "Duty cycle request for the reducing agent injector", 
+	"bitscount": 16, 
+	"format": "0.0", 
+	"scaled": true, 
+	"step": 0.00610352, 
+	"bytescount": 2, 
+	"unit": "%"
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

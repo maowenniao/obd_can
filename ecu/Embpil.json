@@ -1,0 +1,217 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "Embrayage pilot\u00e9", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "73"
+}, 
+"devices": [], 
+"ecuname": "Embpil", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Autocontrole", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Status": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Parametre": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "318200"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Valeurs actuelles": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 24, 
+	"sentbytes": "21FE", 
+	"name": "Val Act"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 3, 
+	"sentbytes": "318201", 
+	"name": "Status auto"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"relecture": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "358000000507", 
+	"name": "Relecture"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Code pi\u00e8ce": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"toto123": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "2000", 
+	"name": "Identification"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "278200000000", 
+	"name": "Deverrou2"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "2781", 
+	"name": "Deverrou1"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"lid": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "2781", 
+	"name": "Deverrou Param"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"N\u00b0 Homol": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21FF", 
+	"name": "ZoneReprog"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"SessionDiag": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "10A0", 
+	"name": "StartDiagSession"
+	}
+], 
+"data": {
+	"lid": {
+	"lists": {
+		"129": "SA 1", 
+		"130": "SA 2"
+	}
+	}, 
+	"Status": {
+	"byte": true
+	}, 
+	"Code pi\u00e8ce": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"N\u00b0 Homol": {
+	"bytescount": 5.0, 
+	"byte": true, 
+	"bitscount": 37
+	}, 
+	"SessionDiag": {}, 
+	"Parametre": {
+	"byte": true
+	}, 
+	"relecture": {
+	"scaled": true
+	}, 
+	"toto123": {
+	"comment": "ceci est un exemple", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Valeurs actuelles": {
+	"bytescount": 24, 
+	"byte": true, 
+	"bitscount": 192
+	}
+}
+}

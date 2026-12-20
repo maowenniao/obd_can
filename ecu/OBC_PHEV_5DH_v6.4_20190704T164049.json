@@ -1,0 +1,3556 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "18DAF1DE", 
+	"funcname": "BCB-OBC_29b", 
+	"funcaddr": "DE", 
+	"send_id": "18DADEF1"
+}, 
+"devices": [
+	{
+	"dtc": 1674, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "OBC Internal Low Voltage Sensors"
+	}, 
+	{
+	"dtc": 1644, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "HV DC Output Network"
+	}, 
+	{
+	"dtc": 1676, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "OBC Internal Temperature Sensors"
+	}, 
+	{
+	"dtc": 57668, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN from BMS"
+	}, 
+	{
+	"dtc": 1679, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "OBC Internal HV DC Interlock Sensors"
+	}, 
+	{
+	"dtc": 57667, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN from HEVC"
+	}, 
+	{
+	"dtc": 1642, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "12V Supply Voltage"
+	}, 
+	{
+	"dtc": 1675, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "OBC Internal High Voltage Sensors"
+	}, 
+	{
+	"dtc": 1678, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "OBC Internal HV AC Interlock Sensors"
+	}, 
+	{
+	"dtc": 59917, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN HV"
+	}, 
+	{
+	"dtc": 1677, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "OBC Internal General Failure"
+	}, 
+	{
+	"dtc": 1643, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "HV AC Input Network"
+	}
+], 
+"ecuname": "OBC_PHEV_5DH_v6.4", 
+"autoidents": [
+	{
+	"diagversion": "8", 
+	"supplier": "VSeA", 
+	"version": "2019_JUN_12_18H00", 
+	"soft": "SW556"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.OBC_FREQOUTOFRANGE", 
+	"replybytes": "623071", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_FREQOUTOFRANGE": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223071"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGloadState", 
+	"replybytes": "623005", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGloadState": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223005"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGPowerMains", 
+	"replybytes": "62300D", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGPowerMains": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300D"
+	}, 
+	{
+	"name": "DataRead.CAN_MainsRMSVoltage", 
+	"replybytes": "62300C", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_MainsRMSVoltage": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300C"
+	}, 
+	{
+	"name": "DataRead.OBC_CHARGE_EFF", 
+	"replybytes": "623060", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_CHARGE_EFF": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223060"
+	}, 
+	{
+	"name": "DataRead.OBC_VB_CARB Sensor Rationality", 
+	"replybytes": "623068", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VB_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223068"
+	}, 
+	{
+	"name": "DataRead.OBC_3.3VSEC_CARB Sensor Rationality", 
+	"replybytes": "62306F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_3.3VSEC_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22306F"
+	}, 
+	{
+	"name": "DataRead.OBC_VOUT2_CARB Sensor State", 
+	"replybytes": "623059", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VOUT2_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223059"
+	}, 
+	{
+	"name": "DataRead.OBC_Reserved", 
+	"replybytes": "623053", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_Reserved": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223053"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "DataRead.OperationnalReference", 
+	"replybytes": "62F012", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OperationnalReference": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F012"
+	}, 
+	{
+	"name": "DataRead.CAN_HVCurrentRequest", 
+	"replybytes": "623002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_HVCurrentRequest": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223002"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F190", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGDCInterlockState", 
+	"replybytes": "62300E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGDCInterlockState": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22300E"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.OBC_ACInputVoltage", 
+	"replybytes": "623021", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACInputVoltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223021"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F194", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataRead.OBC_VOUT3_CARB Sensor Rationality", 
+	"replybytes": "623065", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VOUT3_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223065"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.DTCOccurrenceCounter", 
+	"replybytes": "5906000000008200", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCOccurrenceCounter": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000082"
+	}, 
+	{
+	"name": "DataRead.CAN_AbsolutTimeSinceFirstignition", 
+	"replybytes": "623001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_AbsolutTimeSinceFirstignition": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "223001"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGStateRequest", 
+	"replybytes": "623004", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGStateRequest": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223004"
+	}, 
+	{
+	"name": "DataRead.OBC_VBOVS_CARB Sensor Rationality", 
+	"replybytes": "623069", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VBOVS_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223069"
+	}, 
+	{
+	"name": "DataRead.OBC_DCUVS", 
+	"replybytes": "623038", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCUVS": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223038"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGWaterTemp", 
+	"replybytes": "623010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_CHGWaterTemp": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223010"
+	}, 
+	{
+	"name": "DataRead.OBC_Reserved_CARB Sensor Rationality_2", 
+	"replybytes": "62306C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_Reserved_CARB Sensor Rationality_2": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22306C"
+	}, 
+	{
+	"name": "DataRead.SupplierFaultCode", 
+	"replybytes": "62EF01", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"SupplierFaultCode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22EF01"
+	}, 
+	{
+	"name": "DataRead.programmingOperationFingerPrint", 
+	"replybytes": "62F010", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"programmingOperationFingerPrint": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "22F010"
+	}, 
+	{
+	"name": "DataRead.OBC_PH2MEAS", 
+	"replybytes": "623051", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_PH2MEAS": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223051"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC_CPDD Import", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "1902FF"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.24x16", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.24bits": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"MemorySize.16bits": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "23230000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC_CPDD Import", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "190A"
+	}, 
+	{
+	"name": "DataRead.Digest", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22FD00", 
+	"replybytes": "62FD00"
+	}, 
+	{
+	"name": "DataRead.OBC_PH1MEAS", 
+	"replybytes": "623050", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_PH1MEAS": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223050"
+	}, 
+	{
+	"name": "DataRead.OBC_DCOVS", 
+	"replybytes": "623037", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCOVS": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223037"
+	}, 
+	{
+	"name": "DataRead.OBC_12VPRIM_CARB Sensor State", 
+	"replybytes": "62305F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_12VPRIM_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22305F"
+	}, 
+	{
+	"name": "DataRead.OBC_DCBLOCKDIODE", 
+	"replybytes": "62304B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCBLOCKDIODE": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22304B"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGTemp", 
+	"replybytes": "623011", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGTemp": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223011"
+	}, 
+	{
+	"name": "DataRead.OBC_TEMPFRONT_CARB Sensor State", 
+	"replybytes": "623056", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TEMPFRONT_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223056"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataRead.OBC_IOUT2_CARB Sensor Rationality", 
+	"replybytes": "623067", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_IOUT2_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223067"
+	}, 
+	{
+	"name": "DataRead.OBC_DCOVRLD", 
+	"replybytes": "623047", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCOVRLD": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223047"
+	}, 
+	{
+	"name": "DataRead.OBC_3V3LOW", 
+	"replybytes": "623040", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_3V3LOW": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223040"
+	}, 
+	{
+	"name": "DataRead.CAN_CHG_ChargerFailureDisplay", 
+	"replybytes": "623006", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_CHG_ChargerFailureDisplay": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223006"
+	}, 
+	{
+	"name": "DataRead.OBC_SHUTDIAG", 
+	"replybytes": "623042", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_SHUTDIAG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223042"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataRead.OBC_ACOVS", 
+	"replybytes": "62303A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACOVS": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22303A"
+	}, 
+	{
+	"name": "DataRead.OBC_HIGHTMP", 
+	"replybytes": "62303E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_HIGHTMP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22303E"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F188", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead.OBC_SENDIAG", 
+	"replybytes": "623048", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_SENDIAG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223048"
+	}, 
+	{
+	"name": "DataRead.OBC_12VPRIM_CARB Sensor Rationality", 
+	"replybytes": "62306E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_12VPRIM_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22306E"
+	}, 
+	{
+	"name": "DataRead.OBC_Transfo_Temp", 
+	"replybytes": "62302A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_Transfo_Temp": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22302A"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.Generic", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "2300"
+	}, 
+	{
+	"name": "DataRead.OBC_HVOutputCurrent", 
+	"replybytes": "623027", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_HVOutputCurrent": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223027"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataRead.OBC_VOUT2_CARB Sensor Rationality", 
+	"replybytes": "623064", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VOUT2_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223064"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGAvailableChargingPower", 
+	"replybytes": "623008", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGAvailableChargingPower": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223008"
+	}, 
+	{
+	"name": "DataRead.OBC_TMPDER", 
+	"replybytes": "623032", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TMPDER": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223032"
+	}, 
+	{
+	"name": "DataRead.OBC_DSP2VERSION", 
+	"replybytes": "623101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DSP2VERSION": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "223101"
+	}, 
+	{
+	"name": "DataRead.OBC_Charger_State", 
+	"replybytes": "623030", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_Charger_State": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223030"
+	}, 
+	{
+	"name": "DataRead.OBC_CONTLIM", 
+	"replybytes": "623034", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_CONTLIM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223034"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.16x8", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"MemorySize.8bits": {
+		"firstbyte": 5, 
+		"endian": "Little"
+		}, 
+		"MemoryAddress.16bits": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "2312000000"
+	}, 
+	{
+	"name": "DataRead.OBC_EEPWO", 
+	"replybytes": "623033", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_EEPWO": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223033"
+	}, 
+	{
+	"name": "DataRead.OBC_STDIAG", 
+	"replybytes": "623044", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_STDIAG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223044"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.32x8", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.32bits": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"MemorySize.8bits": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "23140000000000"
+	}, 
+	{
+	"name": "DataRead.secutity accessFingerPrint", 
+	"replybytes": "62F011", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"secutity accessFingerPrint": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F011"
+	}, 
+	{
+	"name": "DataRead.OBC_ACInputFrequency", 
+	"replybytes": "623023", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACInputFrequency": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223023"
+	}, 
+	{
+	"name": "DataRead.OBC_LOWTMP", 
+	"replybytes": "62303D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_LOWTMP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22303D"
+	}, 
+	{
+	"name": "DataRead.OBC_TEMPFRONT_CARB Sensor Rationality", 
+	"replybytes": "623061", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TEMPFRONT_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223061"
+	}, 
+	{
+	"name": "DataRead.OBC_3.3VPRIM_CARB Sensor Rationality", 
+	"replybytes": "62306D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_3.3VPRIM_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22306D"
+	}, 
+	{
+	"name": "ReportDTCInformation.ReportDTCFaultDetectionCounter_CPDD Import", 
+	"replybytes": "591400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 5, 
+		"endian": "Little"
+		}, 
+		"DTCFaultDetectionCounter": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1914"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.OBC_PSMOD", 
+	"replybytes": "623035", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_PSMOD": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223035"
+	}, 
+	{
+	"name": "DataRead.OBC_3.3VSEC_CARB Sensor State", 
+	"replybytes": "62305D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_3.3VSEC_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22305D"
+	}, 
+	{
+	"name": "DataRead.OBC_TEMPBACK_CARB Sensor State", 
+	"replybytes": "62305B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TEMPBACK_CARB Sensor State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22305B"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.CAN_CHGMainsACInterlockState", 
+	"replybytes": "62300F", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGMainsACInterlockState": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22300F"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F195", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "DataRead.OBC_ACCSPIKE", 
+	"replybytes": "623070", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACCSPIKE": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223070"
+	}, 
+	{
+	"name": "DataRead.OBC_BOOSTLO", 
+	"replybytes": "623043", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_BOOSTLO": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223043"
+	}, 
+	{
+	"name": "DataRead.OBC_IOUT1_CARB Sensor State", 
+	"replybytes": "623057", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_IOUT1_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223057"
+	}, 
+	{
+	"name": "DataRead.OBC_LOCKED", 
+	"replybytes": "623045", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_LOCKED": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223045"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.24x8", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.24bits": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"MemorySize.8bits": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "231300000000"
+	}, 
+	{
+	"name": "DataRead.OBC_SCIFAIL", 
+	"replybytes": "62303B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_SCIFAIL": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22303B"
+	}, 
+	{
+	"name": "DataRead.OBC_HVOutputVoltage", 
+	"replybytes": "623026", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_HVOutputVoltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223026"
+	}, 
+	{
+	"name": "DataRead.OBC_SupplyVoltage", 
+	"replybytes": "623020", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OBC_SupplyVoltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223020"
+	}, 
+	{
+	"name": "DataRead.OBC_STESTFAIL", 
+	"replybytes": "623049", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_STESTFAIL": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223049"
+	}, 
+	{
+	"name": "DataRead.CAN_HEVC_WakeUpSleepCommand", 
+	"replybytes": "623014", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_HEVC_WakeUpSleepCommand": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223014"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerKitAssemblyPartNumber", 
+	"replybytes": "62F18E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerKitAssemblyPartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18E"
+	}, 
+	{
+	"name": "DataRead.OBC_VB_CARB Sensor State", 
+	"replybytes": "623054", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VB_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223054"
+	}, 
+	{
+	"name": "DataRead.OBC_TEMPBACK_CARB Sensor Rationality", 
+	"replybytes": "623062", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TEMPBACK_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223062"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTCSnapshotIdentification", 
+	"replybytes": "590300000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCSnapshotRecordNumber": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1903000000FF"
+	}, 
+	{
+	"name": "DataRead.OBC_IOUT2_CARB Sensor State", 
+	"replybytes": "623058", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_IOUT2_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223058"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGMaxACCurrent", 
+	"replybytes": "623003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_CHGMaxACCurrent": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223003"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.OBC_SSMOD", 
+	"replybytes": "623036", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_SSMOD": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223036"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "6EF190", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1900000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.OBC_ACUVS", 
+	"replybytes": "623039", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACUVS": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223039"
+	}, 
+	{
+	"name": "DataRead.CAN_BMS_FaultType", 
+	"replybytes": "623013", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_BMS_FaultType": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223013"
+	}, 
+	{
+	"name": "DataRead.BootVersion", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22F180", 
+	"replybytes": "62F180"
+	}, 
+	{
+	"name": "DataRead.OBC_SCICRCFL", 
+	"replybytes": "62303C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_SCICRCFL": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22303C"
+	}, 
+	{
+	"name": "DataRead.OBC_Reserved_CARB Sensor Rationality", 
+	"replybytes": "62306B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_Reserved_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22306B"
+	}, 
+	{
+	"name": "DataRead.OBC_DCSHORTDET", 
+	"replybytes": "62304A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCSHORTDET": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22304A"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F191", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.OBC_DCDC_Temp", 
+	"replybytes": "62302B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCDC_Temp": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22302B"
+	}, 
+	{
+	"name": "DataRead.OBC_IOUT1_CARB Sensor Rationality", 
+	"replybytes": "623066", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_IOUT1_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223066"
+	}, 
+	{
+	"name": "ReportDTCInformation.ReportDTCFaultDetectionCounter", 
+	"replybytes": "591400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 5, 
+		"endian": "Little"
+		}, 
+		"DTCFaultDetectionCounter": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1914", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.OBC_VAC", 
+	"replybytes": "62306A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VAC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22306A"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber_N", 
+	"replybytes": "62F1A1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber_N": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F1A1"
+	}, 
+	{
+	"name": "DataRead.OBC_12VLOW", 
+	"replybytes": "623041", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_12VLOW": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223041"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.32x16", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAddress.32bits": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"MemorySize.16bits": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "2324000000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"DTCOccurrenceCounter": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"DTCMileageLastOccurence": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.OBC_PFC_Temp", 
+	"replybytes": "623029", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_PFC_Temp": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223029"
+	}, 
+	{
+	"name": "DataRead.OBC_TEMPTRAFO_CARB Sensor State", 
+	"replybytes": "62305C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TEMPTRAFO_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22305C"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008100", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "DataRead.OBC_DCOVLDPREV", 
+	"replybytes": "62304C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DCOVLDPREV": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22304C"
+	}, 
+	{
+	"name": "ECUReset_HardReset", 
+	"replybytes": "5103", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1103"
+	}, 
+	{
+	"name": "DataRead.DTCMileageLastOccurence", 
+	"replybytes": "62F0D0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DTCMileageLastOccurence": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F0D0"
+	}, 
+	{
+	"name": "DataRead.CAN_BMS_InterlockServicePlug_v2", 
+	"replybytes": "623012", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"CAN_BMS_InterlockServicePlug_v2": {
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223012"
+	}, 
+	{
+	"name": "DataRead.OBC_ACOVRLD", 
+	"replybytes": "623046", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACOVRLD": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223046"
+	}, 
+	{
+	"name": "DataRead.OBC_CARBRAT", 
+	"replybytes": "623031", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_CARBRAT": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223031"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"DTCMileageLastOccurence": {
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7, 
+		"endian": "Little"
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.OBC_ACCURRENT1", 
+	"replybytes": "623052", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACCURRENT1": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223052"
+	}, 
+	{
+	"name": "DataRead.CalibrationNumber", 
+	"replybytes": "62F182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 14, 
+	"sentbytes": "22F182"
+	}, 
+	{
+	"name": "DataRead.CAN_CHG_Fault_Type", 
+	"replybytes": "623007", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_CHG_Fault_Type": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223007"
+	}, 
+	{
+	"name": "DataRead.OBC_TEMPTRAFO_CARB Sensor Rationality", 
+	"replybytes": "623063", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_TEMPTRAFO_CARB Sensor Rationality": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223063"
+	}, 
+	{
+	"name": "ReadMemoryByAddress.16x16", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ALFID.lengthOfMemorySize": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}, 
+		"MemorySize.16bits": {
+		"firstbyte": 5, 
+		"endian": "Little"
+		}, 
+		"MemoryAddress.16bits": {
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"ALFID.lengthOfMemoryAddress": {
+		"bitoffset": 4, 
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "232200000000"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUHardwareNumber", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "22F192", 
+	"replybytes": "62F192"
+	}, 
+	{
+	"name": "DataRead.CAN_CHGRefuseToSleep", 
+	"replybytes": "623009", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_CHGRefuseToSleep": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223009"
+	}, 
+	{
+	"name": "DataRead.OBC_DSP1VERSION", 
+	"replybytes": "623100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_DSP1VERSION": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "223100"
+	}, 
+	{
+	"name": "DataRead.OBC_ACInputCurrent", 
+	"replybytes": "623022", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_ACInputCurrent": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223022"
+	}, 
+	{
+	"name": "DataRead.OBC_HVOutputPower", 
+	"replybytes": "623028", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_HVOutputPower": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "223028"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190229", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.OBC_VOUT3_CARB Sensor State", 
+	"replybytes": "62305A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VOUT3_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22305A"
+	}, 
+	{
+	"name": "DataRead.CAN_MainsRMSCurrent", 
+	"replybytes": "62300A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN_MainsRMSCurrent": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "22300A"
+	}, 
+	{
+	"name": "DataRead.OBC_VBOVS_CARB Sensor State", 
+	"replybytes": "623055", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_VBOVS_CARB Sensor State": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "223055"
+	}, 
+	{
+	"name": "DataRead.OBC_3.3VPRIM_CARB Sensor State", 
+	"replybytes": "62305E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_3.3VPRIM_CARB Sensor State": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22305E"
+	}, 
+	{
+	"name": "DataRead.DTCOccurrenceCounter", 
+	"replybytes": "62F0D1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DTCOccurrenceCounter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F0D1"
+	}, 
+	{
+	"name": "DataRead.OBC_CTRLTO", 
+	"replybytes": "62303F", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OBC_CTRLTO": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22303F"
+	}
+], 
+"data": {
+	"CAN_MainsRMSCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 9, 
+	"unit": "A"
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"CAN_CHGWaterTemp": {
+	"scaled": true, 
+	"divideby": -33.0, 
+	"step": 2.0, 
+	"bitscount": 6, 
+	"unit": "\u00b0C"
+	}, 
+	"OBC_VOUT3_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"vehicleManufacturerSparePartNumber_N": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "vehicleManufacturerSparePartNumber (N)"
+	}, 
+	"CAN_HVCurrentRequest": {
+	"bitscount": 11, 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.1, 
+	"bytescount": 2, 
+	"unit": "A"
+	}, 
+	"OBC_12VLOW": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_Reserved": {
+	"scaled": true
+	}, 
+	"OBC_HIGHTMP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_CTRLTO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"CAN_CHGMainsACInterlockState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable Value", 
+		"1": "Interlock open", 
+		"2": "Interlock close", 
+		"3": "Not used"
+	}
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "vehicleManufacturerECUSoftwareNumber"
+	}, 
+	"BootVersion": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256, 
+	"comment": "BootVersion"
+	}, 
+	"DTCDeviceIdentifier": {
+	"comment": "Liste des identifiants DTC", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"1643": "HV AC Input Network", 
+		"57668": "CAN from BMS", 
+		"1676": "OBC Internal Temperature Sensors", 
+		"1642": "12V Supply Voltage", 
+		"1675": "OBC Internal High Voltage Sensors", 
+		"1644": "HV DC Output Network", 
+		"1677": "OBC Internal General Failure", 
+		"1678": "OBC Internal HV AC Interlock Sensors", 
+		"1679": "OBC Internal HV DC Interlock Sensors", 
+		"57667": "CAN from HEVC", 
+		"59917": "CAN HV", 
+		"1674": "OBC Internal Low Voltage Sensors"
+	}
+	}, 
+	"programmingOperationFingerPrint": {
+	"comment": "Only for programmable ECU", 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"OBC_3.3VSEC_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"MemorySize.16bits": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "For ReadMemoryByAddress with 16 bits length for memory size"
+	}, 
+	"vehicleManufacturerKitAssemblyPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM."
+	}, 
+	"ALFID.lengthOfMemorySize": {
+	"bitscount": 4, 
+	"lists": {
+		"1": "8 bits", 
+		"2": "16 bits", 
+		"3": "24 bits", 
+		"4": "32 bits"
+	}
+	}, 
+	"CAN_CHG_ChargerFailureDisplay": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No alert", 
+		"1": "Alert"
+	}
+	}, 
+	"OBC_TEMPFRONT_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"OBC_TEMPTRAFO_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"OBC_TMPDER": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "WARNING"
+	}
+	}, 
+	"OBC_VBOVS_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"OBC_ACCURRENT1": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"MemoryAddress.32bits": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"comment": "For ReadMemoryByAddress with 32 bits memory address", 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"OBC_VOUT2_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number"
+	}, 
+	"OBC_DSP1VERSION": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"OBC_DCOVLDPREV": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Passed", 
+		"1": "Failed", 
+		"2": "Not done", 
+		"3": "In progress"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CAN_CHG_Fault_Type": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No failure", 
+		"1": "Failure 1", 
+		"2": "Failure 2", 
+		"3": "Failure 3", 
+		"4": "Failure 4", 
+		"5": "Failure 5", 
+		"6": "Failure 6", 
+		"7": "Failure 7"
+	}
+	}, 
+	"OBC_Charger_State": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"OBC_PH2MEAS": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"OBC_ACInputVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"exhaustRegulationOrTypeApprovalNumberDataIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "exhaustRegulationOrTypeApprovalNumberDataIdentifier (OBD)"
+	}, 
+	"MemorySize.8bits": {
+	"scaled": true, 
+	"comment": "For ReadMemoryByAddress with 8 bits length for memory size"
+	}, 
+	"applicationSoftwareIdentification": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Software Number"
+	}, 
+	"OBC_DSP2VERSION": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"OBC_12VPRIM_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"OBC_ACOVS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"SupplierFaultCode": {
+	"comment": "SupplierFaultCode", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"OBC_PH1MEAS": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"OBC_VOUT2_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "ECU serial number"
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Software Number (Supplier)"
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"OBC_LOCKED": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_3.3VSEC_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"OBC_FREQOUTOFRANGE": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_ACUVS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_CHARGE_EFF": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "DTC Occurence Counter"
+	}, 
+	"OBC_VOUT3_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"OBC_STESTFAIL": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"OBC_SENDIAG": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_Reserved_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"OBC_STDIAG": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_DCBLOCKDIODE": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Passed", 
+		"1": "Failed", 
+		"2": "Not done", 
+		"3": "In progress"
+	}
+	}, 
+	"OBC_BOOSTLO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"CAN_CHGRefuseToSleep": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Reserved 0", 
+		"1": "Refuse to sleep", 
+		"2": "Ready to sleep", 
+		"3": "Reserved 3"
+	}
+	}, 
+	"OBC_DCUVS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_SSMOD": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "WARNING"
+	}
+	}, 
+	"DTCExtendedData.DTCFirstAppearMileage": {
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"divideby": 100.0, 
+	"bitscount": 24, 
+	"scaled": true, 
+	"bytescount": 3, 
+	"unit": "km"
+	}, 
+	"OBC_ACInputFrequency": {
+	"scaled": true, 
+	"unit": "Hz"
+	}, 
+	"CAN_CHGStateRequest": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Unavailable Value", 
+		"1": "Charge", 
+		"2": "PowerON", 
+		"3": "Reserved 3", 
+		"4": "Standby", 
+		"5": "Reserved 5", 
+		"6": "Not used 6", 
+		"7": "Not used 7"
+	}
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CAN_CHGTemp": {
+	"scaled": true, 
+	"bitscount": 7, 
+	"unit": "%"
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM"
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Hardware Number"
+	}, 
+	"OBC_VAC": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"OBC_TEMPBACK_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"OBC_HVOutputPower": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "W"
+	}, 
+	"OBC_SCICRCFL": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_LOWTMP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCMileageLastOccurence": {
+	"comment": "Distance Totalizer of the vehicle", 
+	"divideby": 100.0, 
+	"bitscount": 24, 
+	"scaled": true, 
+	"bytescount": 3, 
+	"unit": "km"
+	}, 
+	"diagnosticVersion": {
+	"comment": "VDIAG", 
+	"byte": true
+	}, 
+	"ALFID.lengthOfMemoryAddress": {
+	"bitscount": 4, 
+	"lists": {
+		"1": "8 bits", 
+		"2": "16 bits", 
+		"3": "24 bits", 
+		"4": "32 bits"
+	}
+	}, 
+	"DTCFaultDetectionCounter": {
+	"scaled": true, 
+	"comment": "DTC fault detction counter"
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Software Version (Supplier)"
+	}, 
+	"CAN_AbsolutTimeSinceFirstignition": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"unit": "min"
+	}, 
+	"DTCSnapshotRecordNumber": {
+	"byte": true
+	}, 
+	"OBC_HVOutputVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "V"
+	}, 
+	"CAN_BMS_InterlockServicePlug_v2": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not used", 
+		"1": "Interlock opened", 
+		"2": "Interlock closed", 
+		"3": "Unavailable Value"
+	}
+	}, 
+	"CAN_CHGMaxACCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"DTCExtendedData.DTCTravelledDistanceFailurePresent": {
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"divideby": 100.0, 
+	"bitscount": 24, 
+	"scaled": true, 
+	"bytescount": 3, 
+	"unit": "km"
+	}, 
+	"OBC_EEPWO": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "WARNING"
+	}
+	}, 
+	"OBC_3V3LOW": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_ACInputCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"secutity accessFingerPrint": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "IndexSrvData"
+	}, 
+	"OBC_IOUT1_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"CAN_CHGDCInterlockState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable Value", 
+		"1": "Interlock open", 
+		"2": "Interlock close", 
+		"3": "Not used"
+	}
+	}, 
+	"OBC_CARBRAT": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "WARNING"
+	}
+	}, 
+	"OBC_DCSHORTDET": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Passed", 
+		"1": "Failed", 
+		"2": "Not done", 
+		"3": "In progress"
+	}
+	}, 
+	"OBC_HVOutputCurrent": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "A"
+	}, 
+	"OBC_SHUTDIAG": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"MemoryAddress.24bits": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"comment": "For ReadMemoryByAddress with 24 bits memory address"
+	}, 
+	"OBC_VB_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"OBC_SupplyVoltage": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"unit": "V"
+	}, 
+	"OBC_Reserved_CARB Sensor Rationality_2": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"DTCExtendedData.DTCLastDiseappearMileage": {
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"divideby": 100.0, 
+	"bitscount": 24, 
+	"scaled": true, 
+	"bytescount": 3, 
+	"unit": "km"
+	}, 
+	"OBC_TEMPTRAFO_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"OBC_ACCSPIKE": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_ACOVRLD": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"CAN_CHGPowerMains": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 100.0, 
+	"bitscount": 9, 
+	"unit": "W"
+	}, 
+	"OBC_3.3VPRIM_CARB Sensor State": {
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adj. failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or sys. operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"CAN_HEVC_WakeUpSleepCommand": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Go to sleep", 
+		"1": "reserved 1", 
+		"2": "reserved 2", 
+		"3": "WakeUp"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"OBC_TEMPFRONT_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"CAN_MainsRMSVoltage": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 10, 
+	"unit": "V"
+	}, 
+	"CAN_BMS_FaultType": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No failure", 
+		"1": "Reserved for safety 1", 
+		"2": "Reserved for safety 2", 
+		"3": "High Voltage battery level 1 failure", 
+		"4": "Reserved for safety 3", 
+		"5": "Safety mode 1 flag", 
+		"6": "High Voltage battery level 2 failure", 
+		"7": "Reserved for safety 4"
+	}
+	}, 
+	"OBC_IOUT1_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"OBC_CONTLIM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "WARNING"
+	}
+	}, 
+	"OBC_SCIFAIL": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_DCOVRLD": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"OBC_DCOVS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "ALARM"
+	}
+	}, 
+	"OBC_PFC_Temp": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"signed": true
+	}, 
+	"OBC_12VPRIM_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Calibration Number", 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "DTC count"
+	}, 
+	"OBC_TEMPBACK_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2High", 
+		"5": "Reserved"
+	}
+	}, 
+	"OperationnalReference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Renault Logisitic Data"
+	}, 
+	"OBC_IOUT2_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"CAN_CHGloadState": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Reserved 0", 
+		"1": "Charge", 
+		"2": "PowerON", 
+		"3": "Reserved 3", 
+		"4": "Standby", 
+		"5": "Reserved 5", 
+		"6": "Not used", 
+		"7": "Unavailable Value"
+	}
+	}, 
+	"OBC_Transfo_Temp": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"signed": true
+	}, 
+	"CAN_CHGAvailableChargingPower": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.05, 
+	"bitscount": 10, 
+	"unit": "KW"
+	}, 
+	"OBC_VB_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"SystemNameOrEngineType": {
+	"bytesascii": true, 
+	"bytescount": 32, 
+	"byte": true, 
+	"bitscount": 256, 
+	"comment": "SystemNameOrEngineType (OBD)"
+	}, 
+	"OBC_DCDC_Temp": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"signed": true
+	}, 
+	"OBC_IOUT2_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"OBC_PSMOD": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "WARNING"
+	}
+	}, 
+	"MemoryAddress.16bits": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"comment": "For ReadMemoryByAddress with 16 bits memory address"
+	}, 
+	"OBC_VBOVS_CARB Sensor State": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Normal", 
+		"1": "OORLow", 
+		"2": "OORHigh", 
+		"3": "Short2Gnd", 
+		"4": "Short2Bat", 
+		"5": "Reserved"
+	}
+	}, 
+	"OBC_3.3VPRIM_CARB Sensor Rationality": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Rationality OK", 
+		"1": "Rationality low failure", 
+		"2": "Rationality high failure", 
+		"3": "Other rationality failure"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

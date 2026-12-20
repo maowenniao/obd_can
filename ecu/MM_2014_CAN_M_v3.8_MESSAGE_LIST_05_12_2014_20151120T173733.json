@@ -1,0 +1,2986 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "00", 
+	"funcname": "CAN2", 
+	"funcaddr": "FF", 
+	"send_id": "00"
+}, 
+"devices": [], 
+"ecuname": "MM_2014_CAN_M_v3.8_MESSAGE_LIST_05_12_2014", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"receivebyte_dataitems": {
+		"MILLamp": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"BattWarnReq_Level_Hi_ECM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"StartAutoInformationDisplay": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"BattWarnReq_Level_Lo_ECM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ReqSpeedDisplayReq": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CCSpeedReachedDisplayReq": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"StopStartStateDisplayRequest": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FuelConsumption": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"NISSAN_RESERVED_1b": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"StopStartExitReminderDisplay": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CruiseControlStatusDisplay": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"OverSpeedIndicationDisplayReq": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EngineControlFailureLevel2": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ComputedOilDrainingRange": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"EngineControlFailureLevel1": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ShiftIndicator": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECM_OilPressureSwitchFaultDispla": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"StopAutoStateDisplayRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"OilPressureWarning_ECM": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0412", 
+	"name": "ECM_MMI_RN1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_DistanceBeforeNextAction": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_DistanceBeforeNextAction": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"UnitDistanceBeforeNextAction": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"IconNumberForNavigationDisplayin": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"NextTurnProximityDetected": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"NavigationIconFailureMode": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0399", 
+	"name": "RoadNavigation"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CompassIndicator": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "0405", 
+	"name": "Compass_Info"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_CLUSTER_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_CLUSTER_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "06A8", 
+	"name": "CLUSTER_to_RADIO"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_AMPLI_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_AMPLI_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07A2", 
+	"name": "AMPLI_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_RADIO_to_AMPLI": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_RADIO_to_AMPLI": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0606", 
+	"name": "RADIO_to_AMPLI"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HMDDayLuminosityStatus": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"HMDNightLuminosityStatus": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"HMDEffectiveDeploymentStatus": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"HMDDeploymentStatus": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"HMDAutoDimmingStatus": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"HMDImageHeightStatus": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "05E0", 
+	"name": "HMD_State"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RotaryPush": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotationDir": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"NbrSteps": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "032B", 
+	"name": "RadioKeyboard_Rotary2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_RADIO_to_CLUSTER": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_RADIO_to_CLUSTER": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0628", 
+	"name": "RADIO_to_CLUSTER"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_RADIO_to_CDDRIVE": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_RADIO_to_CDDRIVE": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0605", 
+	"name": "RADIO_to_CDDRIVE"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CurrentPhoneStatus": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CurrentRadioBand": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CurrentRadioPreset": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"CurrentAudioTrackNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CurrentRadioMode": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"CurrentAudioSource": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CurrentAudioStatus": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "05EB", 
+	"name": "Audio_Info"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_HMD_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_HMD_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "98DAF160", 
+	"name": "HMD_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RadioCont": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RadioLong": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RadioKey": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "0320", 
+	"name": "RadioKeyboard_Buttons"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DimmingValue": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"InternalLightingActivationState": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DisplayActivation": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"SwitchOffSESDisturbers_MM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"MMDisplayMode_Status_MM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DayNightStatus_MM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "0558", 
+	"name": "GW_MMI_Info1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RotaryPush": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Direction": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotationDir": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"DirectionType": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"NbrSteps": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "063E", 
+	"name": "CentralSwitch_Rotary"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_DTOOL_to_BIC": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_DTOOL_to_BIC": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0714", 
+	"name": "DTOOL_to_BIC"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_BIC_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_BIC_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0734", 
+	"name": "BIC_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RotaryPush": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotationDir": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"NbrSteps": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "0321", 
+	"name": "RadioKeyboard_Rotary1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DistanceTotalizer_MM": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ApplicationDiag_MM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"NetworkDiag_MM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"GenericApplicativeDiagEnable_MM": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 5, 
+	"sentbytes": "0578", 
+	"name": "GW_DiagInfo"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CdDrive_RefuseToSleep": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "05E9", 
+	"name": "CdDrive_State"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_RADIO_to_TCU": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_RADIO_to_TCU": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "062C", 
+	"name": "RADIO_to_TCU"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"WheelSpeed_F_R": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"VehicleSpeedClock": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"VehicleSpeedChecksum": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"WheelSpeed_F_L": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "029A", 
+	"name": "BRAKE_FWHEEL_R1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"NbrSteps_MMkb": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotaryPush_MMkb": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotationDir_MMkb": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "033C", 
+	"name": "MMKeyboard_Rotary2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"NbrSteps_MMkb": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotaryPush_MMkb": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RotationDir_MMkb": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "033B", 
+	"name": "MMKeyboard_Rotary1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_RADIO_to_CENTRALPANEL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_RADIO_to_CENTRALPANEL": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "063A", 
+	"name": "RADIO_to_CENTRALPANEL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"SpeedNotRelevantDisplayRequest": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"AEBS_PedestrianAlert_": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ACCLSF_StatusDisplay": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DW_ActivationState_TM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AEBS_DangerAlert": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AEBS_FailureDisplayRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"FollowUpTimeBlinkRequest_TM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DriverTakeOverDisplayRequest": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SpeedOverrideDisplayRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DW_FollowUpTimeDisplay_TM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DetectedTargetDisplayRequest_TM": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AEBS_TemporarlyFailureDisplay_": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"SelectedDistanceDisplayRequest": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ACCRequestedSpeedDisplayRequest": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"DistanceOverrideDisplayRequest": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"FCW_ActivationState": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 5, 
+	"sentbytes": "040F", 
+	"name": "ACC_MMI_R1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"AudioAvailability": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "03E0", 
+	"name": "AMPLI_State"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_AMPLI_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_AMPLI_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0686", 
+	"name": "AMPLI_to_RADIO"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CruiseControlStatus_forTM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"MaximumInstantTorque": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PedalError": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"NISSAN_RESERVED_10b": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ECM_MechanicalLoadRequest": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"KickDownActivated": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AT_TorqueAcknowledgement": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PowerTrainSetPoint": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SlipControlRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "015A", 
+	"name": "ECM_Torque_RN1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ElecEngineRPM": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"UserSOC_v2": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"GearRangeEngagedCurrent": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "05C9", 
+	"name": "HEVC_CONTROL_R2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ASR_MSRAcknowledgement": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RawSensor": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"MeanEffTorque": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"NISSAN_RESERVED_1b": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"TorqueRequestStatus": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"EngineRPM": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RequestedTorqueAfterProc": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "015C", 
+	"name": "ECM_Torque_RN2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"AmbientLightingColorRequest": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"HMDDeploymentRequest": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"MexModeState": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"HMDImageHeightRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"HMDDayLuminosityRequest": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AmbientLightingArea2Request": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MultiDriveMode_ECM": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"AmbientLightingArea4Request": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"HMDAutoDimmingRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CPanelDisplayDayLuminosityReques": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"HMDNightLuminosityRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AmbientLightingIntensityRequest": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AmbientLightingActivationRequest": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CPanelDisplayNightLuminosityRequ": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"AmbientLightingArea1Request": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"AmbientLightingArea3Request": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0402", 
+	"name": "UserSetPrefs2_MM"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"MultimediaSwitchModuleInternalFa": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"MSM_Refuse_To_Sleep": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "031F", 
+	"name": "MSM_State"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CentralSwitchAmbientLightingFail": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CSwitch_RefuseToSleep": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "063F", 
+	"name": "CentralSwitch_State"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_TCU_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_TCU_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "06AC", 
+	"name": "TCU_to_RADIO"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CswLong": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CswKey": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "063D", 
+	"name": "CentralSwitch_Buttons"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_DangerousAreaDistance": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DangerousAreaSpeedLimit": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"NavigationAlertDisplayRequest": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DangerousAreaUnitDistance": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"PART2_DangerousAreaDistance": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0398", 
+	"name": "OSP_Info"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"SelectiveWakeUpType_MM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Opcode": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"MM_WakeUpSleepCommand": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "058F", 
+	"name": "GW_SEND_WakeUpInfo"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RadioLong_MMkb": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RadioCont_MMkb": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RadioKey_MMkb": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "033A", 
+	"name": "MMKeyboard_Buttons"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"VehicleSpeedDisplayValue": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "05EA", 
+	"name": "CLUSTER_MM_R1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_CDDRIVE_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_CDDRIVE_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0685", 
+	"name": "CDDRIVE_to_RADIO"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DW_ActivationState_FC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DetectedTargetDisplayRequest_FC": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"SpeedLimiterOSPDisplayRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"SWheelTakeOverAlert": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RainSymbolDisplayRequest": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"LDW_SoundType": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"OSPSpeedUnit": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"OSPOverSpeedDisplayRequest": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"LDW_MonitoringDisplay": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"OSPActivationStatus": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LDW_TimeToAlertState": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"LDW_SoundAlert": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"TSR_ConfidenceLevel": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"TSR_OSP_SubsignDisplayRequest": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"FollowUpTimeBlinkRequest_FC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"LDW_LKA_MonitoringDisplay": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DW_FollowUpTimeDisplay_FC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"LDW_VisualAlert": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"OSPDisplayRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"OSPConvertedSpeedDisplayRequest": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"LDW_FailureTypeDisplay": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"OSPSpeedSignal": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LDW_ActivationState": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"OSPSpeedForSL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DW_StatusDisplay": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0539", 
+	"name": "FRONT_CAMERA_MMI_R1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DriverDoorState_MM": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"TailGateStatus_MM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"PassengerDoorState_MM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"WindowPosition_FL_MM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"WindowPosition_RL_MM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RearLeftDoorState_MM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"SRU_Position_MM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"WindowPosition_FR_MM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"RearRightDoorState_MM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"WindowPosition_RR_MM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "0403", 
+	"name": "GW_VhOpeningStateInfo"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_DTOOL_to_AMPLI": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_DTOOL_to_AMPLI": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0782", 
+	"name": "DTOOL_to_AMPLI"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_DTOOL_to_HMD": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_DTOOL_to_HMD": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "98DA60F1", 
+	"name": "DTOOL_to_HMD"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RKEButtonPressed_MM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ExternalWGS_Request_MM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"VehicleOutsideLockedState_MM": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"GlobalVehicleWarningState_MM": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"VehicleActivationState_MM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DisplayedSpeedUnit_MM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DeliveryModeInfo_MM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "0401", 
+	"name": "GW_VhInfo"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_CENTRALPANEL_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_CENTRALPANEL_to_RADIO": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "06BA", 
+	"name": "CENTRALPANEL_to_RADIO"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CP_ONOFF_Request": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CP_DisplayFailure": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CPanelDisplayNightLuminosityStat": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"AmbientLightingColorStatus": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"CPanelDisplayDayLuminosityStatus": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"AmbientLightingArea1Status": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AmbientLightingIntensityStatus": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AmbientLightingArea3Status": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AmbientLightingArea2Status": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CentralSwitchIntensityStatus": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PatternLightingStatus": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CPanel_RefuseToSleep": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ChromaticsCoordinates_X": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ChromaticsCoordinates_Y": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AmbientLightingArea4Status": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AmbientLightingActivationStatus": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "05E8", 
+	"name": "CentralPanel_State"
+	}
+], 
+"data": {
+	"DimmingValue": {
+	"scaled": true, 
+	"step": 0.4, 
+	"unit": "%"
+	}, 
+	"DriverDoorState_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "Driver door closed", 
+		"2": "Driver door open", 
+		"3": "Not Used"
+	}
+	}, 
+	"RadioCont_MMkb": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"OSPSpeedUnit": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "km/h", 
+		"1": "mph", 
+		"2": "not used", 
+		"3": "unavailable"
+	}
+	}, 
+	"PART2_TCU_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"HMDDeploymentRequest": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"PART1_DTOOL_to_AMPLI": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ECM_MechanicalLoadRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No mechanical load requested by ", 
+		"1": "Mechanical load requested by ECM"
+	}
+	}, 
+	"StopStartStateDisplayRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No SS State Display Request", 
+		"1": "SS Activation Display Request", 
+		"2": "SS Desactivation Display Request", 
+		"3": "StopStart Display Unavailibility"
+	}
+	}, 
+	"PART1_RADIO_to_CDDRIVE": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"AEBS_TemporarlyFailureDisplay_": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No AEBS temporlarly failure disp", 
+		"1": "AEBS temporlarly failure display"
+	}
+	}, 
+	"RainSymbolDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Rain Symbol Display Request", 
+		"1": "Rain Symbol Display Request"
+	}
+	}, 
+	"HMDImageHeightStatus": {
+	"scaled": true, 
+	"step": 2.0, 
+	"bitscount": 6, 
+	"unit": "%"
+	}, 
+	"ASR_MSRAcknowledgement": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "data received not consistent", 
+		"1": "data received consistent"
+	}
+	}, 
+	"CPanelDisplayNightLuminosityStat": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"LDW_MonitoringDisplay": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "LDW OFF", 
+		"1": "LDW ON / NOT monitored", 
+		"2": "LDW ON monitored Left Line", 
+		"3": "LDW ON monitored Right Line", 
+		"4": "LDW ON monitored both lines", 
+		"5": "Not Used", 
+		"6": "Not Used_6", 
+		"7": "Not Used_7"
+	}
+	}, 
+	"GlobalVehicleWarningState_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": " No gloval  vehicle  Fault", 
+		"1": "&quot;SERV&quot; is ON", 
+		"2": "&quot;STOP&quot; is ON", 
+		"3": "&quot;SERV&quot; and &quot;STOP&quot; are ON"
+	}
+	}, 
+	"PART2_HMD_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART2_DTOOL_to_HMD": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DistanceTotalizer_MM": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"step": 0.01, 
+	"bitscount": 28, 
+	"unit": "km"
+	}, 
+	"PART1_HMD_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"StartAutoInformationDisplay": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No AutoStart Info Display", 
+		"1": "Start Auto Help Display", 
+		"2": "Start Auto Help Failure Display", 
+		"3": "Not used"
+	}
+	}, 
+	"CswLong": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FollowUpTimeBlinkRequest_FC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Blinking requested", 
+		"1": "Blinking Requested"
+	}
+	}, 
+	"BattWarnReq_Level_Hi_ECM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"HMDEffectiveDeploymentStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LDW_LKA_MonitoringDisplay": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "OFF", 
+		"1": "LDW only ON / NOT monitored", 
+		"2": "LDW only ON monitored Left Line", 
+		"3": "LDW only ON monitored Right Line", 
+		"4": "LDW only ON monitored both lines", 
+		"5": "LKA ON / NOT Monitored", 
+		"6": "LKA ON monitored Left Line", 
+		"7": "LKA ON monitored Right Lane", 
+		"8": "LKA ON monitored both lines", 
+		"9": "LKA Active on Right monitored on", 
+		"10": "LKA Active on Left monitored on ", 
+		"11": "LKA Active on Right and left NOT", 
+		"12": "LKA Active on Left and right NOT"
+	}
+	}, 
+	"CdDrive_RefuseToSleep": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "reserved", 
+		"1": "CdDrive refuse to sleep", 
+		"2": "CdDrive ready to sleep", 
+		"3": "reserved_3"
+	}
+	}, 
+	"DW_FollowUpTimeDisplay_FC": {
+	"scaled": true, 
+	"step": 0.1, 
+	"bitscount": 6, 
+	"unit": "s"
+	}, 
+	"NetworkDiag_MM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LDW_VisualAlert": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Alert ", 
+		"1": "Right Side Alert ", 
+		"2": "Left Side Alert  ", 
+		"3": "Not Used"
+	}
+	}, 
+	"PART1_DangerousAreaDistance": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Opcode": {
+	"scaled": true
+	}, 
+	"PART2_BIC_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"SlipControlRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "SlipControl Inhib Request", 
+		"2": "SlipControl Inhib not Requested", 
+		"3": "Not Used"
+	}
+	}, 
+	"PART1_CENTRALPANEL_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"TailGateStatus_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "TailGate is closed", 
+		"2": "TailGate is open", 
+		"3": "Not Used  "
+	}
+	}, 
+	"PART2_RADIO_to_CDDRIVE": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART2_DTOOL_to_BIC": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"AEBS_FailureDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No AEBS failure display requeste", 
+		"1": "AEBS failure display requested "
+	}
+	}, 
+	"CurrentAudioTrackNumber": {
+	"bytescount": 3, 
+	"bitscount": 17, 
+	"lists": {
+		"0": "Unavalable value"
+	}
+	}, 
+	"SpeedOverrideDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No speed override display reques", 
+		"1": "Speed override display requested"
+	}
+	}, 
+	"SelectedDistanceDisplayRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No selected distance display", 
+		"1": "Long distance selected", 
+		"2": "Medium distance selected", 
+		"3": "Short distance selected"
+	}
+	}, 
+	"ChromaticsCoordinates_X": {
+	"scaled": true
+	}, 
+	"PART1_RADIO_to_CLUSTER": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"HMDNightLuminosityRequest": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"PART2_RADIO_to_AMPLI": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DriverTakeOverDisplayRequest": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Take over low level  - deactivat", 
+		"2": "Reserved", 
+		"3": "Take over medium level ", 
+		"4": "Reserved_4", 
+		"5": "Take over high level", 
+		"6": "No take over display request", 
+		"7": "Reserved_7"
+	}
+	}, 
+	"OSPActivationStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OSP NOT Activated", 
+		"1": "OSP Activated"
+	}
+	}, 
+	"AmbientLightingArea3Request": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Request", 
+		"1": "AmbientLighting Area 3 requested", 
+		"2": "AmbientLighting Area 3 not reque", 
+		"3": "Unavailable "
+	}
+	}, 
+	"PART1_CLUSTER_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"CP_ONOFF_Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"NbrSteps_MMkb": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DetectedTargetDisplayRequest_FC": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No detected target display reque", 
+		"1": "Detected FAR target display requ", 
+		"2": "Detected NEAR target display req", 
+		"3": "Detected CLOSE1 target display r", 
+		"4": "Detected CLOSE2 target display r", 
+		"5": "Detected CLOSE3 target display r", 
+		"6": "Not Used", 
+		"7": "Not Used_7"
+	}
+	}, 
+	"RadioLong": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FollowUpTimeBlinkRequest_TM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Blinking requested", 
+		"1": "Blinking Requested"
+	}
+	}, 
+	"DeliveryModeInfo_MM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "customer mode", 
+		"1": "delivery mode"
+	}
+	}, 
+	"DangerousAreaUnitDistance": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"MeanEffTorque": {
+	"bitscount": 12, 
+	"scaled": true, 
+	"step": 0.5, 
+	"bytescount": 2, 
+	"offset": -400.0, 
+	"unit": "Nm"
+	}, 
+	"VehicleSpeedDisplayValue": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 9
+	}, 
+	"NISSAN_RESERVED_1b": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "fixed to 0"
+	}
+	}, 
+	"PassengerDoorState_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "Passenger door closed", 
+		"2": "Passenger door open", 
+		"3": "Not used"
+	}
+	}, 
+	"CruiseControlStatusDisplay": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Cruise Control (CC) and Speed Li", 
+		"1": "SL active", 
+		"2": "SL on and (awaiting or suspended", 
+		"3": "SL requested and in failure", 
+		"4": "CC active", 
+		"5": "CC ON and ( awaiting  or suspend", 
+		"6": "CC requested and in failure", 
+		"7": "unavailable"
+	}
+	}, 
+	"PART2_RADIO_to_CENTRALPANEL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"CP_DisplayFailure": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DW_ActivationState_TM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "DW deactivated", 
+		"1": "DW activated"
+	}
+	}, 
+	"VehicleSpeed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"AmbientLightingColorRequest": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"GenericApplicativeDiagEnable_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Only faults reports and alerts t", 
+		"1": "All  faults reports and alerts n", 
+		"2": "All  faults reports and alerts a", 
+		"3": "Unavailable"
+	}
+	}, 
+	"InternalLightingActivationState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Internal Lighting OFF", 
+		"1": "Internal Lighting ON"
+	}
+	}, 
+	"IconNumberForNavigationDisplayin": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 9
+	}, 
+	"RotationDir_MMkb": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"LDW_TimeToAlertState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Not used", 
+		"1": "Low time", 
+		"2": "Middle time", 
+		"3": "High time"
+	}
+	}, 
+	"LDW_SoundAlert": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No lane departure detected ", 
+		"1": "Lane departure to right side det", 
+		"2": "Lane departure to left side dete", 
+		"3": "Not Used"
+	}
+	}, 
+	"StopAutoStateDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO Stop Auto Display Request", 
+		"1": "Stop Auto Display Request"
+	}
+	}, 
+	"PART2_RADIO_to_CLUSTER": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"CSwitch_RefuseToSleep": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "reserved", 
+		"1": "CentralSwitch refuse to sleep", 
+		"2": "CentralSwitch ready to sleep", 
+		"3": "reserved_3"
+	}
+	}, 
+	"TSR_OSP_SubsignDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Subsign not detected", 
+		"1": "Subsign Detected"
+	}
+	}, 
+	"NISSAN_RESERVED_10b": {
+	"bytescount": 2, 
+	"bitscount": 10, 
+	"lists": {
+		"0": "fixed to 0"
+	}
+	}, 
+	"OverSpeedIndicationDisplayReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No CC/SL over speed indication d", 
+		"1": "CC/SL over speed indication disp"
+	}
+	}, 
+	"VehicleOutsideLockedState_MM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Vehicle not locked from the outs", 
+		"1": "Vehicle Locked from the outside "
+	}
+	}, 
+	"NbrSteps": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"HMDDayLuminosityRequest": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"Direction": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"AmbientLightingArea4Request": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Request", 
+		"1": "AmbientLighting Area 4 requested", 
+		"2": "AmbientLighting Area 4 not reque", 
+		"3": "Unavailable"
+	}
+	}, 
+	"ShiftIndicator": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No display request (no freeshift", 
+		"1": "UpShift display resques", 
+		"2": "DownShift display request ", 
+		"3": "No Shift change display Request "
+	}
+	}, 
+	"StopStartExitReminderDisplay": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Stop Start Reminder display requ", 
+		"2": "Stop Start Reminder display not ", 
+		"3": "Not used"
+	}
+	}, 
+	"PART2_RADIO_to_TCU": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART2_DangerousAreaDistance": {
+	"scaled": true
+	}, 
+	"PART2_AMPLI_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_AMPLI_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ApplicationDiag_MM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RequestedTorqueAfterProc": {
+	"bitscount": 12, 
+	"scaled": true, 
+	"step": 0.5, 
+	"bytescount": 2, 
+	"offset": -400.0, 
+	"unit": "Nm"
+	}, 
+	"FCW_ActivationState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "FCW NOT Activated", 
+		"1": "FCW Activated"
+	}
+	}, 
+	"PART1_TCU_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"CurrentAudioStatus": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"RadioCont": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PART2_DistanceBeforeNextAction": {
+	"scaled": true
+	}, 
+	"RadioKey_MMkb": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"PART2_CENTRALPANEL_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"LDW_ActivationState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LDW (+LKA) OFF", 
+		"1": "LDW (+LKA) ON"
+	}
+	}, 
+	"AmbientLightingIntensityStatus": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"PART1_DTOOL_to_BIC": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"MMDisplayMode_Status_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "MultiMedia MMI OFF", 
+		"1": "MultiMedia MMI ON MINI", 
+		"2": "Multimedia MMI ON User", 
+		"3": "Multimedia MMI ON Animation"
+	}
+	}, 
+	"CPanelDisplayDayLuminosityReques": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"FuelConsumption": {
+	"scaled": true, 
+	"step": 80.0, 
+	"unit": "mm3"
+	}, 
+	"TorqueRequestStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "normal", 
+		"1": "exact torque request can not be ", 
+		"2": "transcient state preventing torq", 
+		"3": "torque request can not be achiev"
+	}
+	}, 
+	"EngineControlFailureLevel1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Engine Control Failure Level ", 
+		"1": "Engine Control Failure Level 1"
+	}
+	}, 
+	"DistanceOverrideDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No distance override display req", 
+		"1": "Distance override display reques"
+	}
+	}, 
+	"AmbientLightingActivationStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PART2_CLUSTER_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"WindowPosition_RR_MM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Window position invalid", 
+		"1": "Window fully closed (HW or SW bl", 
+		"2": "Window Short Drop position", 
+		"3": "Window in intermediate position ", 
+		"4": "Window RCU Drop position", 
+		"5": "Window in intermediate position _5", 
+		"6": "Window fully open (SW block posi", 
+		"7": "Window fully open (HW block posi"
+	}
+	}, 
+	"HMDDayLuminosityStatus": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"DW_ActivationState_FC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "DW deactivated", 
+		"1": "DW activated"
+	}
+	}, 
+	"AmbientLightingArea1Status": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PART2_AMPLI_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"SWheelTakeOverAlert": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Steering wheel take over warning", 
+		"1": "Steering wheel take over warning_1"
+	}
+	}, 
+	"CruiseControlStatus_forTM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "CC and SL inactive (OFF, in stan", 
+		"1": "pedal recovery", 
+		"2": "CC or SL active", 
+		"3": "reserved"
+	}
+	}, 
+	"HMDAutoDimmingStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CPanel_RefuseToSleep": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "reserved", 
+		"1": "CP refuse to sleep", 
+		"2": "CP ready to sleep", 
+		"3": "reserved_3"
+	}
+	}, 
+	"DisplayedSpeedUnit_MM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Speed Unit in kmph", 
+		"1": "Speed Unit in mph"
+	}
+	}, 
+	"PART1_DTOOL_to_HMD": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"LDW_SoundType": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "No sound", 
+		"1": "LDW Sound 1 (LDW)", 
+		"2": "LDW sound 2 (BSW)", 
+		"3": "LDW sound 3", 
+		"4": "Not used", 
+		"5": "Not used_5", 
+		"6": "Not used_6", 
+		"7": "Not used_7", 
+		"8": "Not used_8", 
+		"9": "Not used_9", 
+		"10": "Not used_10", 
+		"11": "Not used_11", 
+		"12": "Not used_12", 
+		"13": "Not used_13", 
+		"14": "Not used_14", 
+		"15": "Not used_15"
+	}
+	}, 
+	"ECM_OilPressureSwitchFaultDispla": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No oil pressure switch fault war", 
+		"1": "Oil pressure switch fault warnin"
+	}
+	}, 
+	"RearRightDoorState_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "Rear Right door closed", 
+		"2": "Rear Right door open", 
+		"3": "Not Used"
+	}
+	}, 
+	"CPanelDisplayDayLuminosityStatus": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"PART1_AMPLI_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART2_CDDRIVE_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"SpeedLimiterOSPDisplayRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No request", 
+		"1": "Set SL display request", 
+		"2": "Re emission Request", 
+		"3": "Not used"
+	}
+	}, 
+	"HMDDeploymentStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"NavigationAlertDisplayRequest": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"HMDAutoDimmingRequest": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"DW_FollowUpTimeDisplay_TM": {
+	"scaled": true, 
+	"step": 0.1, 
+	"bitscount": 6, 
+	"unit": "s"
+	}, 
+	"SRU_Position_MM": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Window position invalid", 
+		"1": "Window position 0 (closed)", 
+		"2": "Window sector 01", 
+		"3": "Window position 1", 
+		"4": "Window sector 12", 
+		"5": "Window position 2", 
+		"6": "Window sector 23", 
+		"7": "Window position 3", 
+		"8": "Window sector 34", 
+		"9": "Window position 4", 
+		"10": "Window sector 45", 
+		"11": "Window position 5", 
+		"12": "Window sector 56", 
+		"13": "Window position 6", 
+		"14": "Window sector 67", 
+		"15": "Window position 7"
+	}
+	}, 
+	"CPanelDisplayNightLuminosityRequ": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"TSR_ConfidenceLevel": {
+	"scaled": true, 
+	"step": 20.0, 
+	"bitscount": 3, 
+	"unit": "%"
+	}, 
+	"SpeedNotRelevantDisplayRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Speed not relevant display re", 
+		"1": "Speed not relevant display reque", 
+		"2": "Not Used", 
+		"3": "Speed not relevant display re-em"
+	}
+	}, 
+	"AmbientLightingArea3Status": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"NextTurnProximityDetected": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RotaryPush": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"OSPConvertedSpeedDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Display Request", 
+		"1": "Converted Speed Display Request"
+	}
+	}, 
+	"CCSpeedReachedDisplayReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No display request", 
+		"1": "CC speed reached display request"
+	}
+	}, 
+	"CurrentRadioPreset": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"AmbientLightingActivationRequest": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"CurrentRadioMode": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"MultiDriveMode_ECM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Mode ECM 1 (Eco )", 
+		"1": "Mode ECM 2 (Normal)", 
+		"2": "Mode ECM 3 (Brio)", 
+		"3": "Mode ECM 4 (Race)", 
+		"4": "Mode ECM 5", 
+		"5": "Mode ECM 6", 
+		"6": "Mode ECM 7", 
+		"7": "Unavailable value"
+	}
+	}, 
+	"CswKey": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"KickDownActivated": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "kick down off", 
+		"1": "kick down activated"
+	}
+	}, 
+	"ComputedOilDrainingRange": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"unit": "km"
+	}, 
+	"DetectedTargetDisplayRequest_TM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No detected target display reque", 
+		"1": "Detected FAR target display requ", 
+		"2": "Detected NEAR target display req", 
+		"3": "Detected CLOSE1 target display r", 
+		"4": "Detected CLOSE2 target display r", 
+		"5": "Detected CLOSE3 target display r", 
+		"6": "Not Used", 
+		"7": "Not Used_7"
+	}
+	}, 
+	"LDW_FailureTypeDisplay": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "NO failure message", 
+		"1": "Lane Departure Warning failure", 
+		"2": "Lane Keeping Assist failure", 
+		"3": "Dirty windshield failure", 
+		"4": "Reserved", 
+		"5": "Not Used", 
+		"6": "Not Used_6", 
+		"7": "Not Used_7"
+	}
+	}, 
+	"CurrentPhoneStatus": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"MILLamp": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"VehicleSpeedClock": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"PART2_DTOOL_to_AMPLI": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RadioLong_MMkb": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AT_TorqueAcknowledgement": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "data received from transmission ", 
+		"1": "data received  from transmission"
+	}
+	}, 
+	"AmbientLightingArea1Request": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Request", 
+		"1": "AmbientLighting Area 1 requested", 
+		"2": "AmbientLighting Area 1 not reque", 
+		"3": "Unavailable"
+	}
+	}, 
+	"AmbientLightingArea2Request": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Request", 
+		"1": "AmbientLighting Area 2 requested", 
+		"2": "AmbientLighting Area 2 not reque", 
+		"3": "Unavailable "
+	}
+	}, 
+	"WheelSpeed_F_L": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.0417, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"AmbientLightingArea2Status": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"WheelSpeed_F_R": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.0417, 
+	"bitscount": 16, 
+	"unit": "rpm"
+	}, 
+	"ReqSpeedDisplayReq": {
+	"scaled": true
+	}, 
+	"VehicleSpeedChecksum": {
+	"scaled": true
+	}, 
+	"RearLeftDoorState_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "Rear left door closed", 
+		"2": "Rear left door open", 
+		"3": "Not Used"
+	}
+	}, 
+	"MM_WakeUpSleepCommand": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Go to Sleep", 
+		"1": "reserved", 
+		"2": "reserved_2", 
+		"3": "WakeUp"
+	}
+	}, 
+	"WindowPosition_FR_MM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": " Window position invalid", 
+		"1": "Window fully closed (HW or SW bl", 
+		"2": "Window Short Drop position", 
+		"3": "Window in intermediate position ", 
+		"4": "Window RCU Drop position", 
+		"5": "Window in intermediate position _5", 
+		"6": "Window fully open (SW block posi", 
+		"7": "Window fully open (HW block posi"
+	}
+	}, 
+	"DangerousAreaSpeedLimit": {
+	"scaled": true
+	}, 
+	"PowerTrainSetPoint": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.125, 
+	"bitscount": 10, 
+	"unit": "%"
+	}, 
+	"CurrentRadioBand": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"HMDNightLuminosityStatus": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"HMDImageHeightRequest": {
+	"scaled": true, 
+	"step": 2.0, 
+	"bitscount": 6, 
+	"unit": "%"
+	}, 
+	"WindowPosition_FL_MM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Window position invalid", 
+		"1": "Window fully closed (HW or SW bl", 
+		"2": "Window Short Drop position", 
+		"3": "Window in intermediate position ", 
+		"4": "Window RCU Drop position", 
+		"5": "Window in intermediate position _5", 
+		"6": "Window fully open (SW block posi", 
+		"7": "Window fully open (HW block posi"
+	}
+	}, 
+	"SwitchOffSESDisturbers_MM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No request", 
+		"1": "Disturbers switch off request"
+	}
+	}, 
+	"OilPressureWarning_ECM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Oil Pressure Warning", 
+		"1": "Oil Pressure Warning"
+	}
+	}, 
+	"PART1_RADIO_to_CENTRALPANEL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PatternLightingStatus": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"BattWarnReq_Level_Lo_ECM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AEBS_PedestrianAlert_": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No AEBS Pedestrian alert", 
+		"1": "AEBS alert Pedestrian at the lef", 
+		"2": "AEBS alert Pedestrian at the rig", 
+		"3": "AEBS alert Pedestrian at the fro"
+	}
+	}, 
+	"OSPOverSpeedDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Overspeed alert", 
+		"1": "OverSpeedAlert"
+	}
+	}, 
+	"ExternalWGS_Request_MM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Request", 
+		"1": "Welcome Request", 
+		"2": "Good Bye Request", 
+		"3": "Function Deactivated"
+	}
+	}, 
+	"AmbientLightingColorStatus": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"PART1_DistanceBeforeNextAction": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_RADIO_to_TCU": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PedalError": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No pedal failure", 
+		"1": "Pedal Single failure", 
+		"2": "Not used", 
+		"3": "Pedal severe failure"
+	}
+	}, 
+	"AudioAvailability": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "audio available", 
+		"1": "audio unavailable"
+	}
+	}, 
+	"PART1_BIC_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"UnitDistanceBeforeNextAction": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DayNightStatus_MM": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"EngineControlFailureLevel2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Engine Control Failure Level ", 
+		"1": "Engine Control Failure Level 2 c"
+	}
+	}, 
+	"RawSensor": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.125, 
+	"bitscount": 10, 
+	"unit": "%"
+	}, 
+	"SelectiveWakeUpType_MM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Full Wake-Up Mode", 
+		"1": "Selective Wake-Up Mode 1", 
+		"2": "Selective Wake-Up Mode 2", 
+		"3": "Selective Wake-Up Mode 3", 
+		"4": "Selective Wake-Up Mode 4", 
+		"5": "Selective Wake-Up Mode 5", 
+		"6": "Selective Wake-Up Mode 6", 
+		"7": "Unavailable"
+	}
+	}, 
+	"ChromaticsCoordinates_Y": {
+	"scaled": true
+	}, 
+	"MexModeState": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "MEX MODE ECO", 
+		"2": "MEX MODE COMFORT", 
+		"3": "MEX MODE NORMAL", 
+		"4": "MEX MODE DYNAMIC", 
+		"5": "MEX MODE PERSONNAL", 
+		"6": "Not Used", 
+		"7": "Not Used_7"
+	}
+	}, 
+	"RKEButtonPressed_MM": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "No Request", 
+		"1": "Lock button Pressed ", 
+		"2": "Long Lock button Pressed ", 
+		"3": "Unlock button Pressed ", 
+		"4": "Long Unlock button Pressed ", 
+		"5": "button 3 Pressed ", 
+		"6": "Long button 3 Pressed ", 
+		"7": "button 4 Pressed ", 
+		"8": "Long button 4 Pressed ", 
+		"9": "Not Used", 
+		"10": "Not Used_10", 
+		"11": "Not Used_11", 
+		"12": "Not Used_12", 
+		"13": "Not Used_13", 
+		"14": "Not Used_14", 
+		"15": "Unavailable"
+	}
+	}, 
+	"ACCRequestedSpeedDisplayRequest": {
+	"scaled": true
+	}, 
+	"RotaryPush_MMkb": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"MSM_Refuse_To_Sleep": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "reserved", 
+		"1": "MSM refuse to sleep ", 
+		"2": "MSM ready to sleep", 
+		"3": "reserved_3"
+	}
+	}, 
+	"CompassIndicator": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 9, 
+	"unit": "\u00b0"
+	}, 
+	"VehicleActivationState_MM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Vehicle Electrically Asleep", 
+		"1": "BatTempoLevel", 
+		"2": "Ignition ON (Engine Ready To Sta", 
+		"3": "Initial Starting in Progress", 
+		"4": "Driving State", 
+		"5": "Not Used", 
+		"6": "Not Used_6", 
+		"7": "Not Used_7"
+	}
+	}, 
+	"CurrentAudioSource": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "All Off", 
+		"1": "Radio", 
+		"2": "CD DA", 
+		"3": "Jack", 
+		"4": "Internet", 
+		"5": "USB", 
+		"6": "SD", 
+		"7": "CD MP3"
+	}
+	}, 
+	"MultimediaSwitchModuleInternalFa": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Internal Failure Detected", 
+		"1": "No internal failure"
+	}
+	}, 
+	"WindowPosition_RL_MM": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Window position invalid", 
+		"1": "Window fully closed (HW or SW bl", 
+		"2": "Window Short Drop position", 
+		"3": "Window in intermediate position ", 
+		"4": "Window RCU Drop position", 
+		"5": "Window in intermediate position _5", 
+		"6": "Window fully open (SW block posi", 
+		"7": "Window fully open (HW block posi"
+	}
+	}, 
+	"EngineRPM": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.125, 
+	"bitscount": 16, 
+	"unit": "Tr/min"
+	}, 
+	"DirectionType": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"OSPDisplayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Display Request", 
+		"1": "OSP Display Requested"
+	}
+	}, 
+	"NavigationIconFailureMode": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"GearRangeEngagedCurrent": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "neutral or parking or range shif", 
+		"1": "1st range", 
+		"2": "2nd range", 
+		"3": "3rd range", 
+		"4": "Not Used", 
+		"5": "101 reversed", 
+		"6": "Not Used_6", 
+		"7": "unavailable value "
+	}
+	}, 
+	"MaximumInstantTorque": {
+	"bitscount": 12, 
+	"scaled": true, 
+	"step": 0.5, 
+	"bytescount": 2, 
+	"offset": -400.0, 
+	"unit": "Nm"
+	}, 
+	"OSPSpeedSignal": {
+	"scaled": true
+	}, 
+	"UserSOC_v2": {
+	"scaled": true, 
+	"bitscount": 7, 
+	"unit": "%"
+	}, 
+	"RotationDir": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"AmbientLightingIntensityRequest": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"ACCLSF_StatusDisplay": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "No display request", 
+		"1": "DW NOT Operationnal", 
+		"2": "DW Active", 
+		"3": "Unavailable", 
+		"4": "LSF waiting", 
+		"5": "LSF waiting and ready to be acti", 
+		"6": "LSF suspended", 
+		"7": "LSF suspended and ready to be ac", 
+		"8": "LSF activated", 
+		"9": "ACC waiting", 
+		"10": "ACC suspended", 
+		"11": "ACC activated", 
+		"12": "ACCLSF in failure", 
+		"13": "ACC sensor disaligned", 
+		"14": "Not used", 
+		"15": "Not used_15"
+	}
+	}, 
+	"PART1_CDDRIVE_to_RADIO": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_RADIO_to_AMPLI": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"CentralSwitchAmbientLightingFail": {
+	"bitscount": 2, 
+	"lists": {
+		"1": "Open Circuit"
+	}
+	}, 
+	"CentralSwitchIntensityStatus": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"DisplayActivation": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"OSPSpeedForSL": {
+	"scaled": true, 
+	"unit": "ClusterUnit"
+	}, 
+	"AEBS_DangerAlert": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No AEBS Danger Alert requested ", 
+		"1": "AEBS Danger Alert requested"
+	}
+	}, 
+	"RadioKey": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"ElecEngineRPM": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 10.0, 
+	"bitscount": 11, 
+	"unit": "Rpm"
+	}, 
+	"AmbientLightingArea4Status": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DW_StatusDisplay": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No display request", 
+		"1": "DW NOT Operationnal", 
+		"2": "DW Active", 
+		"3": "Not Used"
+	}
+	}
+}
+}

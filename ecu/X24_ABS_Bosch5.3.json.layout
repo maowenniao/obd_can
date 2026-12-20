@@ -1,0 +1,3736 @@
+{
+ "screens": {
+  "Ecriture et commandes": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Jour", 
+     "request": "MES_DAT_FAB", 
+     "width": 660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1380, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 6540
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mois", 
+     "request": "MES_DAT_FAB", 
+     "width": 660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2220, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 6540
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ann\u00e9e", 
+     "request": "MES_DAT_FAB", 
+     "width": 660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 3060, 
+      "height": 300, 
+      "left": 6540
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Jour sav", 
+     "request": "MES_DAT_SAV", 
+     "width": 660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1380, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 6420
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mois sav", 
+     "request": "MES_DAT_SAV", 
+     "width": 660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 2220, 
+      "top": 5040, 
+      "height": 300, 
+      "left": 6420
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ann\u00e9e SAV", 
+     "request": "MES_DAT_SAV", 
+     "width": 660, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1620, 
+      "top": 5400, 
+      "height": 300, 
+      "left": 6420
+     }
+    }
+   ], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 2520, 
+      "top": 1440, 
+      "height": 2040, 
+      "left": 6360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 2520, 
+      "top": 3720, 
+      "height": 2040, 
+      "left": 6360
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Commandes", 
+     "bbox": {
+      "width": 2700, 
+      "top": 1440, 
+      "height": 4380, 
+      "left": 2400
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ECRITURE DES PARAMETRES ET COMMANDES", 
+     "bbox": {
+      "width": 11100, 
+      "top": 120, 
+      "height": 540, 
+      "left": 360
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 7668, 
+   "buttons": [
+    {
+     "text": "Commande Pompe", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ACTUATEUR"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_ON/OFF"
+      }
+     ], 
+     "uniquename": "Commande Pompe_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 5040, 
+      "height": 540, 
+      "left": 2580
+     }
+    }, 
+    {
+     "text": "Contr\u00f4le Hyd. ARD", 
+     "messages": [
+      "Controle hydraulique roue arri\u00e8re droite"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ACTUATEUR"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_ON"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_OFF"
+      }
+     ], 
+     "uniquename": "Contr\u00f4le Hyd. ARD_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 3120, 
+      "height": 540, 
+      "left": 2580
+     }
+    }, 
+    {
+     "text": "Contr\u00f4le Hyd. ARG", 
+     "messages": [
+      "Controle hydraulique roue arri\u00e8re gauche"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ACTUATEUR"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_ON"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_ARG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_ARG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_OFF"
+      }
+     ], 
+     "uniquename": "Contr\u00f4le Hyd. ARG_2", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 3720, 
+      "height": 540, 
+      "left": 2580
+     }
+    }, 
+    {
+     "text": "Contr\u00f4le Hyd. AVD", 
+     "messages": [
+      "Controle hydraulique roue avant droite"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ACTUATEUR"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_ON"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVD"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVD"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_OFF"
+      }
+     ], 
+     "uniquename": "Contr\u00f4le Hyd. AVD_3", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 1920, 
+      "height": 540, 
+      "left": 2580
+     }
+    }, 
+    {
+     "text": "Contr\u00f4le Hyd. AVG", 
+     "messages": [
+      "Controle hydraulique roue avant gauche"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ACTUATEUR"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_ON"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVG"
+      }, 
+      {
+       "Delay": "500", 
+       "RequestName": "MES_CHUTE_AVG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_MONTE_AVG"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_POMPE_OFF"
+      }
+     ], 
+     "uniquename": "Contr\u00f4le Hyd. AVG_4", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 2520, 
+      "height": 540, 
+      "left": 2580
+     }
+    }, 
+    {
+     "text": "Ecriture date Fab", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_FAB"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_DAT_FAB"
+      }
+     ], 
+     "uniquename": "Ecriture date Fab_5", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 1620, 
+      "height": 360, 
+      "left": 6600
+     }
+    }, 
+    {
+     "text": "Ecriture date SAV", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_SAV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_DAT_SAV"
+      }
+     ], 
+     "uniquename": "Ecriture date SAV_6", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 4020, 
+      "height": 360, 
+      "left": 6480
+     }
+    }, 
+    {
+     "text": "Test Statique", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_CONTR_STAT"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "6500", 
+       "RequestName": "MES_CONTR_STAT"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_INFO_SYS"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_INFO_SYS"
+      }
+     ], 
+     "uniquename": "Test Statique_7", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2340, 
+      "top": 4380, 
+      "height": 540, 
+      "left": 2580
+     }
+    }
+   ], 
+   "width": 11280, 
+   "displays": []
+  }, 
+  "M\u00e9moire d\u00e9fauts": {
+   "inputs": [], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "LECTURE DES MEMOIRES DEFAUTS", 
+     "bbox": {
+      "width": 8580, 
+      "top": 360, 
+      "height": 540, 
+      "left": 1800
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "M\u00e9moire d\u00e9faut n\u00b0 1", 
+     "bbox": {
+      "width": 4560, 
+      "top": 1080, 
+      "height": 3000, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "M\u00e9moire d\u00e9faut n\u00b0 2", 
+     "bbox": {
+      "width": 4560, 
+      "top": 1080, 
+      "height": 3000, 
+      "left": 6060
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "M\u00e9moire d\u00e9faut n\u00b0 3", 
+     "bbox": {
+      "width": 4560, 
+      "top": 4200, 
+      "height": 3000, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "Effacement m\u00e9moire d\u00e9fauts", 
+     "bbox": {
+      "width": 3420, 
+      "top": 5040, 
+      "height": 1080, 
+      "left": 6480
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "Effacement", 
+     "messages": [
+      "ATTENTION ! Effacement de la m\u00e9moire de d\u00e9fauts"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "MES_RAZ"
+      }
+     ], 
+     "uniquename": "Effacement_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 5400, 
+      "height": 420, 
+      "left": 7440
+     }
+    }
+   ], 
+   "width": 12120, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse de r\u00e9f\u00e9rence 1", 
+     "request": "MES_DIAG", 
+     "width": 1800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2400, 
+      "height": 240, 
+      "left": 1080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat contacteur stop 1", 
+     "request": "MES_DIAG", 
+     "width": 1680, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 1800, 
+      "height": 240, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat r\u00e9gulateur ABS 1", 
+     "request": "MES_DIAG", 
+     "width": 1620, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4140, 
+      "top": 2100, 
+      "height": 240, 
+      "left": 1260
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "compteur m\u00e9moire 1", 
+     "request": "MES_DIAG", 
+     "width": 1620, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2580, 
+      "top": 3000, 
+      "height": 240, 
+      "left": 1260
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension 1", 
+     "request": "MES_DIAG", 
+     "width": 720, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1680, 
+      "top": 2700, 
+      "height": 240, 
+      "left": 2160
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "D\u00e9faut m\u00e9moire 1", 
+     "request": "MES_DIAG", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3060, 
+      "top": 1500, 
+      "height": 240, 
+      "left": 2340
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse de r\u00e9f\u00e9rence 3", 
+     "request": "MES_DIAG", 
+     "width": 1800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 5520, 
+      "height": 240, 
+      "left": 1080
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat contacteur stop 3", 
+     "request": "MES_DIAG", 
+     "width": 1680, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 4920, 
+      "height": 240, 
+      "left": 1200
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat r\u00e9gulateur ABS 3", 
+     "request": "MES_DIAG", 
+     "width": 1620, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4140, 
+      "top": 5220, 
+      "height": 240, 
+      "left": 1260
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "compteur m\u00e9moire 3", 
+     "request": "MES_DIAG", 
+     "width": 1620, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2580, 
+      "top": 6120, 
+      "height": 240, 
+      "left": 1260
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension 3", 
+     "request": "MES_DIAG", 
+     "width": 720, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1680, 
+      "top": 5820, 
+      "height": 240, 
+      "left": 2160
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "D\u00e9faut m\u00e9moire 3", 
+     "request": "MES_DIAG", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3060, 
+      "top": 4620, 
+      "height": 240, 
+      "left": 2340
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse de r\u00e9f\u00e9rence 2", 
+     "request": "MES_DIAG", 
+     "width": 1800, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4320, 
+      "top": 2460, 
+      "height": 240, 
+      "left": 6180
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat contacteur stop 2", 
+     "request": "MES_DIAG", 
+     "width": 1680, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4200, 
+      "top": 1860, 
+      "height": 240, 
+      "left": 6300
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat r\u00e9gulateur ABS 2", 
+     "request": "MES_DIAG", 
+     "width": 1620, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 4140, 
+      "top": 2160, 
+      "height": 240, 
+      "left": 6360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "compteur m\u00e9moire 2", 
+     "request": "MES_DIAG", 
+     "width": 1620, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 2580, 
+      "top": 3060, 
+      "height": 240, 
+      "left": 6360
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension 2", 
+     "request": "MES_DIAG", 
+     "width": 720, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 1680, 
+      "top": 2760, 
+      "height": 240, 
+      "left": 7260
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "D\u00e9faut m\u00e9moire 2", 
+     "request": "MES_DIAG", 
+     "width": 540, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 3060, 
+      "top": 1560, 
+      "height": 240, 
+      "left": 7440
+     }
+    }
+   ]
+  }, 
+  "Tachym\u00e9trie": {
+   "inputs": [], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 6240, 
+      "top": 1440, 
+      "height": 2340, 
+      "left": 3000
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "TACHYMETRIE X24", 
+     "bbox": {
+      "width": 5880, 
+      "top": 480, 
+      "height": 540, 
+      "left": 3000
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DOWNLOAD_LEC_DEV"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "MES_LEC_DEV"
+    }
+   ], 
+   "height": 8700, 
+   "buttons": [], 
+   "width": 12120, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "D\u00e9velopp\u00e9e calcul\u00e9e", 
+     "request": "MES_LEC_DEV", 
+     "width": 2910, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 3600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Index programm\u00e9", 
+     "request": "MES_LEC_DEV", 
+     "width": 2895, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 3600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "D\u00e9velopp\u00e9e maxi", 
+     "request": "MES_LEC_DEV", 
+     "width": 2865, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 2220, 
+      "height": 300, 
+      "left": 3600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "D\u00e9velopp\u00e9e mini", 
+     "request": "MES_LEC_DEV", 
+     "width": 2850, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 5040, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 3600
+     }
+    }
+   ]
+  }, 
+  "Info Systeme ASR": {
+   "inputs": [], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "", 
+     "bbox": {
+      "width": 9360, 
+      "top": 1200, 
+      "height": 4680, 
+      "left": 1080
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 18.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "INFORMATIONS SYSTEME ASR", 
+     "bbox": {
+      "width": 8880, 
+      "top": 360, 
+      "height": 480, 
+      "left": 1320
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DL_15200_01"
+    }, 
+    {
+     "Delay": "5", 
+     "RequestName": "MES_NOP"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "InfosytemeASR"
+    }, 
+    {
+     "Delay": "5", 
+     "RequestName": "MES_NOP"
+    }
+   ], 
+   "height": 9180, 
+   "buttons": [], 
+   "width": 12180, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mode ASR off road", 
+     "request": "InfosytemeASR", 
+     "width": 2990, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 7680, 
+      "top": 2040, 
+      "height": 300, 
+      "left": 1920
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "USV1", 
+     "request": "InfosytemeASR", 
+     "width": 840, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4020, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 1440
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "USV2", 
+     "request": "InfosytemeASR", 
+     "width": 840, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4020, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 1440
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ASV1", 
+     "request": "InfosytemeASR", 
+     "width": 840, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4020, 
+      "top": 3240, 
+      "height": 300, 
+      "left": 6240
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "ASV2", 
+     "request": "InfosytemeASR", 
+     "width": 870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4020, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 6240
+     }
+    }
+   ]
+  }, 
+  "Variante": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Variantes", 
+     "request": "MES_ECR_VARIANTE", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 2880
+     }
+    }
+   ], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 9480, 
+      "top": 2160, 
+      "height": 2340, 
+      "left": 1320
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "CODAGE VARIANTES", 
+     "bbox": {
+      "width": 5880, 
+      "top": 780, 
+      "height": 540, 
+      "left": 3060
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DOWNLOAD_VARIANTE"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "MES_LEC_VARIANTE"
+    }
+   ], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "Valider le choix des variantes", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "MES_ECR_VARIANTE"
+      }
+     ], 
+     "uniquename": "Valider le choix des variantes_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 3960, 
+      "height": 300, 
+      "left": 4320
+     }
+    }
+   ], 
+   "width": 12120, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Variantes", 
+     "request": "MES_LEC_VARIANTE", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6240, 
+      "top": 2520, 
+      "height": 300, 
+      "left": 2880
+     }
+    }
+   ]
+  }, 
+  "Programmation Index": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Monte", 
+     "request": "MES_ECR_DEV", 
+     "width": 600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 5880, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 3000
+     }
+    }
+   ], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Programmation index", 
+     "bbox": {
+      "width": 5880, 
+      "top": 120, 
+      "height": 540, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Programmation de l'index", 
+     "bbox": {
+      "width": 6720, 
+      "top": 1320, 
+      "height": 2100, 
+      "left": 2520
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "Valider le choix de l'index", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ECR_DEV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_ECR_DEV"
+      }
+     ], 
+     "uniquename": "Valider le choix de l'index_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 3300, 
+      "top": 2400, 
+      "height": 420, 
+      "left": 4200
+     }
+    }
+   ], 
+   "width": 12120, 
+   "displays": []
+  }, 
+  "Purge et Remplissage": {
+   "inputs": [], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(192,192,192)", 
+     "text": "cliquer touche de droite dans la zone ci-dessous", 
+     "bbox": {
+      "width": 5520, 
+      "top": 840, 
+      "height": 1560, 
+      "left": 3240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,0,0)", 
+     "text": "Effacement m\u00e9moire d\u00e9fauts", 
+     "bbox": {
+      "width": 3420, 
+      "top": 5400, 
+      "height": 1080, 
+      "left": 3900
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "PURGE en RETOUCHE Garage", 
+     "bbox": {
+      "width": 6180, 
+      "top": 2580, 
+      "height": 2640, 
+      "left": 4680
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 16.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "REMPLISSAGE ET PURGE X24", 
+     "bbox": {
+      "width": 11100, 
+      "top": 180, 
+      "height": 540, 
+      "left": 600
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "REMPLISSAGE USINE", 
+     "bbox": {
+      "width": 4200, 
+      "top": 2580, 
+      "height": 1920, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 15.75
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DOWNLOAD_ReadWriteProcessByte"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "MES_NOP"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "MES_LEC_PROCESS_BYTE"
+    }
+   ], 
+   "height": 7668, 
+   "buttons": [
+    {
+     "text": "DEMANDE DE REMPLISSAGE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_Y265K14311"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_CONDITIONS"
+      }, 
+      {
+       "Delay": "5", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message2"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message3"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_REMPLISSAGE_Message4"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message5"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message6"
+      }, 
+      {
+       "Delay": "2000", 
+       "RequestName": "MES_REMPLISSAGE_Message7"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_REMPLISSAGE_Message8"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ReadWriteProcessByte"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "5", 
+       "RequestName": "MES_ECR_PROCESS_BYTE"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_LEC_PROCESS_BYTE"
+      }
+     ], 
+     "uniquename": "DEMANDE DE REMPLISSAGE_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2400, 
+      "top": 3000, 
+      "height": 660, 
+      "left": 1260
+     }
+    }, 
+    {
+     "text": "Effacement", 
+     "messages": [
+      "ATTENTION ! Effacement de la m\u00e9moire de d\u00e9fauts"
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "MES_RAZ"
+      }
+     ], 
+     "uniquename": "Effacement_1", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 5820, 
+      "height": 420, 
+      "left": 4980
+     }
+    }, 
+    {
+     "text": "ROUE ARRIERE DROITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_Y265K14311"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_CONDITIONS"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_GARAGE_FIN"
+      }
+     ], 
+     "uniquename": "ROUE ARRIERE DROITE_2", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 4440, 
+      "height": 660, 
+      "left": 8520
+     }
+    }, 
+    {
+     "text": "ROUE ARRIERE GAUCHE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_Y265K14311"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_CONDITIONS"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ARG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_GARAGE_FIN"
+      }
+     ], 
+     "uniquename": "ROUE ARRIERE GAUCHE_3", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 4440, 
+      "height": 660, 
+      "left": 5460
+     }
+    }, 
+    {
+     "text": "ROUE AVANT DROITE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_Y265K14311"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_CONDITIONS"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV2_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_FIN"
+      }
+     ], 
+     "uniquename": "ROUE AVANT DROITE_4", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 3120, 
+      "height": 660, 
+      "left": 8520
+     }
+    }, 
+    {
+     "text": "ROUE AVANT GAUCHE", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_Y265K14311"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_NOP"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_CONDITIONS"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVD_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_ON"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_PURGE_GARAGE_AVG_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_ON"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_ASV1_OFF"
+      }, 
+      {
+       "Delay": "1000", 
+       "RequestName": "MES_PURGE_GARAGE_FIN"
+      }
+     ], 
+     "uniquename": "ROUE AVANT GAUCHE_5", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2160, 
+      "top": 3120, 
+      "height": 660, 
+      "left": 5340
+     }
+    }
+   ], 
+   "width": 11280, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "INFORMATION REMPLISSAGE", 
+     "request": "MES_LEC_PROCESS_BYTE", 
+     "width": 2280, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "rect": {
+      "width": 5160, 
+      "top": 1560, 
+      "height": 300, 
+      "left": 3420
+     }
+    }
+   ]
+  }, 
+  "Identification": {
+   "inputs": [], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 5100, 
+      "top": 1800, 
+      "height": 3660, 
+      "left": 1860
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Date de fabrication", 
+     "bbox": {
+      "width": 2400, 
+      "top": 1800, 
+      "height": 1560, 
+      "left": 7620
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Date SAV", 
+     "bbox": {
+      "width": 2400, 
+      "top": 3900, 
+      "height": 1560, 
+      "left": 7620
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "IDENTIFICATION DU CALCULATEUR", 
+     "bbox": {
+      "width": 9120, 
+      "top": 480, 
+      "height": 540, 
+      "left": 1380
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8205, 
+   "buttons": [], 
+   "width": 11775, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Identification fournisseur", 
+     "request": "MES_IDENTIF", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 4020, 
+      "top": 1920, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Identification calculateur", 
+     "request": "MES_IDENTIF", 
+     "width": 2940, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 3600, 
+      "top": 2340, 
+      "height": 300, 
+      "left": 2040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Identification du logiciel", 
+     "request": "MES_IDENTIF", 
+     "width": 2760, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 3840, 
+      "top": 4980, 
+      "height": 300, 
+      "left": 2280
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Identification SAV", 
+     "request": "MES_IDENTIF", 
+     "width": 2160, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2640, 
+      "top": 2760, 
+      "height": 300, 
+      "left": 2820
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Identification MPR", 
+     "request": "MES_IDENTIF", 
+     "width": 2160, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 3480, 
+      "height": 300, 
+      "left": 2820
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "R\u00e9f\u00e9rence BOSCH", 
+     "request": "MES_IDENTIF", 
+     "width": 2160, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 3900, 
+      "top": 4620, 
+      "height": 300, 
+      "left": 2880
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Indice MPR", 
+     "request": "MES_IDENTIF", 
+     "width": 1380, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 2040, 
+      "top": 3900, 
+      "height": 300, 
+      "left": 3600
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ann\u00e9e Fab", 
+     "request": "MES_IDENTIF", 
+     "width": 780, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 3000, 
+      "height": 300, 
+      "left": 7800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ann\u00e9e SAV", 
+     "request": "MES_IDENTIF", 
+     "width": 780, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 1440, 
+      "top": 5100, 
+      "height": 300, 
+      "left": 7800
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Jour Fab", 
+     "request": "MES_IDENTIF", 
+     "width": 600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 1020, 
+      "top": 2280, 
+      "height": 300, 
+      "left": 7980
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mois Fab", 
+     "request": "MES_IDENTIF", 
+     "width": 600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 2640, 
+      "height": 300, 
+      "left": 7980
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Jour sav", 
+     "request": "MES_IDENTIF", 
+     "width": 600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 1020, 
+      "top": 4380, 
+      "height": 300, 
+      "left": 7980
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Mois sav", 
+     "request": "MES_IDENTIF", 
+     "width": 600, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 11.0
+     }, 
+     "rect": {
+      "width": 1920, 
+      "top": 4740, 
+      "height": 300, 
+      "left": 7980
+     }
+    }
+   ]
+  }, 
+  "Info Systeme": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(128,128,128)", 
+     "text": " ", 
+     "bbox": {
+      "width": 10680, 
+      "top": 1080, 
+      "height": 6000, 
+      "left": 240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 8.0
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "INFORMATIONS SYSTEME", 
+     "bbox": {
+      "width": 6060, 
+      "top": 360, 
+      "height": 480, 
+      "left": 2520
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DL_14753_04"
+    }, 
+    {
+     "Delay": "5", 
+     "RequestName": "MES_NOP"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "MES_INFO_SYS"
+    }, 
+    {
+     "Delay": "5", 
+     "RequestName": "MES_NOP"
+    }
+   ], 
+   "height": 8760, 
+   "buttons": [], 
+   "width": 12120, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse roue AVG", 
+     "request": "MES_INFO_SYS", 
+     "width": 2375, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse roue AVD", 
+     "request": "MES_INFO_SYS", 
+     "width": 2390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1320, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse roue ARG", 
+     "request": "MES_INFO_SYS", 
+     "width": 2390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vitesse roue ARD", 
+     "request": "MES_INFO_SYS", 
+     "width": 2390, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Tension alimentation +APC", 
+     "request": "MES_INFO_SYS", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat contacteur de stop", 
+     "request": "MES_INFO_SYS", 
+     "width": 2855, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Information rotation pompe", 
+     "request": "MES_INFO_SYS", 
+     "width": 2885, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 3840, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat du relais EV", 
+     "request": "MES_INFO_SYS", 
+     "width": 2870, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 3360, 
+      "height": 300, 
+      "left": 1560
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev admission AVG", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev echappement AVG", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 4920, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev admission AVD", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev echappement AVD", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5280, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev admission ARD", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev echappement ARD", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev admission ARG", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5640, 
+      "height": 300, 
+      "left": 480
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ev echappement ARG", 
+     "request": "MES_INFO_SYS", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6000, 
+      "height": 300, 
+      "left": 5040
+     }
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Etat ralentisseur", 
+     "request": "MES_INFO_SYS", 
+     "width": 2885, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6360, 
+      "top": 4320, 
+      "height": 300, 
+      "left": 1560
+     }
+    }
+   ]
+  }, 
+  "Ecriture Index": {
+   "inputs": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Index Etude", 
+     "request": "MES_ECR_DEV_E", 
+     "width": 2000, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3600, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 4200
+     }
+    }
+   ], 
+   "color": "rgb(5,0,0)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Ecriture Index", 
+     "bbox": {
+      "width": 5880, 
+      "top": 480, 
+      "height": 540, 
+      "left": 3000
+     }, 
+     "fontcolor": "rgb(0,0,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 24.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(128,128,128)", 
+     "text": "Programmation de l'index", 
+     "bbox": {
+      "width": 6240, 
+      "top": 1680, 
+      "height": 2100, 
+      "left": 2880
+     }, 
+     "fontcolor": "rgb(255,255,255)", 
+     "font": {
+      "bold": "1", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "alignment": "2"
+    }
+   ], 
+   "presend": [], 
+   "height": 8700, 
+   "buttons": [
+    {
+     "text": "Valider le choix de l'index", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DOWNLOAD_ECR_DEV"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "MES_ECR_DEV_E"
+      }
+     ], 
+     "uniquename": "Valider le choix de l'index_0", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 12.0
+     }, 
+     "rect": {
+      "width": 3300, 
+      "top": 3000, 
+      "height": 420, 
+      "left": 4440
+     }
+    }
+   ], 
+   "width": 12120, 
+   "displays": []
+  }
+ }, 
+ "categories": {
+  "Ecrans Usine": [
+   "Tachym\u00e9trie", 
+   "Programmation Index", 
+   "Variante", 
+   "Ecriture et commandes", 
+   "Identification", 
+   "M\u00e9moire d\u00e9fauts", 
+   "Info Systeme", 
+   "Info Systeme ASR", 
+   "Purge et Remplissage"
+  ], 
+  "Ecrans Etudes": [
+   "Tachym\u00e9trie", 
+   "Ecriture Index", 
+   "Variante"
+  ]
+ }
+}

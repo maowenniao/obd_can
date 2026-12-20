@@ -1,0 +1,952 @@
+{
+"obd": {
+	"kw1": "46", 
+	"kw2": "86", 
+	"funcname": "UCBIC ISO8", 
+	"protocol": "ISO8", 
+	"funcaddr": "AE"
+}, 
+"devices": [], 
+"ecuname": "UCBIC", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"name": "Buzzer", 
+	"sentbytes": "6103010101"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"name": "Mode diag SAV", 
+	"sentbytes": "31"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"name": "Mode diag Production", 
+	"sentbytes": "33"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Sortie pilot\u00e9e": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Nombre de cycles": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Temps activation": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Temps inactivation": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "6100010104", 
+	"name": "activation des actuateurs"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"name": "Mode diag Etudes", 
+	"sentbytes": "32"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"double de Sortie pilot\u00e9e": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"double de Temps inactivation": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"double de Nombre de cycles": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "6100010104", 
+	"name": "activ. des actuateurs Param \u00e0 2 octets"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"name": "Mode diag Fournisseur", 
+	"sentbytes": "34"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Nombre de cycles - demi": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Temps inactivation - demi": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Sortie pilot\u00e9e 4 bits pds faible": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Temps activation - demi": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "6100010104", 
+	"name": "activ. des actuateurs demi Param"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat intrusion": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Cde maintenue mont\u00e9e LVE": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Cde feux de brouillard avant": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Alarme en veille volum\u00e9trique": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Cde feux de route": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Validit\u00e9 code I.R. re\u00e7u": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Mannette EVAV en position arr\u00eat": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Alarme en veille p\u00e9rim\u00e9trique": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat arr\u00eat fixe EV avant": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Cde feux de croisements": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Cde feux de d\u00e9tresse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Module malle en E64": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Coffre arri\u00e8re": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Mannette EVAV en position PV": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Cde feux de clignotant": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Cde feux de brouillard arri\u00e8re": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Porte arri\u00e8re et passager avant": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Cde feux de marche arri\u00e8re": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Cde Lave-Vitre avant": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Info r\u00e9ception code I.R.": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Pos. monomanette essuyage cadenc en N2": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Cde condamnation": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Calibration termin\u00e9e, pr\u00e9-verrouillage TIR": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Anti-d\u00e9marrage engag\u00e9": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"V\u00e9hicule condamn\u00e9 par TIR": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Code I.R. appris": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Apprentissage TIR verrouill\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Pr\u00e9sence du + APC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Porte Conducteur": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat verrou de confidentialit\u00e9 sur marche": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Cde d\u00e9givrage Pare-Brise": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat intrusion sir\u00e8ne hurlante": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Pr\u00e9sence du + ACC": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Cde d\u00e9condamnation": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat du capteur pression huile": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Cde Essuie-Vitre arri\u00e8re": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Capot moteur": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Cde prog. survitesse": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Cde Lave-Vitre arri\u00e8re": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Cde maintenue descente LVE": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Mannette EVAV en position GV": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Cde d\u00e9givrage Lunette": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat verrou de confidentialit\u00e9 sur arr\u00eat": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Cde feux de lanternes": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 11, 
+	"sentbytes": "51", 
+	"name": "Salve N\u00b0 1"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Version soft": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Num\u00e9ro client": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"R\u00e9f\u00e9rence Renault": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Indice \u00e9volution": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Version hard": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Num\u00e9ro application": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 16, 
+	"sentbytes": "50", 
+	"name": "Identification"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Bin Nombre de cycles": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Bin Sortie pilot\u00e9e": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Bin Temps activation": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Bin Temps inactivation": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "6100010104", 
+	"name": "activ. des actuateurs Param Bin"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat sortie d\u00e9condamnation des moteurs CPE": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat sortie condamnation des moteurs CPE": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat sortie relais PBCHD": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie relais PBCHG": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie descente du moteur LVE": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat sortie relais de lanternes": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Commande logique PBCH": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie relais LARC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie relais de codes": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais Gde vitesse Essuie-vitre AV": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat sortie mont\u00e9e du moteur LVE": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat sortie plafonnier": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais de brouillard avant": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais clignotant": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais cadencement Essuie-vitre AR": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat sortie relais de brouillard arri\u00e8re": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais cadencement Essuie-vitre AV": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 8, 
+	"sentbytes": "53", 
+	"name": "Salve N\u00b0 3"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Courant vitre conducteur": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Seuil courant moteur vitre cond.": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Vitesse de consigne": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Vitesse v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Position bague cadencement": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Compteur de Resets \u00e0 chaud": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Tension filtr\u00e9e Batterie": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 10, 
+	"sentbytes": "52", 
+	"name": "Salve N\u00b0 2"
+	}, 
+	{
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"name": "Clignotant", 
+	"sentbytes": "6100010104"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"copie1 de Sortie pilot\u00e9e": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "6100", 
+	"name": "activ. des actuateurs Param lg variable"
+	}
+], 
+"data": {
+	"Cde feux de brouillard avant": {
+	"bitscount": 1
+	}, 
+	"Alarme en veille volum\u00e9trique": {
+	"bitscount": 1
+	}, 
+	"Cde feux de route": {
+	"bitscount": 1
+	}, 
+	"Courant vitre conducteur": {
+	"scaled": true, 
+	"step": 0.196, 
+	"unit": "mA", 
+	"format": "#0.0"
+	}, 
+	"Etat sortie mont\u00e9e du moteur LVE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais de brouillard avant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat arr\u00eat fixe EV avant": {
+	"bitscount": 1
+	}, 
+	"Cde feux de d\u00e9tresse": {
+	"bitscount": 1
+	}, 
+	"Coffre arri\u00e8re": {
+	"bitscount": 1, 
+	"lists": {
+		"1": "Ouvert"
+	}
+	}, 
+	"Temps inactivation": {
+	"scaled": true, 
+	"step": 0.787, 
+	"unit": "s", 
+	"format": "0.0"
+	}, 
+	"Cde feux de lanternes": {
+	"bitscount": 1
+	}, 
+	"Commande logique PBCH": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"double de Nombre de cycles": {
+	"scaled": true
+	}, 
+	"Pos. monomanette essuyage cadenc en N2": {
+	"bitscount": 1
+	}, 
+	"Temps activation": {
+	"scaled": true
+	}, 
+	"Vitesse de consigne": {
+	"byte": true
+	}, 
+	"Anti-d\u00e9marrage engag\u00e9": {
+	"bitscount": 1
+	}, 
+	"Porte Conducteur": {
+	"bitscount": 1
+	}, 
+	"Etat sortie plafonnier": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Num\u00e9ro client": {
+	"byte": true
+	}, 
+	"Cde Lave-Vitre arri\u00e8re": {
+	"bitscount": 1
+	}, 
+	"Mannette EVAV en position arr\u00eat": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Porte arri\u00e8re et passager avant": {
+	"bitscount": 1
+	}, 
+	"Cde condamnation": {
+	"bitscount": 1
+	}, 
+	"Vitesse v\u00e9hicule": {
+	"byte": true
+	}, 
+	"Tension filtr\u00e9e Batterie": {
+	"scaled": true, 
+	"step": 0.0745, 
+	"unit": "V", 
+	"format": "#0.00"
+	}, 
+	"Cde feux de clignotant": {
+	"bitscount": 1
+	}, 
+	"Cde feux de croisements": {
+	"bitscount": 1
+	}, 
+	"Etat sortie condamnation des moteurs CPE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Bin Nombre de cycles": {
+	"scaled": true
+	}, 
+	"Cde feux de marche arri\u00e8re": {
+	"bitscount": 1
+	}, 
+	"Etat sortie relais cadencement Essuie-vitre AV": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Calibration termin\u00e9e, pr\u00e9-verrouillage TIR": {
+	"bitscount": 1
+	}, 
+	"Seuil courant moteur vitre cond.": {
+	"scaled": true, 
+	"step": 0.196, 
+	"unit": "mA", 
+	"format": "#0.0"
+	}, 
+	"V\u00e9hicule condamn\u00e9 par TIR": {
+	"bitscount": 1
+	}, 
+	"Cde Essuie-Vitre arri\u00e8re": {
+	"bitscount": 1
+	}, 
+	"Compteur de Resets \u00e0 chaud": {
+	"scaled": true
+	}, 
+	"Bin Temps inactivation": {
+	"scaled": true, 
+	"step": 0.787, 
+	"unit": "s", 
+	"format": "0.0"
+	}, 
+	"Cde d\u00e9condamnation": {
+	"bitscount": 1
+	}, 
+	"Capot moteur": {
+	"bitscount": 1, 
+	"lists": {
+		"1": "Ouvert"
+	}
+	}, 
+	"Nombre de cycles": {
+	"scaled": true
+	}, 
+	"Indice \u00e9volution": {
+	"byte": true
+	}, 
+	"Cde maintenue descente LVE": {
+	"bitscount": 1
+	}, 
+	"double de Temps inactivation": {
+	"scaled": true, 
+	"step": 0.787, 
+	"unit": "s", 
+	"format": "0.0"
+	}, 
+	"Temps inactivation - demi": {
+	"scaled": true, 
+	"step": 0.787, 
+	"unit": "s", 
+	"format": "0.0"
+	}, 
+	"Cde maintenue mont\u00e9e LVE": {
+	"bitscount": 1
+	}, 
+	"Code I.R. appris": {
+	"bitscount": 1
+	}, 
+	"Validit\u00e9 code I.R. re\u00e7u": {
+	"bitscount": 1
+	}, 
+	"Etat sortie relais LARC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Bin Temps activation": {
+	"scaled": true, 
+	"step": 0.787, 
+	"unit": "s", 
+	"format": "0.0"
+	}, 
+	"Etat sortie relais clignotant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais cadencement Essuie-vitre AR": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat intrusion": {
+	"bitscount": 1
+	}, 
+	"Mannette EVAV en position GV": {
+	"bitscount": 1
+	}, 
+	"Etat sortie descente du moteur LVE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Pr\u00e9sence du + ACC": {
+	"bitscount": 1
+	}, 
+	"R\u00e9f\u00e9rence Renault": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Etat sortie d\u00e9condamnation des moteurs CPE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Num\u00e9ro application": {
+	"byte": true
+	}, 
+	"Version soft": {
+	"byte": true
+	}, 
+	"Apprentissage TIR verrouill\u00e9": {
+	"bitscount": 1
+	}, 
+	"Version hard": {
+	"byte": true
+	}, 
+	"Pr\u00e9sence du + APC": {
+	"bitscount": 1
+	}, 
+	"Position bague cadencement": {
+	"scaled": true
+	}, 
+	"Etat sortie relais de codes": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat intrusion sir\u00e8ne hurlante": {
+	"bitscount": 1
+	}, 
+	"Bin Sortie pilot\u00e9e": {
+	"scaled": true, 
+	"format": "bin"
+	}, 
+	"double de Sortie pilot\u00e9e": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"copie1 de Sortie pilot\u00e9e": {
+	"scaled": true
+	}, 
+	"Etat sortie relais Gde vitesse Essuie-vitre AV": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nombre de cycles - demi": {
+	"scaled": true
+	}, 
+	"Temps activation - demi": {
+	"scaled": true, 
+	"step": 0.787, 
+	"unit": "s", 
+	"format": "0.0"
+	}, 
+	"Etat sortie relais de lanternes": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Alarme en veille p\u00e9rim\u00e9trique": {
+	"bitscount": 1
+	}, 
+	"Module malle en E64": {
+	"bitscount": 1
+	}, 
+	"Cde feux de brouillard arri\u00e8re": {
+	"bitscount": 1
+	}, 
+	"Cde Lave-Vitre avant": {
+	"bitscount": 1
+	}, 
+	"Info r\u00e9ception code I.R.": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Sortie pilot\u00e9e 4 bits pds faible": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Relais de clignotant", 
+		"1": "Condamnation moteurs CPE", 
+		"2": "D\u00e9condamnation moteurs CPE", 
+		"3": "Buzzer"
+	}
+	}, 
+	"Etat sortie relais PBCHD": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais PBCHG": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat verrou de confidentialit\u00e9 sur marche": {
+	"bitscount": 1
+	}, 
+	"Cde d\u00e9givrage Pare-Brise": {
+	"bitscount": 1
+	}, 
+	"Etat sortie relais de brouillard arri\u00e8re": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat verrou de confidentialit\u00e9 sur arr\u00eat": {
+	"bitscount": 1
+	}, 
+	"Cde prog. survitesse": {
+	"bitscount": 1
+	}, 
+	"Mannette EVAV en position PV": {
+	"bitscount": 1
+	}, 
+	"Sortie pilot\u00e9e": {
+	"lists": {
+		"0": "Relais de clignotant", 
+		"1": "Condamnation moteurs CPE", 
+		"2": "D\u00e9condamnation moteurs CPE", 
+		"3": "Buzzer"
+	}
+	}, 
+	"Cde d\u00e9givrage Lunette": {
+	"bitscount": 1
+	}, 
+	"Etat du capteur pression huile": {
+	"bitscount": 1
+	}
+}
+}

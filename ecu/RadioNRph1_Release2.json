@@ -1,0 +1,666 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "732", 
+	"funcname": "Audio", 
+	"funcaddr": "13", 
+	"send_id": "712"
+}, 
+"devices": [], 
+"ecuname": "RADIO NR ph1", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "System traceability", 
+	"replybytes": "6184", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Pre Code Radio": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"traceability blank": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"traceability week of production": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"traceability serial number": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "TesterPresent", 
+	"replybytes": "7E", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"sendbyte_dataitems": {
+		"Response tester": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "Start diag", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 2, 
+	"sentbytes": "1000", 
+	"replybytes": "50C0"
+	}, 
+	{
+	"name": "Identification", 
+	"replybytes": "6180", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"Ident Software": {
+		"ref": true, 
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"Ident Hardware": {
+		"ref": true, 
+		"firstbyte": 12, 
+		"endian": "Little"
+		}, 
+		"Ident car maker": {
+		"ref": true, 
+		"firstbyte": 26, 
+		"endian": "Little"
+		}, 
+		"Ident supplier": {
+		"ref": true, 
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"Ident DIAGNOSIS": {
+		"ref": true, 
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"Ident release": {
+		"ref": true, 
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"Ident PART": {
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Ident Calibration": {
+		"ref": true, 
+		"firstbyte": 23, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "AM/FM Reception level", 
+	"replybytes": "6110", 
+	"deny_sds": [
+		"nosds", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Frequency Range": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"FM Memory 3 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"FM Memory 1 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FM2 Field max": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"FM5 Field min": {
+		"ref": true, 
+		"firstbyte": 29
+		}, 
+		"FM Memory 5 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 27
+		}, 
+		"FM1 Field mean": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"AM5 Field mean": {
+		"ref": true, 
+		"firstbyte": 55
+		}, 
+		"AM5 Field min": {
+		"ref": true, 
+		"firstbyte": 54
+		}, 
+		"FM5 Field max": {
+		"ref": true, 
+		"firstbyte": 31
+		}, 
+		"Level Field": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FM Memory 4 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"AM1 Field mean": {
+		"ref": true, 
+		"firstbyte": 35
+		}, 
+		"AM Memory 2 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 37
+		}, 
+		"AM Memory 4 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 47
+		}, 
+		"FM4 Field mean": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"AM Memory 1 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 32
+		}, 
+		"AM4 Field max": {
+		"ref": true, 
+		"firstbyte": 51
+		}, 
+		"AM4 Field mean": {
+		"ref": true, 
+		"firstbyte": 50
+		}, 
+		"AM Memory 5 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 52
+		}, 
+		"AM3 Field min": {
+		"ref": true, 
+		"firstbyte": 44
+		}, 
+		"AM3 Field mean": {
+		"ref": true, 
+		"firstbyte": 45
+		}, 
+		"FM1 Field min": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"FM2 Field mean": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"AM Memory 3 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 42
+		}, 
+		"AM4 Field min": {
+		"ref": true, 
+		"firstbyte": 49
+		}, 
+		"FM4 Field min": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"AM2 Field mean": {
+		"ref": true, 
+		"firstbyte": 40
+		}, 
+		"AM5 Field max": {
+		"ref": true, 
+		"firstbyte": 56
+		}, 
+		"Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"FM3 Field min": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"AM1 Field min": {
+		"ref": true, 
+		"firstbyte": 34
+		}, 
+		"FM1 Field max": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"AM1 Field max": {
+		"ref": true, 
+		"firstbyte": 36
+		}, 
+		"FM4 Field max": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"FM3 Field max": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"FM3 Field mean": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"FM2 Field min": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"AM2 Field max": {
+		"ref": true, 
+		"firstbyte": 41
+		}, 
+		"FM5 Field mean": {
+		"ref": true, 
+		"firstbyte": 30
+		}, 
+		"FM Memory 2 Frequency Tune": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"AM3 Field max": {
+		"ref": true, 
+		"firstbyte": 46
+		}, 
+		"AM2 Field min": {
+		"ref": true, 
+		"firstbyte": 39
+		}
+	}, 
+	"minbytes": 56, 
+	"sentbytes": "2110"
+	}, 
+	{
+	"name": "Start default", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 2, 
+	"sentbytes": "1081", 
+	"replybytes": "5081"
+	}
+], 
+"data": {
+	"Frequency Range": {
+	"comment": "Gamme LW/MW/FM en cours", 
+	"lists": {
+		"1": "FM", 
+		"2": "LW", 
+		"3": "MW"
+	}
+	}, 
+	"Ident car maker": {
+	"comment": "car maker Identification", 
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"Response tester": {
+	"comment": "tester present response query", 
+	"lists": {
+		"1": "reponse waited", 
+		"2": "No response waited"
+	}
+	}, 
+	"FM Memory 3 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e FM \u00e0 N-3  (r\u00e9solution 0,1Mhz)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ident Hardware": {
+	"comment": "B.C.D coded hardware identification number", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"FM Memory 1 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e FM \u00e0 N-1  (r\u00e9solution 0,1Mhz)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"FM2 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM max m\u00e9moris\u00e9 \u00e0 N-2", 
+	"unit": "dBuV"
+	}, 
+	"FM5 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM min m\u00e9moris\u00e9 \u00e0 N-5", 
+	"unit": "dBuV"
+	}, 
+	"traceability serial number": {
+	"bytesascii": true, 
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64, 
+	"comment": "serial numbers"
+	}, 
+	"FM Memory 5 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e FM \u00e0 N-5  (r\u00e9solution 0,1Mhz)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"FM1 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-1", 
+	"unit": "dBuV"
+	}, 
+	"traceability blank": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "blanking spaces"
+	}, 
+	"AM5 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-5", 
+	"unit": "dBuV"
+	}, 
+	"AM5 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM min m\u00e9moris\u00e9 \u00e0 N-5", 
+	"unit": "dBuV"
+	}, 
+	"FM5 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM max m\u00e9moris\u00e9 \u00e0 N-5", 
+	"unit": "dBuV"
+	}, 
+	"traceability week of production": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "semaine de production"
+	}, 
+	"Level Field": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ de la station en cours", 
+	"unit": "dBuV"
+	}, 
+	"FM Memory 4 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e FM \u00e0 N-4  (r\u00e9solution 0,1Mhz)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AM1 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-1", 
+	"unit": "dBuV"
+	}, 
+	"AM Memory 2 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e AM \u00e0 N-2 en KHz", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AM Memory 4 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e AM \u00e0 N-4 en KHz", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ident supplier": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "supplier ITG Number (ASCII)"
+	}, 
+	"FM4 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-4", 
+	"unit": "dBuV"
+	}, 
+	"AM Memory 1 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e AM \u00e0 N-1 en KHz", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AM4 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM max m\u00e9moris\u00e9 \u00e0 N-4", 
+	"unit": "dBuV"
+	}, 
+	"AM4 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-4", 
+	"unit": "dBuV"
+	}, 
+	"AM Memory 5 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e AM \u00e0 N-5 en KHz", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ident Software": {
+	"comment": "Hexa coded software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AM3 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM min m\u00e9moris\u00e9 \u00e0 N-3", 
+	"unit": "dBuV"
+	}, 
+	"AM3 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-3", 
+	"unit": "dBuV"
+	}, 
+	"FM1 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM min m\u00e9moris\u00e9 \u00e0 N-1", 
+	"unit": "dBuV"
+	}, 
+	"FM2 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-2", 
+	"unit": "dBuV"
+	}, 
+	"AM Memory 3 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e AM \u00e0 N-3 en KHz", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Pre Code Radio": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "Precode radio"
+	}, 
+	"AM4 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM min m\u00e9moris\u00e9 \u00e0 N-4", 
+	"unit": "dBuV"
+	}, 
+	"FM4 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM min m\u00e9moris\u00e9 \u00e0 N-4", 
+	"unit": "dBuV"
+	}, 
+	"Ident DIAGNOSIS": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"AM2 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-2", 
+	"unit": "dBuV"
+	}, 
+	"Ident release": {
+	"comment": "software release", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AM5 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM max m\u00e9moris\u00e9 \u00e0 N-5", 
+	"unit": "dBuV"
+	}, 
+	"Ident PART": {
+	"comment": "ECU reference (hard + soft + calib)", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Frequency Tune": {
+	"comment": "station courante FM/AM", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"FM3 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM min m\u00e9moris\u00e9 \u00e0 N-3", 
+	"unit": "dBuV"
+	}, 
+	"AM1 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM min m\u00e9moris\u00e9 \u00e0 N-1", 
+	"unit": "dBuV"
+	}, 
+	"FM1 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM max m\u00e9moris\u00e9 \u00e0 N-1", 
+	"unit": "dBuV"
+	}, 
+	"AM1 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM max m\u00e9moris\u00e9 \u00e0 N-1", 
+	"unit": "dBuV"
+	}, 
+	"FM4 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM max m\u00e9moris\u00e9 \u00e0 N-4", 
+	"unit": "dBuV"
+	}, 
+	"FM3 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM max m\u00e9moris\u00e9 \u00e0 N-3", 
+	"unit": "dBuV"
+	}, 
+	"FM3 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-3", 
+	"unit": "dBuV"
+	}, 
+	"FM2 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ FM min m\u00e9moris\u00e9 \u00e0 N-2", 
+	"unit": "dBuV"
+	}, 
+	"AM2 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM max m\u00e9moris\u00e9 \u00e0 N-2", 
+	"unit": "dBuV"
+	}, 
+	"FM5 Field mean": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM moyen m\u00e9moris\u00e9 \u00e0 N-5", 
+	"unit": "dBuV"
+	}, 
+	"FM Memory 2 Frequency Tune": {
+	"comment": "frequence m\u00e9moris\u00e9e FM \u00e0 N-2 (r\u00e9solution 0,1Mhz)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AM3 Field max": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM max m\u00e9moris\u00e9 \u00e0 N-3", 
+	"unit": "dBuV"
+	}, 
+	"AM2 Field min": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "niveau du champ AM min m\u00e9moris\u00e9 \u00e0 N-2", 
+	"unit": "dBuV"
+	}, 
+	"Ident Calibration": {
+	"comment": "Identification de la calibration", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}
+}
+}

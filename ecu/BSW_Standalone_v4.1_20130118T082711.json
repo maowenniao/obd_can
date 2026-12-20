@@ -1,0 +1,3090 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "7B5", 
+	"funcname": "BSW", 
+	"funcaddr": "6B", 
+	"send_id": "795"
+}, 
+"devices": [
+	{
+	"dtc": 42802, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "BSW switch LED"
+	}, 
+	{
+	"dtc": 42803, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BSW activation switch button"
+	}, 
+	{
+	"dtc": 42799, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BSW rear left sensor"
+	}, 
+	{
+	"dtc": 42800, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BSW front right sensor"
+	}, 
+	{
+	"dtc": 42798, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BSW front left sensor"
+	}, 
+	{
+	"dtc": 42804, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "LED BSW left"
+	}, 
+	{
+	"dtc": 42807, 
+	"devicedata": {
+		"Cfg.SupplierData": "0", 
+		"Cfg.BSW_ThresholdSpeed.ThresholdLowActivationSpeed": "0", 
+		"Cfg.BSW_ThresholdSpeed.ThresholdHighActivationSpeed": "0", 
+		"Cfg.BSW_ThresholdSpeed.ThresholdHighDeactivationSpeed": "0", 
+		"Cfg.BSW_ThresholdSpeed.ThresholdLowDeactivationSpeed": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "BSW Configuration"
+	}, 
+	{
+	"dtc": 42805, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "LED BSW right"
+	}, 
+	{
+	"dtc": 42806, 
+	"devicedata": {
+		"ECUvoltage": "0"
+	}, 
+	"dtctype": 2, 
+	"name": "ECU"
+	}, 
+	{
+	"dtc": 42808, 
+	"devicedata": {
+		"SensorsVoltage": "0"
+	}, 
+	"dtctype": 3, 
+	"name": "Sensor Supply problem"
+	}, 
+	{
+	"dtc": 42801, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BSW rear right sensor"
+	}
+], 
+"ecuname": "BSW_Standalone", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "4G3", 
+	"version": "0000", 
+	"soft": "0401"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "DataRead.BSW_Warning_LED_night_brightness", 
+	"replybytes": "62230C00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_Warning_LED_night_brightness": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22230C"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR2", 
+	"replybytes": "6180000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5085", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1085"
+	}, 
+	{
+	"name": "DataRead.History.Ident.1", 
+	"replybytes": "61FE000000000000000000000000000000000000000000000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FE"
+	}, 
+	{
+	"name": "ECUReset", 
+	"replybytes": "5101", 
+	"deny_sds": [
+		"nosds", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "700100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Sensors_Control_Light_Mode": {
+		"firstbyte": 4
+		}, 
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}, 
+		"Sensors_Control_Full_Mode": {
+		"firstbyte": 4
+		}, 
+		"BSW_RightLEDCommand": {
+		"firstbyte": 4
+		}, 
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"OutputControl.OnOff": {
+		"firstbyte": 4
+		}, 
+		"BSW_LeftLEDCommand": {
+		"firstbyte": 4
+		}, 
+		"BSW_SwitchLEDCommand": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30010001"
+	}, 
+	{
+	"name": "DataWrite.ConfigurationPN", 
+	"replybytes": "6E2320", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ConfigurationPN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E232000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Cfg.BSW_WarningLevel2_LED_Flashing_Rate", 
+	"replybytes": "6E2307", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Cfg.BSW_WarningLevel2_LED_Flashing_Rate": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230700"
+	}, 
+	{
+	"name": "DataRead.BSW_InitialStateCfg", 
+	"replybytes": "62231300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_InitialStateCfg": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222313"
+	}, 
+	{
+	"name": "DataRead.BSW_SystemStatus", 
+	"replybytes": "62230E00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_SystemStatus": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22230E"
+	}, 
+	{
+	"name": "DataRead.BSW_RightLEDCommand", 
+	"replybytes": "62231000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_RightLEDCommand": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222310"
+	}, 
+	{
+	"name": "DataWrite.BSW_Warning_LED_night_brightness", 
+	"replybytes": "6E230C", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"BSW_Warning_LED_night_brightness": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230C00"
+	}, 
+	{
+	"name": "DataRead.History.Ident.0", 
+	"replybytes": "61F0000000000000000000000000000000000000000000000000", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F0"
+	}, 
+	{
+	"name": "DataWrite.Cfg.SupplierData", 
+	"replybytes": "6E2308", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Cfg.SupplierData": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230800000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.ECU_Traceability", 
+	"replybytes": "61840000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Unitary data traceability": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataRead.Engineering_CALNumber", 
+	"replybytes": "6291020000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engineering_CALNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229102"
+	}, 
+	{
+	"name": "DataRead.BSW_SwitchState", 
+	"replybytes": "62230D00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_SwitchState": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22230D"
+	}, 
+	{
+	"name": "DataWrite.BSW_Switch_LED_night_brightness", 
+	"replybytes": "6E230A", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"BSW_Switch_LED_night_brightness": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230A00"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "5906000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "618100000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN.CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "5906000000008100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCAndStatusRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.testNotCompletedThisOperationCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 5
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testFailedThisOperationCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 5
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "DataRead.SensorsVoltage", 
+	"replybytes": "62203200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SensorsVoltage": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222032"
+	}, 
+	{
+	"name": "DataRead.ConfigurationPN", 
+	"replybytes": "622320000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ConfigurationPN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "222320"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataRead.BSW_SwitchLEDCommand", 
+	"replybytes": "62231600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_SwitchLEDCommand": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222316"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN.CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.Cfg.BSW_Init_Flashing_number", 
+	"replybytes": "62230200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cfg.BSW_Init_Flashing_number": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222302"
+	}, 
+	{
+	"name": "DataRead.VehicleSpeed", 
+	"replybytes": "6220300000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleSpeed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222030"
+	}, 
+	{
+	"name": "DataRead.Cfg.SupplierData", 
+	"replybytes": "622308", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cfg.SupplierData": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 28, 
+	"sentbytes": "222308"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.CANV_Diagmux", 
+	"replybytes": "6182430000000000FF00FFFFFFFF00FFFFFFFFFFFFFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CANV_Diagmux - AGB": {
+		"firstbyte": 15
+		}, 
+		"CANV_Diagmux - Brake": {
+		"firstbyte": 8
+		}, 
+		"CANV_Diagmux - USM": {
+		"firstbyte": 26
+		}, 
+		"CANV_Diagmux - ECM": {
+		"firstbyte": 7
+		}, 
+		"CANV_Diagmux - BSW": {
+		"firstbyte": 88
+		}, 
+		"CANV_Diagmux - BCM": {
+		"firstbyte": 10
+		}, 
+		"CANV_Diagmux - ALL": {
+		"firstbyte": 5
+		}, 
+		"CANV_Diagmux - Muet": {
+		"firstbyte": 6
+		}, 
+		"CANV_Diagmux - Bus off": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 88, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "DataRead.ECUvoltage", 
+	"replybytes": "62203100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUvoltage": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222031"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCAndStatusRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.testNotCompletedThisOperationCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 5
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testFailedThisOperationCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 5
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataRead.Cfg.BSW_WarningLevel2_LED_Flashing_Rate", 
+	"replybytes": "62230700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cfg.BSW_WarningLevel2_LED_Flashing_Rate": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222307"
+	}, 
+	{
+	"name": "DataRead.USSL", 
+	"replybytes": "622311000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"USSL.USS_RSL.ObjectDetected": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"USSL.USS_FSL.SensorStatus": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"USSL.USS_RSL.SensorStatus": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"USSL.USS_RSL.DistanceToObject": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"USSL.USS_FSL.ObjectDetected": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"USSL.USS_FSL.DistanceToObject": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"USSL.USS_SL.ReconizedObject": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "222311"
+	}, 
+	{
+	"name": "DataRead.BSW_SVA_2ndLevelWarningSound", 
+	"replybytes": "622304000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_SVA_2ndLevelWarningSound": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222304"
+	}, 
+	{
+	"name": "DataWrite.BSW_InitialStateCfg", 
+	"replybytes": "6E2313", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"BSW_InitialStateCfg": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E231300"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.0", 
+	"replybytes": "61F1000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LogZone.ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"LogZone.ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"LogZone.TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"LogZone.RecordMarking": {
+		"firstbyte": 24
+		}, 
+		"LogZone.DateOfReprogramming.Day": {
+		"firstbyte": 21
+		}, 
+		"LogZone.DateOfReprogramming.Month": {
+		"firstbyte": 20
+		}, 
+		"LogZone.DateOfTheProgramming.Year": {
+		"firstbyte": 19
+		}, 
+		"LogZone.CrcOfLogRecord": {
+		"firstbyte": 25
+		}, 
+		"LogZone.ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"LogZone.NumberOfReprogrammings": {
+		"firstbyte": 18
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21F1"
+	}, 
+	{
+	"name": "DataWrite.BSW_Warning_LED_day_brightness", 
+	"replybytes": "6E230B", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"BSW_Warning_LED_day_brightness": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230B00"
+	}, 
+	{
+	"name": "DataRead.BSW_Switch_LED_day_brightness", 
+	"replybytes": "62230900", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_Switch_LED_day_brightness": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222309"
+	}, 
+	{
+	"name": "DataRead.VehicleManufacturerSparePartNumber", 
+	"replybytes": "62F1870000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.BSW_Warning_LED_day_brightness", 
+	"replybytes": "62230B00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_Warning_LED_day_brightness": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22230B"
+	}, 
+	{
+	"name": "DataRead.BSW_Operational State", 
+	"replybytes": "62231700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_Operational State": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222317"
+	}, 
+	{
+	"name": "DataRead.USSR", 
+	"replybytes": "622312000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"USSR.USS_FSR.ObjectDetected": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"USSR.USS_RSR.ObjectDetected": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"USSR.USS_FSR.SensorStatus": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"USSR.USS_FSR.DistanceToObject": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"USSR.USS_SR.ReconizedObject": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"USSR.USS_RSR.SensorStatus": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"USSR.USS_RSR.DistanceToObject": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "222312"
+	}, 
+	{
+	"name": "DataWrite.BSW_Switch_LED_day_brightness", 
+	"replybytes": "6E2309", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"BSW_Switch_LED_day_brightness": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230900"
+	}, 
+	{
+	"name": "DataRead.BSW_Switch_LED_night_brightness", 
+	"replybytes": "62230A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_Switch_LED_night_brightness": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22230A"
+	}, 
+	{
+	"name": "DataRead.History.Reprog.1", 
+	"replybytes": "61FF000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LogZone.ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"LogZone.ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"LogZone.TimeOfReprogramming": {
+		"firstbyte": 22
+		}, 
+		"LogZone.RecordMarking": {
+		"firstbyte": 24
+		}, 
+		"LogZone.DateOfReprogramming.Day": {
+		"firstbyte": 21
+		}, 
+		"LogZone.DateOfReprogramming.Month": {
+		"firstbyte": 20
+		}, 
+		"LogZone.DateOfTheProgramming.Year": {
+		"firstbyte": 19
+		}, 
+		"LogZone.CrcOfLogRecord": {
+		"firstbyte": 25
+		}, 
+		"LogZone.ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"LogZone.NumberOfReprogrammings": {
+		"firstbyte": 18
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FF"
+	}, 
+	{
+	"name": "DataWrite.Cfg.BSW_ThresholdSpeed", 
+	"replybytes": "6E2303", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Cfg.BSW_ThresholdSpeed.ThresholdLowActivationSpeed": {
+		"firstbyte": 8
+		}, 
+		"Cfg.BSW_ThresholdSpeed.ThresholdHighActivationSpeed": {
+		"firstbyte": 6
+		}, 
+		"Cfg.BSW_ThresholdSpeed.ThresholdHighDeactivationSpeed": {
+		"firstbyte": 4
+		}, 
+		"Cfg.BSW_ThresholdSpeed.ThresholdLowDeactivationSpeed": {
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E23030000000000000000"
+	}, 
+	{
+	"name": "Output Control", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "300000"
+	}, 
+	{
+	"name": "SA#1", 
+	"replybytes": "678100000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"seed": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2781"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "5902FF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisOperationCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.testFailedThisOperationCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCStatusMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.BSW_StateMachine", 
+	"replybytes": "6223150000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_StateMachine.Activated": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.HighNoise": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_StateMachine.Deactivated": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.ObjectIndicatingMode": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_StateMachine.NotOperational": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.SafeMode": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_StateMachine.NotAvailable": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.ECU_Init": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.Operational": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.Available": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.WarningSuppressionMode": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_StateMachine.all": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_StateMachine.PowerON": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_StateMachine.PassiveMode": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_StateMachine.BlockedSensor": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222315"
+	}, 
+	{
+	"name": "DataRead.BSW_LeftLEDCommand", 
+	"replybytes": "62230F00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_LeftLEDCommand": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22230F"
+	}, 
+	{
+	"name": "DataRead.Cfg.BSW_ThresholdSpeed", 
+	"replybytes": "622303", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Cfg.BSW_ThresholdSpeed.ThresholdLowActivationSpeed": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Cfg.BSW_ThresholdSpeed.ThresholdHighActivationSpeed": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Cfg.BSW_ThresholdSpeed.ThresholdHighDeactivationSpeed": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Cfg.BSW_ThresholdSpeed.ThresholdLowDeactivationSpeed": {
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 11, 
+	"sentbytes": "222303"
+	}, 
+	{
+	"name": "OutputControl.Stop", 
+	"replybytes": "700100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300111"
+	}, 
+	{
+	"name": "DataRead.BSW_MMIFrame", 
+	"replybytes": "6223140000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"BSW_MMIFrame.FailureDisplayRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_MMIFrame.ActivationDisplay": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BSW_MMIFrame.LeftWarning": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_MMIFrame.RightWarning": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"BSW_MMIFrame.TOTAL": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222314"
+	}, 
+	{
+	"name": "DataRead.VehicleManufacturerKitAssemblyPartNumber", 
+	"replybytes": "62F18E0000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleManufacturerKitAssemblyPartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18E"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.Engineering_SWNumber", 
+	"replybytes": "6291010000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Engineering_SWNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229101"
+	}, 
+	{
+	"name": "DataWrite.Cfg.BSW_Init_Flashing_number", 
+	"replybytes": "6E2302", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Cfg.BSW_Init_Flashing_number": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E230200"
+	}, 
+	{
+	"name": "OutputControl.Status", 
+	"replybytes": "700100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300101"
+	}, 
+	{
+	"name": "Read_DAIMLER_PartNumber", 
+	"replybytes": "61EF0000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DAIMLER_Software_PartNumber": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"DAIMLER_Hardware_PartNumber": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "21EF"
+	}
+], 
+"data": {
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter"
+	}
+	}, 
+	"RecyclingActuator.mode": {
+	"lists": {
+		"1": "Fresh air", 
+		"2": "Recycling"
+	}
+	}, 
+	"DAIMLER_Hardware_PartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"RearDistributionActuator.mode": {
+	"lists": {
+		"1": "Distribution Opened", 
+		"2": "Distribution Closed"
+	}
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "N/A_", 
+		"2": "28447"
+	}
+	}, 
+	"ConfigurationPN": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "for configuration traceability"
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "HARDW", 
+		"1": "284L3"
+	}
+	}, 
+	"LogZone.ApprovalNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"BSW_StateMachine.WarningSuppressionMode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"BSW_SVA_2ndLevelWarningSound": {
+	"comment": "only 1 bit has value, others fixed to 0", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Warning level without sound", 
+		"1": "Warning level with sound"
+	}
+	}, 
+	"CANV_Diagmux - Brake": {
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"Cfg.BSW_Init_Flashing_number": {
+	"comment": "range:0 to 7", 
+	"bitscount": 3, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7"
+	}
+	}, 
+	"BSW_MMIFrame.FailureDisplayRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "No Failure display request", 
+		"2": "Failure display request", 
+		"3": "Not used"
+	}
+	}, 
+	"BSW_StateMachine.Operational": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"DTCDeviceIdentifier": {
+	"comment": "DTCHB_DTCMB", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"42798": "BSW front left sensor", 
+		"42799": "BSW rear left sensor", 
+		"42800": "BSW front right sensor", 
+		"42801": "BSW rear right sensor", 
+		"42802": "BSW switch LED", 
+		"42803": "BSW activation switch button", 
+		"42804": "LED BSW left", 
+		"42805": "LED BSW right", 
+		"42806": "ECU", 
+		"42807": "BSW Configuration", 
+		"42808": "Sensor Supply problem"
+	}
+	}, 
+	"LogZone.ProgrammingToolReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DAIMLER_Software_PartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CANV_Diagmux - USM": {
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"Cfg.SupplierData": {
+	"comment": "Data reserved for supplier use, as \"black box\" configuration data", 
+	"bytescount": 25, 
+	"byte": true, 
+	"bitscount": 200
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually Stopped"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"LogZone.DateOfReprogramming.Month": {
+	"byte": true
+	}, 
+	"BSW_SystemStatus": {
+	"comment": "To read the BSW system state", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Vehicle Not Equiped", 
+		"1": "BSW_Off", 
+		"2": "BSW_On", 
+		"3": "BSW_NotWorking"
+	}
+	}, 
+	"Cfg.BSW_ThresholdSpeed.ThresholdLowActivationSpeed": {
+	"comment": "resolution is 0.1", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"format": "000.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"BSW_StateMachine.PassiveMode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"VIN.CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"LogZone.RecordMarking": {
+	"byte": true
+	}, 
+	"CANV_Diagmux - BCM": {
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"LogZone.CrcOfLogRecord": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"LogZone.DateOfTheProgramming.Year": {
+	"byte": true
+	}, 
+	"BSW_Warning_LED_day_brightness": {
+	"scaled": true, 
+	"comment": "Day Brithness of BSW Warning LEDs (Right and Left),min:0 max:100", 
+	"step": 10.0, 
+	"bitscount": 4, 
+	"unit": "%"
+	}, 
+	"BSW_StateMachine.all": {
+	"comment": "0:state inactive;1:state active. bits can be set to '1' at the same time in case of sub-states", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CANV_Diagmux - Bus off": {
+	"comment": "Bus Off corresponds to the M_BusOff counter", 
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"BSW_StateMachine.HighNoise": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"VehicleSpeed": {
+	"comment": "Copy of the vehicle read on CAN", 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"format": "000.00", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"Session Name": {
+	"lists": {
+		"192": "After-Sales/Plant Session", 
+		"129": "Default Session", 
+		"250": "Supplier Session", 
+		"133": "Reprogram Session"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"BSW_StateMachine.SafeMode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"BSW_Operational State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NotOperational", 
+		"1": "Operational"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"FrontControlPanelLighting.mode": {
+	"lists": {
+		"1": "Font Panel Lighting ON", 
+		"2": "Front Panel Lighting OFF"
+	}
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number(application)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"BSW_SwitchState": {
+	"comment": "To read the BSW_SwitchState", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Switch is currently not pressed", 
+		"1": "Switch is currently pressed"
+	}
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"USSR.USS_FSR.ObjectDetected": {
+	"comment": "fixed to 0", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CANV_Diagmux - ECM": {
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"CANV_Diagmux - Muet": {
+	"comment": "Mute corresponds to the M_Mute counter", 
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"BSW_StateMachine.Deactivated": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"MicroBlower.mode": {
+	"lists": {
+		"1": "On", 
+		"2": "Off"
+	}
+	}, 
+	"Output Temporary Control List": {
+	"lists": {
+		"1": "BSW_SwitchLEDCommand", 
+		"2": "BSW_LeftLEDCommand", 
+		"3": "BSW_RightLEDCommand", 
+		"4": "Sensors_Control_Full_Mode", 
+		"5": "Sensors_Control_Light_Mode"
+	}
+	}, 
+	"DTCAndStatusRecord": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Cfg.BSW_ThresholdSpeed.ThresholdHighActivationSpeed": {
+	"comment": "resolution is 0.1", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"format": "000.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"BSW_MMIFrame.LeftWarning": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No warning request", 
+		"1": "Left warning level 1 request", 
+		"2": "Left warning level 2a request", 
+		"3": "Unavailable", 
+		"4": "Not Used - reserved01", 
+		"5": "Not Used - reserved02", 
+		"6": "Left warning level 2b request", 
+		"7": "Not Used - reserved03"
+	}
+	}, 
+	"USSL.USS_SL.ALL": {
+	"comment": "fixed to 0", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number(application)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"USSL.USS_RSL.ObjectDetected": {
+	"comment": "fixed to 0", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Cfg.BSW_WarningLevel2_LED_Flashing_Rate": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"comment": "Warning LED Flashing Rate on Alert Level 2,range 0 to 15(0.5 to 7.5Hz)", 
+	"bitscount": 4, 
+	"unit": "Hz"
+	}, 
+	"BSW_StateMachine.PowerON": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"BSW_MMIFrame.RightWarning": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No warning request", 
+		"1": "Right warning level 1 request", 
+		"2": "Right warning level 2a request", 
+		"3": "Unavailable", 
+		"4": "Not Used - reserved01", 
+		"5": "Not Used - reserved02", 
+		"6": "Right warning level 2b request", 
+		"7": "Not Used - reserved03"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"BSW_LeftLEDCommand": {
+	"comment": "switches on the left warning  LED", 
+	"lists": {
+		"0": "LED Off(discrete I/O output)", 
+		"1": "LED On(discrete I/O output)"
+	}
+	}, 
+	"LogZone.DateOfReprogramming.Day": {
+	"byte": true
+	}, 
+	"USSL.USS_FSL.DistanceToObject": {
+	"comment": "[0 .. 5m] by steps of 10 cm, 6,3m (3Fh) : No measure performed", 
+	"divideby": 10.0, 
+	"bitscount": 6, 
+	"format": "00.00", 
+	"scaled": true, 
+	"unit": "m"
+	}, 
+	"BSW_MMIFrame.TOTAL": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Unitary data traceability": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160
+	}, 
+	"Sensors_Control_Full_Mode": {
+	"comment": "with distance mesurement, faults are monitored, blocked sensor detection", 
+	"lists": {
+		"0": "Sensors not activated", 
+		"1": "Sensors activated"
+	}
+	}, 
+	"USSL.USS_RSL.DistanceToObject": {
+	"comment": "[0 .. 5m] by steps of 10 cm, 6,3m (3Fh) : No measure performed", 
+	"divideby": 10.0, 
+	"bitscount": 6, 
+	"format": "00.00", 
+	"scaled": true, 
+	"unit": "m"
+	}, 
+	"Engineering_SWNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"SensorsVoltage": {
+	"comment": "Sensors feeding tension", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "NOK", 
+		"1": "OK"
+	}
+	}, 
+	"USSR.USS_SR.ReconizedObject": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable"
+	}
+	}, 
+	"USSR.USS_FSR.SensorStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable"
+	}
+	}, 
+	"LeftMixingActuator.mode": {
+	"lists": {
+		"1": "Full cool", 
+		"2": "Full hot"
+	}
+	}, 
+	"Feet VentActuator.mode": {
+	"lists": {
+		"1": "Ventil Opened", 
+		"2": "Ventil Closed"
+	}
+	}, 
+	"CANV_Diagmux - BSW": {
+	"comment": "corresponds to the BSW_L43 must be $00", 
+	"lists": {
+		"0": "pas de defaut"
+	}
+	}, 
+	"CANV_Diagmux - ALL": {
+	"bytesascii": true, 
+	"bytescount": 84, 
+	"byte": true, 
+	"bitscount": 672, 
+	"comment": "Bus Off corresponds to the M_BusOff counter"
+	}, 
+	"Cfg.BSW_ThresholdSpeed.ThresholdHighDeactivationSpeed": {
+	"comment": "resolution is 0.1", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"format": "000.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"DTCStatusMask": {
+	"scaled": true
+	}, 
+	"DTCStatus.testNotCompletedThisOperationCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Sensors_Control_Light_Mode": {
+	"comment": "without distance mesurement, faults are monitored, no blocked sensor detection", 
+	"lists": {
+		"0": "Sensors not activated", 
+		"1": "Sensors activated"
+	}
+	}, 
+	"BSW_Switch_LED_night_brightness": {
+	"scaled": true, 
+	"comment": "Night Brithness of BSW switch LED,min:0 max:100", 
+	"step": 10.0, 
+	"bitscount": 4, 
+	"unit": "%"
+	}, 
+	"RearMixingActuator.mode": {
+	"lists": {
+		"1": "Full cool", 
+		"2": "Full hot"
+	}
+	}, 
+	"BSW_StateMachine.ObjectIndicatingMode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"BSW_InitialStateCfg": {
+	"comment": "Configures the Inital state of BSW (On / Off / Userdefined), userdefined is the default value", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "On", 
+		"1": "Off", 
+		"2": "Userdefined", 
+		"3": "Failed", 
+		"4": "Not used"
+	}
+	}, 
+	"BSW_StateMachine.NotAvailable": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"ECUvoltage": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"comment": "Tension at the calculator's terminals", 
+	"unit": "V", 
+	"format": "00.0"
+	}, 
+	"LogZone.NumberOfReprogrammings": {
+	"scaled": true
+	}, 
+	"USSR.USS_RSR.ObjectDetected": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"USSL.USS_FSL.ObjectDetected": {
+	"comment": "fixed to 0", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RightMixingActuator.mode": {
+	"lists": {
+		"1": "Full cool", 
+		"2": "Full hot"
+	}
+	}, 
+	"BSW_StateMachine.Activated": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"seed": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"136": "5DIGITS", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"BSW_Switch_LED_day_brightness": {
+	"scaled": true, 
+	"comment": "Day Brithness of BSW switch LED,min:0 max:100 (1TO10)", 
+	"step": 10.0, 
+	"bitscount": 4, 
+	"unit": "%"
+	}, 
+	"DTCStatus.testFailedThisOperationCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"BSW_SwitchLEDCommand": {
+	"comment": "switches on the BSW switch LED", 
+	"lists": {
+		"0": "LED Off", 
+		"1": "LED On"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"USSR.USS_RSR.SensorStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Functional", 
+		"2": "Blocked", 
+		"3": "Failed"
+	}
+	}, 
+	"USSR.USS_RSR.DistanceToObject": {
+	"comment": "[0 .. 5m] by steps of 10 cm, 6,3m (3Fh) : No measure performed", 
+	"divideby": 10.0, 
+	"bitscount": 6, 
+	"format": "00.00", 
+	"scaled": true, 
+	"unit": "m"
+	}, 
+	"VehicleManufacturerKitAssemblyPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"BSW_Warning_LED_night_brightness": {
+	"scaled": true, 
+	"comment": "Night Brithness of BSW Warning LEDs (Right and Left),min:0 max:100", 
+	"step": 10.0, 
+	"bitscount": 4, 
+	"unit": "%"
+	}, 
+	"BSW_RightLEDCommand": {
+	"comment": "switches on the right warning  LED", 
+	"lists": {
+		"0": "LED Off(discrete I/O output)", 
+		"1": "LED On(discrete I/O output)"
+	}
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"OutputControl.OnOff": {
+	"lists": {
+		"1": "ON (state 1)", 
+		"2": "OFF (State 2)"
+	}
+	}, 
+	"BSW_StateMachine.ECU_Init": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"Engineering_CALNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"BSW_MMIFrame.ActivationDisplay": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "BSW Deactivation", 
+		"2": "BSW Activation", 
+		"3": "Not used"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Calibration Number in HEXA", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"USSL.USS_RSL.SensorStatus": {
+	"comment": "fixed to 0", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Functional", 
+		"2": "Blocked", 
+		"3": "Failed"
+	}
+	}, 
+	"DistMildActuator.mode": {
+	"lists": {
+		"1": "Full cool", 
+		"2": "Full hot"
+	}
+	}, 
+	"LogZone.ProgrammingSiteReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"BSW_StateMachine.Available": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"BSW_StateMachine.NotOperational": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data) Not applica"
+	}, 
+	"BSW_StateMachine.BlockedSensor": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "NO", 
+		"1": "YES"
+	}
+	}, 
+	"CANV_Diagmux - AGB": {
+	"lists": {
+		"0": "pas de defaut", 
+		"1": "defaut memorisee depuis plus de 39 missions", 
+		"2": "defaut memorisee depuis 38 missions", 
+		"3": "defaut memorisee depuis 37 missions", 
+		"4": "defaut memorisee depuis 36 missions", 
+		"5": "defaut memorisee depuis 35 missions", 
+		"6": "defaut memorisee depuis 34 missions", 
+		"7": "defaut memorisee depuis 33 missions", 
+		"8": "defaut memorisee depuis 32 missions", 
+		"9": "defaut memorisee depuis 31 missions", 
+		"10": "defaut memorisee depuis 30 missions", 
+		"11": "defaut memorisee depuis 29 missions", 
+		"12": "defaut memorisee depuis 28 missions", 
+		"13": "defaut memorisee depuis 27 missions", 
+		"14": "defaut memorisee depuis 26 missions", 
+		"15": "defaut memorisee depuis 25 missions", 
+		"16": "defaut memorisee depuis 24 missions", 
+		"17": "defaut memorisee depuis 23 missions", 
+		"18": "defaut memorisee depuis 22 missions", 
+		"19": "defaut memorisee depuis 21 missions", 
+		"20": "defaut memorisee depuis 20 missions", 
+		"21": "defaut memorisee depuis 19 missions", 
+		"22": "defaut memorisee depuis 18 missions", 
+		"23": "defaut memorisee depuis 17 missions", 
+		"24": "defaut memorisee depuis 16 missions", 
+		"25": "defaut memorisee depuis 15 missions", 
+		"26": "defaut memorisee depuis 14 missions", 
+		"27": "defaut memorisee depuis 13 missions", 
+		"28": "defaut memorisee depuis 12 missions", 
+		"29": "defaut memorisee depuis 11 missions", 
+		"30": "defaut memorisee depuis 10 missions", 
+		"31": "defaut memorisee depuis 9 missions", 
+		"32": "defaut memorisee depuis 8 missions", 
+		"33": "defaut memorisee depuis 7 missions", 
+		"34": "defaut memorisee depuis 6 missions", 
+		"35": "defaut memorisee depuis 5 missions", 
+		"36": "defaut memorisee depuis 4 missions", 
+		"37": "defaut memorisee depuis 3 missions", 
+		"38": "defaut memorisee depuis 2 missions", 
+		"39": "defaut memorisee depuis 1 mission", 
+		"40": "defaut memorisee dans la mission courante", 
+		"156": "defaut present et defaut anterieur memo depuis plus de 12 missions", 
+		"135": "defaut present et defaut anterieur memo depuis plus de 33 missions", 
+		"157": "defaut present et defaut anterieur memo depuis plus de 11 missions", 
+		"136": "defaut present et defaut anterieur memo depuis plus de 32 missions", 
+		"128": "defaut present", 
+		"155": "defaut present et defaut anterieur memo depuis plus de 13 missions", 
+		"158": "defaut present et defaut anterieur memo depuis plus de 10 missions", 
+		"137": "defaut present et defaut anterieur memo depuis plus de 31 missions", 
+		"132": "defaut present et defaut anterieur memo depuis plus de 36 missions", 
+		"159": "defaut present et defaut anterieur memo depuis plus de 9 missions", 
+		"151": "defaut present et defaut anterieur memo depuis plus de 17 missions", 
+		"138": "defaut present et defaut anterieur memo depuis plus de 30 missions", 
+		"134": "defaut present et defaut anterieur memo depuis plus de 34 missions", 
+		"133": "defaut present et defaut anterieur memo depuis plus de 35 missions", 
+		"160": "defaut present et defaut anterieur memo depuis plus de 8 missions", 
+		"149": "defaut present et defaut anterieur memo depuis plus de 19 missions", 
+		"139": "defaut present et defaut anterieur memo depuis plus de 29 missions", 
+		"130": "defaut present et defaut anterieur memo depuis plus de 38 missions", 
+		"161": "defaut present et defaut anterieur memo depuis plus de 7 missions", 
+		"129": "defaut present et defaut anterieur memo depuis plus de 39 missions", 
+		"162": "defaut present et defaut anterieur memo depuis plus de 6 missions", 
+		"141": "defaut present et defaut anterieur memo depuis plus de 27 missions", 
+		"163": "defaut present et defaut anterieur memo depuis plus de 5 missions", 
+		"142": "defaut present et defaut anterieur memo depuis plus de 26 missions", 
+		"164": "defaut present et defaut anterieur memo depuis plus de 4 missions", 
+		"152": "defaut present et defaut anterieur memo depuis plus de 16 missions", 
+		"143": "defaut present et defaut anterieur memo depuis plus de 25 missions", 
+		"165": "defaut present et defaut anterieur memo depuis plus de 3 missions", 
+		"144": "defaut present et defaut anterieur memo depuis plus de 24 missions", 
+		"131": "defaut present et defaut anterieur memo depuis plus de 37 missions", 
+		"166": "defaut present et defaut anterieur memo depuis plus de 2 missions", 
+		"145": "defaut present et defaut anterieur memo depuis plus de 23 missions", 
+		"232": "defaut present et memorise", 
+		"167": "defaut present et defaut anterieur memo depuis plus de 1 missions", 
+		"146": "defaut present et defaut anterieur memo depuis plus de 22 missions", 
+		"154": "defaut present et defaut anterieur memo depuis plus de 14 missions", 
+		"168": "defaut present et defaut anterieur memo dans la mission courante", 
+		"140": "defaut present et defaut anterieur memo depuis plus de 28 missions", 
+		"147": "defaut present et defaut anterieur memo depuis plus de 21 missions", 
+		"150": "defaut present et defaut anterieur memo depuis plus de 18 missions", 
+		"153": "defaut present et defaut anterieur memo depuis plus de 15 missions", 
+		"148": "defaut present et defaut anterieur memo depuis plus de 20 missions", 
+		"254": "valeur invalide", 
+		"255": "pas de reponse disponible"
+	}
+	}, 
+	"USSL.USS_FSL.SensorStatus": {
+	"comment": "fixed to 0", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Functional", 
+		"2": "Blocked", 
+		"3": "Failed"
+	}
+	}, 
+	"LogZone.TimeOfReprogramming": {
+	"comment": "Hour, Minute of the reprogramming", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"USSR.USS_FSR.DistanceToObject": {
+	"comment": "[0 .. 5m] by steps of 10 cm, 6,3m (3Fh) : No measure performed", 
+	"divideby": 10.0, 
+	"bitscount": 6, 
+	"format": "00.00", 
+	"scaled": true, 
+	"unit": "m"
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "28447"
+	}
+	}, 
+	"Cfg.BSW_ThresholdSpeed.ThresholdLowDeactivationSpeed": {
+	"comment": "resolution is 0.1", 
+	"divideby": 10.0, 
+	"bitscount": 16, 
+	"format": "000.0", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"USSL.USS_SL.ReconizedObject": {
+	"comment": "fixed to 0", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "StaticObject", 
+		"2": "OncomingTraffic", 
+		"3": "ObjectInBlindSpot"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}

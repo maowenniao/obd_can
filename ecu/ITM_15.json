@@ -1,0 +1,2745 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "767", 
+	"funcname": "Navigation", 
+	"funcaddr": "58", 
+	"send_id": "747"
+}, 
+"devices": [
+	{
+	"dtc": 39427, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "GPS RAM internal electronic abnormality"
+	}, 
+	{
+	"dtc": 49545, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CD changer connection problem"
+	}, 
+	{
+	"dtc": 39428, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "GPS RTC internal electronic abnormality"
+	}, 
+	{
+	"dtc": 39431, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Flash ROM error of control unit"
+	}, 
+	{
+	"dtc": 49920, 
+	"devicedata": {
+		"config VEHICLE": "0"
+	}, 
+	"dtctype": 4, 
+	"name": "Incorrect settings"
+	}, 
+	{
+	"dtc": 39430, 
+	"devicedata": {
+		"config DISPLAY": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Front display error"
+	}, 
+	{
+	"dtc": 39432, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Gyro open circuit"
+	}, 
+	{
+	"dtc": 39437, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "DVD-ROM drive error"
+	}, 
+	{
+	"dtc": 39426, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "GPS ROM internal electronic abnormality"
+	}, 
+	{
+	"dtc": 53265, 
+	"devicedata": {
+		"MMux Produce Bus Off": "0", 
+		"MMux Produce Bus Mute Counter": "0", 
+		"MMux Produce Bus Off Counter": "0", 
+		"MMux Produce Bus Mute": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "MM CAN controller problem"
+	}, 
+	{
+	"dtc": 49544, 
+	"devicedata": {
+		"MMUX PCU (UCD) counter": "0", 
+		"MMUX PCU (UCD)": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "PCU (UCD) connection problem"
+	}, 
+	{
+	"dtc": 39436, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "DVD-ROM disc error"
+	}, 
+	{
+	"dtc": 49493, 
+	"devicedata": {
+		"MMUX dashboard": "0", 
+		"MMUX dashboard counter": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "dashboard cluster connection problem"
+	}, 
+	{
+	"dtc": 49542, 
+	"devicedata": {
+		"MMUX AMPLI": "0", 
+		"MMUX audio counter": "0", 
+		"MMUX AMPLI counter": "0", 
+		"MMUX audio": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Audio unit connection problem"
+	}, 
+	{
+	"dtc": 39425, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "GPS disturbed communication"
+	}, 
+	{
+	"dtc": 39439, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "HFCK connection problem"
+	}, 
+	{
+	"dtc": 39424, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "GPS antenna open circuit"
+	}, 
+	{
+	"dtc": 49507, 
+	"devicedata": {
+		"MMUX keyboard counter": "0", 
+		"MMUX keyboard": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Main keyboard connection problem"
+	}, 
+	{
+	"dtc": 53264, 
+	"devicedata": {
+		"VMux Produce Bus Mute": "0", 
+		"VMux Produce Bus Off Counter": "0", 
+		"VMux Produce Bus Mute Counter": "0", 
+		"VMux Produce Bus Off": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "Vehicle CAN controller problem"
+	}
+], 
+"ecuname": "ITM V1.5", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "000", 
+	"version": "0002", 
+	"soft": "0020"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Test HP stop", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST HP status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302111"
+	}, 
+	{
+	"name": "Test display color test card", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30412001"
+	}, 
+	{
+	"name": "RAZ DTC", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "14FF00", 
+	"replybytes": "54FF00"
+	}, 
+	{
+	"name": "System traceability", 
+	"replybytes": "6184", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"traceability manufacturing code": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"traceability blank 2": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"traceability ITG": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"traceability month": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"traceability year": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"traceability blank": {
+		"ref": true, 
+		"firstbyte": 19
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "Test HP start", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST HP status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302120"
+	}, 
+	{
+	"name": "Identification", 
+	"replybytes": "6180", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"Ident Software": {
+		"ref": true, 
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"Ident Navigation": {
+		"ref": true, 
+		"firstbyte": 23, 
+		"endian": "Little"
+		}, 
+		"Ident Hardware": {
+		"ref": true, 
+		"firstbyte": 12, 
+		"endian": "Little"
+		}, 
+		"Ident car maker": {
+		"ref": true, 
+		"firstbyte": 26, 
+		"endian": "Little"
+		}, 
+		"Ident supplier": {
+		"ref": true, 
+		"firstbyte": 9, 
+		"endian": "Little"
+		}, 
+		"Ident DIAGNOSIS": {
+		"ref": true, 
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"Ident release": {
+		"ref": true, 
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"Ident PART": {
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "Test display stop color", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30411101"
+	}, 
+	{
+	"name": "Ecr System configuration", 
+	"replybytes": "7B61", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"config VEHICLE": {
+		"firstbyte": 3
+		}, 
+		"config LEGAL": {
+		"firstbyte": 6
+		}, 
+		"config DISPLAY": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B61FFFFFFFF"
+	}, 
+	{
+	"name": "Test display grey scale test card", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30412002"
+	}, 
+	{
+	"name": "Test phone: stop data", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122112A"
+	}, 
+	{
+	"name": "Ecr VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"V.I.N": {
+		"firstbyte": 3
+		}, 
+		"CRC": {
+		"firstbyte": 20
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "Test phone: start presence", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122202C"
+	}, 
+	{
+	"name": "Lect System configuration", 
+	"replybytes": "6161", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"config PRECODE": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"config VEHICLE": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"config LEGAL": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"config DISPLAY": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "2161"
+	}, 
+	{
+	"name": "TesterPresent", 
+	"replybytes": "7E", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"sendbyte_dataitems": {
+		"Response tester": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "CAN-M Ecr diag", 
+	"replybytes": "7BB4", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"CAN-M PCU": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"CAN-M ITM": {
+		"bitoffset": 7, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M CLU": {
+		"bitoffset": 6, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"CAN-M CSW": {
+		"bitoffset": 6, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M AMP": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"CAN-M AHU": {
+		"bitoffset": 2, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB40000000000000000000000"
+	}, 
+	{
+	"name": "ECUreset", 
+	"replybytes": "5100", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"config reset": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "11FF"
+	}, 
+	{
+	"name": "CAN-M lect diag", 
+	"replybytes": "61B4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN-M PCU": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"CAN-M ITM": {
+		"bitoffset": 7, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M CLU": {
+		"bitoffset": 6, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"CAN-M CSW": {
+		"bitoffset": 6, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M AMP": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"CAN-M AHU": {
+		"bitoffset": 2, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "21B4"
+	}, 
+	{
+	"name": "CAN-M lect conf", 
+	"replybytes": "61B3", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CAN-M PCU": {
+		"ref": true, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"CAN-M ITM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M CLU": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"CAN-M CSW": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M AMP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CAN-M AHU": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M topo": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "21B3"
+	}, 
+	{
+	"name": "Test phone: start data", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122202A"
+	}, 
+	{
+	"name": "ECUreset mem", 
+	"replybytes": "5100", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"config reset": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "11FE"
+	}, 
+	{
+	"name": "Frame diag multimedia mux", 
+	"replybytes": "6185", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"MMUX dashboard": {
+		"ref": true, 
+		"firstbyte": 32
+		}, 
+		"MMUX ITM": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MMux Produce Bus Off": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"MMUX AMPLI counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"MMUX dashboard counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 32
+		}, 
+		"MMux Produce Bus Off Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"MMUX audio": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"MMUX PCU (UCD)": {
+		"ref": true, 
+		"firstbyte": 30
+		}, 
+		"MMUX keyboard counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"MMux Produce Bus Mute Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"MMUX ITM counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MMUX AMPLI": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"MMUX audio counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"MMUX PCU (UCD) counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 30
+		}, 
+		"MMux Produce Bus Mute": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"MMux Ref Messagerie": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"MMUX keyboard": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 62, 
+	"sentbytes": "2185"
+	}, 
+	{
+	"name": "CAN-M Ecr conf", 
+	"replybytes": "7BB3", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"CAN-M PCU": {
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"CAN-M ITM": {
+		"bitoffset": 7, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M CLU": {
+		"bitoffset": 6, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"CAN-M CSW": {
+		"bitoffset": 6, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M AMP": {
+		"bitoffset": 1, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M AHU": {
+		"bitoffset": 2, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"CAN-M topo": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB30000000000000000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"VMux Produce Bus Off Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"VMUX Body Control Module": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"VMUX Cluster counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"VMUX Engine Control Module": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"VMUX Cluster": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"VMUX Engine Control Module counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"VMUX Body Control Module counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"VMux Produce Bus Off": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"VMux Produce Bus Mute": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"VMux Ref Messagerie": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VMux Produce Bus Mute Counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"VMUX IT M (multimedia system) counter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"VMUX IT M (multimedia system)": {
+		"ref": true, 
+		"firstbyte": 16
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 41, 
+	"sentbytes": "2182", 
+	"name": "Frame diag vehicle mux"
+	}, 
+	{
+	"name": "Test display white test card", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30412003"
+	}, 
+	{
+	"name": "Test phone", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"TEST tel type": {
+		"firstbyte": 4
+		}, 
+		"TEST control": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122202C"
+	}, 
+	{
+	"name": "Test phone: stop audio", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122112B"
+	}, 
+	{
+	"name": "Test phone: stop presence", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122112C"
+	}, 
+	{
+	"name": "Test microphone", 
+	"replybytes": "7061", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST microphone status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"TEST control": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "306120"
+	}, 
+	{
+	"name": "Test display stop grey scale", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30411102"
+	}, 
+	{
+	"name": "System status", 
+	"replybytes": "6141", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Status: phone SIM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"Status: ILL line": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"Status: phone NETWORK": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC SUP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Status: phone PIN": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC HIGH": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC VOL -": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC VOL +": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC VAL": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Status: CD": {
+		"ref": true, 
+		"firstbyte": 7, 
+		"endian": "Little"
+		}, 
+		"Status: phone PRESENT": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC ROT H": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC ROT L": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC LOW": {
+		"ref": true, 
+		"firstbyte": 3, 
+		"endian": "Little"
+		}, 
+		"Status: SWRC REP": {
+		"ref": true, 
+		"firstbyte": 4, 
+		"endian": "Little"
+		}, 
+		"Status: REVERSE line": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8, 
+		"endian": "Little"
+		}, 
+		"Status: phone ON/OFF": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6, 
+		"endian": "Little"
+		}, 
+		"Status: PTT button": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2141"
+	}, 
+	{
+	"name": "Test temperature sensor", 
+	"replybytes": "7071", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST temperature sensor status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"TEST control": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "307120"
+	}, 
+	{
+	"name": "System parameter", 
+	"replybytes": "6142", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"parameter: SPEED": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"parameter: ILL_CONT": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"parameter: TEMP": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2142"
+	}, 
+	{
+	"name": "Test HP", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST HP status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"TEST HP control": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302100"
+	}, 
+	{
+	"name": "Output Control", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Control Parameters": {
+		"firstbyte": 4
+		}, 
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}, 
+		"Output Permanent Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30000000"
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"replybytes": "50C0", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2, 
+		"endian": "Little"
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "Test HP increment", 
+	"replybytes": "7021", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST HP status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302130"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"V.I.N": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "Lect VIN"
+	}, 
+	{
+	"name": "Test phone: start audio", 
+	"replybytes": "7122", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST tel status": {
+		"firstbyte": 3
+		}, 
+		"TEST tel type status": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "3122202B"
+	}, 
+	{
+	"name": "ECUreset conf", 
+	"replybytes": "5100", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"config reset": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "11FF"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}, 
+		"Standard Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"MoreDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "Test display", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"TEST display test card": {
+		"firstbyte": 4
+		}, 
+		"TEST control": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30412001"
+	}, 
+	{
+	"name": "Test display stop white", 
+	"replybytes": "7041", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"TEST display status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30411103"
+	}
+], 
+"data": {
+	"Status: phone NETWORK": {
+	"comment": "phone set network connection status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not connected", 
+		"1": "connected"
+	}
+	}, 
+	"Response tester": {
+	"comment": "tester present response query", 
+	"lists": {
+		"1": "reponse waited", 
+		"2": "No response waited"
+	}
+	}, 
+	"parameter: TEMP": {
+	"comment": "temperature value from temp line", 
+	"format": "#0.0", 
+	"signed": true, 
+	"scaled": true, 
+	"offset": -40.0, 
+	"unit": "degres"
+	}, 
+	"Status: CD": {
+	"comment": "number of CD present in the player", 
+	"lists": {
+		"0": "no disc", 
+		"1": "1 disc", 
+		"2": "2 discs", 
+		"3": "3 discs", 
+		"4": "4 discs", 
+		"5": "5 discs", 
+		"6": "6 discs", 
+		"7": "no information"
+	}
+	}, 
+	"V.I.N": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle identification number"
+	}, 
+	"VMUX Body Control Module counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"config reset": {
+	"comment": "reset type", 
+	"lists": {
+		"254": "data memory zone", 
+		"255": "system parameters"
+	}
+	}, 
+	"VMux Produce Bus Off": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"config DISPLAY": {
+	"comment": "display orientation configuration", 
+	"lists": {
+		"0": "12 o'clock", 
+		"128": "6 o'clock", 
+		"255": "no change"
+	}
+	}, 
+	"Output Temporary Control List": {
+	"comment": "Testing output : List of all output with temporary test"
+	}, 
+	"Output Control Parameters": {
+	"comment": "Testing output : Number of cycle"
+	}, 
+	"Status: SWRC VAL": {
+	"comment": "SWRC VAL button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"MMUX audio counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"MMUX audio": {
+	"comment": "CAN-M management ECU audio", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "present", 
+		"2": "missing", 
+		"3": "missing confirmed"
+	}
+	}, 
+	"Ident DIAGNOSIS": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"Status: ILL line": {
+	"comment": "illumination line status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "lights off", 
+		"1": "light on"
+	}
+	}, 
+	"VMUX Cluster counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Output Control Status": {
+	"comment": "Testing output : Status", 
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually Stopped"
+	}
+	}, 
+	"Status: phone PRESENT": {
+	"comment": "phone set presence status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "t\u00e9l\u00e9phone pr\u00e9sent"
+	}
+	}, 
+	"MMUX dashboard": {
+	"comment": "CAN-M management ECU dashboard", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "present", 
+		"2": "missing", 
+		"3": "missing confirmed"
+	}
+	}, 
+	"VMUX IT M (multimedia system)": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"VMUX Engine Control Module": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"Status: SWRC VOL -": {
+	"comment": "SWRC VOL- button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"Status: SWRC VOL +": {
+	"comment": "SWRC VOL+ button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"traceability blank 2": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "blanking spaces"
+	}, 
+	"Status: SWRC LOW": {
+	"comment": "SWRC LOW button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"traceability blank": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "blanking spaces"
+	}, 
+	"MoreDTC": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"TEST tel type status": {
+	"comment": "phone test type", 
+	"lists": {
+		"42": "data serial link test", 
+		"43": "audio link test", 
+		"44": "current cunsumption test"
+	}
+	}, 
+	"Session Name": {
+	"comment": "Mode d'ouverture de la section diag", 
+	"lists": {
+		"192": "Usines et APV", 
+		"129": "Session par d\u00e9faut (1081)", 
+		"196": "Fonction climatisation", 
+		"134": "Etudes", 
+		"200": "Fonction VSC acc\u00e8s-d\u00e9marrage", 
+		"250": "Fournisseur"
+	}
+	}, 
+	"MMux Produce Bus Off Counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"MMux Ref Messagerie": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Output Permanent Control List": {
+	"comment": "Testing output : List of all output with permanent test", 
+	"lists": {
+		"33": "Loud speaker"
+	}
+	}, 
+	"VMUX Body Control Module": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"CAN-M AMP": {
+	"comment": "CAN-M AMPLI", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"39424": "GPS antenna open circuit", 
+		"39425": "GPS disturbed communication", 
+		"39426": "GPS ROM internal electronic abnormality", 
+		"39427": "GPS RAM internal electronic abnormality", 
+		"39428": "GPS RTC internal electronic abnormality", 
+		"39430": "Front display error", 
+		"49542": "Audio unit connection problem", 
+		"39431": "Flash ROM error of control unit", 
+		"39432": "Gyro open circuit", 
+		"49545": "CD changer connection problem", 
+		"39436": "DVD-ROM disc error", 
+		"39437": "DVD-ROM drive error", 
+		"39439": "HFCK connection problem", 
+		"53264": "Vehicle CAN controller problem", 
+		"49544": "PCU (UCD) connection problem", 
+		"49507": "Main keyboard connection problem", 
+		"49493": "dashboard cluster connection problem", 
+		"53265": "MM CAN controller problem", 
+		"49920": "Incorrect settings"
+	}
+	}, 
+	"Ident release": {
+	"comment": "software release", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"VMux Ref Messagerie": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"TEST display status": {
+	"comment": "display test status", 
+	"lists": {
+		"0": "no test on progress", 
+		"1": "test card 1 color bars on progress", 
+		"2": "test card 2 grey scales on progress", 
+		"3": "test card 3 white screen on progress", 
+		"255": "problem during test"
+	}
+	}, 
+	"DTC status": {
+	"comment": "device", 
+	"lists": {
+		"0": "reserved", 
+		"1": "open circuit", 
+		"2": "short circuit to ground", 
+		"3": "short circuit to battery", 
+		"4": "parameter at minimum value", 
+		"5": "parameter at maximum value", 
+		"6": "unconsistency", 
+		"7": "no signal", 
+		"8": "under minimum thereshold level", 
+		"9": "above maximum thereshold level", 
+		"10": "permanent low level", 
+		"11": "permanent high level", 
+		"12": "short circuited lines", 
+		"13": "internal electronic problem", 
+		"14": "network preoblem", 
+		"15": "remote diagnosis", 
+		"16": "perturbated communication", 
+		"17": "micro-cuts", 
+		"18": "abnormal voltage", 
+		"19": "out of range value", 
+		"20": "open circuit or short circuit to ground", 
+		"21": "open circuit or short circuit to battery", 
+		"22": "invalid settings or initialisation"
+	}
+	}, 
+	"MMUX ITM": {
+	"comment": "CAN-M management ECU IT master", 
+	"lists": {
+		"0": "IT master present"
+	}
+	}, 
+	"MMUX dashboard counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Status: phone PIN": {
+	"comment": "phone set PIN code status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "PIN code not entered", 
+		"1": "PIN code entered"
+	}
+	}, 
+	"MMUX keyboard counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"MMUX keyboard": {
+	"comment": "CAN-M management ECU keyboard", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "present", 
+		"2": "missing", 
+		"3": "missing confirmed"
+	}
+	}, 
+	"TEST display test card": {
+	"comment": "test card to be displayed", 
+	"lists": {
+		"1": "test card number 1 color bars", 
+		"2": "test card number 2 grey scales", 
+		"3": "test card number 3 white screen"
+	}
+	}, 
+	"Ident Hardware": {
+	"comment": "B.C.D coded hardware identification number", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Output Control Command": {
+	"comment": "Testing output : Command enumeration", 
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"MMux Produce Bus Mute Counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Status: SWRC REP": {
+	"comment": "SWRC REP button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"Status: SWRC HIGH": {
+	"comment": "SWRC HIGH button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"MMUX AMPLI counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"CAN-M PCU": {
+	"comment": "CAN-M PCU (pop up display)", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"TEST tel status": {
+	"comment": "phone test status", 
+	"lists": {
+		"0": "routine not activated", 
+		"1": "routine in progress", 
+		"2": "routine completed and OK", 
+		"4": "routine completed and NOK", 
+		"255": "problem in the test"
+	}
+	}, 
+	"VMUX IT M (multimedia system) counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Status: phone ON/OFF": {
+	"comment": "phone set working status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "phone set off", 
+		"1": "phone set on"
+	}
+	}, 
+	"traceability month": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "serial numbers"
+	}, 
+	"Ident supplier": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "supplier ITG Number (ASCII)"
+	}, 
+	"CAN-M ITM": {
+	"comment": "CAN-M IT master", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "ITM pr\u00e9sent"
+	}
+	}, 
+	"TEST temperature sensor status": {
+	"comment": "temperature sensor test status", 
+	"lists": {
+		"0": "no test in progress", 
+		"1": "open circuit", 
+		"2": "short circuit to ground", 
+		"3": "short circuit to battery", 
+		"12": "senso wires short circuited", 
+		"16": "sensor OK", 
+		"255": "problem during test"
+	}
+	}, 
+	"Status: PTT button": {
+	"comment": "\"Push to talk\" button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"Status: phone SIM": {
+	"comment": "SIM card status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not valid", 
+		"1": "valid"
+	}
+	}, 
+	"TEST HP control": {
+	"comment": "test control", 
+	"lists": {
+		"32": "test start query", 
+		"1": "Status request", 
+		"17": "test stop", 
+		"48": "Speaker increment"
+	}
+	}, 
+	"parameter: SPEED": {
+	"comment": "speed value from speed line", 
+	"bitscount": 16, 
+	"format": "#000", 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"TEST HP status": {
+	"comment": "loudspeaker test status", 
+	"lists": {
+		"0": "No test in progress", 
+		"1": "front left tweeter test in progress  (3kHz)", 
+		"3": "front right tweeter test in progress (3kHz)", 
+		"4": "front right loudspeaker test in progress (300Hz)", 
+		"5": "rear right loudspeaker test in progress (1kHz)", 
+		"9": "rear left loudspeaker test in progress (1kHz)", 
+		"10": "front left loudspeaker test in progress (300Hz)", 
+		"254": "test in progress", 
+		"255": "problem during test"
+	}
+	}, 
+	"Status: REVERSE line": {
+	"comment": "reverse line status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "reverse off", 
+		"1": "reverse on"
+	}
+	}, 
+	"MMux Produce Bus Mute": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"traceability manufacturing code": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "serial numbers"
+	}, 
+	"MMUX PCU (UCD)": {
+	"comment": "CAN-M management ECU PCU (UCD)", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "present", 
+		"2": "missing", 
+		"3": "missing confirmed"
+	}
+	}, 
+	"Ident car maker": {
+	"comment": "car maker Identification", 
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"CAN-M CSW": {
+	"comment": "CAN-M CENTRAL SWITCH", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"traceability year": {
+	"comment": "serial numbers", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"MMUX AMPLI": {
+	"comment": "CAN-M management ECU AMPLIFIER", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "present", 
+		"2": "missing", 
+		"3": "missing confirmed"
+	}
+	}, 
+	"MMUX PCU (UCD) counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"TEST microphone status": {
+	"comment": "microphone test status", 
+	"lists": {
+		"0": "no test in progress", 
+		"1": "tone test in progress", 
+		"2": "test OK", 
+		"4": "test NOK", 
+		"255": "problem during test"
+	}
+	}, 
+	"VMux Produce Bus Off Counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"traceability ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "serial numbers"
+	}, 
+	"VMux Produce Bus Mute": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"Status: SWRC ROT H": {
+	"comment": "SWRC rotary increase status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not increasing", 
+		"1": "increasing"
+	}
+	}, 
+	"TEST tel type": {
+	"comment": "phone test type", 
+	"lists": {
+		"42": "data serial link test", 
+		"43": "audio link test", 
+		"44": "current cunsumption test"
+	}
+	}, 
+	"Status: SWRC ROT L": {
+	"comment": "SWRC rotary decreasing status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not decreasing", 
+		"1": "decreasing"
+	}
+	}, 
+	"MMux Produce Bus Off": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"CAN-M AHU": {
+	"comment": "CAN-M AUDIO", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"config PRECODE": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "antitheft pre-code"
+	}, 
+	"config LEGAL": {
+	"comment": "legal mode configuration", 
+	"lists": {
+		"0": "un-restricted use", 
+		"128": "restricted use", 
+		"255": "no change"
+	}
+	}, 
+	"TEST control": {
+	"comment": "test control", 
+	"lists": {
+		"32": "test start query", 
+		"1": "Status request", 
+		"17": "test stop"
+	}
+	}, 
+	"VMUX Engine Control Module counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"CAN-M topo": {
+	"comment": "CAN-M topo", 
+	"lists": {
+		"1": "Topo 1", 
+		"2": "Topo 2", 
+		"3": "Topo 3", 
+		"4": "Topo 4"
+	}
+	}, 
+	"MMUX ITM counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Ident Software": {
+	"comment": "Hexa coded software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ident Navigation": {
+	"comment": "navigation DVD-ROM release number", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"VMUX Cluster": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Present", 
+		"2": "Missing", 
+		"3": "Missing Confirmed"
+	}
+	}, 
+	"config VEHICLE": {
+	"comment": "vehicle type configuration number", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "d\u00e9fault value", 
+		"1": "X73", 
+		"2": "J81", 
+		"5": "X76", 
+		"6": "X83", 
+		"7": "X70", 
+		"8": "X73 phase 2", 
+		"9": "X74 phase 2", 
+		"13": "B84", 
+		"14": "J84", 
+		"18": "X85", 
+		"19": "X77", 
+		"20": "B84 phase 2", 
+		"21": "J84 phase 2", 
+		"22": "X91", 
+		"23": "X92", 
+		"24": "X93", 
+		"25": "J81 phase 2", 
+		"65535": "no change"
+	}
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"Ident PART": {
+	"comment": "ECU reference (hard + soft + calib)", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Status: SWRC SUP": {
+	"comment": "SWRC SUPP button status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not pressed", 
+		"1": "pressed"
+	}
+	}, 
+	"parameter: ILL_CONT": {
+	"comment": "Illumination control value from ILL_CONT line", 
+	"divideby": 110.0, 
+	"format": "#00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"CAN-M CLU": {
+	"comment": "CAN-M CLUSTER", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"VMux Produce Bus Mute Counter": {
+	"bitscount": 6, 
+	"lists": {
+		"0": "0", 
+		"1": "1", 
+		"2": "2", 
+		"3": "3", 
+		"4": "4", 
+		"5": "5", 
+		"6": "6", 
+		"7": "7", 
+		"8": "8", 
+		"9": "9", 
+		"10": "10", 
+		"11": "11", 
+		"12": "12", 
+		"13": "13", 
+		"14": "14", 
+		"15": "15", 
+		"16": "16", 
+		"17": "17", 
+		"18": "18", 
+		"19": "19", 
+		"20": "20", 
+		"21": "21", 
+		"22": "22", 
+		"23": "23", 
+		"24": "24", 
+		"25": "25", 
+		"26": "26", 
+		"27": "27", 
+		"28": "28", 
+		"29": "29", 
+		"30": "30", 
+		"31": "31", 
+		"32": "32", 
+		"33": "33", 
+		"34": "34", 
+		"35": "35", 
+		"36": "36", 
+		"37": "37", 
+		"38": "38", 
+		"39": "39", 
+		"40": "40", 
+		"63": "No Checked"
+	}
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Open circuit", 
+		"2": "Short circuit to ground", 
+		"3": "Short circuit at battery +", 
+		"4": "Parameter at min limit", 
+		"5": "Parameter at max limit", 
+		"6": "Incoherency, not plausible", 
+		"7": "No signal", 
+		"8": "Below min. threshold", 
+		"9": "Above max. threshold", 
+		"10": "Permanent Low Level", 
+		"11": "Permanent High Level", 
+		"12": "Lines short-circuited", 
+		"13": "Internal electronic anomaly", 
+		"14": "Network default", 
+		"15": "Remote diagnostic", 
+		"16": "Disturbed communication", 
+		"17": "Microcuts", 
+		"18": "Abnormal voltage", 
+		"19": "Value out of range", 
+		"20": "Open circuit or Short circuit to ground", 
+		"21": "Open circuit or Short circuit to battery", 
+		"22": "Initialization / configuration not valid"
+	}
+	}
+}
+}

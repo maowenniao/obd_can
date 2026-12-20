@@ -1,0 +1,2070 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "7DD", 
+	"funcname": "FCAM", 
+	"funcaddr": "62", 
+	"send_id": "7DC"
+}, 
+"devices": [
+	{
+	"dtc": 44289, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Over heat"
+	}, 
+	{
+	"dtc": 44290, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Incomplete configuration"
+	}, 
+	{
+	"dtc": 44295, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "OSP Failure"
+	}, 
+	{
+	"dtc": 44293, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "LDW LED"
+	}, 
+	{
+	"dtc": 44288, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Internal failure"
+	}, 
+	{
+	"dtc": 44292, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Virgin or Wrong calibration"
+	}, 
+	{
+	"dtc": 44291, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "LDW switch"
+	}
+], 
+"ecuname": "FrontCamera2014_ECU_3.0", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "41464B", 
+	"version": "0001", 
+	"soft": "0001"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataWrite.OSP TSR Present Not Present", 
+	"replybytes": "6E2080", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"OSP TSR Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208000"
+	}, 
+	{
+	"name": "DataRead.Vehicle width", 
+	"replybytes": "622069", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle width": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222069"
+	}, 
+	{
+	"name": "RoutineControl", 
+	"replybytes": "7100000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"RoutineControlType": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31000000"
+	}, 
+	{
+	"name": "DataWrite.LDW MIN SPEED ACTIV INF", 
+	"replybytes": "6E2087", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LDW MIN SPEED ACTIV INF": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208700"
+	}, 
+	{
+	"name": "DataRead.systemSupplierIdentifier", 
+	"replybytes": "62F18A", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierIdentifier": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "22F18A"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "62F190", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "22F190"
+	}, 
+	{
+	"name": "DataRead.OSP Speed Limiter HMI", 
+	"replybytes": "622086", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OSP Speed Limiter HMI": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222086"
+	}, 
+	{
+	"name": "DataRead.Height of the center of target from the ground", 
+	"replybytes": "622083", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Height of the center of target from the ground": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "222083"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareNumber", 
+	"replybytes": "62F194", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "22F194"
+	}, 
+	{
+	"name": "DataWrite.Pitch angle default value", 
+	"replybytes": "6E2063", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Pitch angle default value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20630000"
+	}, 
+	{
+	"name": "DataWrite.Region", 
+	"replybytes": "6E2062", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Region": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E206200"
+	}, 
+	{
+	"name": "DataWrite.Presence Of the switch of LDW", 
+	"replybytes": "6E2076", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Presence Of the switch of LDW": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E207600"
+	}, 
+	{
+	"name": "DataRead.LDW push button state", 
+	"replybytes": "622058", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LDW push button state": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222058"
+	}, 
+	{
+	"name": "DataRead.Headlamps type", 
+	"replybytes": "622056", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Headlamps type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222056"
+	}, 
+	{
+	"name": "DataRead.X_offset after calibration", 
+	"replybytes": "622060", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"X_offset after calibration": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222060"
+	}, 
+	{
+	"name": "DataWrite.Height of the center of target from the ground", 
+	"replybytes": "6E2083", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Height of the center of target from the ground": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E2083000000"
+	}, 
+	{
+	"name": "DataWrite.Mode Debugger", 
+	"replybytes": "6E2073", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Mode Debugger": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E207300"
+	}, 
+	{
+	"name": "DataRead.Pedestrain Present Not Present", 
+	"replybytes": "622082", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pedestrain Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222082"
+	}, 
+	{
+	"name": "DataRead.diagnosticVersion", 
+	"replybytes": "62F1A0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"diagnosticVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F1A0"
+	}, 
+	{
+	"name": "DataWrite.LDW activate or not activate", 
+	"replybytes": "6E2085", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LDW activate or not activate": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208500"
+	}, 
+	{
+	"name": "DataRead.DW Present Not Present", 
+	"replybytes": "622081", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DW Present Not Present": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222081"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5001", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1001"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "62F188", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F188"
+	}, 
+	{
+	"name": "DataRead.Windshield type", 
+	"replybytes": "622070", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Windshield type": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222070"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportNumberOfDTCByStatusMask", 
+	"replybytes": "5901FF000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCCount": {
+		"firstbyte": 5
+		}, 
+		"DTCFormatIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1901FF"
+	}, 
+	{
+	"name": "DataWrite.Camera position from the ground.Z position", 
+	"replybytes": "6E2075", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Camera position from the ground.Z position": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E2075000000"
+	}, 
+	{
+	"name": "DataRead.Presence Of the switch of LDW", 
+	"replybytes": "622076", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Presence Of the switch of LDW": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222076"
+	}, 
+	{
+	"name": "DataRead.OSP TSR Mode", 
+	"replybytes": "622091", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OSP TSR Mode": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222091"
+	}, 
+	{
+	"name": "RoutineControl.RoutineCalibration.Start", 
+	"replybytes": "710100010000000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Warning info for calibration": {
+		"firstbyte": 6
+		}, 
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"Error info for calibration": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Distance of target from front axle center": {
+		"firstbyte": 5
+		}, 
+		"Distance between target logos": {
+		"firstbyte": 11
+		}, 
+		"Height of the center of target from the ground": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "310100010000000000000000"
+	}, 
+	{
+	"name": "DataWrite.LDW MIN RADIUS ACTIV", 
+	"replybytes": "6E2089", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LDW MIN RADIUS ACTIV": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20890000"
+	}, 
+	{
+	"name": "DataWrite.LDW MIN SPEED ACTIV SUP", 
+	"replybytes": "6E2088", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LDW MIN SPEED ACTIV SUP": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208800"
+	}, 
+	{
+	"name": "DataWrite.AHL Present Not Present", 
+	"replybytes": "6E2079", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"AHL Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E207900"
+	}, 
+	{
+	"name": "DataRead.LDW MIN SPEED ACTIV INF", 
+	"replybytes": "622087", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LDW MIN SPEED ACTIV INF": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222087"
+	}, 
+	{
+	"name": "DataRead.Pitch angle after calibration", 
+	"replybytes": "622061", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pitch angle after calibration": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222061"
+	}, 
+	{
+	"name": "DataRead.Distance of target from front axle center", 
+	"replybytes": "622077", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Distance of target from front axle center": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "222077"
+	}, 
+	{
+	"name": "DataRead.LDW Present Not Present", 
+	"replybytes": "622078", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LDW Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222078"
+	}, 
+	{
+	"name": "DataRead.ECUSerialNumber", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSerialNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.Yaw angle", 
+	"replybytes": "622066", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Yaw angle": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "222066"
+	}, 
+	{
+	"name": "DataWrite.vehicleManufacturerECUSoftwareNumber", 
+	"replybytes": "6EF188", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"vehicleManufacturerECUSoftwareNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF18800000000000000000000"
+	}, 
+	{
+	"name": "EcuReset.SoftReset", 
+	"replybytes": "5102", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1102"
+	}, 
+	{
+	"name": "DataWrite.Distance between target logos", 
+	"replybytes": "6E2067", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Distance between target logos": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20670000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSupportedDTC", 
+	"replybytes": "590AFF00000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190A", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUSoftwareVersionNumber", 
+	"replybytes": "62F195", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUSoftwareVersionNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "22F195"
+	}, 
+	{
+	"name": "DataWrite.Distance of target from front axle center", 
+	"replybytes": "6E2077", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Distance of target from front axle center": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E2077000000"
+	}, 
+	{
+	"name": "DataWrite.OSP NAV SPEED SELECTION", 
+	"replybytes": "6E2090", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"OSP NAV SPEED SELECTION": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E209000"
+	}, 
+	{
+	"name": "DataWrite.DW Present Not Present", 
+	"replybytes": "6E2081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"DW Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208100"
+	}, 
+	{
+	"name": "RoutineControl.RequestRoutineResults", 
+	"replybytes": "710300000000000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Warning info for calibration": {
+		"firstbyte": 6
+		}, 
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"Error info for calibration": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "31030001"
+	}, 
+	{
+	"name": "DataRead.LDW activate or not activate", 
+	"replybytes": "622085", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LDW activate or not activate": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222085"
+	}, 
+	{
+	"name": "DataRead.LDW MIN RADIUS ACTIV", 
+	"replybytes": "622089", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LDW MIN RADIUS ACTIV": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222089"
+	}, 
+	{
+	"name": "DataRead.OSP NAV SPEED SELECTION", 
+	"replybytes": "622090", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OSP NAV SPEED SELECTION": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222090"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerKitAssemblyPartNumber", 
+	"replybytes": "62F18E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerKitAssemblyPartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18E"
+	}, 
+	{
+	"name": "DataRead.Camera position in the vehicle.X position", 
+	"replybytes": "622072", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Camera position in the vehicle.X position": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222072"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTCSnapshotIdentification", 
+	"replybytes": "590300000001", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1903000000FF"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerSparePartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataRead.Vehicle type", 
+	"replybytes": "622068", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222068"
+	}, 
+	{
+	"name": "RoutineControl.RoutineCalibration.Stop", 
+	"replybytes": "7102000100", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"RoutineStatusRecord.RoutineInfo": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "31020001"
+	}, 
+	{
+	"name": "DataRead.AHL Present Not Present", 
+	"replybytes": "622079", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AHL Present Not Present": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222079"
+	}, 
+	{
+	"name": "DataWrite.OSP Speed Limiter HMI", 
+	"replybytes": "6E2086", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"OSP Speed Limiter HMI": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208600"
+	}, 
+	{
+	"name": "DataRead.Mode Debugger", 
+	"replybytes": "622073", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Mode Debugger": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222073"
+	}, 
+	{
+	"name": "DataRead.vehicleManufacturerECUHardwareNumber", 
+	"replybytes": "62F191", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"vehicleManufacturerECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F191"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E00", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataWrite.Tolerance of height from Z", 
+	"replybytes": "6E2084", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Tolerance of height from Z": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20840000"
+	}, 
+	{
+	"name": "DataRead.Camera position in the vehicle.Y position", 
+	"replybytes": "622071", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Camera position in the vehicle.Y position": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222071"
+	}, 
+	{
+	"name": "DataRead.LDW MIN SPEED ACTIV SUP", 
+	"replybytes": "622088", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LDW MIN SPEED ACTIV SUP": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222088"
+	}, 
+	{
+	"name": "DataRead.Distance between target logos", 
+	"replybytes": "622067", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Distance between target logos": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222067"
+	}, 
+	{
+	"name": "DataWrite.Windshield type", 
+	"replybytes": "6E2070", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Windshield type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E207000"
+	}, 
+	{
+	"name": "DataWrite.LDW Present Not Present", 
+	"replybytes": "6E2078", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"LDW Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E207800"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"replybytes": "5002", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1002"
+	}, 
+	{
+	"name": "DataWrite.Camera position in the vehicle.X position", 
+	"replybytes": "6E2072", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Camera position in the vehicle.X position": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20720000"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5003", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1003"
+	}, 
+	{
+	"name": "DataWrite.Vehicle width", 
+	"replybytes": "6E2069", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vehicle width": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20690000"
+	}, 
+	{
+	"name": "DataRead.Region", 
+	"replybytes": "622062", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Region": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222062"
+	}, 
+	{
+	"name": "EcuReset.HardReset", 
+	"replybytes": "5101", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "DataRead.ECU internal temperature", 
+	"replybytes": "622055", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECU internal temperature": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222055"
+	}, 
+	{
+	"name": "DataRead.OSP TSR Present Not Present", 
+	"replybytes": "622080", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OSP TSR Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222080"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "6EF190", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF1900000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Headlamps type", 
+	"replybytes": "6E2056", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Headlamps type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E205600"
+	}, 
+	{
+	"name": "DataRead.Roll angle after calibration", 
+	"replybytes": "622064", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Roll angle after calibration": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222064"
+	}, 
+	{
+	"name": "DataRead.systemSupplierECUHardwareNumber", 
+	"replybytes": "62F192", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"systemSupplierECUHardwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 11, 
+	"sentbytes": "22F192"
+	}, 
+	{
+	"name": "DataRead.Steering wheel angle", 
+	"replybytes": "622057", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Steering wheel angle": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222057"
+	}, 
+	{
+	"name": "DataRead.Camera position from the ground.Z position", 
+	"replybytes": "622075", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Camera position from the ground.Z position": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "222075"
+	}, 
+	{
+	"name": "DataWrite.Vehicle type", 
+	"replybytes": "6E2068", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Vehicle type": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E206800"
+	}, 
+	{
+	"name": "DataRead.Traceability", 
+	"replybytes": "62F18C", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Traceability.Serial Number": {
+		"firstbyte": 13
+		}, 
+		"Traceability.Year Of Production": {
+		"firstbyte": 7
+		}, 
+		"Traceability.Week Of Production": {
+		"firstbyte": 11
+		}, 
+		"Traceability.Supplier Number": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 23, 
+	"sentbytes": "22F18C"
+	}, 
+	{
+	"name": "DataRead.Supply voltage", 
+	"replybytes": "622065", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Supply voltage": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "222065"
+	}, 
+	{
+	"name": "DataRead.Pitch angle default value", 
+	"replybytes": "622063", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Pitch angle default value": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222063"
+	}, 
+	{
+	"name": "DataWrite.Camera position in the vehicle.Y position", 
+	"replybytes": "6E2071", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Camera position in the vehicle.Y position": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E20710000"
+	}, 
+	{
+	"name": "DataWrite.Pedestrain Present Not Present", 
+	"replybytes": "6E2082", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Pedestrain Present Not Present": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E208200"
+	}, 
+	{
+	"name": "DataRead.Tolerance of height from Z", 
+	"replybytes": "622084", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tolerance of height from Z": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "222084"
+	}
+], 
+"data": {
+	"Distance of target from front axle center": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Value between 0 and 80000 with a resolution of 1", 
+	"bitscount": 24, 
+	"unit": "mm"
+	}, 
+	"Mode Debugger": {
+	"comment": "This mode allows you to recover all the results of calculate of the algorithm to make the validation", 
+	"lists": {
+		"0": "Off", 
+		"1": "On"
+	}
+	}, 
+	"Pitch angle after calibration": {
+	"comment": "Value between -4 and 8\u00b0 with a resolution of 0.0001", 
+	"divideby": 10000.0, 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"offset": -40000.0, 
+	"unit": "\u00b0"
+	}, 
+	"LDW activate or not activate": {
+	"comment": "Enable or disable the LDW function", 
+	"lists": {
+		"0": "LDW Not activate", 
+		"1": "LDW activate"
+	}
+	}, 
+	"Pedestrain Present Not Present": {
+	"comment": "Activation or not of Pedestrain function", 
+	"lists": {
+		"0": "Pedestrain Not Present", 
+		"1": "Pedestrain Present"
+	}
+	}, 
+	"vehicleManufacturerECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Hardware Number"
+	}, 
+	"Error info for calibration": {
+	"comment": "Reason for failure of the calibration", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "No messages", 
+		"1": "Moving camera or target during aiming process : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"2": "Max roll range exceeded (forward looking clockwise) : check the installation of the camera", 
+		"3": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"4": "Max roll range exceeded (forward looking counterclockwise) : check the installation of the camera", 
+		"5": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"8192": "[CURRENTLY UNUSED] (Bit No 13)", 
+		"8": "Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED]  : check the installation of the camera", 
+		"9": "Moving camera or target during aiming process and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"128": "Left target not found\u00a0: check the position of the target", 
+		"11": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"12": "Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"13": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED]", 
+		"256": "Right target not found\u00a0: check the position of the target", 
+		"16": "Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"17": "Moving camera or target during aiming process and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"18": "Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"19": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"20": "Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"21": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED]  : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"512": "[CURRENTLY UNUSED] (Bit No 9)", 
+		"32": "Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"33": "Moving camera or target during aiming process and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"34": "Max roll range exceeded (forward looking clockwise) and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"35": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"36": "Max roll range exceeded (forward looking counterclockwise) and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"37": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"1024": "[CURRENTLY UNUSED] (Bit No 10)", 
+		"40": "Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"41": "Moving camera or target during aiming process and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED]  : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"42": "Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and  Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"43": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"44": "Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"45": "Moving camera or target during aiming process  and Max roll range exceeded (forward looking counterclockwise)  and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and  Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"16384": "[CURRENTLY UNUSED] (Bit No 14)", 
+		"48": "Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : : check the installation of the camera", 
+		"49": "Moving camera or target during aiming process and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : : check the installation of the camera", 
+		"50": "Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : : check the installation of the camera", 
+		"51": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"52": "Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED]  : check the installation of the camera", 
+		"53": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far up) [CURRENTLY UNUSED] :: check the installation of the camera and Pass not in front of targets during the calibration", 
+		"10": "Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"32768": "[CURRENTLY UNUSED] (Bit No 15)", 
+		"64": "Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"65": "Moving camera or target during aiming process and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"66": "Max roll range exceeded (forward looking clockwise) and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"67": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"68": "Max roll range exceeded (forward looking counterclockwise) and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"69": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"2048": "[CURRENTLY UNUSED] (Bit No 11)", 
+		"72": "Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"73": "Moving camera or target during aiming process and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED]  : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"74": "Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"75": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"76": "Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"77": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view clockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"80": "Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"81": "Moving camera or target during aiming process and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] :: check the installation of the camera and Pass not in front of targets during the calibration", 
+		"82": "Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"83": "Moving camera or target during aiming process and Max roll range exceeded (forward looking clockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"84": "Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera", 
+		"85": "Moving camera or target during aiming process and Max roll range exceeded (forward looking counterclockwise) and Max yaw range exceeded (top view counterclockwise) [CURRENTLY UNUSED] and Max pitch range exceeded (looking too far down) [CURRENTLY UNUSED] : check the installation of the camera and Pass not in front of targets during the calibration", 
+		"384": "Left target is not found and Right target not found\u00a0: check the position of the target", 
+		"4096": "[CURRENTLY UNUSED] (Bit No 12)"
+	}
+	}, 
+	"Traceability.Year Of Production": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adj. failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or sys. operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"ECU internal temperature": {
+	"comment": "Value between -40 and 110 \u00b0C with a resolution of 2", 
+	"signed": true, 
+	"scaled": true, 
+	"step": 2.0, 
+	"offset": -40.0, 
+	"unit": "\u00b0C"
+	}, 
+	"Camera position from the ground.Z position": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Value between 0 and 30000mm with a resolution of 1", 
+	"bitscount": 24, 
+	"unit": "mm"
+	}, 
+	"Traceability.Supplier Number": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"SessionName": {
+	"comment": "Diagnostic session values. See documentation for more information.", 
+	"lists": {
+		"1": "DefaultSession", 
+		"2": "ProgrammingSession", 
+		"3": "ExtendedDiagnosticSession"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Presence Of the switch of LDW": {
+	"comment": "Verify the presence of the switch of LDW function.", 
+	"lists": {
+		"0": "The car is not equipped with switch of LDW function", 
+		"1": "The car is equipped with the switch of LDW function"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"Traceability.Week Of Production": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Roll angle after calibration": {
+	"comment": "Value between -3 and 3 \u00b0 with a resolution of 0.001 (for calibration)", 
+	"divideby": 1000.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -3000.0, 
+	"unit": "\u00b0"
+	}, 
+	"vehicleManufacturerKitAssemblyPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM."
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Vehicle type": {
+	"comment": "Value between 0 and 5 with a resolution of 1", 
+	"lists": {
+		"0": "J95\u00b2 standard", 
+		"1": "R95\u00b2", 
+		"2": "B95\u00b2", 
+		"3": "D95\u00b2", 
+		"4": "K95\u00b2", 
+		"5": "JFC", 
+		"6": "LFF", 
+		"7": "KFD", 
+		"8": "LFD", 
+		"9": "BFB RS", 
+		"10": "KFB", 
+		"11": "BFB", 
+		"12": "DFB", 
+		"13": "RESEVERD 0", 
+		"14": "RESEVERD 1", 
+		"15": "RESEVERD 2", 
+		"16": "J95\u00b2 long", 
+		"17": "E95\u00b2"
+	}
+	}, 
+	"OSP TSR Mode": {
+	"comment": "For OSP/TSR function : function gives in this DID its current status whether it receives data from n", 
+	"lists": {
+		"0": "TSR/ Offoroad Mode", 
+		"1": "OSP Mode"
+	}
+	}, 
+	"Camera position in the vehicle.X position": {
+	"comment": "Value between -32768 mm and 32767 mm with a resolution of 1", 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"Steering wheel angle": {
+	"comment": "Value between -3276 and 3276 with a resolution of 1", 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -3276.0, 
+	"unit": "\u00b0"
+	}, 
+	"diagnosticVersion": {
+	"scaled": true, 
+	"comment": "VDIAG"
+	}, 
+	"ECUSerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 20, 
+	"byte": true, 
+	"bitscount": 160, 
+	"comment": "ECU serial number"
+	}, 
+	"Pitch angle default value": {
+	"comment": "Value between -4 and 8\u00b0 with a resolution of 0.001", 
+	"divideby": 1000.0, 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"offset": -4000.0, 
+	"unit": "\u00b0"
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LDW MIN SPEED ACTIV SUP": {
+	"scaled": true, 
+	"comment": "Value between 0 and 200Km/h with a resolution of 1", 
+	"unit": "km/h"
+	}, 
+	"Warning info for calibration": {
+	"comment": "Reason for failure of the calibration", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "No messages", 
+		"1": "Left target contrast warning : check the lighting or cleaning the target, if it does not work change targets.", 
+		"2": "Right target contrast warning : check the lighting or cleaning the target, if it does not work change targets.", 
+		"3": "Right/Left target contrast warning : check the lighting or cleaning the target, if it does not work change targets.", 
+		"4": "Left target position warning (too high) \u00a0: check the position of the target or check the installation of the camera.", 
+		"22": "Left target position warning (too high) and Right target contrast warning and Left target position warning (too much left) : check the position of the target or check the installation of the camera and check the lighting or cleaning the target, if it does not work change targets.", 
+		"4096": "Max yaw range warning (top view clockwise) [CURRENTLY UNUSED] (Bit No 12)", 
+		"8": "Left target position warning (too low) \u00a0: check the position of the target or check the installation of the camera.", 
+		"128": "Right target position warning (too low) : check the position of the target or check the installation of the camera.", 
+		"12": "left target position warning high/low \u00a0:check the position of the target or check the installation of the camera.", 
+		"256": "Right target position warning (too much left) : check the position of the target or check the installation of the camera.", 
+		"16": "Left target position warning (too much left) \u00a0: check the position of the target or check the installation of the camera.", 
+		"512": "Right target position warning (too much right) : check the position of the target or check the installation of the camera.", 
+		"768": "Right target position warning left/right : check the position of the target or check the installation of the camera.", 
+		"32": "Left target position warning (too much right) \u00a0: check the position of the target or check the installation of the camera.", 
+		"1024": "Max roll range warning (forward looking clockwise) : check the installation of the camera", 
+		"8192": "Max yaw range warning (top view counterclockwise) [CURRENTLY UNUSED] (Bit No 13)", 
+		"64": "Right target position warning (too high) : check the position of the target or check the installation of the camera.", 
+		"12288": "Max yaw range warning clockwise/counterclockwise : check the installation of the camera", 
+		"16384": "Max pitch range warning (looking too far up) [CURRENTLY UNUSED] (Bit No 14)", 
+		"136": "Left target position warning (too low) and Right target position warning (too low) : check the position of the target or check the installation of the camera.", 
+		"32768": "Max pitch range warning (looking too far down) [CURRENTLY UNUSED] (Bit No 15)", 
+		"192": "Right target position warning high/low : check the position of the target or check the installation of the camera.", 
+		"2048": "Max roll range warning (forward looking counterclockwise) : check the installation of the camera", 
+		"49152": "Max pitchl range warning up/down : check the installation of the camera", 
+		"3072": "Max roll range warning clockwise/counterclockwise : check the installation of the camera"
+	}
+	}, 
+	"LDW MIN RADIUS ACTIV": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Value between 0 and 65535m with a resolution of 1", 
+	"bitscount": 16, 
+	"unit": "m"
+	}, 
+	"systemSupplierECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 7, 
+	"byte": true, 
+	"bitscount": 56, 
+	"comment": "Software Number (Supplier)"
+	}, 
+	"vehicleManufacturerECUSoftwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Traceability.Serial Number": {
+	"bytesascii": true, 
+	"bytescount": 11, 
+	"byte": true, 
+	"bitscount": 88
+	}, 
+	"Windshield type": {
+	"comment": "Value between 0 and 2 with a resolution of 1 (fix coded)", 
+	"lists": {
+		"0": "Acoustic windshield", 
+		"1": "Acoustic and heated windshield", 
+		"2": "Acoustic and Athermic windshield"
+	}
+	}, 
+	"Tolerance of height from Z": {
+	"comment": "Value between -256 and 256 mm with a resolution of 2", 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"step": 2.0, 
+	"bytescount": 2, 
+	"offset": -256.0, 
+	"unit": "mm"
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"systemSupplierECUSoftwareVersionNumber": {
+	"bytesascii": true, 
+	"bytescount": 12, 
+	"byte": true, 
+	"bitscount": 96, 
+	"comment": "Software Version (Supplier)"
+	}, 
+	"Supply voltage": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"comment": "Value between 6 and 18 with a resolution of 0.1", 
+	"unit": "V", 
+	"offset": 60.0
+	}, 
+	"X_offset after calibration": {
+	"comment": "Value between 170 and 190mpix with a resolution of 0.001 (for calibration)", 
+	"divideby": 1000.0, 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"offset": 170000.0
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"44288": "Internal failure", 
+		"44289": "Over heat", 
+		"44290": "Incomplete configuration", 
+		"44291": "LDW switch", 
+		"44292": "Virgin or Wrong calibration", 
+		"44293": "LDW LED", 
+		"44295": "OSP Failure"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Height of the center of target from the ground": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Value between 0 and 30000 mm with a resolution of 1", 
+	"bitscount": 24, 
+	"unit": "mm"
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Region": {
+	"comment": "Value between 0 and 255 with a resolution of 1 (fix coded)", 
+	"lists": {
+		"0": "Others/Default", 
+		"1": "USA", 
+		"2": "Europe (Right Hand Traffic)", 
+		"3": "Europe (Left Hand Traffic)", 
+		"4": "Russia", 
+		"5": "Japan", 
+		"6": "Australia", 
+		"7": "Korea", 
+		"8": "GCC", 
+		"9": "China", 
+		"10": "Taiwan"
+	}
+	}, 
+	"Headlamps type": {
+	"comment": "Value between 0 and 2 with a resolution of 1", 
+	"lists": {
+		"0": "Halogen", 
+		"1": "Xenon", 
+		"2": "Fulls LED"
+	}
+	}, 
+	"OSP TSR Present Not Present": {
+	"comment": "Activation or not of OSP function.", 
+	"lists": {
+		"0": "OSP/TSR Not Present", 
+		"1": "OSP/TSR Present"
+	}
+	}, 
+	"DTCCount": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "DTC count", 
+	"bitscount": 16, 
+	"signed": true
+	}, 
+	"systemSupplierECUHardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64, 
+	"comment": "Hardware Number (Supplier)"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Camera position in the vehicle.Y position": {
+	"comment": "Value between -32768 mm and 32767 mm with a resolution of 1", 
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "mm"
+	}, 
+	"systemSupplierIdentifier": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Name and address information of the supplier."
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Distance between target logos": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "specific parameter for plant setup 65535mm with the resolution of 1", 
+	"bitscount": 16, 
+	"unit": "mm"
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LDW push button state": {
+	"comment": "Value between 0 and 1 with a resolution of 1 (fix coded)", 
+	"lists": {
+		"0": "off", 
+		"1": "on"
+	}
+	}, 
+	"vehicleManufacturerSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Ordered Part Number - This value shall contain the number of the part ordered by OEM"
+	}, 
+	"OSP NAV SPEED SELECTION": {
+	"comment": "For OSP function : configuration to use or not of \"non-verified\" speed limits from the navigation", 
+	"lists": {
+		"0": "Only verified speed limits", 
+		"1": "All speed limits"
+	}
+	}, 
+	"LDW MIN SPEED ACTIV INF": {
+	"scaled": true, 
+	"comment": "Value between 0 and 200Km/h with a resolution of 1", 
+	"unit": "km/h"
+	}, 
+	"LDW Present Not Present": {
+	"comment": "Activation or not of  LDW function", 
+	"lists": {
+		"0": "LDW Not Present", 
+		"1": "LDW Present"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicle Identification Number"
+	}, 
+	"Yaw angle": {
+	"comment": "for calibration (Value between -4 and 8\u00b0 with a resolution of 0.0001)", 
+	"divideby": 10000.0, 
+	"bitscount": 32, 
+	"signed": true, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"offset": -40000.0, 
+	"unit": "\u00b0"
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"OSP Speed Limiter HMI": {
+	"comment": "Enable or disable the display of OSP speed limiter HMI", 
+	"lists": {
+		"0": "OSP-Speed Limiter HMI Not activated (SpeedLimiterOSPDisplayRequest forced to 0)", 
+		"1": "OSP-Speed Limiter HMI activate"
+	}
+	}, 
+	"AHL Present Not Present": {
+	"comment": "Activation or not of AHL function", 
+	"lists": {
+		"0": "AHL Not Present", 
+		"1": "AHL Present"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"RoutineStatusRecord.RoutineInfo": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "calibration performed", 
+		"1": "calibration failure", 
+		"2": "Calibration in progress"
+	}
+	}, 
+	"Vehicle width": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"comment": "Value between 0 and 4000 mm with a resolution of 1", 
+	"bitscount": 16, 
+	"unit": "mm"
+	}, 
+	"DTCFormatIdentifier": {
+	"comment": "DTC format - Renault/Nissan use value 0 (3 bytes DTC)", 
+	"lists": {
+		"0": "SAE_J2012-DA_DTC", 
+		"1": "ISO_14229-1_DTC", 
+		"2": "SAE_J1939-73_DTC", 
+		"3": "ISO_11992-4_DTC", 
+		"4": "SAE_J2012-DA_WWHOBD_DTC"
+	}
+	}, 
+	"RoutineControlType": {
+	"comment": "Routine control type - VALUES OTHER THAN 1, 2 & 3 ARE RESERVED AND SHOULD NOT BE USED.", 
+	"lists": {
+		"1": "StartRoutine", 
+		"2": "StopRoutine", 
+		"3": "RequestRoutineResults"
+	}
+	}, 
+	"DW Present Not Present": {
+	"comment": "Activation or not of DW function.", 
+	"lists": {
+		"0": "DW Not Present", 
+		"1": "DW Present"
+	}
+	}
+}
+}

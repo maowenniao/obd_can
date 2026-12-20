@@ -1,0 +1,1597 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "7A0", 
+	"funcname": "C-Box", 
+	"funcaddr": "87", 
+	"send_id": "780"
+}, 
+"devices": [
+	{
+	"dtc": 37849, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "USB communication"
+	}, 
+	{
+	"dtc": 37682, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Connector panel"
+	}, 
+	{
+	"dtc": 37872, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Battery"
+	}, 
+	{
+	"dtc": 37725, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "USB controller"
+	}, 
+	{
+	"dtc": 37674, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "USB power"
+	}, 
+	{
+	"dtc": 37699, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "NAND memory"
+	}, 
+	{
+	"dtc": 37700, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "SDRAM memory"
+	}, 
+	{
+	"dtc": 37697, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Data"
+	}
+], 
+"ecuname": "CBox V0.6", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "BT2", 
+	"version": "0000", 
+	"soft": "0000"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "BT2", 
+	"version": "0101", 
+	"soft": "0101"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "BT2", 
+	"version": "0117", 
+	"soft": "0117"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StartDiagnosticSession.Default", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "ECUReset.Soft", 
+	"replybytes": "5101", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"ECUR: reset type (R)": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "DataRead.LogCurrentZone", 
+	"replybytes": "61FF", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"DateOfProgramming": {
+		"firstbyte": 19
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"NumberOfReprogramming": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"RecordMarking": {
+		"firstbyte": 24
+		}, 
+		"CRCLogRecord": {
+		"firstbyte": 25
+		}, 
+		"HourMinutesOfProgramming": {
+		"firstbyte": 22
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FF"
+	}, 
+	{
+	"name": "OutputControl.AudioTone", 
+	"replybytes": "702B02", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"IOControl: ControlOption1": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "302B2000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "DataRead.Identification.RenaultR2"
+	}, 
+	{
+	"name": "ECUReset", 
+	"replybytes": "5140", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"ECUR: reset type (R)": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"ECUR: reset type (S)": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1140"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300100"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"DateOfProgramming": {
+		"firstbyte": 19
+		}, 
+		"ProgrammingToolReference": {
+		"firstbyte": 13
+		}, 
+		"NumberOfReprogramming": {
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"firstbyte": 8
+		}, 
+		"RecordMarking": {
+		"firstbyte": 24
+		}, 
+		"CRCLogRecord": {
+		"firstbyte": 25
+		}, 
+		"HourMinutesOfProgramming": {
+		"firstbyte": 22
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21FD", 
+	"name": "DataRead.LogPreviousZone"
+	}, 
+	{
+	"name": "OutputControl.Start.Availibility", 
+	"replybytes": "700000000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"IOControl: Availibility": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3000"
+	}, 
+	{
+	"name": "DataRead.AudioInputLevel", 
+	"replybytes": "6205070000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AudioInputLevel.AudioLevelRight": {
+		"firstbyte": 4
+		}, 
+		"AudioInputLevel.AudioLevelLeft": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "220507"
+	}, 
+	{
+	"name": "DataRead.LIN_IN", 
+	"replybytes": "62040300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LIN_IN.USB device": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LIN_IN.AudioAnalogJack": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220403"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataRead.AudioOutputLevel", 
+	"replybytes": "620C3400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AudioOutputLevel": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220C34"
+	}, 
+	{
+	"name": "DataRead.PartReference", 
+	"replybytes": "62F18730303030303030303030", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"PartReference": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "DataRead.USBSpeed", 
+	"replybytes": "620C3600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"USBSpeed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220C36"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.MMPartVersion", 
+	"replybytes": "62083300000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"MMPartVersion": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "220833"
+	}, 
+	{
+	"name": "DataWrite.ECUSystem", 
+	"replybytes": "6E0C33", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"ECUSystem": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E0C3300"
+	}, 
+	{
+	"name": "DataWrite.PartReference", 
+	"replybytes": "6EF187", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales"
+	], 
+	"sendbyte_dataitems": {
+		"PartReference": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF18730303030303030303030"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"LID: VIN: C.R.C.": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"LID: VIN: V.I.N.": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "ReadDataByLocalIdentifier: VIN"
+	}, 
+	{
+	"name": "OutputControl.StopAudioTone", 
+	"replybytes": "702B02", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302B11"
+	}, 
+	{
+	"name": "DataRead.AppleVersion", 
+	"replybytes": "62083400000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AppleVersion": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "220834"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTCMask", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCIStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"DTCIStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"DTCIStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"DTCIStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "190200"
+	}, 
+	{
+	"name": "DataWrite.USBSpeed", 
+	"replybytes": "6E0C36", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"USBSpeed": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E0C3600"
+	}, 
+	{
+	"name": "DataRead.LastAfterSalesOperationDate", 
+	"replybytes": "620C01000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"LastAfterSalesOperationDate.LastAfterSaleOperationMonth": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LastAfterSalesOperationDate.LastAfterSaleOperationDay": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LastAfterSalesOperationDate.LastAfterSaleOperationYear": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "220C01"
+	}, 
+	{
+	"name": "OutputControl.StartAudioTone", 
+	"replybytes": "702B02", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "302B20"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21F0", 
+	"name": "DataRead.IdentFirstZone"
+	}, 
+	{
+	"name": "DataRead.ECUSystem", 
+	"replybytes": "620C3300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ECUSystem": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "220C33"
+	}, 
+	{
+	"name": "WriteDataByLocalId.VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"sendbyte_dataitems": {
+		"LID: VIN: C.R.C.": {
+		"firstbyte": 20
+		}, 
+		"LID: VIN: V.I.N.": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.LastAfterSalesOperationDate", 
+	"replybytes": "6E0C01", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"LastAfterSalesOperationDate.LastAfterSaleOperationMonth": {
+		"firstbyte": 5
+		}, 
+		"LastAfterSalesOperationDate.LastAfterSaleOperationDay": {
+		"firstbyte": 4
+		}, 
+		"LastAfterSalesOperationDate.LastAfterSaleOperationYear": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E0C01010106"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21FC", 
+	"name": "DataRead.IdentPreviousZone"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ApprovalNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DateOfProgramming": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"ProgrammingToolReference": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"NumberOfReprogramming": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"ProgrammingSiteReference": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"RecordMarking": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"CRCLogRecord": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"HourMinutesOfProgramming": {
+		"ref": true, 
+		"firstbyte": 22
+		}
+	}, 
+	"deny_sds": [
+		"nosds"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "21F1", 
+	"name": "DataRead.LogFirstZone"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataWrite.AudioOutputLevel", 
+	"replybytes": "6E0C34", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"AudioOutputLevel": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2E0C3400"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"name": "TesterPresent.WithResponse"
+	}, 
+	{
+	"name": "ReadDataByLocalIdentifier: traceability", 
+	"replybytes": "6184", 
+	"deny_sds": [
+		"nosds", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"RDBLID: traceability serial number": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"identification: blanking spaces 2": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"RDBLID: traceability supplier number (ITG)": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"identification: blanking spaces 1": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"RDBLID: traceability year of production": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"RDBLID: traceability week": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataRead.IdentCurrentZone", 
+	"replybytes": "61FE", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FE"
+	}, 
+	{
+	"name": "APVSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}
+], 
+"data": {
+	"LIN_IN.USB device": {
+	"comment": "status of SPDIF line", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not present", 
+		"1": "present"
+	}
+	}, 
+	"LIN_IN.AudioAnalogJack": {
+	"comment": "status of Jack connection", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "not present", 
+		"1": "present"
+	}
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"255": "All"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"RDBLID: traceability year of production": {
+	"comment": "Year of production", 
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "28024", 
+		"2": "283C0"
+	}
+	}, 
+	"LastAfterSalesOperationDate.LastAfterSaleOperationMonth": {
+	"comment": "Last after sales operation month", 
+	"byte": true
+	}, 
+	"ECUSystem": {
+	"comment": "system configuration", 
+	"bitscount": 3, 
+	"lists": {
+		"0": "R2", 
+		"1": "R1", 
+		"2": "LPN", 
+		"3": "ITS"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"HourMinutesOfProgramming": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"USBSpeed": {
+	"comment": "USB speed", 
+	"lists": {
+		"0": "low speed", 
+		"1": "high speed"
+	}
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "HARDW"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"RDBLID: traceability serial number": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "production umber in the week"
+	}, 
+	"ProgrammingToolReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Session Name": {
+	"comment": "type of diagnostic session to be activated", 
+	"lists": {
+		"192": "After sales, development & factory session", 
+		"129": "Default session", 
+		"250": "JCAE specific session 1", 
+		"251": "JCAE specific session 2", 
+		"133": "Main ECU reprogram session"
+	}
+	}, 
+	"DTCIStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"identification: blanking spaces 2": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "blanking spaces"
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"identification: blanking spaces 1": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "blanking spaces"
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"LastAfterSalesOperationDate.LastAfterSaleOperationYear": {
+	"comment": "Last after sales opertion year", 
+	"byte": true
+	}, 
+	"OutputControlCommand": {
+	"comment": "Testing output : Command enumeration", 
+	"lists": {
+		"32": "Start Permanent", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"AudioInputLevel.AudioLevelLeft": {
+	"scaled": true, 
+	"divideby": 50.0, 
+	"comment": "left channel audio input level", 
+	"unit": "V", 
+	"format": "#00.0"
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"RecordMarking": {
+	"byte": true
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LID: VIN: C.R.C.": {
+	"comment": "key code confirming the validity of the VIN, written at Renault factory", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"LastAfterSalesOperationDate.LastAfterSaleOperationDay": {
+	"comment": "Last after sales opertion day", 
+	"byte": true
+	}, 
+	"IOControl: AudioTone:ControlStatus": {
+	"comment": "control status", 
+	"lists": {
+		"1": "Test in progress", 
+		"2": "Test completed", 
+		"18": "problem in the test"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCIStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IOControl: test control": {
+	"comment": "test control", 
+	"lists": {
+		"32": "Start test", 
+		"1": "Status request", 
+		"17": "Stop test"
+	}
+	}, 
+	"CRCLogRecord": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AppleVersion": {
+	"comment": "Apple accessory protocol identification", 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"PartReference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "r\u00e9f\u00e9rence mise \u00e0 jour par l'outil de diag"
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IOControl: Availibility": {
+	"comment": "Request for availibility", 
+	"lists": {
+		"0": "Request for availibility LID from 0 to 19", 
+		"32": "Request for availibility LID from 21 to 39"
+	}
+	}, 
+	"RDBLID: traceability supplier number (ITG)": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "213"
+	}, 
+	"RDBLID: traceability week": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "week number in the year"
+	}, 
+	"DateOfProgramming": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37697": "Data", 
+		"37699": "NAND memory", 
+		"37700": "SDRAM memory", 
+		"37674": "USB power", 
+		"37872": "Battery", 
+		"37682": "Connector panel", 
+		"37849": "USB communication", 
+		"37725": "USB controller"
+	}
+	}, 
+	"ApprovalNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCIStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"NumberOfReprogramming": {
+	"scaled": true
+	}, 
+	"ECUR: reset type (S)": {
+	"comment": "Type of reset asked by the tool", 
+	"lists": {
+		"64": "Configuration reset", 
+		"1": "Hard reset"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCIStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"ProgrammingSiteReference": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"AudioOutputLevel": {
+	"comment": "system configuration", 
+	"lists": {
+		"0": "0.6V max", 
+		"1": "1.2V max"
+	}
+	}, 
+	"OutputControlStatus": {
+	"comment": "Testing output : Status", 
+	"lists": {
+		"0": "no test in progress", 
+		"1": "Running", 
+		"2": "Stopped", 
+		"4": "test NOK"
+	}
+	}, 
+	"MMPartVersion": {
+	"comment": "multimedia part identification", 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"LID: VIN: V.I.N.": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Serial number of the car, written at Renault factory"
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IOControl: ControlOption1": {
+	"comment": "IO Control option 1", 
+	"lists": {
+		"16": "Right Loudspeakers", 
+		"1": "Left Loudspeakers"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"AudioInputLevel.AudioLevelRight": {
+	"scaled": true, 
+	"divideby": 50.0, 
+	"comment": "right channel audio input level", 
+	"unit": "V", 
+	"format": "#00.0"
+	}, 
+	"OutputPermanentControlList": {
+	"comment": "Testing output : List of all output with permanent test", 
+	"lists": {
+		"43": "Audio output line test tone"
+	}
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ECUR: reset type (R)": {
+	"comment": "Type of reset asked by the tool", 
+	"lists": {
+		"64": "Configuration reset", 
+		"1": "Hard reset"
+	}
+	}
+}
+}

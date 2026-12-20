@@ -1,0 +1,237 @@
+{
+ "screens": {
+  "DTC": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "AT_DTC_4_2_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      "RDSDTC-TP-TP"
+     ], 
+     "rect": {
+      "width": 1920, 
+      "top": 240, 
+      "height": 720, 
+      "left": 480
+     }, 
+     "uniquename": "AT_DTC_4_2_1_0"
+    }, 
+    {
+     "text": "AT_DTC_4_2_2", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      "RDSDTC-TP-TP"
+     ], 
+     "rect": {
+      "width": 1875, 
+      "top": 1200, 
+      "height": 825, 
+      "left": 480
+     }, 
+     "uniquename": "AT_DTC_4_2_2_1"
+    }, 
+    {
+     "text": "AT_DTC_4_2_3", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      "RDSDTC-TP-TP"
+     ], 
+     "rect": {
+      "width": 1875, 
+      "top": 2280, 
+      "height": 825, 
+      "left": 480
+     }, 
+     "uniquename": "AT_DTC_4_2_3_2"
+    }, 
+    {
+     "text": "AT_DTC_4_2_4", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      "RDSDTC-TP-TP"
+     ], 
+     "rect": {
+      "width": 1875, 
+      "top": 3360, 
+      "height": 825, 
+      "left": 480
+     }, 
+     "uniquename": "AT_DTC_4_2_4_3"
+    }
+   ], 
+   "width": 9000, 
+   "displays": []
+  }, 
+  "MAIN": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "AT_MAIN_4_1_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "messages": [
+      ""
+     ], 
+     "rect": {
+      "width": 2070, 
+      "top": 360, 
+      "height": 840, 
+      "left": 840
+     }, 
+     "uniquename": "AT_MAIN_4_1_1_0"
+    }
+   ], 
+   "width": 9000, 
+   "displays": []
+  }, 
+  "WS": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [], 
+   "presend": [], 
+   "height": 6000, 
+   "buttons": [
+    {
+     "text": "AT_WS_4_6_1", 
+     "messages": [
+      "ENGINE BREAK ADJUST"
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.All"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataWrite.AEB_LEVEL"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.All"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.All"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.All"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.All"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.All"
+      }
+     ], 
+     "uniquename": "AT_WS_4_6_1_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1800, 
+      "top": 480, 
+      "height": 570, 
+      "left": 480
+     }
+    }, 
+    {
+     "text": "AT_WS_4_6_2", 
+     "messages": [
+      "ATF DATA CLEAR"
+     ], 
+     "send": [
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.ATF_Damege_Data"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataWrite.ATF_DATA_CLEAR"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.ATF_Damege_Data"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataWrite.ATF_DATA_CLEAR"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.ATF_Damege_Data"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataWrite.ATF_DATA_CLEAR"
+      }, 
+      {
+       "Delay": "100", 
+       "RequestName": "DataRead.ATF_Damege_Data"
+      }
+     ], 
+     "uniquename": "AT_WS_4_6_2_1", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1710, 
+      "top": 1560, 
+      "height": 600, 
+      "left": 600
+     }
+    }
+   ], 
+   "width": 9000, 
+   "displays": []
+  }
+ }, 
+ "categories": {
+  "Normal Sequence": [
+   "MAIN", 
+   "DTC", 
+   "WS"
+  ]
+ }
+}

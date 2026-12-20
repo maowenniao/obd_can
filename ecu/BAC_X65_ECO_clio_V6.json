@@ -1,0 +1,534 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "Climatisation", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "29"
+}, 
+"devices": [], 
+"ecuname": "BAC X65 ECO clio V6", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StatusPilotageDesSorties", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Status de la sortie": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 surveiller": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "308001"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"N\u00b0 du logiciel ": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Commande de moteur recy": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"N\u00b0 version": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Code ITG Fournisseur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Auto-calage du volet de recyclage": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Configuration du syst\u00e8me": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"R\u00e9f\u00e9rence RENAULT": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"N\u00b0Hardware": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Type d entr\u00e9es logiques": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"Version avec capteur de pression fr\u00e9on": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"N\u00b0 calibration": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Version climatisation": {
+		"ref": true, 
+		"firstbyte": 26
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "Identification syst\u00e8me"
+	}, 
+	{
+	"name": "D\u00e9butPilotageDesSorties", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 piloter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "308000"
+	}, 
+	{
+	"sentbytes": "308511", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "ArretPilotageLED"
+	}, 
+	{
+	"name": "Requete generique", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Echo Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "21"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"panne moteur de recyclage.": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Pannes pr\u00e9sentes": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"demande LARC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"panne moteur de recyclage": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"panne EEPROM": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"moteur tournant": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"panne EEPROM.": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"R\u00e9gime moteur": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Mode_AC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Vitesse moto ventillateur": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"pr\u00e9sence +12V ACC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Tension alimentation du calculateur": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"demande RECY": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"commande LARC": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Pannes m\u00e9moris\u00e9es": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"demande AC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"pr\u00e9sence du +12 LANT": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"commande recy": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 12, 
+	"sentbytes": "21C0", 
+	"name": "Diagnostic Syst\u00e8me"
+	}, 
+	{
+	"sentbytes": "308011", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "ArretPilotageLunette"
+	}, 
+	{
+	"name": "ArretPilotageDesSorties", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 arreter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "308011"
+	}, 
+	{
+	"sentbytes": "308411", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "ArretPilotageRecyclage"
+	}, 
+	{
+	"name": "ClearDiagInfo", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Effacer toutes les Pannes": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"sentbytes": "308000", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "DebutPilotageLunette"
+	}, 
+	{
+	"sentbytes": "308400", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "DebutPilotageRecyclage"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"configuration": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"variable \u00e0 configurer": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3BD00000", 
+	"name": "Configuration v\u00e9hicule"
+	}, 
+	{
+	"sentbytes": "308500", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "DebutPilotageLED"
+	}
+], 
+"data": {
+	"demande LARC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Sortie \u00e0 arreter": {
+	"lists": {
+		"128": "Lunette arri\u00e8re chauffante LARC", 
+		"132": "Moteur de recyclage", 
+		"133": "Sorties LED"
+	}
+	}, 
+	"panne EEPROM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"R\u00e9gime moteur": {
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "tr/mn"
+	}, 
+	"Mode_AC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Status de la sortie": {
+	"lists": {
+		"0": "- rien - ", 
+		"1": "pilotage EN COURS", 
+		"2": "pilotage TERMINE"
+	}
+	}, 
+	"Pannes m\u00e9moris\u00e9es": {
+	"scaled": true
+	}, 
+	"Tension alimentation du calculateur": {
+	"scaled": true, 
+	"step": 0.1, 
+	"unit": "V", 
+	"format": "#00.0"
+	}, 
+	"variable \u00e0 configurer": {
+	"lists": {
+		"1": "Capteur pression fr\u00e9on - 1 avec - 0 sans", 
+		"2": "Commande moteur recy - 1 permanente - 0 temporisee", 
+		"3": "Type d entr\u00e9es - 1 impulsion - 0 maintenue", 
+		"6": "Auto calage du volet de recy - 1 avec - 0 sans"
+	}
+	}, 
+	"Configuration du syst\u00e8me": {
+	"scaled": true
+	}, 
+	"pr\u00e9sence +12V ACC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"pr\u00e9sence du +12 LANT": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"commande recy": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Ae", 
+		"1": "recy"
+	}
+	}, 
+	"panne moteur de recyclage.": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Commande de moteur recy": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Temporis\u00e9e", 
+		"1": "Permanente"
+	}
+	}, 
+	"Service": {
+	"byte": true
+	}, 
+	"moteur tournant": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Code ITG Fournisseur": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"commande LARC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"R\u00e9f\u00e9rence RENAULT": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"N\u00b0Hardware": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"panne EEPROM.": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Pannes pr\u00e9sentes": {
+	"scaled": true
+	}, 
+	"Sortie \u00e0 surveiller": {
+	"lists": {
+		"128": "Lunette arri\u00e8re chauffante LARC", 
+		"132": "Moteur de recyclage", 
+		"133": "Sorties LED"
+	}
+	}, 
+	"Auto-calage du volet de recyclage": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Sans", 
+		"1": "Avec"
+	}
+	}, 
+	"panne moteur de recyclage": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Effacer toutes les Pannes": {
+	"scaled": true
+	}, 
+	"demande RECY": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Echo Service": {
+	"scaled": true
+	}, 
+	"configuration": {
+	"lists": {
+		"0": "0", 
+		"255": "1"
+	}
+	}, 
+	"N\u00b0 calibration": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Sortie \u00e0 piloter": {
+	"lists": {
+		"128": "Lunette arri\u00e8re chauffante LARC", 
+		"132": "Moteur de recyclage", 
+		"133": "Sorties LED"
+	}
+	}, 
+	"N\u00b0 du logiciel ": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Vitesse moto ventillateur": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"unit": "%"
+	}, 
+	"Type d entr\u00e9es logiques": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Maintenue", 
+		"1": "Impulsion"
+	}
+	}, 
+	"Version avec capteur de pression fr\u00e9on": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "sans", 
+		"1": "avec"
+	}
+	}, 
+	"N\u00b0 version": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"demande AC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Version climatisation": {
+	"lists": {
+		"0": "BAC", 
+		"1": "BAC ECO"
+	}
+	}
+}
+}

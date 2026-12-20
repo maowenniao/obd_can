@@ -1,0 +1,2398 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "770", 
+	"funcname": "HFCK", 
+	"funcaddr": "0F", 
+	"send_id": "750"
+}, 
+"devices": [
+	{
+	"dtc": 37665, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Configuration Vierge ou Incompl\u00e8te"
+	}, 
+	{
+	"dtc": 37674, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Param\u00e8tres accoustiques non valides"
+	}, 
+	{
+	"dtc": 37667, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Mauvaise Conf Equipement Audio"
+	}, 
+	{
+	"dtc": 37632, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "D\u00e9faut Calculateur"
+	}, 
+	{
+	"dtc": 37794, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Equipement Audio Muet sur le CANm"
+	}, 
+	{
+	"dtc": 37654, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Incoh\u00e9rence Versions Flash DSP"
+	}, 
+	{
+	"dtc": 37649, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "D\u00e9faut Liaison S\u00e9rie KMLe - Berceau"
+	}, 
+	{
+	"dtc": 37633, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Sortie eHFCK ON"
+	}, 
+	{
+	"dtc": 37795, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Equipement Affichage Muet sur le CANm"
+	}, 
+	{
+	"dtc": 37650, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "D\u00e9faut Liaison Berceau - T\u00e9l\u00e9phone"
+	}, 
+	{
+	"dtc": 37635, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Entr\u00e9e Microphone"
+	}, 
+	{
+	"dtc": 37636, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Sortie Alimentation Berceau"
+	}, 
+	{
+	"dtc": 37668, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Mauvaise Conf Equipement Afficheur"
+	}, 
+	{
+	"dtc": 37634, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Niveau Tension Batterie"
+	}
+], 
+"ecuname": "HFCK (Kit Main Libre Evolu\u00e9)", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "213", 
+	"version": "0000", 
+	"soft": "0900"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "213", 
+	"version": "0000", 
+	"soft": "0D00"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "213", 
+	"version": "0000", 
+	"soft": "1100"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Ecriture Date APV", 
+	"replybytes": "7BB0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Mois": {
+		"firstbyte": 4
+		}, 
+		"Jour": {
+		"firstbyte": 5
+		}, 
+		"Ann\u00e9e": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB0000000"
+	}, 
+	{
+	"name": "Lecture R\u00e9f\u00e9rence Berceau", 
+	"replybytes": "616D", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"R\u00e9f\u00e9rence software berceau": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"R\u00e9f\u00e9rence hardware berceau": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "216D"
+	}, 
+	{
+	"name": "Tester Present", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"R\u00e9ponse demand\u00e9e": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "IO Micro Temp", 
+	"replybytes": "703A0000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.Niv Mic": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "303A00"
+	}, 
+	{
+	"name": "Ecriture Configuration Syst\u00e8me", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"G\u00e9n\u00e9ration Afficheur": {
+		"firstbyte": 4
+		}, 
+		"Type Afficheur": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Type Kit Main Libre": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"G\u00e9n\u00e9ration Radio": {
+		"firstbyte": 3
+		}, 
+		"Type Radio": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"G\u00e9n\u00e9ration Kit Main Libre": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B62000000000000"
+	}, 
+	{
+	"name": "IO Radio Perm", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Radio": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300020"
+	}, 
+	{
+	"name": "IO RadioTemp", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Radio": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300000"
+	}, 
+	{
+	"name": "IO Micro Status", 
+	"replybytes": "703A0000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.Niv Mic": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "303A01"
+	}, 
+	{
+	"name": "IO Berceau Perm", 
+	"replybytes": "70000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.R\u00e9sultat": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Berceau": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "300020"
+	}, 
+	{
+	"name": "IO Berceau Temp", 
+	"replybytes": "70000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.R\u00e9sultat": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Berceau": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "300000"
+	}, 
+	{
+	"name": "Lecture VIN", 
+	"replybytes": "6181", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "Lecture Tra\u00e7abilit\u00e9", 
+	"replybytes": "6184", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Date de fabrication": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Num\u00e9ro de s\u00e9rie fournisseur": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "IO Micro Stop", 
+	"replybytes": "703A0000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.Niv Mic": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "303A11"
+	}, 
+	{
+	"name": "IO Berceau Status", 
+	"replybytes": "70000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.R\u00e9sultat": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Berceau": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "300001"
+	}, 
+	{
+	"name": "Lecture Configuration Langue", 
+	"replybytes": "616B", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Activation reco vocale langue 4": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 5": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 6": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Choix de la langue": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Activation reco vocale langue 0": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 1": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 2": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 3": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "216B"
+	}, 
+	{
+	"name": "IO Radio Stop", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Radio": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300011"
+	}, 
+	{
+	"name": "Lecture Param\u00e8tres Syst\u00e8me", 
+	"replybytes": "6102", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Niveau de r\u00e9ception gsm du t\u00e9l\u00e9phone": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Vitesse du v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Tension d'alimentation du calculateur": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2102"
+	}, 
+	{
+	"name": "Lecture Codes D\u00e9fauts", 
+	"replybytes": "57", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Panne Courante 10": {
+		"bitoffset": 2, 
+		"firstbyte": 32
+		}, 
+		"Status Panne 8": {
+		"bitoffset": 3, 
+		"firstbyte": 26
+		}, 
+		"Status Panne 9": {
+		"bitoffset": 3, 
+		"firstbyte": 29
+		}, 
+		"Status Panne 2": {
+		"bitoffset": 3, 
+		"firstbyte": 8
+		}, 
+		"Status Panne 3": {
+		"bitoffset": 3, 
+		"firstbyte": 11
+		}, 
+		"Status Panne 1": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"Status Panne 6": {
+		"bitoffset": 3, 
+		"firstbyte": 20
+		}, 
+		"Status Panne 7": {
+		"bitoffset": 3, 
+		"firstbyte": 23
+		}, 
+		"Status Panne 4": {
+		"bitoffset": 3, 
+		"firstbyte": 14
+		}, 
+		"Status Panne 5": {
+		"bitoffset": 3, 
+		"firstbyte": 17
+		}, 
+		"Code Defaut 1": {
+		"firstbyte": 3
+		}, 
+		"Code Defaut 3": {
+		"firstbyte": 9
+		}, 
+		"Code Defaut 2": {
+		"firstbyte": 6
+		}, 
+		"Code Defaut 5": {
+		"firstbyte": 15
+		}, 
+		"Code Defaut 4": {
+		"firstbyte": 12
+		}, 
+		"Code Defaut 7": {
+		"firstbyte": 21
+		}, 
+		"Code Defaut 6": {
+		"firstbyte": 18
+		}, 
+		"Code Defaut 9": {
+		"firstbyte": 27
+		}, 
+		"Code Defaut 8": {
+		"firstbyte": 24
+		}, 
+		"Nombre Codes D\u00e9fauts": {
+		"firstbyte": 2
+		}, 
+		"Status Panne 10": {
+		"bitoffset": 3, 
+		"firstbyte": 32
+		}, 
+		"Panne Historique 10": {
+		"bitoffset": 1, 
+		"firstbyte": 32
+		}, 
+		"Panne Historique 9": {
+		"bitoffset": 1, 
+		"firstbyte": 29
+		}, 
+		"Panne Historique 8": {
+		"bitoffset": 1, 
+		"firstbyte": 26
+		}, 
+		"Panne Historique 7": {
+		"bitoffset": 1, 
+		"firstbyte": 23
+		}, 
+		"Panne Historique 6": {
+		"bitoffset": 1, 
+		"firstbyte": 20
+		}, 
+		"Panne Historique 5": {
+		"bitoffset": 1, 
+		"firstbyte": 17
+		}, 
+		"Panne Historique 4": {
+		"bitoffset": 1, 
+		"firstbyte": 14
+		}, 
+		"Panne Historique 3": {
+		"bitoffset": 1, 
+		"firstbyte": 11
+		}, 
+		"Panne Historique 2": {
+		"bitoffset": 1, 
+		"firstbyte": 8
+		}, 
+		"Panne Historique 1": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Panne Courante 5": {
+		"bitoffset": 2, 
+		"firstbyte": 17
+		}, 
+		"Panne Courante 4": {
+		"bitoffset": 2, 
+		"firstbyte": 14
+		}, 
+		"Panne Courante 7": {
+		"bitoffset": 2, 
+		"firstbyte": 23
+		}, 
+		"Panne Courante 6": {
+		"bitoffset": 2, 
+		"firstbyte": 20
+		}, 
+		"Panne Courante 1": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"Panne Courante 3": {
+		"bitoffset": 2, 
+		"firstbyte": 11
+		}, 
+		"Panne Courante 2": {
+		"bitoffset": 2, 
+		"firstbyte": 8
+		}, 
+		"Code Defaut 10": {
+		"firstbyte": 30
+		}, 
+		"Panne Courante 9": {
+		"bitoffset": 2, 
+		"firstbyte": 29
+		}, 
+		"Panne Courante 8": {
+		"bitoffset": 2, 
+		"firstbyte": 26
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "IO Micro Perm", 
+	"replybytes": "703A0000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.Niv Mic": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "303A20"
+	}, 
+	{
+	"name": "Ecriture Configuration Acoustique", 
+	"replybytes": "7B66", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Param\u00e8tre de configuration acoustique Param\u00e8tres acoustiques": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B66000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "Lecture Configuration Syst\u00e8me", 
+	"replybytes": "6162", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"G\u00e9n\u00e9ration Afficheur": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Type Afficheur": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Type Kit Main Libre": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"G\u00e9n\u00e9ration Radio": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Type Radio": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"G\u00e9n\u00e9ration Kit Main Libre": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2162"
+	}, 
+	{
+	"name": "Lecture Etat Syst\u00e8me", 
+	"replybytes": "6101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Etat saisie code pin": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Etat depuis RAZ touche molette bas": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat signal +ACC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Connexion antenne GSM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat bouton ptt": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Etat depuis RAZ touche sup": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat depuis RAZ touche val": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat depuis RAZ touche repeat syp": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat touche molette haut": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat touche bas": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat signal radio on": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat signal +APC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat touche molette bas": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat depuis RAZ touche volume +": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat depuis RAZ touche volume -": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat touche val": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat touche sup": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat touche volume +": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat connexion r\u00e9seau gsm": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Etat touche volume -": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat touche repeat syp": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat depuis RAZ touche haut": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat t\u00e9l\u00e9phone on": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Etat depuis RAZ touche molette haut": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Etat depuis RAZ bouton ptt": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Etat t\u00e9l\u00e9phone pr\u00e9sent": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Etat touche haut": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat depuis RAZ touche bas": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"R\u00e9f\u00e9rence software": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Num\u00e9ro \u00e9dition": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Identification code diagnostic": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Num\u00e9ro pi\u00e8ce de rechange": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Num\u00e9ro de calibration": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"R\u00e9f\u00e9rence fournisseur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"R\u00e9f\u00e9rence hardware": {
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "Trame identification"
+	}, 
+	{
+	"name": "Output Control", 
+	"replybytes": "70", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.R\u00e9sultat": {
+		"firstbyte": 4
+		}, 
+		"Output Control.Niv Mic": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}, 
+		"Output Permanent Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "300000"
+	}, 
+	{
+	"name": "Ecriture Configuration Langue", 
+	"replybytes": "7B6B", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Activation reco vocale langue 4": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 5": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 6": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Choix de la langue": {
+		"firstbyte": 3
+		}, 
+		"Activation reco vocale langue 0": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 1": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 2": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"Activation reco vocale langue 3": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B6B0000"
+	}, 
+	{
+	"name": "Lecture Date APV", 
+	"replybytes": "61B0", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Mois": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Jour": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Ann\u00e9e": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "21B0"
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"replybytes": "5000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "Clear Diagnostic Information", 
+	"replybytes": "54FF00", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"name": "Ecriture Configuration V\u00e9hicule", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"V\u00e9hicule": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B610000"
+	}, 
+	{
+	"name": "IO Radio Status", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Radio": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300001"
+	}, 
+	{
+	"name": "Lecture Configuration V\u00e9hicule", 
+	"replybytes": "6161", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"V\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2161"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"replybytes": "57", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}, 
+		"Standard Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "IO Berceau Stop", 
+	"replybytes": "70000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control.R\u00e9sultat": {
+		"firstbyte": 4
+		}, 
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Liste Berceau": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "300011"
+	}, 
+	{
+	"name": "Lecture Configuration Acoustique", 
+	"replybytes": "6166", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Lecture Param\u00e8res acoustiques": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2166"
+	}, 
+	{
+	"name": "Ecriture VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}
+], 
+"data": {
+	"Etat saisie code pin": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Saisi NOK", 
+		"1": "Saisi OK"
+	}
+	}, 
+	"Date de fabrication": {
+	"bytesascii": true, 
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48, 
+	"comment": "Date de fabrication"
+	}, 
+	"Etat depuis RAZ touche molette bas": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Type Afficheur": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Calculateur inconnu ou absent", 
+		"1": "A3", 
+		"2": "DbA3 / DbA2", 
+		"3": "Ecran Matriciel", 
+		"4": "OSG"
+	}
+	}, 
+	"R\u00e9f\u00e9rence software berceau": {
+	"comment": "R\u00e9f\u00e9rence fournisseur du soft contenu dans le berceau", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Etat bouton ptt": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Etat depuis RAZ touche sup": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Output Liste Berceau": {
+	"comment": "Liste des io-control en test avec le berceau (bouchon n\u00e9cessaire)", 
+	"lists": {
+		"42": "Liaison S\u00e9rie", 
+		"43": "Sonnerie Tel", 
+		"44": "Son 1 kHz", 
+		"45": "Son 2 kHz"
+	}
+	}, 
+	"Activation reco vocale langue 4": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Activation reco vocale langue 5": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Activation reco vocale langue 6": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Choix de la langue": {
+	"comment": "Choix de la langue", 
+	"lists": {
+		"0": "Francais", 
+		"1": "Anglais", 
+		"2": "Allemand", 
+		"3": "Espagnol", 
+		"4": "Portugais", 
+		"5": "Italien", 
+		"6": "Hollandais"
+	}
+	}, 
+	"Activation reco vocale langue 0": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Etat depuis RAZ touche repeat syp": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Activation reco vocale langue 2": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Activation reco vocale langue 3": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Output Temporary Control List": {
+	"comment": "Liste des io-control de type permanent", 
+	"lists": {
+		"42": "Liaison Berceau - Ligne S\u00e9rie", 
+		"43": "Liaison Berceau - Sonnerie Tel", 
+		"44": "Liaison Berceau - Son 1 kHz", 
+		"45": "Liaison Berceau - Son 2 kHz", 
+		"26": "Liaison Radio - Sonnerie Tel", 
+		"27": "Liaison Radio - Son 1 kHz", 
+		"28": "Liaison Radio - Son 2 kHz", 
+		"58": "Test Micro"
+	}
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"Historical Failure": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Nombre Codes D\u00e9fauts": {
+	"scaled": true, 
+	"comment": "Nombre DTC en m\u00e9moire"
+	}, 
+	"Etat depuis RAZ touche volume +": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Etat depuis RAZ touche volume -": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"R\u00e9ponse demand\u00e9e": {
+	"comment": "R\u00e9ponse demand\u00e9e", 
+	"lists": {
+		"1": "Oui", 
+		"2": "Non"
+	}
+	}, 
+	"Num\u00e9ro \u00e9dition": {
+	"comment": "R\u00e9f\u00e9rence soft DSP (premi\u00e8re moiti\u00e9)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Ann\u00e9e": {
+	"comment": "Date de la derni\u00e8re intervention Apr\u00e8s Vente : Ann\u00e9e", 
+	"byte": true
+	}, 
+	"Etat touche repeat syp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"R\u00e9f\u00e9rence hardware": {
+	"comment": "R\u00e9f\u00e9rence hardware (ref fournisseur)", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Etat depuis RAZ touche haut": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Etat t\u00e9l\u00e9phone on": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Eteint", 
+		"1": "Allum\u00e9"
+	}
+	}, 
+	"Param\u00e8tre de configuration acoustique Param\u00e8tres acoustiques": {
+	"comment": "Param\u00e8tre de configuration acoustique Param\u00e8tres acoustiques", 
+	"bytescount": 132, 
+	"byte": true, 
+	"bitscount": 1056
+	}, 
+	"Output Control.Niv Mic": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually Stopped"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Vehicule identification number"
+	}, 
+	"Num\u00e9ro de calibration": {
+	"comment": "R\u00e9f\u00e9rence soft DSP (deuxi\u00e8me moiti\u00e9)", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Vitesse du v\u00e9hicule": {
+	"comment": "Vitesse du v\u00e9hicule", 
+	"bitscount": 16, 
+	"scaled": true, 
+	"step": 0.01, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"Panne Courante 10": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"CRC": {
+	"comment": "Check sum", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Status Panne 8": {
+	"comment": "D\u00e9finit le status de la panne 8", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 9": {
+	"comment": "D\u00e9finit le status de la panne 9", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 2": {
+	"comment": "D\u00e9finit le status de la panne 2", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 3": {
+	"comment": "D\u00e9finit le status de la panne 3", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 1": {
+	"comment": "D\u00e9finit le status de la panne 1", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 6": {
+	"comment": "D\u00e9finit le status de la panne 6", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 7": {
+	"comment": "D\u00e9finit le status de la panne 7", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 4": {
+	"comment": "D\u00e9finit le status de la panne 4", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Status Panne 5": {
+	"comment": "D\u00e9finit le status de la panne 5", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Code Defaut 1": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 1", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Code Defaut 3": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 3", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Code Defaut 2": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 2", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Mois": {
+	"comment": "Date de la derni\u00e8re intervention Apr\u00e8s Vente : Mois", 
+	"byte": true
+	}, 
+	"Code Defaut 4": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 4", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Code Defaut 7": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 7", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Code Defaut 6": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 6", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37793": "Calculateur en mode limp-home", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Code Defaut 9": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 9", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Code Defaut 8": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 8", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Type Kit Main Libre": {
+	"comment": "Type de calculateur Kit Main Libre", 
+	"bitscount": 3, 
+	"lists": {
+		"0": "Calculateur inconnu ou absent", 
+		"1": "eHFCK JCAE"
+	}
+	}, 
+	"Activation reco vocale langue 1": {
+	"comment": "Activation de la reconnaissance vocale", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "D\u00e9sactiv\u00e9e", 
+		"1": "Activ\u00e9e"
+	}
+	}, 
+	"Etat signal radio on": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"Etat signal +APC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"Etat touche volume -": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Output Permanent Control List": {
+	"comment": "Liste des io-control de type permanent", 
+	"lists": {
+		"43": "Liaison Berceau - Sonnerie Tel", 
+		"44": "Liaison Berceau - Son 1 kHz", 
+		"45": "Liaison Berceau - Son 2 kHz", 
+		"26": "Liaison Radio - Sonnerie Tel", 
+		"27": "Liaison Radio - Son 1 kHz", 
+		"28": "Liaison Radio - Son 2 kHz", 
+		"58": "Test Micro"
+	}
+	}, 
+	"Status Panne 10": {
+	"comment": "D\u00e9finit le status de la panne 10", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Etat touche val": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Etat touche sup": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Etat touche volume +": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"FirstDTC": {
+	"comment": "Valeur du DTC", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut Calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau Tension Batterie", 
+		"37635": "Entr\u00e9e Microphone", 
+		"37636": "Sortie Alimentation Berceau", 
+		"37665": "Configuration Vierge ou Incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37794": "Equipement Audio Muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe - Berceau", 
+		"37650": "D\u00e9faut Liaison Berceau - T\u00e9l\u00e9phone", 
+		"37667": "Mauvaise Conf Equipement Audio", 
+		"37654": "Incoh\u00e9rence Versions Flash DSP", 
+		"37668": "Mauvaise Conf Equipement Afficheur", 
+		"37795": "Equipement Affichage Muet sur le CANm"
+	}
+	}, 
+	"G\u00e9n\u00e9ration Kit Main Libre": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"Type Radio": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Calculateur inconnu ou absent", 
+		"2": "PN6 ou NR", 
+		"4": "Calculateur RadioNav"
+	}
+	}, 
+	"Niveau du signal micro recu par le calculateur": {
+	"scaled": true, 
+	"comment": "Niveau du signal micro recu par le calculateur", 
+	"unit": "%"
+	}, 
+	"Etat depuis RAZ touche molette haut": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Panne Historique 8": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 7": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 6": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 5": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 4": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 3": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 2": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 1": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"R\u00e9f\u00e9rence software": {
+	"comment": "R\u00e9f\u00e9rence software du microcontr\u00f4leur", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Jour": {
+	"comment": "Date de la derni\u00e8re intervention Apr\u00e8s Vente : Jour", 
+	"byte": true
+	}, 
+	"Tension d'alimentation du calculateur": {
+	"scaled": true, 
+	"comment": "Tension d'alimentation du calculateur", 
+	"step": 0.2, 
+	"unit": "V"
+	}, 
+	"Connexion antenne GSM": {
+	"comment": "Etat du branchement de l'antenne", 
+	"bitscount": 2, 
+	"lists": {
+		"1": "Non connect\u00e9", 
+		"2": "Connect\u00e9", 
+		"3": "Connexion non testable"
+	}
+	}, 
+	"Niveau de r\u00e9ception gsm du t\u00e9l\u00e9phone": {
+	"scaled": true, 
+	"comment": "Niveau de r\u00e9ception gsm du t\u00e9l\u00e9phone", 
+	"unit": "%"
+	}, 
+	"G\u00e9n\u00e9ration Afficheur": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"Output Liste Radio": {
+	"comment": "Liste des io-control en test avec la radio", 
+	"lists": {
+		"26": "Sonnerie Tel", 
+		"27": "Son 1 kHz", 
+		"28": "Son 2 kHz"
+	}
+	}, 
+	"R\u00e9f\u00e9rence hardware berceau": {
+	"comment": "R\u00e9f\u00e9rence fournisseur hardware du berceau", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Num\u00e9ro de s\u00e9rie fournisseur": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Num\u00e9ro de s\u00e9rie fournisseur"
+	}, 
+	"Panne Historique 9": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Etat depuis RAZ bouton ptt": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"R\u00e9f\u00e9rence fournisseur": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "R\u00e9f\u00e9rence fournisseur"
+	}, 
+	"Lecture Param\u00e8res acoustiques": {
+	"comment": "Lecture de la r\u00e9f\u00e9rence des param\u00e8tres acoustiques", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Output Control.R\u00e9sultat": {
+	"lists": {
+		"128": "OK", 
+		"127": "NOK"
+	}
+	}, 
+	"Code Defaut 10": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 10", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"Identification code diagnostic": {
+	"comment": "Identification code diagnostic", 
+	"byte": true
+	}, 
+	"Etat touche molette bas": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Etat signal +ACC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"Etat depuis RAZ touche val": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}, 
+	"Etat touche haut": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Etat touche bas": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"Num\u00e9ro pi\u00e8ce de rechange": {
+	"comment": "Num\u00e9ro pi\u00e8ce de rechange", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Etat touche molette haut": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Relach\u00e9", 
+		"1": "Appuy\u00e9"
+	}
+	}, 
+	"G\u00e9n\u00e9ration Radio": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"Panne Courante 2": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Historique 10": {
+	"comment": "D\u00e9finit si la panne en question est historique ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Etat connexion r\u00e9seau gsm": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non connect\u00e9 au r\u00e9seau GSM", 
+		"1": "Connect\u00e9 au r\u00e9seau GSM"
+	}
+	}, 
+	"Code Defaut 5": {
+	"comment": "Code d\u00e9faut m\u00e9moris\u00e9 en position 5", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37632": "D\u00e9faut calculateur", 
+		"37633": "Sortie eHFCK ON", 
+		"37634": "Niveau tension batterie", 
+		"37635": "Entr\u00e9e microphone", 
+		"37636": "Sortie alimentation berceau", 
+		"37665": "Configuration vierge ou incompl\u00e8te", 
+		"37674": "Param\u00e8tres accoustiques non valides", 
+		"37667": "Mauvaise configuration \u00e9quipement audio", 
+		"37794": "Equipement audio muet sur le CANm", 
+		"37649": "D\u00e9faut Liaison S\u00e9rie KMLe-Berceau", 
+		"37651": "D\u00e9faut berceau", 
+		"37793": "Calculateur en mode limp-home", 
+		"37654": "Incoh\u00e9rence version flash DSP", 
+		"37668": "Mauvaise configuration \u00e9quipement afficheur", 
+		"37795": "Equipement affichage muet sur le CANm"
+	}
+	}, 
+	"NDTC": {
+	"scaled": true, 
+	"comment": "Nombre DTC en m\u00e9moire"
+	}, 
+	"Etat t\u00e9l\u00e9phone pr\u00e9sent": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Pr\u00e9sent"
+	}
+	}, 
+	"Standard Fault": {
+	"comment": "D\u00e9finit le status de la panne", 
+	"bitscount": 5, 
+	"lists": {
+		"1": "circuit ouvert", 
+		"2": "court circuit \u00e0 la masse", 
+		"3": "court circuit au plus batterie", 
+		"4": "param\u00e8tre en but\u00e9e mini", 
+		"5": "param\u00e8tre en but\u00e9e maxi", 
+		"6": "Incoh\u00e9rence,non plausible", 
+		"7": "absence de signal", 
+		"8": "en dessous du seuil min", 
+		"9": "au dessus du seuil max", 
+		"10": "niveau bas permanent", 
+		"11": "niveau haut permanent", 
+		"12": "lignes en court circuit", 
+		"13": "anomalie \u00e9lectronique interne", 
+		"14": "anomalie r\u00e9seau", 
+		"15": "diagnostic distant", 
+		"16": "communication perturb\u00e9e", 
+		"17": "microcoupures", 
+		"18": "tension anormale", 
+		"19": "valeur hors limites", 
+		"20": "circuit ouvert ou court circuit masse", 
+		"21": "circuit ouvert ou court circuit au plus batterie", 
+		"22": "initalisation / configuration invalide"
+	}
+	}, 
+	"Panne Courante 5": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Courante 4": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Courante 7": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Courante 6": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Courante 1": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Courante 3": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Session Name": {
+	"comment": "Session diagnostique", 
+	"lists": {
+		"192": "Session usine / apr\u00e8s vente", 
+		"129": "Session par d\u00e9faut", 
+		"133": "Session reprogrammation \u00b5C principal", 
+		"137": "Session reprogrammation DSP"
+	}
+	}, 
+	"V\u00e9hicule": {
+	"comment": "V\u00e9hicule", 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "Vierge", 
+		"1": "X73", 
+		"2": "X81", 
+		"5": "X76", 
+		"6": "X83", 
+		"7": "X70", 
+		"8": "X73 Phase 2", 
+		"9": "X74 Phase 2", 
+		"13": "B84", 
+		"14": "J84", 
+		"18": "X85", 
+		"19": "X77", 
+		"20": "B84 Phase 2", 
+		"21": "J84 Phase 2", 
+		"22": "X91", 
+		"23": "X92", 
+		"24": "X93", 
+		"25": "J81 Phase 2", 
+		"26": "X44", 
+		"27": "X61"
+	}
+	}, 
+	"Panne Courante 9": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Panne Courante 8": {
+	"comment": "D\u00e9finit si la panne est  courante ou non", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Non", 
+		"1": "Oui"
+	}
+	}, 
+	"Etat depuis RAZ touche bas": {
+	"comment": "Indique si le calculateur \u00e0 vu un signal depuis sa derni\u00e8re RAZ", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Aucun appui depuis derni\u00e8re RAZ", 
+		"1": "Au moins un appui depuis derni\u00e8re RAZ"
+	}
+	}
+}
+}

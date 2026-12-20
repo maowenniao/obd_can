@@ -1,0 +1,1085 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "Climatisation", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "29"
+}, 
+"devices": [], 
+"ecuname": "J64 R\u00e9gul\u00e9e", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "StatusPilotageDesSorties", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"receivebyte_dataitems": {
+		"Status de la sortie": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 surveiller": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "308001"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"N\u00b0 version": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Code ITG Fournisseur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"N\u00b0 du logiciel": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Configuration du syst\u00e8me": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"R\u00e9f\u00e9rence RENAULT": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Version avec Direction \u00e0 Droite": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"N\u00b0Hardware": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Version avec sonde \u00e9vaporateur": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"N\u00b0 calibration": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Version climatisation": {
+		"ref": true, 
+		"firstbyte": 26
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "Identification syst\u00e8me"
+	}, 
+	{
+	"name": "07-DebutPilotage Moteur distribution", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Sens de pilotage Distrib": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "308600"
+	}, 
+	{
+	"sentbytes": "308711", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "18-ArretPilotageMoteur Mixage"
+	}, 
+	{
+	"name": "05-DebutPilotage Moteur Recyclage", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Sens de pilotage Recy": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "308400"
+	}, 
+	{
+	"sentbytes": "308611", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "17-ArretPilotage Moteur Distribution"
+	}, 
+	{
+	"name": "Requete generique", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Echo Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Service": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "21"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Panne pr\u00e9sente CO sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Panne m\u00e9moris\u00e9e CO sonde Temp. Air Souffl\u00e9 Pieds": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Tension alimentation du calculateur": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Panne m\u00e9moris\u00e9e moteur de mixage": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Temp\u00e9rature ext\u00e9rieure": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"pr\u00e9sence du +12 LANT": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"commande recy": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Panne pr\u00e9sente CO sonde Temp. Air Souffl\u00e9 Pieds": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Panne m\u00e9moris\u00e9e CO sonde Temp. \u00e9vaporateur": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Panne pr\u00e9sente moteur de recyclage": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Signe TASA\u00e9ration": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Panne pr\u00e9sente CC sonde Temp. Air Souffl\u00e9 Pieds": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Panne m\u00e9moris\u00e9e CC sonde Temp. Air Souffl\u00e9 Pieds": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Panne m\u00e9moris\u00e9e CO sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Panne pr\u00e9sente moteur de distribution": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Panne m\u00e9moris\u00e9e EEPROM": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Panne m\u00e9moris\u00e9e CO retour vitesse": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Panne pr\u00e9sente CC sonde Temp. \u00e9vaporateur": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Panne pr\u00e9sente CC sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Panne m\u00e9moris\u00e9e CC sonde Temp. int\u00e9rieur": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Temp\u00e9rature \u00e9vaporateur": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Position du volet de distribution": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Panne pr\u00e9sente CC sonde Temp. int\u00e9rieur": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Panne m\u00e9moris\u00e9e moteur de distribution": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Panne pr\u00e9sente CO sonde Temp. \u00e9vaporateur": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Panne pr\u00e9sente CO sonde Temp. int\u00e9rieur": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Pannes m\u00e9moris\u00e9es 1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"demande RECY": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Pannes m\u00e9moris\u00e9es 2": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Pannes pr\u00e9sentes 2": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Signe Temp\u00e9rature Ext\u00e9rieure": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Pannes pr\u00e9sentes 1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Panne pr\u00e9sente CO retour vitesse": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Signe TASPieds": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Panne pr\u00e9sente moteur de mixage": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Panne pr\u00e9sente EEPROM": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Position du volet de mixage": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Vitesse moto ventillateur": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Temp\u00e9rature Air Souffl\u00e9 Pieds": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"pr\u00e9sence +12V ACC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Signe Temp\u00e9rature Int\u00e9rieure": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Panne m\u00e9moris\u00e9e CC sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Signe Temp\u00e9rature Evaporateur": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Temp\u00e9rature Air Souffl\u00e9 A\u00e9ration": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Panne m\u00e9moris\u00e9e moteur de recyclage": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Panne m\u00e9moris\u00e9e CO sonde Temp. int\u00e9rieur": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Panne m\u00e9moris\u00e9e CC sonde Temp. \u00e9vaporateur": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"demande AC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Temp\u00e9rature Int\u00e9rieure": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 20, 
+	"sentbytes": "21C0", 
+	"name": "Diagnostic Syst\u00e8me"
+	}, 
+	{
+	"name": "00-D\u00e9butPilotage des Sorties", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 piloter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "308000"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Sens de pilotage Mixage": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "308700", 
+	"name": "08-DebutPilotage Moteur mixage"
+	}, 
+	{
+	"sentbytes": "308000", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "01-D\u00e9butPilotage GMV habitacle"
+	}, 
+	{
+	"sentbytes": "308111", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "12-ArretPilotageAC_CYCLE"
+	}, 
+	{
+	"sentbytes": "308500", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "06-DebutPilotageT\u00e9moins de FCT"
+	}, 
+	{
+	"sentbytes": "308100", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "02-D\u00e9butPilotage AC_CYCLE"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"configuration": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"variable \u00e0 configurer": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"sentbytes": "3BD00200", 
+	"name": "Configuration v\u00e9hicule"
+	}, 
+	{
+	"sentbytes": "308011", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "11-ArretPilotageGMV habitacle"
+	}, 
+	{
+	"name": "ClearDiagInfo", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Effacer toutes les Pannes": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"sentbytes": "308411", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "15-ArretPilotageMoteurRecyclage"
+	}, 
+	{
+	"name": "10-ArretPilotageDesSorties", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Sortie \u00e0 arreter": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "308011"
+	}, 
+	{
+	"sentbytes": "308511", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "16-ArretPilotage T\u00e9moins de Fct"
+	}
+], 
+"data": {
+	"Effacer toutes les Pannes": {
+	"scaled": true
+	}, 
+	"Panne pr\u00e9sente CO sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+	"comment": "Panne pr\u00e9sente CO sonde Temp. Air Souffl\u00e9 A\u00e9ration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Sortie \u00e0 arreter": {
+	"comment": "Sortie \u00e0 arr\u00eater", 
+	"lists": {
+		"128": "GMV habitacle", 
+		"132": "Moteur de recyclage", 
+		"133": "T\u00e9moins Fct", 
+		"134": "Moteur de distribution", 
+		"135": "Moteur de mixage", 
+		"136": "AC_CYCLE"
+	}
+	}, 
+	"Service": {
+	"byte": true
+	}, 
+	"Panne m\u00e9moris\u00e9e CO sonde Temp. Air Souffl\u00e9 Pieds": {
+	"comment": "Panne m\u00e9moris\u00e9e CO sonde Temp. Air Souffl\u00e9 Pieds", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"N\u00b0 du logiciel": {
+	"comment": "Num\u00e9ro du logiciel", 
+	"byte": true
+	}, 
+	"Panne pr\u00e9sente CO retour vitesse": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Status de la sortie": {
+	"comment": "Status de la sortie", 
+	"lists": {
+		"0": "- rien -", 
+		"1": "pilotage EN COURS", 
+		"2": "pilotage TERMINE", 
+		"241": "pilotage SENS INVERSE EN COURS"
+	}
+	}, 
+	"Tension alimentation du calculateur": {
+	"scaled": true, 
+	"comment": "Tension d' alimentation du calculateur", 
+	"step": 0.1, 
+	"unit": "V"
+	}, 
+	"variable \u00e0 configurer": {
+	"comment": "variable \u00e0 configurer", 
+	"lists": {
+		"2": "Version avec information temp\u00e9rature \u00e9vaporateur", 
+		"3": "Version avec Direction \u00e0 droite"
+	}
+	}, 
+	"Sens de pilotage Mixage": {
+	"lists": {
+		"0": "Vers tout froid", 
+		"240": "Vers tout chaud"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e moteur de mixage": {
+	"comment": "Panne m\u00e9moris\u00e9e moteur de mixage", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CO sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+	"comment": "Panne m\u00e9moris\u00e9e CO sonde Temp. Air Souffl\u00e9 A\u00e9ration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Temp\u00e9rature ext\u00e9rieure": {
+	"scaled": true, 
+	"step": 0.5, 
+	"bitscount": 7, 
+	"unit": "\u00b0C"
+	}, 
+	"pr\u00e9sence du +12 LANT": {
+	"comment": "Pr\u00e9sence du +12 LANT", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"commande recy": {
+	"comment": "Commande recy", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Ae", 
+		"1": "recy"
+	}
+	}, 
+	"Signe TASA\u00e9ration": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "+", 
+		"1": "-"
+	}
+	}, 
+	"Panne pr\u00e9sente CO sonde Temp. Air Souffl\u00e9 Pieds": {
+	"comment": "Panne pr\u00e9sente CO sonde Temp. Air Souffl\u00e9 Pieds", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Sortie \u00e0 piloter": {
+	"comment": "Sortie \u00e0 piloter", 
+	"lists": {
+		"128": "GMV habitacle", 
+		"132": "Moteur de recyclage", 
+		"133": "T\u00e9moins Fct", 
+		"134": "Moteur de distribution", 
+		"135": "moteur de mixage", 
+		"136": "AC_CYCLE"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CO sonde Temp. \u00e9vaporateur": {
+	"comment": "Panne m\u00e9moris\u00e9e CO sonde Temp. \u00e9vaporateur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"N\u00b0 version": {
+	"comment": "Num\u00e9ro de version", 
+	"byte": true
+	}, 
+	"Code ITG Fournisseur": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"Panne m\u00e9moris\u00e9e moteur de distribution": {
+	"comment": "Panne m\u00e9moris\u00e9e moteur de distrubution", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CC sonde Temp. Air Souffl\u00e9 Pieds": {
+	"comment": "Panne m\u00e9moris\u00e9e CC sonde Temp. Air Souffl\u00e9 Pieds", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Sens de pilotage Distrib": {
+	"lists": {
+		"0": "Vers A\u00e9rateur", 
+		"240": "Vers D\u00e9gi"
+	}
+	}, 
+	"R\u00e9f\u00e9rence RENAULT": {
+	"comment": "R\u00e9f\u00e9rence RENAULT", 
+	"byte": true
+	}, 
+	"Panne pr\u00e9sente moteur de distribution": {
+	"comment": "Panne pr\u00e9sente moteur de distrubution", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e EEPROM": {
+	"comment": "Panne m\u00e9moris\u00e9e EEPROM", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CO retour vitesse": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N\u00b0Hardware": {
+	"comment": "Num\u00e9ro de Hardware", 
+	"byte": true
+	}, 
+	"Panne pr\u00e9sente CC sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+	"comment": "Panne pr\u00e9sente CC sonde Temp. Air Souffl\u00e9 A\u00e9ration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CC sonde Temp. int\u00e9rieur": {
+	"comment": "Panne m\u00e9moris\u00e9e CC sonde Temp. Int\u00e9rieure", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Temp\u00e9rature \u00e9vaporateur": {
+	"scaled": true, 
+	"comment": "Temp\u00e9rature \u00e9vaporateur", 
+	"step": 0.5, 
+	"bitscount": 7, 
+	"unit": "\u00b0C"
+	}, 
+	"Panne pr\u00e9sente CC sonde Temp. \u00e9vaporateur": {
+	"comment": "Panne pr\u00e9sente CC sonde Temp. \u00e9vaporateur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Position du volet de distribution": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"comment": "Position du volet de distribution", 
+	"unit": "%"
+	}, 
+	"Sens de pilotage Recy": {
+	"lists": {
+		"0": "Vers AE", 
+		"240": "Vers RECY"
+	}
+	}, 
+	"Sortie \u00e0 surveiller": {
+	"comment": "Sortie \u00e0 surveiller", 
+	"lists": {
+		"128": "GMV habitacle", 
+		"132": "Moteur de recyclage", 
+		"133": "T\u00e9moins Fct", 
+		"134": "Moteur de distribution", 
+		"135": "Moteur de mixage", 
+		"136": "AC_CYCLE"
+	}
+	}, 
+	"Panne pr\u00e9sente CC sonde Temp. int\u00e9rieur": {
+	"comment": "Panne pr\u00e9sente CC sonde Temp. Int\u00e9rieure", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne pr\u00e9sente CC sonde Temp. Air Souffl\u00e9 Pieds": {
+	"comment": "Panne pr\u00e9sente CC sonde Temp. Air Souffl\u00e9 Pieds", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne pr\u00e9sente CO sonde Temp. \u00e9vaporateur": {
+	"comment": "Panne pr\u00e9sente CO sonde Temp. \u00e9vaporateur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Pannes m\u00e9moris\u00e9es 1": {
+	"scaled": true, 
+	"comment": "Pannes m\u00e9moris\u00e9es 1", 
+	"format": "bin"
+	}, 
+	"Panne pr\u00e9sente moteur de recyclage": {
+	"comment": "Panne pr\u00e9sente moteur de recyclage", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"demande RECY": {
+	"comment": "demande RECY", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Echo Service": {
+	"scaled": true
+	}, 
+	"Pannes m\u00e9moris\u00e9es 2": {
+	"scaled": true, 
+	"comment": "Pannes m\u00e9moris\u00e9es 2", 
+	"format": "bin"
+	}, 
+	"Pannes pr\u00e9sentes 2": {
+	"scaled": true, 
+	"comment": "Pannes pr\u00e9sentes 2", 
+	"format": "bin"
+	}, 
+	"Signe Temp\u00e9rature Ext\u00e9rieure": {
+	"comment": "Temp\u00e9rature Ext\u00e9rieur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "+", 
+		"1": "-"
+	}
+	}, 
+	"Pannes pr\u00e9sentes 1": {
+	"scaled": true, 
+	"comment": "Pannes pr\u00e9sentes 1", 
+	"format": "bin"
+	}, 
+	"Panne pr\u00e9sente CO sonde Temp. int\u00e9rieur": {
+	"comment": "Panne pr\u00e9sente CO sonde Temp. Int\u00e9rieure", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Signe TASPieds": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "+", 
+		"1": "-"
+	}
+	}, 
+	"Panne pr\u00e9sente moteur de mixage": {
+	"comment": "Panne pr\u00e9sente moteur de mixage", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"configuration": {
+	"lists": {
+		"0": "0", 
+		"255": "1"
+	}
+	}, 
+	"N\u00b0 calibration": {
+	"comment": "Num\u00e9ro de calibration", 
+	"byte": true
+	}, 
+	"Panne pr\u00e9sente EEPROM": {
+	"comment": "Panne pr\u00e9sente EEPROM", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Position du volet de mixage": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"comment": "Position du volet de mixage", 
+	"unit": "%"
+	}, 
+	"Vitesse moto ventillateur": {
+	"scaled": true, 
+	"divideby": 100.0, 
+	"comment": "Vitesse moto ventilateur", 
+	"unit": "%"
+	}, 
+	"Temp\u00e9rature Air Souffl\u00e9 Pieds": {
+	"scaled": true, 
+	"comment": "Temp\u00e9rature d' Air souffl\u00e9 1", 
+	"step": 0.5, 
+	"bitscount": 7, 
+	"unit": "\u00b0C"
+	}, 
+	"Configuration du syst\u00e8me": {
+	"scaled": true, 
+	"comment": "Configuration du syst\u00e8me", 
+	"format": "bin"
+	}, 
+	"pr\u00e9sence +12V ACC": {
+	"comment": "Pr\u00e9sence +12 V ACC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Signe Temp\u00e9rature Int\u00e9rieure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "+", 
+		"1": "-"
+	}
+	}, 
+	"Version avec Direction \u00e0 Droite": {
+	"comment": "Version avec Direction \u00e0 Droite", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "sans", 
+		"1": "avec"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CC sonde Temp. Air Souffl\u00e9 A\u00e9ration": {
+	"comment": "Panne m\u00e9moris\u00e9e CC sonde Temp. Air Souffl\u00e9 A\u00e9ration", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Version avec sonde \u00e9vaporateur": {
+	"comment": "Version avec sonde \u00e9vaporateur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "sans", 
+		"1": "avec"
+	}
+	}, 
+	"Signe Temp\u00e9rature Evaporateur": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "+", 
+		"1": "-"
+	}
+	}, 
+	"Temp\u00e9rature Air Souffl\u00e9 A\u00e9ration": {
+	"scaled": true, 
+	"comment": "Temp\u00e9rature d' Air souffl\u00e9 1", 
+	"step": 0.5, 
+	"bitscount": 7, 
+	"unit": "\u00b0C"
+	}, 
+	"Panne m\u00e9moris\u00e9e moteur de recyclage": {
+	"comment": "Panne m\u00e9moris\u00e9e moteur de recyclage", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CO sonde Temp. int\u00e9rieur": {
+	"comment": "Panne m\u00e9moris\u00e9e CO sonde Temp. Int\u00e9rieure", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"Panne m\u00e9moris\u00e9e CC sonde Temp. \u00e9vaporateur": {
+	"comment": "Panne m\u00e9moris\u00e9e CC sonde Temp. \u00e9vaporateur", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "d\u00e9faut"
+	}
+	}, 
+	"demande AC": {
+	"comment": "demande AC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "on"
+	}
+	}, 
+	"Temp\u00e9rature Int\u00e9rieure": {
+	"scaled": true, 
+	"comment": "Temp\u00e9rature Int\u00e9rieur", 
+	"step": 0.5, 
+	"bitscount": 7, 
+	"unit": "\u00b0C"
+	}, 
+	"Version climatisation": {
+	"comment": "Version climatisation : J64 R\u00e9gul\u00e9e", 
+	"lists": {
+		"0": "BAC", 
+		"1": "J64 R\u00e9gul\u00e9e"
+	}
+	}
+}
+}

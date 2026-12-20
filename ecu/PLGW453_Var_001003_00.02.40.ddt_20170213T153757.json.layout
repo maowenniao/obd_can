@@ -1,0 +1,1515 @@
+{
+ "screens": {
+  "Status": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Status", 
+     "bbox": {
+      "width": 4950, 
+      "top": 360, 
+      "height": 390, 
+      "left": 3240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock/Unlock ECU", 
+     "bbox": {
+      "width": 1800, 
+      "top": 2400, 
+      "height": 315, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicule Identification", 
+     "bbox": {
+      "width": 1800, 
+      "top": 3795, 
+      "height": 465, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SCC Contract Certificate ID", 
+     "bbox": {
+      "width": 2505, 
+      "top": 5430, 
+      "height": 315, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SCC Contract Certificate Validity", 
+     "bbox": {
+      "width": 2565, 
+      "top": 6030, 
+      "height": 390, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "ReadData.Lock ECU Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.VIN"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.SCC Contract Certificate ID Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.SCC Contract Certificate Validity Read"
+    }
+   ], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Read ALL", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "ReadData.Lock ECU Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.VIN"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.SCC Contract Certificate ID Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.SCC Contract Certificate Validity Read"
+      }
+     ], 
+     "uniquename": "Read ALL_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1500, 
+      "top": 1320, 
+      "height": 600, 
+      "left": 5160
+     }
+    }
+   ], 
+   "width": 12180, 
+   "displays": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Lock", 
+     "request": "ReadData.Lock ECU Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1960, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 4560
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "VIN", 
+     "request": "DataRead.VIN", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3625, 
+      "top": 3720, 
+      "height": 300, 
+      "left": 4320
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "VIN CRC", 
+     "request": "DataRead.VIN", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1930, 
+      "top": 4200, 
+      "height": 300, 
+      "left": 5160
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "SCC_Contract_ID", 
+     "request": "DataRead.SCC Contract Certificate ID Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 5325, 
+      "height": 300, 
+      "left": 4350
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "SCC_Contract_Validity", 
+     "request": "DataRead.SCC Contract Certificate Validity Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4000, 
+      "top": 6015, 
+      "height": 300, 
+      "left": 4350
+     }
+    }
+   ]
+  }, 
+  "PLC": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PLC Functions and Timings", 
+     "bbox": {
+      "width": 4950, 
+      "top": 345, 
+      "height": 360, 
+      "left": 3240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SmartCharging Communication (ISO15118)Initializing time", 
+     "bbox": {
+      "width": 3480, 
+      "top": 2880, 
+      "height": 480, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "SmartCharging Communication (ISO15118) Enable", 
+     "bbox": {
+      "width": 3600, 
+      "top": 3720, 
+      "height": 450, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Support SmartCharging Communication in nominal  Control Pilot duty cycle", 
+     "bbox": {
+      "width": 3720, 
+      "top": 4560, 
+      "height": 420, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "MPDT Communication Enable", 
+     "bbox": {
+      "width": 3360, 
+      "top": 5520, 
+      "height": 390, 
+      "left": 960
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.PLC Functions and Timings Read"
+    }
+   ], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Read ALL", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.PLC Functions and Timings Read"
+      }
+     ], 
+     "uniquename": "Read ALL_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1500, 
+      "top": 1200, 
+      "height": 600, 
+      "left": 4920
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "SCC Initialization time", 
+     "request": "DataRead.PLC Functions and Timings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1965, 
+      "top": 2880, 
+      "height": 300, 
+      "left": 5400
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "SCC Module", 
+     "request": "DataRead.PLC Functions and Timings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1965, 
+      "top": 3765, 
+      "height": 300, 
+      "left": 5400
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "Support SCC in Mode 3", 
+     "request": "DataRead.PLC Functions and Timings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1965, 
+      "top": 4590, 
+      "height": 300, 
+      "left": 5400
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "KOM module available", 
+     "request": "DataRead.PLC Functions and Timings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1965, 
+      "top": 5415, 
+      "height": 300, 
+      "left": 5400
+     }
+    }
+   ]
+  }, 
+  "Vehicule Codings": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Wake up output", 
+     "bbox": {
+      "width": 2250, 
+      "top": 6120, 
+      "height": 300, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Second output (not used)", 
+     "bbox": {
+      "width": 2250, 
+      "top": 6960, 
+      "height": 300, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Vehicle Codings", 
+     "bbox": {
+      "width": 4950, 
+      "top": 360, 
+      "height": 465, 
+      "left": 3240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Hot Country", 
+     "bbox": {
+      "width": 1800, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Charger type", 
+     "bbox": {
+      "width": 1800, 
+      "top": 3120, 
+      "height": 300, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Precond will continue for this amount of time after departure time", 
+     "bbox": {
+      "width": 3720, 
+      "top": 3840, 
+      "height": 480, 
+      "left": 1080
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Wake up duration", 
+     "bbox": {
+      "width": 2250, 
+      "top": 4680, 
+      "height": 300, 
+      "left": 1560
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Time needed before PLGW re authorize the charging process", 
+     "bbox": {
+      "width": 3600, 
+      "top": 5280, 
+      "height": 480, 
+      "left": 1080
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.Vehicle Codings Read"
+    }
+   ], 
+   "height": 8220, 
+   "buttons": [
+    {
+     "text": "Read ALL", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.Vehicle Codings Read"
+      }
+     ], 
+     "uniquename": "Read ALL_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1500, 
+      "top": 1200, 
+      "height": 600, 
+      "left": 5160
+     }
+    }
+   ], 
+   "width": 12060, 
+   "displays": [
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "HotCountry", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 2400, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "OBL Variant", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 3135, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "Precond extension time", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 3900, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "WakeUp Duration", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 4635, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "Minimum S2 open time", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 5355, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "Digital output 2 enable", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 6885, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "Digital ouput 1 enable", 
+     "request": "DataRead.Vehicle Codings Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1815, 
+      "top": 6105, 
+      "height": 300, 
+      "left": 5100
+     }
+    }
+   ]
+  }, 
+  "On OFF Peak Tariff": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Weekend Power", 
+     "bbox": {
+      "width": 2250, 
+      "top": 5550, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Activation State", 
+     "bbox": {
+      "width": 2250, 
+      "top": 6300, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "On/Off Peak Settings", 
+     "bbox": {
+      "width": 4950, 
+      "top": 360, 
+      "height": 420, 
+      "left": 3240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Weekday Time", 
+     "bbox": {
+      "width": 1800, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Weekday Cost", 
+     "bbox": {
+      "width": 1800, 
+      "top": 2550, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Weekday Power", 
+     "bbox": {
+      "width": 1800, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Weekend Time", 
+     "bbox": {
+      "width": 2250, 
+      "top": 4050, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Weekend Cost", 
+     "bbox": {
+      "width": 1800, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.OnOff_Peak_Tariff_WeekDay_CostVector Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.OnOff_Peak_Tariff_Weekday_PowerVector Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.OnOff_Peak_Tariff_WeekDay_TimeVector Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.OnOff_Peak_Tariff_Weekend_CostVector Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.OnOff_Peak_Tariff_Weekend_PowerVector Read"
+    }, 
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.OnOff_Peak_Tariff_Weekend_TimeVector Read"
+    }
+   ], 
+   "height": 8100, 
+   "buttons": [
+    {
+     "text": "Read ALL", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.OnOff_Peak_Tariff_WeekDay_CostVector Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.OnOff_Peak_Tariff_Weekday_PowerVector Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.OnOff_Peak_Tariff_WeekDay_TimeVector Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.OnOff_Peak_Tariff_Weekend_CostVector Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.OnOff_Peak_Tariff_Weekend_PowerVector Read"
+      }, 
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.OnOff_Peak_Tariff_Weekend_TimeVector Read"
+      }
+     ], 
+     "uniquename": "Read ALL_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1500, 
+      "top": 960, 
+      "height": 360, 
+      "left": 4920
+     }
+    }
+   ], 
+   "width": 11940, 
+   "displays": [
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Information Weekday Time Array", 
+     "request": "DataRead.OnOff_Peak_Tariff_WeekDay_TimeVector Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6450, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Information Weekday Cost Vector", 
+     "request": "DataRead.OnOff_Peak_Tariff_WeekDay_CostVector Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4005, 
+      "top": 2550, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Information Weekday Power Vector", 
+     "request": "DataRead.OnOff_Peak_Tariff_Weekday_PowerVector Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6450, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Information Weekend Time Vector", 
+     "request": "DataRead.OnOff_Peak_Tariff_Weekend_TimeVector Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6450, 
+      "top": 4050, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Information Weekend Cost Vector", 
+     "request": "DataRead.OnOff_Peak_Tariff_Weekend_CostVector Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 4005, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Information Weekend Power Vector", 
+     "request": "DataRead.OnOff_Peak_Tariff_Weekend_PowerVector Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 6450, 
+      "top": 5550, 
+      "height": 300, 
+      "left": 4500
+     }
+    }, 
+    {
+     "color": "rgb(128,255,0)", 
+     "text": "On-Off-peak Tariff Active", 
+     "request": "DataRead.OnOff_Peak_Tariff_ActivationState Read", 
+     "width": 15, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 1950, 
+      "top": 6300, 
+      "height": 300, 
+      "left": 4500
+     }
+    }
+   ]
+  }, 
+  "Driver configuration": {
+   "inputs": [], 
+   "color": "rgb(255,255,255)", 
+   "labels": [
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Forced EVSE validation", 
+     "bbox": {
+      "width": 2250, 
+      "top": 5550, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Validation in case of EVSE found", 
+     "bbox": {
+      "width": 2985, 
+      "top": 6300, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "PLC Driver Configuration", 
+     "bbox": {
+      "width": 4950, 
+      "top": 360, 
+      "height": 465, 
+      "left": 3240
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 14.0
+     }, 
+     "alignment": "2"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Reserved", 
+     "bbox": {
+      "width": 1800, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Suppress any validation", 
+     "bbox": {
+      "width": 2280, 
+      "top": 2550, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Skip EVSE without validation support", 
+     "bbox": {
+      "width": 3300, 
+      "top": 3300, 
+      "height": 420, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Use coded Tx Prescaler table", 
+     "bbox": {
+      "width": 2760, 
+      "top": 4050, 
+      "height": 300, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Skip validation with known EVSE", 
+     "bbox": {
+      "width": 3240, 
+      "top": 4800, 
+      "height": 600, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }, 
+    {
+     "color": "rgb(255,255,255)", 
+     "text": "Validation in case of EVSE potentially found", 
+     "bbox": {
+      "width": 3240, 
+      "top": 7050, 
+      "height": 360, 
+      "left": 900
+     }, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "1", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "alignment": "0"
+    }
+   ], 
+   "presend": [
+    {
+     "Delay": "0", 
+     "RequestName": "DataRead.PLC Driver configuration Read"
+    }
+   ], 
+   "height": 8100, 
+   "buttons": [
+    {
+     "text": "Read ALL", 
+     "messages": [
+      ""
+     ], 
+     "send": [
+      {
+       "Delay": "0", 
+       "RequestName": "DataRead.PLC Driver configuration Read"
+      }
+     ], 
+     "uniquename": "Read ALL_0", 
+     "font": {
+      "bold": "0", 
+      "name": "MS Sans Serif", 
+      "italic": "0", 
+      "size": 8.25
+     }, 
+     "rect": {
+      "width": 1560, 
+      "top": 1080, 
+      "height": 360, 
+      "left": 5520
+     }
+    }
+   ], 
+   "width": 11820, 
+   "displays": [
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "Reserved", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 1800, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "SuppressAnyValidation", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 2550, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "SkipEVSEsWithoutValidationSupport", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 3300, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "UseCodedTxPrescalerTable", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 4050, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "SkipValidationWithKnownEVSE", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 4800, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "ForcedEvseValidation", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 5550, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "ValidationInCaseOfEvseFound", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 6300, 
+      "height": 300, 
+      "left": 5100
+     }
+    }, 
+    {
+     "color": "rgb(0,255,64)", 
+     "text": "ValidationInCaseOfEvsePotentiallyFound", 
+     "request": "DataRead.PLC Driver configuration Read", 
+     "width": 0, 
+     "fontcolor": "rgb(0,0,0)", 
+     "font": {
+      "bold": "0", 
+      "name": "Arial", 
+      "italic": "0", 
+      "size": 10.0
+     }, 
+     "rect": {
+      "width": 3000, 
+      "top": 7050, 
+      "height": 300, 
+      "left": 5100
+     }
+    }
+   ]
+  }
+ }, 
+ "categories": {
+  "Status": [
+   "Status"
+  ], 
+  "Configuration": [
+   "PLC", 
+   "Vehicule Codings", 
+   "Driver configuration"
+  ], 
+  "On/Off Peak settings": [
+   "On OFF Peak Tariff"
+  ]
+ }
+}

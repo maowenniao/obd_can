@@ -1,0 +1,5937 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "764", 
+	"funcname": "Climatisation", 
+	"funcaddr": "29", 
+	"send_id": "744"
+}, 
+"devices": [
+	{
+	"dtc": 37147, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Oxydant"
+	}, 
+	{
+	"dtc": 37124, 
+	"devicedata": {
+		"IH_EvapTemp": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "EvapTemp"
+	}, 
+	{
+	"dtc": 37234, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "RearMixActr"
+	}, 
+	{
+	"dtc": 37163, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "VrefAQS"
+	}, 
+	{
+	"dtc": 37219, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "RearDistActr"
+	}, 
+	{
+	"dtc": 37282, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "TrizoneFrontPanel"
+	}, 
+	{
+	"dtc": 37284, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "AutoRearPanel"
+	}, 
+	{
+	"dtc": 37121, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IncarTemp"
+	}, 
+	{
+	"dtc": 37217, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "DefActr"
+	}, 
+	{
+	"dtc": 37125, 
+	"devicedata": {
+		"VehicleType": "0", 
+		"ClimatArea": "0", 
+		"WindshieldType": "0", 
+		"ACVersion": "0", 
+		"Right/LeftHandDrive": "0", 
+		"SolarSensorConfiguration": "0", 
+		"PulleyRatio": "0", 
+		"EvaporatorSensorPresence": "0", 
+		"AirQualitySensorConfiguration": "0", 
+		"CompressorType": "0", 
+		"PTCVersion": "0"
+	}, 
+	"dtctype": 2, 
+	"name": "ECU"
+	}, 
+	{
+	"dtc": 61443, 
+	"devicedata": {
+		"ILW_VBatt": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "VBatt"
+	}, 
+	{
+	"dtc": 37232, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "LeftMixActr"
+	}, 
+	{
+	"dtc": 37280, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "ManuFrontPanel"
+	}, 
+	{
+	"dtc": 37123, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "RHumidity"
+	}, 
+	{
+	"dtc": 37200, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "LINSupply"
+	}, 
+	{
+	"dtc": 37132, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "MicroBlowerOutput"
+	}, 
+	{
+	"dtc": 37218, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "DisActr"
+	}, 
+	{
+	"dtc": 37233, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "RightMixActr"
+	}, 
+	{
+	"dtc": 37130, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "BlowerFanFeedBack"
+	}, 
+	{
+	"dtc": 37133, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "RelayControl"
+	}, 
+	{
+	"dtc": 37131, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Reductor"
+	}, 
+	{
+	"dtc": 37122, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "LeftSolarLevel"
+	}, 
+	{
+	"dtc": 37138, 
+	"devicedata": {
+		"IH_RightSolarLevel": "0"
+	}, 
+	"dtctype": 0, 
+	"name": "RightSolarLevel"
+	}, 
+	{
+	"dtc": 37129, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "BlowerFanSpeed"
+	}, 
+	{
+	"dtc": 37281, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "DualzoneFrontPanel"
+	}, 
+	{
+	"dtc": 37216, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "RecyActr"
+	}, 
+	{
+	"dtc": 37179, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "HeatAQS"
+	}
+], 
+"ecuname": "Clim X91 V06", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "A52", 
+	"version": "0000", 
+	"soft": "0000"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "A52", 
+	"version": "0000", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "A52", 
+	"version": "0000", 
+	"soft": "0006"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "WriteDataByLocalId.CompressorTypeConfigDefaultValue", 
+	"replybytes": "7B07", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B07C1"
+	}, 
+	{
+	"name": "WriteDataByLocalId.AirQualitySensorConfig", 
+	"replybytes": "7B0B", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"AirQualitySensorConfiguration": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0B01"
+	}, 
+	{
+	"name": "WriteDataByLocalId.EvapSensorConfigInitValue", 
+	"replybytes": "7B09", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0900"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_F4R", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B087F"
+	}, 
+	{
+	"name": "WriteDataByLocalId.VehicleIdentification", 
+	"replybytes": "7B81", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8101010101010101010101010101010101010101"
+	}, 
+	{
+	"name": "DataRead.ActPosReqByHLS", 
+	"replybytes": "6127", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OH_RearMixActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"IH_RightMixActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"OH_RightMixActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"IH_RecyActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"OH_RecyActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"OH_DistActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"IH_LeftMixActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"OH_LeftMixActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_DistActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"OH_DefActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_RearDistActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"OH_RearDistActrRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"IH_RearMixActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"IH_DefActrPosition": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 16, 
+	"sentbytes": "2127"
+	}, 
+	{
+	"name": "ECUReset", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "1101", 
+	"replybytes": "5101"
+	}, 
+	{
+	"name": "ReadDataByIdentifier.EngineeringSoftwareNumber", 
+	"replybytes": "629101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"EngineeringSoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229101"
+	}, 
+	{
+	"name": "DataRead.SystGlobalConfig", 
+	"replybytes": "6101", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VehicleType": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ClimatArea": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PulleyRatio": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"CompressorType": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Right/LeftHandDrive": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"SolarSensorConfiguration": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"WindshieldType": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"EvaporatorSensorPresence": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"AirQualitySensorConfiguration": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ACVersion": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"PTCVersion": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PTCVersionConfigInitValue", 
+	"replybytes": "7B04", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0400"
+	}, 
+	{
+	"name": "DataRead.NbOfLINActuators", 
+	"replybytes": "6110", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Number of LIN Actuators": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2110"
+	}, 
+	{
+	"name": "WriteDataByLocalId.CompressorTypeConfigInitValue", 
+	"replybytes": "7B07", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0700"
+	}, 
+	{
+	"name": "WriteMemoryByAddress", 
+	"replybytes": "7D00000000", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryAdressToWrite": {
+		"firstbyte": 2
+		}, 
+		"MemoryDataToBeRecorded": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "3D0000000000"
+	}, 
+	{
+	"name": "WriteDataByLocalId.SolarSensorConfigDefaultValue", 
+	"replybytes": "7B0A", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0A03"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "WriteDataByLocalId.ClimatAreaConfigDefaultValue", 
+	"replybytes": "7B05", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0501"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Developpement", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 2, 
+	"sentbytes": "1086", 
+	"replybytes": "5086"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfigInitValue", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0800"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DataRecord": {
+		"firstbyte": 4
+		}, 
+		"DataIdentifierToWrite": {
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "2E000000", 
+	"name": "WriteDataByIdentifier"
+	}, 
+	{
+	"name": "CommunicationControl", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ControlTypeResponse": {
+		"firstbyte": 2
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"ControlType": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "280001"
+	}, 
+	{
+	"name": "DataRead.VehiculeManufacturerSparPartNumber", 
+	"replybytes": "62F187", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RenaultSparePartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"name": "WriteDataByLocalId.VehicleTypeConfigDefaultValue", 
+	"replybytes": "7B02", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0201"
+	}, 
+	{
+	"name": "ReadMemoryByAddressSupplierMode", 
+	"replybytes": "6300", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemorySizeToBeReadSupplierMode": {
+		"firstbyte": 5
+		}, 
+		"MemoryAddressToReadSupplierMode": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "2300000000"
+	}, 
+	{
+	"name": "WriteDataByLocalId.EvapSensorConfigDefaultValue", 
+	"replybytes": "7B09", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0902"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PTCVersionConfig", 
+	"replybytes": "7B04", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"PTCVersion": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0401"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "59060000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagnostic", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "10C0", 
+	"replybytes": "50C0"
+	}, 
+	{
+	"name": "WriteDataByLocalId.WindshieldConfigDefaultValue", 
+	"replybytes": "7B0C", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0C01"
+	}, 
+	{
+	"name": "DataRead.CPBDataInfo", 
+	"replybytes": "6124", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IH_DistUpPushToggle": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"IH_RearTempDnLongPushState": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"IH_FrontPanelResetState": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"IH_ManuBlowerUpLongPushState": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"OLB_ManuDistDisplay": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"OLB_ManuTempDisplay": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"IH_RightTempDnLongPushState": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"OLB_ManuClearnessIndic": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"IH_ManuPanelResetState": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"IH_ManuBlowerDnPushToggle": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"IH_ManuDistUpLongPushState": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"IH_BlowerDnPushToggle": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"IH_ACPushToggle": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"OLB_MicroBlowerReq": {
+		"bitoffset": 1, 
+		"firstbyte": 8
+		}, 
+		"OLB_RearTempDisplay": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_ManuRearDefPushToggle": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"OLB_IndicDimming": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"IH_ManuRecyPushToggle": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"IH_BlowerUpLongPushState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"IH_RecyLongPushState": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"OLB_ACIndic": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_BlowerUpPushToggle": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"IH_LeftTempDnPushToggle": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_DistDnLongPushState": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"IH_RearPanelResetState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"IH_RightTempUpPushToggle": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"OLB_ManuACIndic": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"IH_ManuDistDnLongPushState": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Reserved_for_OLB_ManuTempSymbDisplay": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"IH_AutoFastLongPushState": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"IH_ManuTempUpLongPushState": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"OLB_RightTempDisplay": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"OLB_ManuRearDefIndic": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"OLB_AutoNormalIndic": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Reserved_for_OLB_StopFrontPanelIndic": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"IH_ManuDistUpPushToggle": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"IH_AutoFastPushToggle": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"OLB_ManuIndicDimming": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"IH_ManuDistDnPushToggle": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"IH_DistDnPushToggle": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"IH_RecyPushToggle": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"IH_BlowerDnLongPushState": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"OLB_RecyIndic": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_LeftTempDnLongPushState": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_RightTempUpLongPushState": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_RearTempUpLongPushState": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"OLB_BackLightDimming": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"OLB_LeftTempDisplay": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Reserved_for_OLB_RearControlIndic": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_RearTempDnPushToggle": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"IH_ManuBlowerDnLongPushState": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"IH_ManuTempUpPushToggle": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"IH_RightTempDnPushToggle": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_RearDefPushToggle": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"OLB_ManuRecyIndic": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"OLB_BlowerLevelDisplay": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"IH_StopPushToggle": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"IH_ClearnessPushToggle": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"OLB_ManuScreenDimming": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"IH_AutoNormalLongPushState": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"OLB_AutoFastIndic": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_ManuACPushToggle": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"OLB_ManuBackLightDimming": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"OLB_RearDefrostIndic": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"OLB_DistDisplay": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"IH_ManuTempDnPushToggle": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"OLB_AutoModeDisplay": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_AutoNormalPushToggle": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"IH_AutoSoftLongPushState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"OLB_AutoSoftIndic": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_DistUpLongPushState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"IH_AutoSoftPushToggle": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"IH_ManuBlowerUpPushToggle": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"OLB_ManuBlowerLevelDisplay": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"OLB_ClearnessIndic": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"OLB_ScreenDimming": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"IH_RearLongPushState": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"IH_ManuTempDnLongPushState": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"IH_RearPushToggle": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"IH_ManuACLongPushState": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"IH_LeftTempUpPushToggle": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_ManuClearnessPushToggle": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"IH_RearTempUpPushToggle": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"IH_LeftTempUpLongPushState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 18
+		}
+	}, 
+	"minbytes": 24, 
+	"sentbytes": "2124"
+	}, 
+	{
+	"name": "OutputControl.Stop", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300111"
+	}, 
+	{
+	"name": "WriteDataByLocalId.ACVersionConfigInitValue", 
+	"replybytes": "7B03", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0300"
+	}, 
+	{
+	"name": "DataRead.VehicleIdentfication", 
+	"replybytes": "6181", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_M4R", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B087C"
+	}, 
+	{
+	"name": "WriteDataByLocalId.SteeringDriveConfig", 
+	"replybytes": "7B06", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Right/LeftHandDrive": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0602"
+	}, 
+	{
+	"name": "WriteDataByLocalId.ACVersionConfig", 
+	"replybytes": "7B03", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ACVersion": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0312"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PTCVersionConfigDefaultValue", 
+	"replybytes": "7B04", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0401"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataRead.TracabilityInfo", 
+	"replybytes": "6184", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"UnitaryDataTraceability": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "DataWrite.VehiculeManufacturerSparPartNumber", 
+	"replybytes": "6EF187", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"RenaultSparePartNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF18700000000000000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "WriteDataByLocalId.SolarSensorConfigInitValue", 
+	"replybytes": "7B0A", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0A00"
+	}, 
+	{
+	"name": "WriteDataByLocalId.SteeringDriveConfigInitValue", 
+	"replybytes": "7B06", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0600"
+	}, 
+	{
+	"name": "WriteDataByLocalId.VehicleTypeConfig", 
+	"replybytes": "7B02", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VehicleType": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0201"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Programming", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "1085", 
+	"replybytes": "5085"
+	}, 
+	{
+	"name": "StartDiagnosticSession.Defaut", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"minbytes": 2, 
+	"sentbytes": "1081", 
+	"replybytes": "5081"
+	}, 
+	{
+	"name": "DataRead.CANData", 
+	"replybytes": "6122", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IH_CoolingFanSpeedStatus": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ACCoolingFanSpeedRequest": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Clim_CANHS_R01_7": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Clim_CANHS_R01_8": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ACCompValveRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"IH_EngineStatus_R": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_VehicleState": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"IH_ACCompAuthorized": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"ACVbatTempoMaintain": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_NightRheostatedLightMaxPerCent": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"IH_EngineStopOrigineRequest": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"ACCompClutchRequest": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ACCompPowerUsed": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_VisibleSolarLevelInfo": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"IH_ACCompValveDefault": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"FrontDefrostRequest": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"IH_Children_InhibitionState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ACCompWorkingMode": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ACMinEngineIdleSpeedRequest": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"IH_EngineRPM": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"ILW_DiagMuxON": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"PTCNumberThermalRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"IH_LeftSolarLevel": {
+		"bitoffset": 3, 
+		"firstbyte": 15
+		}, 
+		"IH_SupposedCustomerDeparture": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"RearDefrostRequest": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Blower_State": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_EngineCoolantTemp": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"IH_PTC_ThermalRegulatorFreeze": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"IH_ExternalTemp": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"IH_DayNightStatusForBackLights": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"IH_ACCompClutchStatus": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"IH_UserIdentification": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"IH_ElectricalPowerDrived": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"IH_ACCompClutchDefault": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"IH_ACHighPressureSensor": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"ILW_DischargedVbatTempoRequest": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"IH_VehicleOutputSideLockedToggle": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"ILW_GenericApplicativeDiagEnable": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"ClimCustomerAction": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"IH_ACCompValveCurrent": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"ACCompRequest": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_RightSolarLevel": {
+		"bitoffset": 3, 
+		"firstbyte": 16
+		}
+	}, 
+	"minbytes": 27, 
+	"sentbytes": "2122"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_V9X", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0883"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfigDefaultValue", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0889"
+	}, 
+	{
+	"name": "WriteDataByLocalId.WindshieldConfig", 
+	"replybytes": "7B0C", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"WindshieldType": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0C01"
+	}, 
+	{
+	"name": "WriteMemoryByAddressSupplierMode", 
+	"replybytes": "7D00000000", 
+	"deny_sds": [
+		"nosds", 
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemoryDataToBeRecordedSupplierMode": {
+		"firstbyte": 6
+		}, 
+		"MemoryAdressToWriteSupplierMode": {
+		"firstbyte": 2
+		}, 
+		"WritingLengthSupplierMode": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "3D0000000100"
+	}, 
+	{
+	"name": "WriteDataByLocalId.AirQualitySensorConfigInitValue", 
+	"replybytes": "7B0B", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0B00"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DefrostActuator.mode": {
+		"firstbyte": 4
+		}, 
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}, 
+		"RearMixingActuator.mode": {
+		"firstbyte": 4
+		}, 
+		"RecyclingActuator.mode": {
+		"firstbyte": 4
+		}, 
+		"RearDistActuator.mode": {
+		"firstbyte": 4
+		}, 
+		"RightMixingActuator.mode": {
+		"firstbyte": 4
+		}, 
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"OutputControl.OnOff": {
+		"firstbyte": 4
+		}, 
+		"RearControlPanelLighting.mode": {
+		"firstbyte": 4
+		}, 
+		"FrontControlPanelLighting.mode": {
+		"firstbyte": 4
+		}, 
+		"LeftMixingActuator.mode": {
+		"firstbyte": 4
+		}, 
+		"Feet VentActuator.mode": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30010001"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"PulleyRatio": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0883"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_K9K", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0879"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "DataRead.Identification.RenaultR2"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_K4M", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B087D"
+	}, 
+	{
+	"name": "DataRead.FBC_FM", 
+	"replybytes": "6126", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"MicroMotorControl_OCFM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftSolarSensor_OCFM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RearMixActuatorInternalDiag_ERFM": {
+		"bitoffset": 2, 
+		"firstbyte": 8
+		}, 
+		"RightSolarSensor_OCFM": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AQS_VrefSupply_BAT_SCFM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"TrizoneFrontPanel_DCFM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ManuFrontPanel_DCFM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AQS_HeatSupply_SCFM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AQS_Oxydant_OCFM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EvapTempSensor_SCFM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AutoRearPanel_DCFM": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"HumiditySensor_OCFM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"HumiditySensor_BFFM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"AQS_VrefSupply_GND_SCFM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RearMixActuator_DCFM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"BizoneFrontPanel_DCFM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"EEPROM_ERFM": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"EvapTempSensor_OCFM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VBattDiag_FM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftSolarSensor_SCFM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"FanSpeedCtl_NPFM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"AQS_Oxydant_SCFM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RecyActuator_DCFM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FanSpeedFB_OCFM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RearDistActuatorInternalDiag_ERFM": {
+		"bitoffset": 1, 
+		"firstbyte": 8
+		}, 
+		"LINSupply_GND_SCFM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftMixActuatorInternalDiag_ERFM": {
+		"bitoffset": 6, 
+		"firstbyte": 8
+		}, 
+		"MicroMotorControl_SCFM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AQS_Reductor_SCFM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RightMixActuatorInternalDiag_ERFM": {
+		"bitoffset": 5, 
+		"firstbyte": 8
+		}, 
+		"RightMixActuator_DCFM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DistActuatorInternalDiag_ERFM": {
+		"bitoffset": 3, 
+		"firstbyte": 8
+		}, 
+		"RearDistActuator_DCFM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"AQS_HeatSupply_OCFM": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DefActuatorInternalDiag_ERFM": {
+		"bitoffset": 7, 
+		"firstbyte": 8
+		}, 
+		"Config_ErFM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"LeftMixActuator_DCFM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DistActuator_DCFM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"IncarTempSensor_OCFM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AQS_Reductor_OCFM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"IncarTempSensor_SCFM": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DefActuator_DCFM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FanSpeedFB_SCFM": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RightSolarSensor_SCFM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RecyActuatorInternalDiag_ERFM": {
+		"bitoffset": 4, 
+		"firstbyte": 8
+		}, 
+		"HumiditySensor_SCFM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2126"
+	}, 
+	{
+	"name": "WriteDataByLocalId.VehicleTypeConfigInitValue", 
+	"replybytes": "7B02", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0200"
+	}, 
+	{
+	"name": "DataRead.StateData", 
+	"replybytes": "6121", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IH_EvapTemp": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IH_LeftSolarLevel": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"IH_BlowerVoltRatio": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"VL_ActiveDiagnosticSession": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"IH_RHumidity": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"IH_IncarTemp": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"IH_ReductorRatio": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"OLB_MicroBlowerReq": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"ILW_OxydantRatio": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"ILW_VBatt": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"IH_OxydantRatio": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"IH_RightSolarLevel": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"OH_BlowerRequest": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"ILW_ReductorRatio": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "2121"
+	}, 
+	{
+	"name": "WriteDataByLocalId.CompressorTypeConfig", 
+	"replybytes": "7B07", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CompressorType": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B07C1"
+	}, 
+	{
+	"name": "DataWrite.VehicleManufacturerKitAssemblyPartNumber", 
+	"replybytes": "6EF18E", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"RenaultKitAssemblyPartNumber": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2EF18E00000000000000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59023900000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "WriteDataByLocalId.ClimatAreaConfigInitValue", 
+	"replybytes": "7B05", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0500"
+	}, 
+	{
+	"name": "WriteDataByLocalId.AirQualitySensorConfigDefaultValue", 
+	"replybytes": "7B0B", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0B02"
+	}, 
+	{
+	"name": "WriteDataByLocalId.EvapSensorConfig", 
+	"replybytes": "7B09", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"EvaporatorSensorPresence": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0901"
+	}, 
+	{
+	"name": "DataRead.MultiplexNetworkDiag", 
+	"replybytes": "618291", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"M_Bus_OFF": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CurrentFaultMute": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"M_ECM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CurrentFaultECM": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MessagesSetReference": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"M_BCM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"M_BRK": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ConfirmedFaultBCM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"M_Mute": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CLIM_Absent": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"M_USM": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"CurrentFaultBus_OFF": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ConfirmedFaultABS": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ConfirmedFaultBus_OFF": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CurrentFaultABS": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CurrentFaultUSM": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ConfirmedFaultECM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ConfirmedFaultMute": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CurrentFaultBCM": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ConfirmedFaultUSM": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 26
+		}
+	}, 
+	"minbytes": 62, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "WriteDataByLocalId.SolarSensorConfig", 
+	"replybytes": "7B0A", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SolarSensorConfiguration": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0A02"
+	}, 
+	{
+	"name": "ReadMemoryByAddress", 
+	"replybytes": "6300", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MemorySizeToBeRead": {
+		"firstbyte": 6
+		}, 
+		"MemoryAddressToRead": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "23000000000000"
+	}, 
+	{
+	"name": "WriteDataByLocalId.ACVersionConfigDefaultValue", 
+	"replybytes": "7B03", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0312"
+	}, 
+	{
+	"name": "DataRead.VehicleManufacturerKitAssemblyPartNumber", 
+	"replybytes": "62F18E", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"RenaultKitAssemblyPartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F18E"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "WriteDataByLocalId.ClimatAreaConfig", 
+	"replybytes": "7B05", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ClimatArea": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0501"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_V4Y", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0889"
+	}, 
+	{
+	"name": "WriteDataByLocalId.RemoteWorkingModeConfig", 
+	"replybytes": "7B1F", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"KH_RemoteEnable": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1F00"
+	}, 
+	{
+	"name": "WriteDataByLocalId.PulleyRatioConfig_M9R", 
+	"replybytes": "7B08", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0883"
+	}, 
+	{
+	"name": "OutputControl.Status", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300101"
+	}, 
+	{
+	"name": "WriteDataByLocalId.SteeringDriveConfigDefaultValue", 
+	"replybytes": "7B06", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0602"
+	}, 
+	{
+	"name": "WriteDataByLocalIdentifier", 
+	"replybytes": "7B00", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"RecordLocalIdentifier": {
+		"firstbyte": 2
+		}, 
+		"ValueToBeWritten": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B00000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataRead.FBC_FP", 
+	"replybytes": "6125", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AQS_Oxydant_OCFP": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AQS_HeatSupply_SCFP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RightSolarSensor_SCFP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ManuFrontPanel_DCFP": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"TrizoneFrontPanel_DCFP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AQS_VrefSupply_BAT_SCFP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RearMixActuatorInternalDiag_ERFP": {
+		"bitoffset": 2, 
+		"firstbyte": 8
+		}, 
+		"RightSolarSensor_OCFP": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DefActuator_DCFP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"LeftSolarSensor_OCFP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VBattDiag_FP": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FanSpeedCtl_NPFP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LeftSolarSensor_SCFP": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"EvapTempSensor_OCFP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"EEPROM_ERFP": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RearMixActuator_DCFP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"BizoneFrontPanel_DCFP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AQS_VrefSupply_GND_SCFP": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"HumiditySensor_BFFP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"AutoRearPanel_DCFP": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"HumiditySensor_OCFP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DistActuatorInternalDiag_ERFP": {
+		"bitoffset": 3, 
+		"firstbyte": 8
+		}, 
+		"RearDistActuator_DCFP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RightMixActuator_DCFP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"RightMixActuatorInternalDiag_ERFP": {
+		"bitoffset": 5, 
+		"firstbyte": 8
+		}, 
+		"DistActuator_DCFP": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"EvapTempSensor_SCFP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"LeftMixActuatorInternalDiag_ERFP": {
+		"bitoffset": 6, 
+		"firstbyte": 8
+		}, 
+		"LINSupply_GND_SCFP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"MicroMotorControl_SCFP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FanSpeedFB_OCFP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"AQS_Reductor_SCFP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RearDistActuatorInternalDiag_ERFP": {
+		"bitoffset": 1, 
+		"firstbyte": 8
+		}, 
+		"AQS_Oxydant_SCFP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RecyActuatorInternalDiag_ERFP": {
+		"bitoffset": 4, 
+		"firstbyte": 8
+		}, 
+		"DefActuatorInternalDiag_ERFP": {
+		"bitoffset": 7, 
+		"firstbyte": 8
+		}, 
+		"HumiditySensor_SCFP": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FanSpeedFB_SCFP": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"MicroMotorControl_OCFP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"IncarTempSensor_SCFP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IncarTempSensor_OCFP": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AQS_Reductor_OCFP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"LeftMixActuator_DCFP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Config_ErFP": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AQS_HeatSupply_OCFP": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RecyActuator_DCFP": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "2125"
+	}, 
+	{
+	"name": "WriteDataByLocalId.WindshieldConfigInitValue", 
+	"replybytes": "7B0C", 
+	"deny_sds": [
+		"plant", 
+		"aftersales", 
+		"engineering", 
+		"supplier"
+	], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "3B0C00"
+	}, 
+	{
+	"name": "ReadDataByIdentifier.EngineeringCalibrationNumber", 
+	"replybytes": "629102", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"EngineeringCalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "229102"
+	}
+], 
+"data": {
+	"OLB_ManuACIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"ModeDefActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AutoRearPanel_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OLB_RearTempDisplay": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"CurrentFaultBCM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Intake_Master_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"Mix_Right_Slave_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"MixRearActuator_IOCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ReductorRatio": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"format": "#0.00"
+	}, 
+	"IntakeActuator_IOCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ManuDistDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"MIX_RIGHT_Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MixRightActuator_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeDefActuator_POCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RightTempDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_ACCompClutchStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Clutch_OFF", 
+		"1": "Clutch_ON"
+	}
+	}, 
+	"IH_UserIdentification": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Unavailable_value", 
+		"1": "User_N\u00b01", 
+		"2": "User_N\u00b02", 
+		"3": "User_N\u00b03", 
+		"4": "User_N\u00b04", 
+		"5": "Not_defined_(101)", 
+		"6": "Not_defined_(110)", 
+		"7": "Not_defined_(111)"
+	}
+	}, 
+	"ACVersion": {
+	"lists": {
+		"0": "Not_Configurated", 
+		"1": "Monozone_Manuel", 
+		"17": "Simple_Dualzone_Regulated", 
+		"18": "Dualzone_Regulated", 
+		"19": "Trizone_Regulated_6_Actr", 
+		"20": "Trizone_Regulated_7_Actr"
+	}
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IH_BlowerDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"Mode_Vent_Master_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"Mix_Rear_Master_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"IH_DistMildPushToggle": {
+	"scaled": true
+	}, 
+	"ILW_OxydantRatio": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"step": 5.0, 
+	"unit": "V", 
+	"format": "#0.000"
+	}, 
+	"IH_RearLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"AQS_Oxydant_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_DistUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_ManuDistFeetPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"OLB_ManuClearnessIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"OLB_ManuTempDisplay": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"ACCompValveRequest": {
+	"scaled": true, 
+	"step": 0.01, 
+	"bitscount": 7, 
+	"unit": "A"
+	}, 
+	"RearDistActuator.mode": {
+	"lists": {
+		"1": "Ventilation", 
+		"2": "Defrosting"
+	}
+	}, 
+	"MixLeftActuator_IOCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MixLeftDefActuator_PSCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"EngineeringSoftwareNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IH_FrontDefrostEngaged": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not_engaged", 
+		"1": "Engaged"
+	}
+	}, 
+	"Mode_Def_Slave_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"Reserved_for_OLB_RearControlIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"Reserved_for_OLB_ManuTempSymbDisplay": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"CLIM_Absent": {
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MemoryDataToBeRecordedSupplierMode": {
+	"byte": true
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MixRearActuator_POCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"RecyclingActuator.mode": {
+	"lists": {
+		"1": "Fresh air", 
+		"2": "Recycling"
+	}
+	}, 
+	"PTCNumberThermalRequest": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "0 PTC Requested", 
+		"1": "1 PTC Requested", 
+		"2": "2 PTC Requested", 
+		"3": "3 PTC Requested", 
+		"4": "4 PTC Requested", 
+		"5": "5 PTC Requested", 
+		"6": "6 PTC Requested", 
+		"7": "7 PTC Requested", 
+		"8": "8 PTC Requested", 
+		"9": "9 PTC Requested", 
+		"10": "10 PTC Requested", 
+		"11": "Not Used (1011)", 
+		"12": "Not Used (1100)", 
+		"13": "Not Used (1101)", 
+		"14": "Not Used (1110)", 
+		"15": "No Request"
+	}
+	}, 
+	"DistActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_SupposedCustomerDeparture": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1", 
+		"2": "State_2", 
+		"3": "Reset"
+	}
+	}, 
+	"MODE_VENT_Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MixRearActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Mode_Vent_Slave_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"IH_StopPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"DistActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ACCompClutchDefault": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_default", 
+		"1": "Default_present"
+	}
+	}, 
+	"IH_DischargeBatTempoRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF (cranking)", 
+		"1": "ON : Vbat"
+	}
+	}, 
+	"IH_ManuDistMildPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"RightSolarSensor_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IncarTempSensor_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IncarTempSensor_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RightSolarSensor_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MixRightActuator_IOCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ModeDefActuator_PSCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LINBus_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ClimatArea": {
+	"lists": {
+		"0": "Not_Configurated", 
+		"1": "Zone_1_Mild_Countries", 
+		"2": "Zone_2", 
+		"3": "Zone_3", 
+		"4": "Zone_4"
+	}
+	}, 
+	"OLB_RightTempDisplay": {
+	"scaled": true, 
+	"step": 0.5, 
+	"bitscount": 6
+	}, 
+	"OLB_ManuIndicDimming": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%"
+	}, 
+	"RecordLocalIdentifier": {
+	"lists": {
+		"1": "System Global Configuration", 
+		"2": "Vehicle Type Configuration", 
+		"3": "AC Version Configuration", 
+		"4": "PTC Version Configuration", 
+		"5": "Climate Area Configuration", 
+		"6": "Right/Left Hand Drive Configuration", 
+		"7": "Compressor Type Configuration", 
+		"8": "Pulley Ratio Configuration", 
+		"9": "Evaporator Sensor Configuration", 
+		"10": "Solar Sensor Configuration", 
+		"11": "Air Quality Sensor Configuration", 
+		"12": "Front Defrost Configuration", 
+		"129": "Vehicle Identification", 
+		"31": "Remote Working Mode Configuration"
+	}
+	}, 
+	"FanSpeedFB_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RearDistActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LeftMixActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LeftMixActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"FanSpeedFB_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RearDistActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MixLeftActuator_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ElectricalPowerDrived": {
+	"scaled": true, 
+	"step": 100.0, 
+	"bitscount": 5, 
+	"unit": "W"
+	}, 
+	"MixRearActuator_PSCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OH_LeftMixActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"FanSpeedFB_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MemoryAddressToRead": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"OLB_DistDisplay": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "No Display", 
+		"1": "Feet", 
+		"2": "Aerator", 
+		"3": "Feet + Aerator", 
+		"4": "Mild Flow", 
+		"5": "Feet + Mild Flow", 
+		"6": "Aerator + Mild Flow", 
+		"7": "Feet + Aerator + Mild Flow", 
+		"8": "Defrost", 
+		"9": "Feet + Defrost", 
+		"10": "Aerator + Defrost", 
+		"11": "Feet + Aerator + Defrost", 
+		"12": "MildFlow + Defrost", 
+		"13": "Feet + MildFlow + Defrost", 
+		"14": "Aerator  + MildFlow + Defrost", 
+		"15": "Feet + Aerator  + MildFlow + Defrost"
+	}
+	}, 
+	"ACCompRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No AC Requested", 
+		"1": "AC Requested"
+	}
+	}, 
+	"MIX_REAR_Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IntakeActuator_ISCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"FanSpeedCtl_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RearMixActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RightMixingActuator.mode": {
+	"lists": {
+		"1": "Full cool", 
+		"2": "Full hot"
+	}
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"RearMixActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"StatusOfDTC": {
+	"byte": true
+	}, 
+	"IH_BlowerVoltRatio": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"format": "#000.0"
+	}, 
+	"MIX_LEFT_Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"VehicleManufacturerKitAssemblyPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"OLN_ManuDistMildIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"RightMixActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OLN_ManuDistFeetIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Numero de calibration en Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"OLB_AutoFastIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"IH_EngineCoolantTemp": {
+	"scaled": true, 
+	"format": "#000.", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"RightMixActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ACHighPressureSensor": {
+	"scaled": true, 
+	"step": 0.2, 
+	"format": "#00.0"
+	}, 
+	"RecyActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RearPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_RHumidity": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"format": "#000.0"
+	}, 
+	"AQS_Reductor_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_Reductor_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"WindshieldType": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "KL_WithoutOption", 
+		"2": "KL_WithFtDefrost", 
+		"3": "KL_WithHeatReflecting", 
+		"4": "KL_WithFtDefrost&HeatReflecting"
+	}
+	}, 
+	"RecyActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ACCoolingFanSpeedRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Request", 
+		"1": "Low Request", 
+		"2": "Reserved_AC", 
+		"3": "High Request"
+	}
+	}, 
+	"ILW_GenericApplicativeDiagEnable": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"IH_ManuBlowerUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"TrizoneFrontPanel_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ManuBlowerLevel": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"IH_ACCompAuthorized": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "AC_not_Authorized", 
+		"1": "AC_Compressor_Authorized"
+	}
+	}, 
+	"Right/LeftHandDrive": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "Right Hand Drive", 
+		"2": "Left Hand Drive"
+	}
+	}, 
+	"TrizoneFrontPanel_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"2": "27531"
+	}
+	}, 
+	"Mix_Left_Slave_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"M_USM": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"FanSpeedCtl_NPFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LeftSolarSensor_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"KH_RemoteEnable": {
+	"lists": {
+		"0": "Disable_(0)", 
+		"1": "Enable_(1)"
+	}
+	}, 
+	"ACCompWorkingMode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Running in Idle Mode", 
+		"1": "Not Running in Idle Mode"
+	}
+	}, 
+	"LeftSolarSensor_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"FanSpeedCtl_NPFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RightTempUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"VL_ActiveDiagnosticSession": {
+	"lists": {
+		"192": "APV", 
+		"129": "Default", 
+		"240": "Tune Phase", 
+		"134": "Development", 
+		"133": "Programming"
+	}
+	}, 
+	"MIX_REAR_Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AQS_HeatSupply_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"INTAKE_Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IH_LeftSolarLevelInfo": {
+	"scaled": true, 
+	"step": 50.0, 
+	"bitscount": 5, 
+	"unit": "W", 
+	"format": "#0000"
+	}, 
+	"ConfirmedFaultBCM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OLB_ClearnessIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"M_BCM": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"AQS_HeatSupply_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"CurrentFaultECM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Blower_State": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Fan OFF", 
+		"1": "Fan ON"
+	}
+	}, 
+	"ECUReset": {
+	"byte": true
+	}, 
+	"Reset Type": {
+	"byte": true
+	}, 
+	"IH_BlowerUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IH_RearPanelResetState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Normal_State", 
+		"1": "Reset_State"
+	}
+	}, 
+	"IH_RightTempUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"EEPROM_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"KL_RefB": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"IH_AutoSoftPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_VehicleSpeed": {
+	"scaled": true, 
+	"unit": "Km/h"
+	}, 
+	"RearControlPanelLighting.mode": {
+	"lists": {
+		"1": "Day", 
+		"2": "Night"
+	}
+	}, 
+	"EEPROM_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"FrontControlPanelLighting.mode": {
+	"lists": {
+		"1": "Day", 
+		"2": "Night"
+	}
+	}, 
+	"OLB_RecyIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"RearDistActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCExtendedDataRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"RecyActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"AQS_Reductor_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_Reductor_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RecyActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeVentActuator_IOCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RearDistActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"HumiditySensor_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LINSupply_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"VL_Config_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MixLeftActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"FanSpeedCtl_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Intake_Slave_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"ValueToBeWritten": {
+	"bytescount": 18, 
+	"byte": true, 
+	"bitscount": 144
+	}, 
+	"MIX_LEFT_Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"M_Mute": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"IH_ManuBlowerDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"MixRearActuator_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_VrefSupply_GND_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_LeftTempDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"AQS_VrefSupply_GND_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DataRecord": {
+	"byte": true
+	}, 
+	"IH_AutoFastPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"Mix_Rear_Slave_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"SupplierIdentificationCode": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"LeftMixingActuator.mode": {
+	"lists": {
+		"1": "Full_cool", 
+		"2": "Full_hot"
+	}
+	}, 
+	"CompressorType": {
+	"lists": {
+		"0": "Not_Configurated", 
+		"193": "Compressor_1_(KC88L)", 
+		"194": "Compressor_2_(KC88M)", 
+		"67": "Compressor_3_(Without_valve)"
+	}
+	}, 
+	"ConfirmedFaultABS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RenaultSparePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"DefActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ManuRecyPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"CurrentFaultBus_OFF": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IH_DistDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"Config_ErFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RearTempUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"OLN_ManuACMaxIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"SupplierNumber": {
+	"comment": "Supplier code (hexa)", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Config_ErFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeDefActuator_IOCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MemorySizeToBeRead": {
+	"comment": "Must be <7", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DiagnosticIdentificationCode": {
+	"byte": true
+	}, 
+	"MemoryAdressToWrite": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"IH_ACCompValveCurrent": {
+	"scaled": true, 
+	"step": 0.01, 
+	"unit": "A", 
+	"format": "#00.00"
+	}, 
+	"DistActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AutoFrontPanel_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OH_RearMixActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"DistActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LINBusOrSupply_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Intake_Master_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"AutoRearPanel_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_BlowerUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_RightMixActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"AirQualitySensorConfiguration": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "KL_WithoutSensor", 
+		"2": "KL_WithLocalSensor"
+	}
+	}, 
+	"OLN_ManuDistVentIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"IH_ACCompValveDefault": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_default", 
+		"1": "Default_present"
+	}
+	}, 
+	"IH_ManuDistDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"OLB_ManuDistDisplay": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"AQS_Oxydant_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MixLeftActuator_POCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OutputControl.OnOff": {
+	"lists": {
+		"1": "ON (state 1)", 
+		"2": "OFF (State 2)"
+	}
+	}, 
+	"ACMinEngineIdleSpeedRequest": {
+	"scaled": true, 
+	"divideby": 500.0, 
+	"step": 500.0, 
+	"bitscount": 4, 
+	"unit": "rpm"
+	}, 
+	"AutoRearPanel_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_BlowerDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"ConfirmedFaultECM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_Oxydant_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_LeftSolarLevel": {
+	"scaled": true, 
+	"step": 50.0, 
+	"bitscount": 5, 
+	"unit": "W/m\u00b2", 
+	"format": "#0000"
+	}, 
+	"M_BRK": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"IH_ManuBlowerDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IH_FrontPanelResetState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Normal_State", 
+		"1": "Reset_State"
+	}
+	}, 
+	"AQS_Oxydant_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_AutoNormalLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IH_ManuTempDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"MODE_VENT_Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IH_AutoNormalPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"Intake_Slave_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"ClimCustomerAction": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IH_RightSolarLevel": {
+	"scaled": true, 
+	"step": 50.0, 
+	"bitscount": 5, 
+	"unit": "W/m\u00b2", 
+	"format": "#0000"
+	}, 
+	"IH_ManuClearnessPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"ModeDefActuator_ISCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"FanSpeedFB_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OLB_ManuScreenDimming": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"ConfirmedFaultBus_OFF": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"CurrentFaultMute": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MessagesSetReference": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IntakeActuator_POCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Mix_Left_Master_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"OH_RearDistActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"ConfirmedFaultMute": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Mix_Right_Master_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"IH_Children_InhibitionState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Switch_not_activated", 
+		"1": "Switch_activated"
+	}
+	}, 
+	"MixRightActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RightMixActuatorInternalDiag_ERFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ManuTempLevel": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"Mix_Rear_Slave_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"RenaultKitAssemblyPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"EvapTempSensor_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeVentActuator_POCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"EvapTempSensor_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RightMixActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MemorySizeToBeReadSupplierMode": {
+	"comment": "Must be <7", 
+	"byte": true
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37121": "InCarTemp", 
+		"37122": "LeftSolarLevel", 
+		"37123": "RHumidity", 
+		"37124": "EvapTemp", 
+		"37125": "ECU", 
+		"37129": "BlowerFanSpeed", 
+		"37130": "BlowerFanFeedBack", 
+		"37131": "Reductor", 
+		"37132": "MicroBlowerOutput", 
+		"37133": "RelayControl", 
+		"37138": "RightSolarLevel", 
+		"61443": "VBatt", 
+		"37147": "Oxydant", 
+		"37280": "ManuFrontPanel", 
+		"37281": "DualzoneFrontPanel", 
+		"37282": "TrizoneFrontPanel", 
+		"37284": "AutoRearPanel", 
+		"37163": "VrefAQS", 
+		"37179": "HeatAQS", 
+		"37200": "LINCom", 
+		"37216": "RecyActrCom", 
+		"37217": "DefActrCom", 
+		"37218": "DisActrCom", 
+		"37219": "RearDistActrCom", 
+		"37232": "LeftMixActrCom", 
+		"37233": "RightMixActrCom", 
+		"37234": "RearMixActrCom"
+	}
+	}, 
+	"IH_EvapTemp": {
+	"scaled": true, 
+	"step": 0.4, 
+	"format": "#0.00", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"IH_EngineRPM": {
+	"bitscount": 16, 
+	"format": "#0000.000", 
+	"scaled": true, 
+	"step": 0.125, 
+	"bytescount": 2, 
+	"unit": "Tr/mn"
+	}, 
+	"IH_NightRheostatedLightMaxPerCent": {
+	"scaled": true, 
+	"step": 0.4, 
+	"unit": "%", 
+	"format": "#000.0"
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Manually Stopped"
+	}
+	}, 
+	"IH_DistUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IH_IncarTemp": {
+	"scaled": true, 
+	"step": 0.4, 
+	"format": "#0.00", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"MIX_RIGHT_Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"OLB_BlowerLevelDisplay": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"UnitaryDataTraceability": {
+	"bytesascii": true, 
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"IH_LeftTempDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IntakeActuator_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Mix_Left_Slave_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"ACVbatTempoMaintain": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Requested", 
+		"1": "Requested"
+	}
+	}, 
+	"CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IH_ACPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_OxydantRatio": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"format": "#0.00"
+	}, 
+	"HumiditySensor_BFFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_HeatSupply_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_AutoFastLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Mode_Vent_Master_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"IH_RecyPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"VehicleType": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "B91_K91", 
+		"2": "D91"
+	}
+	}, 
+	"Mix_Rear_Master_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"IH_ManuTempUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"MODE_DEF_Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IH_PTC_ThermalRegulatorFreeze": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Mode_Def_Master_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"IH_ManuACPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"HumiditySensor_BFFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeVentActuator_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Output Temporary Control List": {
+	"lists": {
+		"0": "Local_Identifiers_Used", 
+		"1": "FeetVentActuator", 
+		"2": "LeftMixingActuator", 
+		"3": "RightMixingActuator", 
+		"4": "RecyclingActuator", 
+		"5": "DefrostActuator", 
+		"6": "RearMixingActuator", 
+		"7": "RearDistActuator", 
+		"23": "BlowerSpeed", 
+		"24": "MicroMotorGround", 
+		"25": "BlowerRelay", 
+		"26": "FrontControlPanelLighting", 
+		"27": "RearControlPanelLighting"
+	}
+	}, 
+	"CurrentFaultUSM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_DistDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"OH_RecyActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"IH_LeftMixActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"MixRightActuator_POCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ManuTempDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"Number of LIN Actuators": {
+	"byte": true
+	}, 
+	"IH_DayNightStatusForBackLights": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Day_time", 
+		"1": "Night_time"
+	}
+	}, 
+	"IH_LeftTempUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"LeftSolarSensor_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OLB_ScreenDimming": {
+	"scaled": true, 
+	"unit": "%", 
+	"format": "#000.0"
+	}, 
+	"IH_RightTempDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"ILW_ReductorRatio": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"step": 5.0, 
+	"unit": "V", 
+	"format": "#0.000"
+	}, 
+	"HardwareNumber": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"AQS_VrefSupply_BAT_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ProductionCalibrationNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ControlType": {
+	"lists": {
+		"0": "EnableRxAndTX", 
+		"2": "DisableRxAndEnableTx", 
+		"3": "DisableRxAndTx"
+	}
+	}, 
+	"LeftSolarSensor_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ACCompClutchRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Compressor Not Requested", 
+		"1": "Compressor Requested"
+	}
+	}, 
+	"ACCompPowerUsed": {
+	"scaled": true, 
+	"step": 25.0, 
+	"unit": "W"
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IH_RecyLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"DefrostActuator.mode": {
+	"lists": {
+		"1": "Defrost Closed", 
+		"2": "Defrost Opened"
+	}
+	}, 
+	"OLB_ACIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"IH_VisibleSolarLevelInfo": {
+	"scaled": true, 
+	"step": 50.0, 
+	"bitscount": 4, 
+	"unit": "W", 
+	"format": "#0000"
+	}, 
+	"Clim_CANHS_R01_7": {
+	"scaled": true
+	}, 
+	"FrontDefrostRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Requested", 
+		"1": "Requested"
+	}
+	}, 
+	"ILW_DiagMuxON": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"OLB_BackLightDimming": {
+	"scaled": true, 
+	"unit": "%", 
+	"format": "#000.0"
+	}, 
+	"OLB_ManuBackLightDimming": {
+	"scaled": true, 
+	"unit": "%"
+	}, 
+	"INTAKE_Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"OLB_AutoModeDisplay": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No Display", 
+		"1": "Auto Soft", 
+		"2": "Auto Normal", 
+		"3": "Auto Fast"
+	}
+	}, 
+	"OLB_MicroBlowerReq": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Requested", 
+		"1": "Requested"
+	}
+	}, 
+	"DefActuatorInternalDiag_ERFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeVentActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_ManuBlowerUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"ILW_DischargedVbatTempoRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF : Cranking", 
+		"1": "ON : Vbat"
+	}
+	}, 
+	"IH_ManuDistDefPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_RearTempDnLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"Mode_Def_Slave_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"MemoryDataToBeRecorded": {
+	"byte": true
+	}, 
+	"IH_ManuDistUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault_R1", 
+		"128": "Nissan_N1", 
+		"130": "Nissan_N3", 
+		"129": "Nissan_N2", 
+		"136": "5DIGITS", 
+		"255": "Renault_R3"
+	}
+	}, 
+	"IH_ManuRearDefPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"Electronic Bord Part Number": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"IH_EngineStopOrigineRequest": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "No_stop_request", 
+		"1": "By_other_causes", 
+		"2": "By_normal_request", 
+		"3": "Value_not_defined_(0011)", 
+		"4": "By_driver_request", 
+		"5": "Value_not_defined_(0101)", 
+		"6": "Value_not_defined_(0110)", 
+		"7": "Value_not_defined_(0111)", 
+		"8": "By_emergency", 
+		"9": "Value_not_defined_(1001)", 
+		"10": "Value_not_defined_(1010)", 
+		"11": "Value_not_defined_(1011)", 
+		"12": "Value_not_defined_(1100)", 
+		"13": "Value_not_defined_(1101)", 
+		"14": "Value_not_defined_(1110)", 
+		"15": "Value_not_defined_(1111)"
+	}
+	}, 
+	"ModeVentActuator_ISCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"IH_ManuPanelResetState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Normal_State", 
+		"1": "Reset_State"
+	}
+	}, 
+	"IH_ManuTempUpLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IH_ManuDistVentPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"Mix_Right_Master_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"LINSupply_GND_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeVentActuator_PSCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LINSupply_GND_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"WriteDataByLocalID.SystemGlobalConfigCommand": {
+	"bytescount": 13, 
+	"byte": true, 
+	"bitscount": 104
+	}, 
+	"DIST REAR Master": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MODE_DEF_Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"OLB_ManuBlowerLevelDisplay": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"OH_DefActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"PulleyRatio": {
+	"scaled": true, 
+	"divideby": 100.0
+	}, 
+	"Mix_Right_Slave_Pos": {
+	"comment": "non officiel", 
+	"divideby": 255.0, 
+	"format": "#0.00", 
+	"scaled": true, 
+	"step": 100.0, 
+	"unit": "%"
+	}, 
+	"ManuFrontPanel_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RearTempUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"ConfirmedFaultUSM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_HeatSupply_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MixLeftActuator_ISCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"EvaporatorSensorPresence": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "KL_WithoutSensor", 
+		"2": "KL_WithLocalSensor"
+	}
+	}, 
+	"OLB_IndicDimming": {
+	"scaled": true, 
+	"step": 5.0, 
+	"bitscount": 5, 
+	"unit": "%", 
+	"format": "#000."
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"1": "28526"
+	}
+	}, 
+	"VehiculeManufacturerSparPartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"MicroMotorControl_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"EvapTempSensor_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"OLB_ManuRearDefIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"OLB_AutoNormalIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"Reserved_for_OLB_StopFrontPanelIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"EvapTempSensor_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RearDistActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"MicroMotorControl_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ControlTypeResponse": {
+	"byte": true
+	}, 
+	"M_ECM": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"MixRearActuator_ISCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"AQS_VrefSupply_BAT_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"SolarSensorConfiguration": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "KL_WithoutSensor", 
+		"2": "KL_WithLocalSensor", 
+		"3": "KL_SensorByCAN"
+	}
+	}, 
+	"Mode_Vent_Slave_Data2": {
+	"byte": true
+	}, 
+	"IH_ClearnessPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"OLB_RearDefrostIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"HumiditySensor_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DataIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"37121": "EngineeringSoftwareNumber", 
+		"37122": "EngineeringCalibrationNumber", 
+		"61838": "VehiculeKitAssemblyPartNumber", 
+		"61831": "VehiculeSparePartNumber"
+	}
+	}, 
+	"MixRightActuator_PSCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Mode_Def_Master_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"OLB_LeftTempDisplay": {
+	"scaled": true, 
+	"step": 0.5, 
+	"bitscount": 6
+	}, 
+	"HumiditySensor_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"MemoryAdressToWriteSupplierMode": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"IH_ExternalTemp": {
+	"scaled": true, 
+	"format": "#000.00", 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"SessionName": {
+	"lists": {
+		"192": "APV Session (Assembly Line testing and After-Sales)", 
+		"129": "Default Session", 
+		"240": "Tune Phase Session", 
+		"134": "Development Session", 
+		"133": "Programming Session"
+	}
+	}, 
+	"OLN_ManuDistDefIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"IntakeActuator_PSCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"BizoneFrontPanel_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"BizoneFrontPanel_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DIST Rear Slave": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"IH_ManuDistUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_RearTempDnPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"RearDefrostRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Requested", 
+		"1": "Requested"
+	}
+	}, 
+	"IH_RecyActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"IH_DefActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"OLB_AutoSoftIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"MemoryAddressToReadSupplierMode": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"IH_VehicleOutputSideLockedToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Level 0", 
+		"1": "Level 1"
+	}
+	}, 
+	"IH_DistActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"CurrentFaultABS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_LeftTempUpPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State_1"
+	}
+	}, 
+	"IH_CoolingFanSpeedStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Engine_Fan_Stopped", 
+		"1": "Low_speed", 
+		"2": "Mid_speed", 
+		"3": "High_speed"
+	}
+	}, 
+	"IntakeActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OH_RightMixActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"ManuFrontPanel_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"DataIdentifierToWrite": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"61838": "VehiculeKitAssemblyPartNumber", 
+		"61831": "VehiculeSparePartNumber"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"ManuFrontPanel_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"EngineeringCalibrationNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DefActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ModeDefActuator_NSFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"HumiditySensor_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Feet VentActuator.mode": {
+	"lists": {
+		"1": "Ventil Opened", 
+		"2": "Ventil Closed"
+	}
+	}, 
+	"M_Bus_OFF": {
+	"scaled": true, 
+	"bitscount": 6
+	}, 
+	"MixRightActuator_ISCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RearMixActrPosition": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"IH_RearDefPushToggle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "State_0", 
+		"1": "State 1"
+	}
+	}, 
+	"WritingLengthSupplierMode": {
+	"byte": true
+	}, 
+	"RearMixingActuator.mode": {
+	"lists": {
+		"1": "Full cool", 
+		"2": "Full hot"
+	}
+	}, 
+	"IH_AutoSoftLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}, 
+	"IncarTempSensor_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IncarTempSensor_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"HumiditySensor_TooLoFreqFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Clim_CANHS_R01_1": {
+	"scaled": true
+	}, 
+	"Clim_CANHS_R01_2": {
+	"scaled": true
+	}, 
+	"Clim_CANHS_R01_3": {
+	"scaled": true
+	}, 
+	"Clim_CANHS_R01_4": {
+	"scaled": true
+	}, 
+	"Clim_CANHS_R01_5": {
+	"scaled": true
+	}, 
+	"Clim_CANHS_R01_6": {
+	"scaled": true
+	}, 
+	"ILW_VBatt": {
+	"scaled": true, 
+	"step": 0.084, 
+	"unit": "V", 
+	"format": "#00.0"
+	}, 
+	"Clim_CANHS_R01_8": {
+	"scaled": true
+	}, 
+	"RightSolarSensor_OCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_EngineStatus_R": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Engine_Stopped", 
+		"1": "Not_used_:_Reserved", 
+		"2": "Independant_running_engine", 
+		"3": "Running-engine_driven"
+	}
+	}, 
+	"IH_VehicleState": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Vehicle_asleep_and_Engine_Stopped", 
+		"1": "Vehicle_awake_and_Engine_Stopped", 
+		"2": "Ignition_ON_and_Engine_ready_to_start", 
+		"3": "Starting_In_Progress", 
+		"4": "Vehicle_awake_and_Engine_running", 
+		"5": "Value_not_defined_(101)", 
+		"6": "Value_not_defined_(110)", 
+		"7": "Value_not_defined_(111)"
+	}
+	}, 
+	"RightSolarSensor_OCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"VBattDiag_FP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"RearMixActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"RearMixActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"IH_RightSolarLevelInfo": {
+	"scaled": true, 
+	"step": 50.0, 
+	"bitscount": 5, 
+	"unit": "W", 
+	"format": "#0000"
+	}, 
+	"VBattDiag_FM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"ProductionSoftwareNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"HumiditySensor_TooHiFreqFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"MicroMotorControl_SCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"Mix_Left_Master_Data2": {
+	"comment": "non officiel", 
+	"byte": true
+	}, 
+	"MicroMotorControl_SCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OLB_ManuRecyIndic": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Light OFF", 
+		"1": "Light ON"
+	}
+	}, 
+	"OH_BlowerRequest": {
+	"scaled": true, 
+	"unit": "%", 
+	"format": "#00.00"
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"PTCVersion": {
+	"lists": {
+		"0": "Not Configurated", 
+		"1": "Without PTC", 
+		"16": "PTC 1kW"
+	}
+	}, 
+	"LeftMixActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"OH_DistActrRequest": {
+	"scaled": true, 
+	"bitscount": 7
+	}, 
+	"DefActuator_DCFM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"LeftMixActuator_DCFP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "False", 
+		"1": "TRUE"
+	}
+	}, 
+	"SupplierNumber.ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"IH_ManuACLongPushState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No_Long_Push", 
+		"1": "Long_Push_Detected"
+	}
+	}
+}
+}

@@ -1,0 +1,6737 @@
+{
+"obd": {
+	"baudrate": 500000, 
+	"protocol": "CAN", 
+	"recv_id": "775", 
+	"funcname": "APB", 
+	"funcaddr": "0D", 
+	"send_id": "755"
+}, 
+"devices": [
+	{
+	"dtc": 20677, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Brake force sensor"
+	}, 
+	{
+	"dtc": 20683, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Diode pallet"
+	}, 
+	{
+	"dtc": 20845, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-CAN bus off"
+	}, 
+	{
+	"dtc": 20839, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-Driver door incoherent information"
+	}, 
+	{
+	"dtc": 20853, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Command position not reachable"
+	}, 
+	{
+	"dtc": 20840, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Maximum braking and vehicle movement"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-USM"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-AT"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-ECM"
+	}, 
+	{
+	"dtc": 20676, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Tilt sensor"
+	}, 
+	{
+	"dtc": 20838, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Clutch sensor"
+	}, 
+	{
+	"dtc": 20844, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Pallet"
+	}, 
+	{
+	"dtc": 61443, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Power supply"
+	}, 
+	{
+	"dtc": 20675, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "ECU"
+	}, 
+	{
+	"dtc": 20841, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Power consumption"
+	}, 
+	{
+	"dtc": 20847, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Emergency release"
+	}, 
+	{
+	"dtc": 20678, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Power stage"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-BCM"
+	}, 
+	{
+	"dtc": 20835, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Brake cable-Repositionning"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-ABS"
+	}, 
+	{
+	"dtc": 0, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IS-CLUSTER"
+	}
+], 
+"ecuname": "P32M_APB_V14_20080320", 
+"autoidents": [
+	{
+	"diagversion": "13", 
+	"supplier": "AFJ", 
+	"version": "2000", 
+	"soft": "B400"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"receivebyte_dataitems": {
+		"Status Of Repositionning": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "2109", 
+	"name": "DataRead.Repositionning status"
+	}, 
+	{
+	"name": "DataWrite.KUSTER PIECE NUM", 
+	"replybytes": "7B980000000000000000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Kuster num\u00e9ro pi\u00e8ce": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "3B980000000000000000"
+	}, 
+	{
+	"name": "DataWrite.CODE UNIT IDENT", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Code HW": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B910000000000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Medium brake force of 255 last brakings": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Offset Axe X": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Takeoff state": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"FPA Motor activations since fabrication": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 11, 
+	"sentbytes": "2110", 
+	"name": "DataRead.Vehicle history"
+	}, 
+	{
+	"name": "IOCBLI - Start release on PWM value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Release PWM request value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "301B2000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Code VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Checksum CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 21, 
+	"sentbytes": "2181", 
+	"name": "DataRead.VIN"
+	}, 
+	{
+	"name": "DataRead.Snapshot data", 
+	"replybytes": "62025201020304050607080910111213141516", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"FF_BrakeForce": {
+		"firstbyte": 8
+		}, 
+		"FF_MotorPWM": {
+		"firstbyte": 11
+		}, 
+		"FF_EngineStatusECM": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"FF_BrakeStatus": {
+		"firstbyte": 6
+		}, 
+		"FF_BatteryVoltage": {
+		"firstbyte": 7
+		}, 
+		"FF_Presence Counter": {
+		"firstbyte": 4
+		}, 
+		"FF_VehiculeSpeed": {
+		"firstbyte": 9
+		}, 
+		"FF_Frequency Counter": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"FF_Tilt": {
+		"firstbyte": 10
+		}, 
+		"FF_FailureDatum": {
+		"firstbyte": 12
+		}, 
+		"FF_Internal failure type": {
+		"firstbyte": 13
+		}, 
+		"FF_BrakeInfoStatusBCM": {
+		"firstbyte": 5
+		}, 
+		"FF_LogicalBrakeState": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"FF_IgnitionSupplyConfirmationUSM": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"FF_GenericApplicativeDiagEnable": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"FF_LastBrakeOperation": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "220252"
+	}, 
+	{
+	"name": "DataWrite.PARAF X", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"X3-X": {
+		"firstbyte": 7
+		}, 
+		"Y4-X": {
+		"firstbyte": 10
+		}, 
+		"Y2-X": {
+		"firstbyte": 6
+		}, 
+		"Checksum lowbyte FS": {
+		"firstbyte": 14
+		}, 
+		"Y3-X": {
+		"firstbyte": 8
+		}, 
+		"X1-X": {
+		"firstbyte": 3
+		}, 
+		"X4-X": {
+		"firstbyte": 9
+		}, 
+		"Y1-X": {
+		"firstbyte": 4
+		}, 
+		"Checksum highbyte FS": {
+		"firstbyte": 13
+		}, 
+		"X2-X": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B95000000000000000000000000"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF", 
+	"replybytes": "54"
+	}, 
+	{
+	"name": "DataWrite.APB basic system mode Customer", 
+	"replybytes": "7B03", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3B03FFFFFFFF"
+	}, 
+	{
+	"name": "DataWrite.TYPE MOT", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Type moteur": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BE2FF"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"CAN test message": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "2108", 
+	"name": "DataRead.CAN test message"
+	}, 
+	{
+	"sentbytes": "3B020A000000000000000000000000000000001E2223415C7B98B4F0A0464646733C494F525457585A5D606336F1D575770096000CC7", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "DataWrite.Vehicle MAP Calibration Data MT"
+	}, 
+	{
+	"name": "DataWrite.Grand froid configuration", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Mode serrage automatique": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0100"
+	}, 
+	{
+	"name": "StartDiagnosticSession.DefaultSession", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "IOCBLI - Start release on force sensor value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Release force sensor request value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "30192000"
+	}, 
+	{
+	"name": "DataWrite.Take off activation", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"TAKE OFF": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3B0700"
+	}, 
+	{
+	"name": "DataWrite.SAP WORKING BLOCK", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SAP working Block c": {
+		"firstbyte": 7
+		}, 
+		"SAP working Block": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B9A000000000000000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.APB basic system mode", 
+	"replybytes": "7B03", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"APB_BasicSystemMode": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B03FFFFFFFF"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "219D", 
+	"name": "DataRead.PARA9D"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"tko-P-C-E-C-T 7": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"tko-P-C-E-C-T 6": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"tko-P-C-E-C-T 5": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"tko-P-C-E-C-T 4": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"tko-P-C-E-C-T 3": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"tko-P-C-E-C-T 2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"tko-P-C-E-C-T 1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"tko-P-C-E-C-T 0": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"tko-P-C-E-C-T 9": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"tko-P-C-E-C-T 8": {
+		"ref": true, 
+		"firstbyte": 19
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "219E", 
+	"name": "DataRead.PARA9E"
+	}, 
+	{
+	"name": "CAN DIAG SUPPORT MNTR.can", 
+	"replybytes": "618200000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"TRANSMIT DIAG.n.CRRNT.vcan": {
+		"firstbyte": 6
+		}, 
+		"BUSOFF DIAG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"VDC/TCS/ABS.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 8
+		}, 
+		"ECM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"TRANSMIT DIAG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"VDC/TCS/ABS.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 8
+		}, 
+		"BCM/SEC.n.CRRNT.vcan": {
+		"firstbyte": 10
+		}, 
+		"TRANSMIT DIAG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"ECM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"VDC/TCS/ABS.n.CRRNT.vcan": {
+		"firstbyte": 8
+		}, 
+		"AT/CVT.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 15
+		}, 
+		"BUSOFF DIAG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"AT/CVT.n.CRRNT.vcan": {
+		"firstbyte": 15
+		}, 
+		"MUX messaging reference.-.-.vcan": {
+		"firstbyte": 3
+		}, 
+		"METER/M&A.n.CRRNT.vcan": {
+		"firstbyte": 9
+		}, 
+		"BCM/SEC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 10
+		}, 
+		"IPDM E/R.n.CRRNT.vcan": {
+		"firstbyte": 26
+		}, 
+		"METER/M&A.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 9
+		}, 
+		"IPDM E/R.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 26
+		}, 
+		"BCM/SEC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 10
+		}, 
+		"BUSOFF DIAG.n.CRRNT.vcan": {
+		"firstbyte": 5
+		}, 
+		"METER/M&A.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 9
+		}, 
+		"AT/CVT.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 15
+		}, 
+		"IPDM E/R.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 26
+		}, 
+		"ECM.n.CRRNT.vcan": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 30, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Tko-T-C-Theta-emb 8": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Tko-T-C-Theta-emb 9": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Tko-T-C-Theta-emb 2": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Tko-T-C-Theta-emb 3": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Tko-T-C-Theta-emb 0": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Tko-T-C-Theta-emb 1": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Tko-T-C-Theta-emb 6": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Tko-T-C-Theta-emb 7": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Tko-T-C-Theta-emb 4": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Tko-T-C-Theta-emb 5": {
+		"ref": true, 
+		"firstbyte": 13
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "219B", 
+	"name": "DataRead.PARA9B"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Tko-T-C-N 9": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Tko-T-C-N 8": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Tko-T-C-N 3": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Tko-T-C-N 2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Tko-T-C-N 1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Tko-T-C-N 0": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Tko-T-C-N 7": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Tko-T-C-N 6": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Tko-T-C-N 5": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Tko-T-C-N 4": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 12, 
+	"sentbytes": "219C", 
+	"name": "DataRead.PARA9C"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"tko-P-C-theta-emb 1 R": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"tko-P-C-theta-emb 5 R": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"tko-P-C-theta-emb 0 R": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"tko-P-C-theta-emb 9 R": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"tko-P-C-theta-emb 4 R": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"tko-P-C-theta-emb 3 R": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"tko-P-C-theta-emb 8 R": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"tko-P-C-theta-emb 7 R": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"tko-P-C-theta-emb 2 R": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"tko-P-C-theta-emb 6 R": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 12, 
+	"sentbytes": "2105", 
+	"name": "DataRead.Take Off Data"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "30212000", 
+	"name": "IOCBLI - Shoe lining"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Kuster num\u00e9ro de pi\u00e8ce": {
+		"firstbyte": 3
+		}, 
+		"Reserved Renault Tracability": {
+		"firstbyte": 11
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "2184", 
+	"name": "DataRead.Traceability Information"
+	}, 
+	{
+	"name": "IOCBLI - Status brake on PWM value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Brake PWM request status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "301A0100"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"N\u00b0 Indice boitier": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Code ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Code HW + SW": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Code DIAG": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"N\u00b0 SW": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"N\u00b0Calibration": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"Code Boitier": {
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "DataRead.Renault system identification"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Temic SAP trace number": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Temic SAP Serial number": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Temic SAP working block": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "219A", 
+	"name": "DataRead.TEMIC traceability"
+	}, 
+	{
+	"name": "DataWrite.Tilt Sensor", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Tilt Sensor Value": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B9500000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Offset zero axe X correction", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Offset Axe X": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B0480"
+	}, 
+	{
+	"name": "IOCBLI - Stop brake on PWM value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Brake PWM request value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "301A1100"
+	}, 
+	{
+	"name": "DataWrite.TYPE VEH", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Type v\u00e9hicule": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BE1FF"
+	}, 
+	{
+	"sentbytes": "301500", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"manualsend": true, 
+	"name": "IOCBLI - Start repositionning command"
+	}, 
+	{
+	"name": "DataWrite.SAP TRACE NUM", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SAP Trace number": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BD100000000"
+	}, 
+	{
+	"name": "IOCBLI - Start brake on force sensor value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Brake force sensor request value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "30172000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat moteur": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"RearGearEngaged": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Transmrangeengaged": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"EngineStopDriverRequested": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"MeanEffectiveTorque": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"GenericApplicativeDiagEnable": {
+		"firstbyte": 19
+		}, 
+		"RawSensor": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"R\u00e9gime moteur": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"DiagMuxOn": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"BCM_WakeUpSleepCommand": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"NeutralContact": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Vitesse v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Gearlevelposition": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"DriverDoorState": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"IgnitionSwitch +APC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"BrakeInfoStatus": {
+		"bitoffset": 5, 
+		"firstbyte": 16
+		}, 
+		"Vitesse roue arri\u00e8re gauche": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Odom\u00e9trie": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PassengerDoorState": {
+		"firstbyte": 26
+		}, 
+		"Vitesse roue arri\u00e8re droite": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2113", 
+	"name": "DataRead.APB CAN inputs"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC_bis", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Status5": {
+		"firstbyte": 23
+		}, 
+		"Status4": {
+		"firstbyte": 19
+		}, 
+		"Status7": {
+		"firstbyte": 31
+		}, 
+		"Status6": {
+		"firstbyte": 27
+		}, 
+		"Status1": {
+		"firstbyte": 7
+		}, 
+		"DTC10": {
+		"firstbyte": 40
+		}, 
+		"Status3": {
+		"firstbyte": 15
+		}, 
+		"Status2": {
+		"firstbyte": 11
+		}, 
+		"Status9": {
+		"firstbyte": 39
+		}, 
+		"Status8": {
+		"firstbyte": 35
+		}, 
+		"DTC5": {
+		"firstbyte": 20
+		}, 
+		"DTC4": {
+		"firstbyte": 16
+		}, 
+		"DTC7": {
+		"firstbyte": 28
+		}, 
+		"DTC6": {
+		"firstbyte": 24
+		}, 
+		"DTC1": {
+		"firstbyte": 4
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTC3": {
+		"firstbyte": 12
+		}, 
+		"DTC2": {
+		"firstbyte": 8
+		}, 
+		"Status10": {
+		"firstbyte": 43
+		}, 
+		"DTC9": {
+		"firstbyte": 36
+		}, 
+		"DTC8": {
+		"firstbyte": 32
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCStatusMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 43, 
+	"sentbytes": "1902B9"
+	}, 
+	{
+	"name": "DataRead.Vehicle MAP Calibration Data", 
+	"replybytes": "6102FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Wheel Circumference": {
+		"firstbyte": 47
+		}, 
+		"PRM_theta_emb_min": {
+		"firstbyte": 31
+		}, 
+		"VDOM Factor": {
+		"firstbyte": 49
+		}, 
+		"Brake force min level after locking timeout": {
+		"firstbyte": 51
+		}, 
+		"engine_ID Index": {
+		"firstbyte": 45
+		}, 
+		"Index table renault": {
+		"firstbyte": 3
+		}, 
+		"Checksum CRC": {
+		"firstbyte": 53
+		}, 
+		"P theta emb init [0] [9]": {
+		"firstbyte": 35
+		}, 
+		"BkfMinOffset and slope": {
+		"firstbyte": 48
+		}, 
+		"Theta emb db": {
+		"firstbyte": 33
+		}, 
+		"Accel limit BVA": {
+		"firstbyte": 4
+		}, 
+		"PRM delta theta emb max": {
+		"firstbyte": 34
+		}, 
+		"Accelerator Index bvm": {
+		"firstbyte": 46
+		}, 
+		"Table rap": {
+		"firstbyte": 21
+		}, 
+		"PMR speed emb0": {
+		"firstbyte": 20
+		}, 
+		"Theta_emb_d": {
+		"firstbyte": 30
+		}, 
+		"MAPCalibrationData": {
+		"firstbyte": 3
+		}, 
+		"Theta_emb_e": {
+		"firstbyte": 29
+		}, 
+		"P C theta emb min": {
+		"firstbyte": 32
+		}, 
+		"PRM_corr_MAR": {
+		"firstbyte": 28
+		}
+	}, 
+	"minbytes": 54, 
+	"sentbytes": "2102"
+	}, 
+	{
+	"name": "DataWrite.Take Off Data", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"tko-P-C-theta-emb 5 W": {
+		"firstbyte": 8
+		}, 
+		"tko-P-C-theta-emb 1 W": {
+		"firstbyte": 4
+		}, 
+		"tko-P-C-theta-emb 4 W": {
+		"firstbyte": 7
+		}, 
+		"tko-P-C-theta-emb 9 W": {
+		"firstbyte": 12
+		}, 
+		"tko-P-C-theta-emb 0 W": {
+		"firstbyte": 3
+		}, 
+		"tko-P-C-theta-emb 7 W": {
+		"firstbyte": 10
+		}, 
+		"tko-P-C-theta-emb 3 W": {
+		"firstbyte": 6
+		}, 
+		"tko-P-C-theta-emb 8 W": {
+		"firstbyte": 11
+		}, 
+		"tko-P-C-theta-emb 6 W": {
+		"firstbyte": 9
+		}, 
+		"tko-P-C-theta-emb 2 W": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B05646566686A6B6D707478"
+	}, 
+	{
+	"name": "DataWrite.TYPE BV", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Type boite de vitesse": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BE3FF"
+	}, 
+	{
+	"name": "DataWrite.APB basic system mode Renault2", 
+	"replybytes": "7B03", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3B03FFFFFF00"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"TAKE OFF": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "2107", 
+	"name": "DataRead.Take off activation"
+	}, 
+	{
+	"name": "DataWrite.Writing password", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Mot de passe utilisateur": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B0600000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B8130303030303030303030303030303030303031"
+	}, 
+	{
+	"name": "DataWrite.CODE MPR", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Code HW + SW a": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B960000000000"
+	}, 
+	{
+	"name": "RMBA - Data adress", 
+	"replybytes": "63", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Data readed by Adress1 high": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Data Readed by Adress2 low": {
+		"firstbyte": 10
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Adress octet low": {
+		"firstbyte": 4
+		}, 
+		"Nb bytes demand\u00e9s": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Adress octet high": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 17, 
+	"sentbytes": "23000000000010"
+	}, 
+	{
+	"name": "DataRead.PartNumber", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"PartNumber": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "22F187"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"APB_BasicSystemMode": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "2103", 
+	"name": "DataRead.APB basic system mode"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Jour Kus": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Mois kus": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Kuster num\u00e9ro de pi\u00e8ce": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Ann\u00e9e kus": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Type u. Revers Nr": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 16, 
+	"sentbytes": "219B", 
+	"name": "DataRead.KUESTER traceability"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Mode serrage automatique": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "2101", 
+	"name": "DataRead.Grand froid configuration"
+	}, 
+	{
+	"sentbytes": "301600", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"manualsend": true, 
+	"name": "IOCBLI - Start brake command"
+	}, 
+	{
+	"name": "DataWrite.CAN test message", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"CAN test message": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B0800"
+	}, 
+	{
+	"name": "DataWrite.Vehicle MAP Calibration Data", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"MAPCalibrationData": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B02FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+	}, 
+	{
+	"name": "DataWrite.TYP DIR", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Type direction": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BE600"
+	}, 
+	{
+	"name": "DataWrite.END OF LD", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"End of line data": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B93000000"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"sentbytes": "3B0201111111111213141516171718191A1B1C0000000000000000000000000000000000000000000000000000F0D575000096000429", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"manualsend": true, 
+	"name": "DataWrite.Vehicle MAP Calibration Data AT"
+	}, 
+	{
+	"name": "DataWrite.ECU mounting direction", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Ecu_mounting_position": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B9978"
+	}, 
+	{
+	"sentbytes": "301400", 
+	"deny_sds": [
+		"aftersales"
+	], 
+	"minbytes": 5, 
+	"manualsend": true, 
+	"name": "IOCBLI - Start mounting position"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5000", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}, 
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedData.DTCOccurrenceCounter": {
+		"firstbyte": 8
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedDataRecordNumber_Sent": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "IOCBLI - Stop release on PWM value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Release PWM request value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "301B1100"
+	}, 
+	{
+	"name": "DataWrite.SAP SERIAL NUM", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SAP Serial Number": {
+		"firstbyte": 3
+		}, 
+		"SAP Serial Number c": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BD30000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Force sensor calibration", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Brake force AD value min": {
+		"firstbyte": 3
+		}, 
+		"Nominal Dyn brake force": {
+		"firstbyte": 8
+		}, 
+		"Degraded Dyn brake force": {
+		"firstbyte": 9
+		}, 
+		"Checksum lowbyte FS": {
+		"firstbyte": 24
+		}, 
+		"Brake force zero value": {
+		"firstbyte": 7
+		}, 
+		"Brake force AD value max": {
+		"firstbyte": 4
+		}, 
+		"Brake force normalisation low": {
+		"firstbyte": 6
+		}, 
+		"Checksum highbyte FS": {
+		"firstbyte": 23
+		}, 
+		"Brake force normalisation high": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B9449B701D114A096FFFFFFFFFFFFFFFFFFFFFFFFFF100F"
+	}, 
+	{
+	"name": "ER - ECU soft reset", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"ResetMode": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "1103"
+	}, 
+	{
+	"name": "DataWrite.TEST PARA", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Test parameters": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BD900"
+	}, 
+	{
+	"name": "DataWrite.PARAF Y", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"X3-Y": {
+		"firstbyte": 7
+		}, 
+		"Y4-Y": {
+		"firstbyte": 10
+		}, 
+		"X1-Y": {
+		"firstbyte": 3
+		}, 
+		"Checksum Highbyte-Y": {
+		"firstbyte": 13
+		}, 
+		"Y3-Y": {
+		"firstbyte": 8
+		}, 
+		"X2-Y": {
+		"firstbyte": 5
+		}, 
+		"X4-Y": {
+		"firstbyte": 9
+		}, 
+		"Y1-Y": {
+		"firstbyte": 4
+		}, 
+		"Y2-Y": {
+		"firstbyte": 6
+		}, 
+		"Checksum Lowbyte-Y": {
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3BF1000000000000000000000000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCExtendedData.Mileage": {
+		"firstbyte": 8
+		}, 
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "DataWrite.DATE KUSTER", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Ann\u00e9e Kuster": {
+		"firstbyte": 5
+		}, 
+		"Jour Kuster": {
+		"firstbyte": 3
+		}, 
+		"Mois Kuster": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B90000000"
+	}, 
+	{
+	"name": "DataWrite.UNIT INDEX", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Index HW": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 1, 
+	"sentbytes": "3B920000"
+	}, 
+	{
+	"name": "IOCBLI - Status release on PWM value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Release PWM request status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "301B0100"
+	}, 
+	{
+	"name": "DataRead.Offset zero axe X correction", 
+	"replybytes": "6104", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Offset Axe X": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2104"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Ecu_mounting_position": {
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "2199", 
+	"name": "DataRead.Ecu mounting direction"
+	}, 
+	{
+	"name": "IOCBLI - Start brake on PWM value", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"Brake PWM request value": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "301A2000"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Inclinaison axe X": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Consigne effort freinage": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Mesure effort freinage": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Position switch desserrage": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Position switch serrage statique": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Valeur courant": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Clutch detection flag": {
+		"firstbyte": 4
+		}, 
+		"Brake status": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Position embrayage": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Defaut": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Position switch serrage dyn": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Tension batterie": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 14, 
+	"sentbytes": "2112", 
+	"name": "DataRead.APB sensors inputs and variables"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"P_TiltSensorOffset": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"Brake force sensor AD value": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Release switch failure counter": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Failure CLUSTER": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"ManualAPBRequest": {
+		"firstbyte": 8
+		}, 
+		"Failure ECM": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"Failure ABS": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"Release command": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"P_VehiclConf": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"Failure BCM": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"CAN failure mode": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Failure CAN": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"P_Accel_index": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"Palette failure mode": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Brake force failure mode": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"P_flagProcess": {
+		"firstbyte": 6
+		}, 
+		"Failure AT": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"System mode": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"P_BrakeForceMinOffset": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"Palette failure counter": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"P_SteeringWheelPos": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"Brake command": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"P_Slope_BrakeForcemax": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"Tilt AD value X-axis": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"P_Checksum": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"Failure USM": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"Brake switch failure counter": {
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 14, 
+	"sentbytes": "2111", 
+	"name": "DataRead.APB system variables"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCStatusMask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902B9", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"sentbytes": "301800", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"manualsend": true, 
+	"name": "IOCBLI - Start release command"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Y-Checksum highbyte": {
+		"ref": true, 
+		"firstbyte": 25, 
+		"endian": "Little"
+		}, 
+		"Y-X2": {
+		"ref": true, 
+		"firstbyte": 17, 
+		"endian": "Little"
+		}, 
+		"Y-X3": {
+		"ref": true, 
+		"firstbyte": 19, 
+		"endian": "Little"
+		}, 
+		"Y-X1": {
+		"ref": true, 
+		"firstbyte": 15, 
+		"endian": "Little"
+		}, 
+		"Y-X4": {
+		"ref": true, 
+		"firstbyte": 21, 
+		"endian": "Little"
+		}, 
+		"X-X1": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"X-X3": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"X-X2": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"X-X4": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"X-Checksum highbyte": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Tilt sensor offset X": {
+		"ref": true, 
+		"firstbyte": 27, 
+		"endian": "Little"
+		}, 
+		"Tilt sensor offset Y": {
+		"ref": true, 
+		"firstbyte": 29, 
+		"endian": "Little"
+		}, 
+		"Y-Y4": {
+		"ref": true, 
+		"firstbyte": 22, 
+		"endian": "Little"
+		}, 
+		"Y-Y1": {
+		"ref": true, 
+		"firstbyte": 16, 
+		"endian": "Little"
+		}, 
+		"Y-Y3": {
+		"ref": true, 
+		"firstbyte": 20, 
+		"endian": "Little"
+		}, 
+		"Y-Y2": {
+		"ref": true, 
+		"firstbyte": 18, 
+		"endian": "Little"
+		}, 
+		"X-Y4": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"X-Y2": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"X-Y3": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"X-Y1": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"X-Checksum lowbyte": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Y-Checksum lowbyte": {
+		"firstbyte": 26, 
+		"endian": "Little"
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 30, 
+	"sentbytes": "21AF", 
+	"name": "DataRead.PARAF"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Brake force AD value min": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Motor PWM dynamic max": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Motor PWM Max runout release 1": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Motor brake runout time max": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Brake force dynamic min": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Brake force static min": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Force difference motor PWMmax runout release 1": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"Force difference motor PWMmax runout release 0": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Brake force threshold": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Motor PWM dynamic factor": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Brake force AD value max": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Motor PWM dynamic min": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Motor PWM Max runout release 0": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Motor PWM Max emergency release": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Motor release runout time max": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"MotorPWM static factor": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Brake force normalisation high": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Brake force normalisation low": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Brake force zero value": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Motor PWM static min": {
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "21AD", 
+	"name": "DataRead.PARAD"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Motor start brake force change threshold": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Motor start release force change threshold": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Brake force min level": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Number of locking trials": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Brake force min level after locking timeout": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Brake force min level timeout": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Motor start brake from zero force threshold": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Relay timeout after braking": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Dcmotor starting time": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Motor run time dynamic braking": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Timeout for locking procedure": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Motor run time release": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Relay timeout after release": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Motor run time static braking": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Current increase for locking": {
+		"ref": true, 
+		"firstbyte": 12
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 17, 
+	"sentbytes": "21AE", 
+	"name": "DataRead.PARAE"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Motor braking release drain stable time": {
+		"ref": true, 
+		"firstbyte": 18
+		}, 
+		"Battery voltage hysteresis low": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Motor current starting nominal value": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Battery 13 Volts": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Battery voltage hysteresis high": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Temperature offset": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Battery voltage sleep": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Motor current max": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Battery voltage max": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Motor current controller I component max": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Battery counter init": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Kr1 High": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Kr2 Low": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Kr1 Low": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Motor release drain stable time": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Kr2 High": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Battery voltage min": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 22, 
+	"sentbytes": "21AC", 
+	"name": "DataRead.PARAC"
+	}
+], 
+"data": {
+	"Temic SAP trace number": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Nb bytes demand\u00e9s": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ONDULEUR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"FPA Motor activations since fabrication": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"DISPLAY.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Temic SAP Serial number": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"SP Release force value read": {
+	"scaled": true
+	}, 
+	"SP Release PWM value read": {
+	"scaled": true
+	}, 
+	"GW.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Failure ECM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No ECM failure", 
+		"1": "ECM failure", 
+		"2": "ECM invald", 
+		"3": "ECM Failure&Invalid"
+	}
+	}, 
+	"APB_BasicSystemMode": {
+	"bytescount": 4, 
+	"bitscount": 32, 
+	"lists": {
+		"-256": "Factory RENAULT2", 
+		"-65536": "Factory RENAULT1", 
+		"0": "Factory TEMIC", 
+		"-1": "Customer", 
+		"-16777216": "Factory Kuster"
+	}, 
+	"signed": true
+	}, 
+	"CUSTOMER": {
+	"byte": true
+	}, 
+	"BCM/SEC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"R\u00e9f Mes": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Serrage": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"Historical Failure": {
+	"comment": "flag de panne m\u00e9morisee en analyse du status du DTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"comment": "flag de panne pr\u00e9sente en analyse du status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"tko-P-C-theta-emb 6 W": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 6 R": {
+	"scaled": true
+	}, 
+	"Release command degraded": {
+	"lists": {
+		"56": "TRUE", 
+		"231": "FALSE"
+	}
+	}, 
+	"tko-P-C-theta-emb 7 R": {
+	"scaled": true
+	}, 
+	"EPS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Number of locking trials": {
+	"scaled": true
+	}, 
+	"Kuster num\u00e9ro pi\u00e8ce": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"X-Y4": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"X-Y2": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"X-Y3": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"BCM/SEC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"FF_BrakeInfoStatusBCM": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"ABS Absent": {
+	"scaled": true
+	}, 
+	"DSU.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"e4WD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Start desserrage effort": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"EPS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Porteur_can_flag": {
+	"scaled": true, 
+	"comment": "CanFlags: demande buzzer et position  boite P ou N"
+	}, 
+	"Release force sensor request value": {
+	"scaled": true
+	}, 
+	"can version": {
+	"byte": true
+	}, 
+	"4WD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Adress octet low": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Y-X2": {
+	"scaled": true
+	}, 
+	"Y-X3": {
+	"scaled": true
+	}, 
+	"Checksum CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Y-X4": {
+	"scaled": true
+	}, 
+	"Vitesse v\u00e9hicule": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "Km/h"
+	}, 
+	"Clutch detection flag": {
+	"scaled": true
+	}, 
+	"Value Test message interval": {
+	"scaled": true
+	}, 
+	"Motor release drain stable time": {
+	"scaled": true
+	}, 
+	"Date de reprogrammation": {
+	"scaled": true
+	}, 
+	"Failure ABS": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No ABS failure", 
+		"1": "ABS failure", 
+		"2": "ABS invald", 
+		"3": "ABS Failure&Invalid"
+	}
+	}, 
+	"EPS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"FF_BatteryVoltage": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 69.0, 
+	"unit": "V", 
+	"offset": 800.0
+	}, 
+	"P_BrakeForceMinOffset": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Failure BCM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No BCM failure", 
+		"1": "BCM failure", 
+		"2": "BCM invald", 
+		"3": "BCM Failure&Invalid"
+	}
+	}, 
+	"VDC/TCS/ABS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LK.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Position embrayage": {
+	"scaled": true
+	}, 
+	"Motor PWM static min": {
+	"scaled": true
+	}, 
+	"Status5": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status4": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status7": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status6": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status1": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status3": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status2": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"BUSOFF DIAG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"YAW.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Status9": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Status8": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Brake force AD value max": {
+	"scaled": true
+	}, 
+	"Code VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"Position switch serrage dyn": {
+	"scaled": true, 
+	"step": 0.02, 
+	"unit": "V"
+	}, 
+	"SYP.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Type boite de vitesse": {
+	"lists": {
+		"0": "00", 
+		"186": "BVA", 
+		"181": "BVM", 
+		"255": "FF"
+	}
+	}, 
+	"Checksum Lowbyte-Y": {
+	"scaled": true
+	}, 
+	"AFS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"UCH valeur indisponible": {
+	"scaled": true
+	}, 
+	"Shoe lining value": {
+	"lists": {
+		"0": "Start", 
+		"1": "Re-start"
+	}
+	}, 
+	"ARS.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Mode Reset all": {
+	"scaled": true
+	}, 
+	"ST Brake force value write": {
+	"scaled": true
+	}, 
+	"ESCL.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"HCM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ASDR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N\u00b0 Indice boitier": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ASD.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HVAC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"APB.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"ManualAPBRequest": {
+	"lists": {
+		"0": "Pallet not used", 
+		"1": "Braking request", 
+		"2": "Releasing request", 
+		"3": "Unavailable", 
+		"4": "Max braking request", 
+		"5": "Release Impossible Column", 
+		"6": "Release Impossible Pedal"
+	}
+	}, 
+	"4WS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BCU.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Inclinaison axe X": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Inclinaison axe Y": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"APB.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LK.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Mesure effort freinage": {
+	"scaled": true
+	}, 
+	"Chk config": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Battery 13 Volts": {
+	"scaled": true
+	}, 
+	"Release PWM request status": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"Status10": {
+	"lists": {
+		"16": "Not completed since last clear", 
+		"40": "Memorised", 
+		"56": "Memorised and not completed since last clear", 
+		"169": "Present", 
+		"185": "Present and not completed since last clear"
+	}
+	}, 
+	"Accelerator Index bvm": {
+	"byte": true
+	}, 
+	"Release PWM request value": {
+	"scaled": true
+	}, 
+	"FF_IgnitionSupplyConfirmationUSM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "APC OFF", 
+		"1": "APC ON"
+	}
+	}, 
+	"PSB.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Position switch desserrage": {
+	"scaled": true
+	}, 
+	"FF_Presence Counter": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DSU.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"tko-P-C-theta-emb 3 R": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 3 W": {
+	"scaled": true
+	}, 
+	"BUSOFF DIAG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Failure CLUSTER": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No CLUSTER failure", 
+		"1": "CLUSTER failure"
+	}
+	}, 
+	"e4WD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Tilt AD value X-axis": {
+	"scaled": true
+	}, 
+	"Logical brake state c": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Released", 
+		"1": "Applied"
+	}
+	}, 
+	"SP Brake PWM value write": {
+	"scaled": true
+	}, 
+	"Logical brake state a": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Released", 
+		"1": "Applied"
+	}
+	}, 
+	"AT/CVT.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Code DIAG": {
+	"byte": true
+	}, 
+	"Tension batterie": {
+	"scaled": true, 
+	"step": 0.069, 
+	"unit": "V", 
+	"offset": 1.0
+	}, 
+	"Odom\u00e9trie": {
+	"scaled": true, 
+	"step": 4.0, 
+	"bitscount": 5, 
+	"unit": "cm", 
+	"signed": true
+	}, 
+	"Brake force failure mode a": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Brake force failure mode c": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Brake PWM request status": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"timeout repos": {
+	"byte": true
+	}, 
+	"Can test message 1 identifier low": {
+	"scaled": true
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"TIRE-P DISP.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"I-KEY.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ASDR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ENG-ST.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"UPA.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BCU.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Kr2 Low": {
+	"scaled": true
+	}, 
+	"Defaut": {
+	"lists": {
+		"0": "No failure level", 
+		"1": "Failure level 1", 
+		"2": "Failure level 2", 
+		"3": "Intersystem failure"
+	}
+	}, 
+	"End of line data": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"ENG-ST.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"GW.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Battery voltage hysteresis low": {
+	"scaled": true
+	}, 
+	"BVA Absent": {
+	"scaled": true
+	}, 
+	"Copy METER/M&A.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"tko-P-C-theta-emb 9 R": {
+	"scaled": true
+	}, 
+	"Brake force threshold": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 9 W": {
+	"scaled": true
+	}, 
+	"DSU.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ECM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Motor run time dynamic braking": {
+	"scaled": true
+	}, 
+	"Mode Kuster": {
+	"lists": {
+		"0": "Start", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"X-Checksum highbyte": {
+	"scaled": true
+	}, 
+	"Dcmotor starting time": {
+	"scaled": true
+	}, 
+	"YAW.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCU.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCExtendedData.Mileage": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"comment": "Description of the extendedData Mileage (use by Failure Page to decode data)", 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"Clutch Index": {
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"GW.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"Release switch failure counter": {
+	"scaled": true
+	}, 
+	"X-Y1": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Motor current controller I component max": {
+	"scaled": true
+	}, 
+	"Accel limit BVA": {
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"ClutchTorque": {
+	"byte": true
+	}, 
+	"Kr2 High": {
+	"scaled": true
+	}, 
+	"ST Release PWM value read": {
+	"scaled": true
+	}, 
+	"Motor start brake force change threshold": {
+	"scaled": true
+	}, 
+	"Output Temporary Control List": {
+	"comment": "Identification de la sortie \u00e0 piloter", 
+	"lists": {
+		"129": "Brake command Nominal Value", 
+		"130": "Release command Nominal Value", 
+		"131": "Enable Can Test Message", 
+		"132": "Running to Mounting Position", 
+		"165": "Factory mode Kuster", 
+		"166": "Factory mode Temic", 
+		"40": "Release command", 
+		"137": "All controls", 
+		"138": "Brake command PWM", 
+		"139": "Release command PWM", 
+		"140": "All controls2", 
+		"136": "TOA", 
+		"21": "Brake repositioning factory Renault", 
+		"22": "Brake command", 
+		"164": "Factory mode Renault"
+	}
+	}, 
+	"System mode a": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Sleep mode", 
+		"1": "Standby mode", 
+		"2": "Wakeup autotest mode", 
+		"3": "Wakeup card present mode", 
+		"4": "Wakeup card active mode", 
+		"5": "Factory Temic", 
+		"6": "Factory Kuster", 
+		"7": "Factory Renault", 
+		"8": "Development"
+	}
+	}, 
+	"System mode c": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Sleep mode", 
+		"1": "Standby mode", 
+		"2": "Wakeup autotest mode", 
+		"3": "Wakeup card present mode", 
+		"4": "Wakeup card active mode", 
+		"5": "Factory Temic", 
+		"6": "Factory Kuster", 
+		"7": "Factory Renault", 
+		"8": "Development"
+	}
+	}, 
+	"DiagMuxOn": {
+	"scaled": true
+	}, 
+	"ICC SENSOR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Palette failure counter": {
+	"scaled": true
+	}, 
+	"Brake status": {
+	"lists": {
+		"0": "Not active", 
+		"1": "Release", 
+		"2": "Static braking", 
+		"3": "Dynamic braking", 
+		"4": "Relock start", 
+		"5": "Relocking"
+	}
+	}, 
+	"Palette failure mode": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No", 
+		"1": "Analog switch failure", 
+		"2": "Signal plausibility failure"
+	}
+	}, 
+	"PassengerDoorState": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"tko-P-C-E-C-T 7": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"tko-P-C-E-C-T 6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"tko-P-C-E-C-T 5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"tko-P-C-E-C-T 4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"tko-P-C-E-C-T 3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"tko-P-C-E-C-T 2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"SAP Serial Number": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"tko-P-C-E-C-T 0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"X3-X": {
+	"scaled": true
+	}, 
+	"X3-Y": {
+	"scaled": true
+	}, 
+	"tko-P-C-E-C-T 9": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"tko-P-C-E-C-T 8": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"DTC5": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"DTC4": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"DTC7": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"METER/M&A.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTC1": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"X4-Y": {
+	"scaled": true
+	}, 
+	"X4-X": {
+	"scaled": true
+	}, 
+	"DTC9": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"DTC8": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"Copy METER/M&A.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"X-Checksum lowbyte": {
+	"scaled": true
+	}, 
+	"Offset Axe Y": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Offset Axe X": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"Code ITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Relay timeout after braking": {
+	"scaled": true
+	}, 
+	"Brake PWM request value": {
+	"scaled": true
+	}, 
+	"FF_Internal failure type": {
+	"lists": {
+		"1": "ROM", 
+		"2": "RAM", 
+		"3": "Reserved", 
+		"4": "Alu Test", 
+		"5": "E2Prom failure", 
+		"6": "brake force : short to Ground", 
+		"7": "brake force : short to Plus", 
+		"8": "brake force : power supply failure", 
+		"9": "brake force :  incoherence / plausibilty", 
+		"10": "external watchdog test", 
+		"11": "watchdog: WD_Reset", 
+		"12": "watchdog: Trigger test", 
+		"13": "powerstage 1", 
+		"14": "powerstage 2", 
+		"15": "powerstage 3", 
+		"16": "powerstage 4", 
+		"17": "powerstage short test", 
+		"18": "powerstage short circuit", 
+		"19": "powerstage SW detection", 
+		"20": "powerstage no current", 
+		"21": "powerstage current plausibility", 
+		"22": "during brake or release request", 
+		"23": "brake force not reached shutdown", 
+		"24": "block event detected", 
+		"25": "PowerstageNotEnabled", 
+		"26": "Consumption : CAN_ENABLE_500", 
+		"27": "Consumption : brake force sensor", 
+		"28": "Consumption : LED pallet", 
+		"29": "Consumption : KL30VS", 
+		"30": "Consumption : U5S_0N", 
+		"31": "Consumption : clutch sensor"
+	}
+	}, 
+	"Kuster num\u00e9ro de pi\u00e8ce": {
+	"bytesascii": true, 
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"Etat mode Renault": {
+	"lists": {
+		"1": "Active", 
+		"2": "Not active"
+	}
+	}, 
+	"X1-X": {
+	"scaled": true
+	}, 
+	"X1-Y": {
+	"scaled": true
+	}, 
+	"X-X1": {
+	"scaled": true
+	}, 
+	"X-X3": {
+	"scaled": true
+	}, 
+	"X-X2": {
+	"scaled": true
+	}, 
+	"X2-Y": {
+	"scaled": true
+	}, 
+	"X2-X": {
+	"scaled": true
+	}, 
+	"FF_LogicalBrakeState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Released", 
+		"1": "Applied", 
+		"2": "Invalid", 
+		"3": "Invalid ()"
+	}
+	}, 
+	"ICC SENSOR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HVAC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Motor current starting nominal value": {
+	"scaled": true
+	}, 
+	"P_TiltSensorOffset": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"tko-P-C-theta-emb 7 W": {
+	"scaled": true
+	}, 
+	"reserved Renault": {
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}, 
+	"UPC Absent": {
+	"scaled": true, 
+	"comment": "Pour X84 on attend $xx, Pour M2S on attend $FF"
+	}, 
+	"TAKE OFF": {
+	"lists": {
+		"0": "INACTIVE", 
+		"1": "ACTIVE"
+	}
+	}, 
+	"DTC10": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"ISG.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Programming site reference": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"HCM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"20864": "IS-D\u00e9faillance li\u00e9e ECM", 
+		"20865": "IS-D\u00e9faillance li\u00e9e ABS", 
+		"20867": "IS-D\u00e9faillance li\u00e9e UCH (645)", 
+		"20872": "IS-D\u00e9faillance li\u00e9e BVA", 
+		"20672": "Alim-Sous tension (1531)", 
+		"20673": "Alim-Sur tension (1531)", 
+		"20675": "Interne FPA-Calculateur (1217)", 
+		"20677": "Mode-Absence de param\u00e8tres programm\u00e9s", 
+		"20682": "Interne FPA-Pausibilit\u00e9 interne timeslice ou pile (1217)", 
+		"20683": "Palette-Liaison filaire voyant (1216)", 
+		"20832": "Interne FPA-Capteur de pente (1217)", 
+		"20833": "Interne FPA-Capteur effort (1217)", 
+		"20834": "Interne FPA-D\u00e9faut moteur (1217)", 
+		"20835": "Mecanique-Montage cables freins", 
+		"20838": "Embrayage-Potentiom\u00e8tre (1057)", 
+		"20840": "Mecanique-D\u00e9tection odom\u00e9trie", 
+		"20844": "Palette-Switch analogique (1216)", 
+		"20845": "IS-Defaillance r\u00e9seau CAN", 
+		"20847": "Mode-Desserrage de secours", 
+		"20848": "Alim-Pendant freinage <7v (1531)", 
+		"20849": "Palette-Etats (1216)", 
+		"20850": "Palette-Switch serrage (1216)", 
+		"20851": "Palette-Switch desserrage (1216)", 
+		"20852": "Mode-veille", 
+		"20853": "Mecanique-Force de serrage", 
+		"20854": "Mode-logique usine Renault", 
+		"20855": "Intensit\u00e9 moteur FPA", 
+		"20856": "Interne FPA-Blocage moteur d\u00e9tect\u00e9 (1217)", 
+		"20857": "Doubles pannes simultan\u00e9es", 
+		"20862": "Interne FPA-Microprocesseur ALU (1217)"
+	}
+	}, 
+	"e4WD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Code Boitier": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"HCM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"SCU.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Brake force a": {
+	"scaled": true, 
+	"divideby": 0.125, 
+	"unit": "N", 
+	"offset": -40.0
+	}, 
+	"Brake force c": {
+	"scaled": true
+	}, 
+	"Palette failure": {
+	"lists": {
+		"0": "No", 
+		"1": "Incoherence brake switch", 
+		"2": "Incoherence analog switch", 
+		"3": "Brake switch", 
+		"4": "Analog switch", 
+		"5": "Release switch"
+	}
+	}, 
+	"ITM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Etat mode Kuster": {
+	"lists": {
+		"1": "Active", 
+		"2": "Not active"
+	}
+	}, 
+	"Tilt c": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"signed": true
+	}, 
+	"Tilt a": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"signed": true
+	}, 
+	"Tko-T-C-N 8": {
+	"scaled": true
+	}, 
+	"Code HW": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"IPDM E/R.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Kr1 Low": {
+	"scaled": true
+	}, 
+	"HLS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Value CAN test message 2 and 3 identifier low": {
+	"scaled": true
+	}, 
+	"Current increase for locking": {
+	"scaled": true
+	}, 
+	"STRG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DISPLAY.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Date sortie chaine": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Motor PWM Max runout release 1": {
+	"scaled": true
+	}, 
+	"Motor PWM Max runout release 0": {
+	"scaled": true
+	}, 
+	"Vehicle speed a": {
+	"scaled": true, 
+	"divideby": 0.78125
+	}, 
+	"Tilt Sensor Value": {
+	"bytescount": 16, 
+	"byte": true, 
+	"bitscount": 128
+	}, 
+	"BuzzerRequestAPB": {
+	"scaled": true, 
+	"comment": "requete demande buzzer", 
+	"bitscount": 1
+	}, 
+	"Tko-T-C-N 3": {
+	"scaled": true
+	}, 
+	"N\u00b0 SW": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Can test message identifier high": {
+	"scaled": true
+	}, 
+	"Tko-T-C-N 1": {
+	"scaled": true
+	}, 
+	"Tko-T-C-N 0": {
+	"scaled": true
+	}, 
+	"ResetMode": {
+	"lists": {
+		"129": "IMMEDIATE"
+	}
+	}, 
+	"SP Brake force value read": {
+	"scaled": true
+	}, 
+	"Y-Y4": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"APB.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Tko-T-C-N 5": {
+	"scaled": true
+	}, 
+	"Y-Y3": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Y-Y2": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Tilt AD value Y-axis": {
+	"scaled": true
+	}, 
+	"Y-X1": {
+	"scaled": true
+	}, 
+	"Type u. Revers Nr": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"TIRE-P DISP.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PSB.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"MotorPWM static factor": {
+	"scaled": true
+	}, 
+	"FF_Frequency Counter": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DLOCK.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Brake command": {
+	"lists": {
+		"192": "TRUE", 
+		"101": "FALSE"
+	}
+	}, 
+	"Checksum lowbyte FS": {
+	"scaled": true
+	}, 
+	"RNLT 2": {
+	"byte": true
+	}, 
+	"RNLT 1": {
+	"byte": true
+	}, 
+	"Data PAB FHSA": {
+	"byte": true
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"UPC valeur indisponible": {
+	"scaled": true
+	}, 
+	"Mot de passe utilisateur": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Brake switch failure counter": {
+	"scaled": true
+	}, 
+	"Brake force normalisation high": {
+	"scaled": true
+	}, 
+	"MeanEffectiveTorque": {
+	"scaled": true, 
+	"step": 0.5, 
+	"signed": true, 
+	"offset": -25.0
+	}, 
+	"ResetStatus": {
+	"scaled": true
+	}, 
+	"TRANSMIT DIAG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"VDC/TCS/ABS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Tko-T-C-Theta-emb 2": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Start serrage effort": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"4WS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ASDR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"SAP Serial Number c": {
+	"byte": true
+	}, 
+	"ST Brake PWM value write": {
+	"scaled": true
+	}, 
+	"JOUR": {
+	"byte": true
+	}, 
+	"Battery voltage hysteresis high": {
+	"scaled": true
+	}, 
+	"ECM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Selection Defauts A-B": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"1569": "7-8", 
+		"1597": "5-6", 
+		"1653": "1-2", 
+		"1625": "3-4", 
+		"1541": "9-10"
+	}
+	}, 
+	"Failure type a": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Single", 
+		"1": "Ephemeral", 
+		"2": "Extended", 
+		"3": "Permanent"
+	}
+	}, 
+	"Failure type c": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Single", 
+		"1": "Ephemeral", 
+		"2": "Extended", 
+		"3": "Permanent"
+	}
+	}, 
+	"Shiftinprogress": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"P_Accel_index": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ACC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Brake command degraded": {
+	"lists": {
+		"149": "FALSE", 
+		"39": "TRUE"
+	}
+	}, 
+	"METER/M&A.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"tko-P-C-theta-emb 0 R": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 0 W": {
+	"scaled": true
+	}, 
+	"Type moteur": {
+	"lists": {
+		"0": "00", 
+		"1": "F4Rt D01", 
+		"2": "G9Tt 700", 
+		"3": "P9X", 
+		"4": "L7X 731", 
+		"5": "V4Y", 
+		"255": "FF"
+	}
+	}, 
+	"Valeur courant": {
+	"scaled": true, 
+	"divideby": 4.0, 
+	"unit": "A", 
+	"offset": -50.0
+	}, 
+	"Vehicle speed c": {
+	"scaled": true, 
+	"divideby": 0.78125
+	}, 
+	"Vitesse roue arri\u00e8re droite": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "Km/h"
+	}, 
+	"AB-SRS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"PRM_theta_emb_min": {
+	"byte": true
+	}, 
+	"P theta emb init [0] [9]": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"SAP Trace number": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Compteur d\u00e9faut c": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"engine_ID Index": {
+	"byte": true
+	}, 
+	"Compteur d\u00e9faut a": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"ST Release force value read": {
+	"scaled": true
+	}, 
+	"Motor release runout time max": {
+	"scaled": true
+	}, 
+	"Ecu_mounting_position": {
+	"lists": {
+		"120": "J84 Connector to the backend", 
+		"89": "R84 Connector to the right", 
+		"180": "X73 X81 R84 Connector to the right", 
+		"165": "X74 Connector to the left", 
+		"105": "X74 Connector in front"
+	}
+	}, 
+	"Timeout for locking procedure": {
+	"scaled": true
+	}, 
+	"Checksum highbyte FS": {
+	"scaled": true
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Circuit ouvert", 
+		"2": "Court circuit \u00e0 la masse", 
+		"3": "Court circuit au +batt", 
+		"4": "Param\u00e8tre en but\u00e9e min", 
+		"5": "Param\u00e8tre en but\u00e9e max", 
+		"6": "Incoh\u00e9rence non plausible", 
+		"7": "Pas de signal", 
+		"8": "En dessous du seuil mini", 
+		"9": "Au dessus du seuil maxi", 
+		"10": "Niveau bas permanent", 
+		"11": "Niveau haut permanent", 
+		"12": "Lignes en court circuit", 
+		"13": "Anomalie \u00e9lectrique interne", 
+		"14": "Anomalie r\u00e9seau", 
+		"15": "Diagnostic distant", 
+		"16": "Communication perturb\u00e9e", 
+		"17": "Microcoupure", 
+		"18": "Tension anormale", 
+		"19": "Valeur hors limite"
+	}
+	}, 
+	"Motor braking release drain stable time": {
+	"scaled": true
+	}, 
+	"Brake force min level timeout": {
+	"scaled": true
+	}, 
+	"ICC SENSOR.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Jour Kuster": {
+	"byte": true
+	}, 
+	"Ann\u00e9e Kuster": {
+	"byte": true
+	}, 
+	"FPA Absent": {
+	"scaled": true
+	}, 
+	"ETC.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"P_SteeringWheelPos": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DriverDoorState": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"BCU.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Status data": {
+	"comment": "status data of DTC", 
+	"byte": true
+	}, 
+	"Ann\u00e9e kus": {
+	"byte": true
+	}, 
+	"ISG.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Position switch serrage statique": {
+	"scaled": true
+	}, 
+	"Motor status c": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Motor off", 
+		"1": "Relay on", 
+		"2": "Running", 
+		"3": "Fet off", 
+		"4": "Relay off", 
+		"5": "Diagnosis start", 
+		"6": "Diagnosis control", 
+		"7": "Diagnosis off"
+	}
+	}, 
+	"Failure AT": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No AT failure", 
+		"1": "AT failure", 
+		"2": "AT invald", 
+		"3": "AT Failure&Invalid"
+	}
+	}, 
+	"Motor PWM dynamic min": {
+	"scaled": true
+	}, 
+	"Adress octet high": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Relay timeout after release": {
+	"scaled": true
+	}, 
+	"KUSTER": {
+	"byte": true
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"61443": "Power supply", 
+		"20676": "Tilt sensor", 
+		"20677": "Brake force sensor", 
+		"20678": "Power stage", 
+		"20839": "IS-Driver door incoherent information", 
+		"20840": "Maximum braking and vehicle movement", 
+		"20841": "Power consumption", 
+		"20555": "Brake Unit stroke shortage", 
+		"20556": "Brake lining wear out and deformation", 
+		"20845": "IS-CAN bus off", 
+		"20838": "Clutch sensor", 
+		"20847": "Emergency release", 
+		"20675": "ECU", 
+		"20853": "Command position not reachable", 
+		"20683": "Diode pallet", 
+		"20844": "Pallet", 
+		"20835": "Brake cable-Repositionning"
+	}
+	}, 
+	"Temperature offset": {
+	"scaled": true
+	}, 
+	"4WD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Output Control Status": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped"
+	}
+	}, 
+	"ECM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"PRM delta theta emb max": {
+	"byte": true
+	}, 
+	"SYP.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Wheel Circumference": {
+	"byte": true
+	}, 
+	"FF_BrakeStatus": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Not active", 
+		"1": "Releasing request", 
+		"2": "Static request", 
+		"3": "Dynamic Braking", 
+		"4": "Relock Start", 
+		"5": "Relocking", 
+		"6": "Invalid", 
+		"7": "Invalid ()"
+	}
+	}, 
+	"ITM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Degraded Dyn brake force": {
+	"scaled": true
+	}, 
+	"Tko-T-C-Theta-emb 8": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 9": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"TRANSMIT DIAG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Motor status a": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Motor off", 
+		"1": "Relay on", 
+		"2": "Running", 
+		"3": "Fet off", 
+		"4": "Relay off", 
+		"5": "Diagnosis start", 
+		"6": "Diagnosis control", 
+		"7": "Diagnosis off"
+	}
+	}, 
+	"Tko-T-C-Theta-emb 3": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 0": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 6": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 7": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 4": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tko-T-C-Theta-emb 5": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"TIRE-P DISP.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Tilt sensor offset X": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Tilt sensor offset Y": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"ARS.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Brake force static min": {
+	"scaled": true
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"TEMIC": {
+	"byte": true
+	}, 
+	"Motor run time release": {
+	"scaled": true
+	}, 
+	"Index HW": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"NeutralContact": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"BusOff": {
+	"scaled": true
+	}, 
+	"Nbre de DTC": {
+	"scaled": true
+	}, 
+	"SAP working Block c": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"Brake force min level after locking timeout": {
+	"scaled": true
+	}, 
+	"SCU.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"BkfMinOffset and slope": {
+	"comment": "brake force min ofsset and slope for max brake force", 
+	"byte": true
+	}, 
+	"FF_Tilt": {
+	"scaled": true, 
+	"unit": "\u00b0", 
+	"signed": true
+	}, 
+	"Motor PWM dynamic max": {
+	"scaled": true
+	}, 
+	"IPDM E/R.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Type Of Fault": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Standard", 
+		"1": "Specific"
+	}
+	}, 
+	"Date of last After Sale": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Force difference motor PWMmax runout release 1": {
+	"scaled": true
+	}, 
+	"Force difference motor PWMmax runout release 0": {
+	"scaled": true
+	}, 
+	"DTCExtendedDataRecordNumber_Sent": {
+	"lists": {
+		"128": "Mileage", 
+		"129": "AgingCounter", 
+		"130": "DTCOccurrenceCounter"
+	}
+	}, 
+	"SP Release PWM value write": {
+	"scaled": true
+	}, 
+	"AFS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"BrakeInfoStatus": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"Code HW + SW a": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"tko-P-C-n 8": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 7": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 6": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 5": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 4": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 3": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 2": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 1": {
+	"scaled": true
+	}, 
+	"tko-P-C-n 0": {
+	"scaled": true
+	}, 
+	"FF_EngineStatusECM": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"Brake force min level": {
+	"scaled": true
+	}, 
+	"HLS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Brake force sensor AD value": {
+	"scaled": true
+	}, 
+	"CAN failure mode": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"0": "No failure", 
+		"1": "CAN", 
+		"2": "Injection", 
+		"3": "ABS", 
+		"4": "UCH", 
+		"5": "TRANSM"
+	}
+	}, 
+	"I-KEY.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"HVAC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.pendingDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"VDC/TCS/ABS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"GenericApplicativeDiagEnable": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"Transmrangeengaged": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"Start Serrage PWM": {
+	"lists": {
+		"1": "ACTIVE"
+	}
+	}, 
+	"Motor PWM dynamic factor": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 4 R": {
+	"scaled": true
+	}, 
+	"STRG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"4WS.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Value Can test message 1 identifier low": {
+	"scaled": true
+	}, 
+	"Theta_emb_e": {
+	"scaled": true
+	}, 
+	"Theta_emb_d": {
+	"scaled": true
+	}, 
+	"Mode Renault": {
+	"lists": {
+		"0": "Start", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"Code HW + SW": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Can test message 2 and 3 identifier low": {
+	"scaled": true
+	}, 
+	"MOIS": {
+	"byte": true
+	}, 
+	"LK.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Brake status c": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Not active", 
+		"1": "Release", 
+		"2": "Static braking", 
+		"3": "Dynamic braking", 
+		"4": "Relock start", 
+		"5": "Relocking"
+	}
+	}, 
+	"Brake status a": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Not active", 
+		"1": "Release", 
+		"2": "Static braking", 
+		"3": "Dynamic braking", 
+		"4": "Relock start", 
+		"5": "Relocking"
+	}
+	}, 
+	"Medium brake force of 255 last brakings": {
+	"scaled": true
+	}, 
+	"ESCL.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"INJ Absent": {
+	"scaled": true
+	}, 
+	"DTCStatusMask": {
+	"comment": "Mask DTC", 
+	"byte": true
+	}, 
+	"Theta emb db": {
+	"byte": true
+	}, 
+	"SYP.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DPC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ISG.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Specific Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "no", 
+		"1": "Trame absente ou valeur invalide", 
+		"2": "Consigne non atteinte durant serrage", 
+		"3": "Sous tension", 
+		"4": "Sur tension", 
+		"5": "D\u00e9faut alimentation", 
+		"6": "Unit\u00e9 de freinage d\u00e9verrouill\u00e9e", 
+		"7": "Powerstage test 1", 
+		"8": "Powerstage test 2", 
+		"9": "Powerstage test 3", 
+		"10": "Powerstage test 4", 
+		"11": "External watchdog test", 
+		"12": "Powerstage short test", 
+		"13": "Powerstage short", 
+		"14": "Passage mode client avec d\u00e9faut", 
+		"15": "Non test\u00e9e en CEPRAZ", 
+		"16": "Rom test failure", 
+		"17": "Ram test failure", 
+		"18": "blocage m\u00e9canique de la ligne de force", 
+		"19": "d\u00e9tect\u00e9 par odom\u00e9trie", 
+		"20": "CC \u00e9tage puissance d\u00e9tect\u00e9 par SW", 
+		"21": "Consigne non atteinte durant desserrage", 
+		"22": "Consigne plus atteinte (chute)", 
+		"23": "Pas de courant d\u00e9tect\u00e9 durant commande moteur", 
+		"24": "Resets \u00e0 chaud multiples"
+	}
+	}, 
+	"PSB.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Temic SAP working block": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"tko-P-C-theta-emb 8 W": {
+	"scaled": true
+	}, 
+	"Motor start brake from zero force threshold": {
+	"scaled": true
+	}, 
+	"MUX messaging reference.-.-.vcan": {
+	"comment": "CAN Monitor", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Palette failure mode c": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No", 
+		"1": "Analog switch", 
+		"2": "Brake switch"
+	}
+	}, 
+	"Palette failure mode a": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No", 
+		"1": "Analog switch", 
+		"2": "Brake switch"
+	}
+	}, 
+	"PRM_corr_MAR": {
+	"scaled": true
+	}, 
+	"Nombre de reprogrammation": {
+	"scaled": true
+	}, 
+	"tko-P-C-E-C-T 1": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"Brake force sensor request value": {
+	"scaled": true
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"49408": "IS-ECM", 
+		"50178": "IS-AT", 
+		"50210": "IS-BCM", 
+		"49425": "IS-USM", 
+		"49493": "IS-CLUSTER", 
+		"50200": "IS-ABS"
+	}
+	}, 
+	"Desserrage": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"Reset Status all": {
+	"scaled": true
+	}, 
+	"RawSensor": {
+	"scaled": true
+	}, 
+	"Code Renault MPR": {
+	"scaled": true, 
+	"bytescount": 4, 
+	"bitscount": 32, 
+	"signed": true
+	}, 
+	"tko-P-C-n 9": {
+	"scaled": true
+	}, 
+	"System mode": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "Sleep mode", 
+		"1": "Standby mode", 
+		"2": "Wake up autotest mode", 
+		"3": "Wake up card present mode", 
+		"4": "Wake up card active mode", 
+		"5": "Factory temic", 
+		"6": "Factory kuster", 
+		"7": "Factory renault", 
+		"8": "Development"
+	}
+	}, 
+	"PorNDisplay": {
+	"scaled": true, 
+	"comment": "Requete demande affichage", 
+	"bitscount": 1
+	}, 
+	"Failure USM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No USM failure", 
+		"1": "USM failure", 
+		"2": "USM invald", 
+		"3": "USM Failure&Invalid"
+	}
+	}, 
+	"Tko-T-C-N 9": {
+	"scaled": true
+	}, 
+	"IgnitionSwitch +APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Copy METER/M&A.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Libell\u00e9 DTC X c": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"20864": "Injection", 
+		"20865": "ABS", 
+		"20867": "UCH", 
+		"20872": "BVA", 
+		"20876": "FPA", 
+		"20549": "Incoh\u00e9rence vitesses roues", 
+		"20672": "Sous tension", 
+		"20673": "Surtension", 
+		"20675": "Calculateur", 
+		"20676": "Relais principal", 
+		"20677": "Abscence de programmation param\u00e8tres", 
+		"20679": "Contact embrayage", 
+		"20808": "Erreur checksum EEPROM", 
+		"20682": "Plausibilit\u00e9 interne", 
+		"20683": "Liaison filaire voyant", 
+		"20684": "Alimentation calculateur", 
+		"20704": "Can d\u00e9faut hardware", 
+		"20832": "Capteur de pente", 
+		"20833": "Capteur effort", 
+		"20834": "D\u00e9faut moteur", 
+		"20835": "Commande de serrage statique", 
+		"20836": "Commande de serrage dynamique", 
+		"20837": "Commande de desserrage", 
+		"20838": "Potentiom\u00e8tre embrayage", 
+		"20839": "D\u00e9verrouillage de secours", 
+		"20840": "D\u00e9tection serrage insuffisant", 
+		"20705": "CAN bus off", 
+		"20844": "Switch analogique", 
+		"20845": "CAN", 
+		"20847": "Desserrage de secours", 
+		"20848": "Alimentation pendant freinage", 
+		"20849": "Palette", 
+		"20850": "Switch serrage", 
+		"20851": "Switch desserrage", 
+		"20852": "Mode veille", 
+		"20853": "Force de serrage", 
+		"65535": "PAS DE DEFAUT"
+	}
+	}, 
+	"Tko-T-C-N 2": {
+	"scaled": true
+	}, 
+	"Libell\u00e9 DTC X a": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"20864": "Injection", 
+		"20865": "ABS", 
+		"20867": "UCH", 
+		"20872": "BVA", 
+		"20876": "FPA", 
+		"20549": "Incoh\u00e9rence vitesses roues", 
+		"20672": "Sous tension", 
+		"20673": "Surtension", 
+		"20675": "Calculateur", 
+		"20676": "Relais principal", 
+		"20677": "Abscence de programmation param\u00e8tres", 
+		"20679": "Contact embrayage", 
+		"20808": "Erreur checksum EEPROM", 
+		"20682": "Plausibilit\u00e9 interne", 
+		"20683": "Liaison filaire voyant", 
+		"20684": "Alimentation calculateur", 
+		"20704": "Can d\u00e9faut hardware", 
+		"20832": "Capteur de pente", 
+		"20833": "Capteur effort", 
+		"20834": "D\u00e9faut moteur", 
+		"20835": "Commande de serrage statique", 
+		"20836": "Commande de serrage dynamique", 
+		"20837": "Commande de desserrage", 
+		"20838": "Potentiom\u00e8tre embrayage", 
+		"20839": "D\u00e9verrouillage de secours", 
+		"20840": "D\u00e9tection serrage insuffisant", 
+		"20705": "CAN bus off", 
+		"20844": "Switch analogique", 
+		"20845": "CAN", 
+		"20847": "Desserrage de secours", 
+		"20848": "Alimentation pendant freinage", 
+		"20849": "Palette", 
+		"20850": "Switch serrage", 
+		"20851": "Switch desserrage", 
+		"20852": "Mode veille", 
+		"20853": "Force de serrage", 
+		"65535": "PAS DE DEFAUT"
+	}
+	}, 
+	"CAN test message": {
+	"lists": {
+		"0": "NOT ACTIVE", 
+		"1": "ACTIVE"
+	}
+	}, 
+	"Tko-T-C-N 7": {
+	"scaled": true
+	}, 
+	"Tko-T-C-N 6": {
+	"scaled": true
+	}, 
+	"Battery voltage min": {
+	"scaled": true
+	}, 
+	"Tko-T-C-N 4": {
+	"scaled": true
+	}, 
+	"ASD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Jour Kus": {
+	"byte": true
+	}, 
+	"TCU.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTC6": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"ESCL.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DLOCK.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Mode serrage automatique": {
+	"lists": {
+		"0": "NORMALE", 
+		"1": "GRAND FROID", 
+		"255": "FF"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"RearGearEngaged": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ARS.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTC3": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"I-KEY.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTC2": {
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"12648448": "Missing message from ECM", 
+		"12648704": "Missing message from BVA", 
+		"5292804": "ECU : System internal failure : Time Slice", 
+		"15729430": "Circuit voltage below threshold (<10,5V)", 
+		"12664832": "Missing message from BCM", 
+		"5336456": "Bus off", 
+		"12652800": "Missing message from USM", 
+		"5334927": "Incoherent driver door information", 
+		"5293641": "Power stage control : Internal electronic failure", 
+		"5336081": "Pallet : circuit short to ground", 
+		"5262482": "Brake lining wear out and deformation", 
+		"12670227": "Missing message from CLUSTER - circuit open", 
+		"5334548": "Clutch : short to ground or open", 
+		"5336085": "Pallet : circuit short to battery or open", 
+		"5334550": "Clutch : circuit voltage below threshold", 
+		"15729431": "Circuit voltage above threshold (>18V)", 
+		"5336092": "Pallet : circuit voltage out of range", 
+		"5334556": "Clutch : circuit voltage out of range", 
+		"12670208": "Missing message from CLUSTER", 
+		"5336936": "Event Information : emergency release", 
+		"5292873": "ECU : Internal electronic failure", 
+		"5293385": "Brake force sensor : Internal electronic failure", 
+		"5333878": "Repositionning failed", 
+		"12851200": "Invalid message from ABS", 
+		"5292871": "ECU : Warm Reset Detected (Watchdog)", 
+		"5293129": "Tilt sensor : Internal electronic failure", 
+		"5338487": "Commanded position not reachable", 
+		"12658944": "Missing message from ABS", 
+		"5292885": "ECU : Not Configured", 
+		"5335161": "Mechanical linkage failure : max braking and odometer detection", 
+		"5335369": "ECU : Power consumption", 
+		"5336164": "Pallet : signal plausibility failure", 
+		"15729436": "Circuit voltage out of range (<7V) during brake or release command", 
+		"5335399": "Reset detected when car running", 
+		"15729512": "Abnormal vehicle wake up by battery voltage > threshold", 
+		"12845312": "Invalid message from ECM", 
+		"5334546": "Clutch : short to battery", 
+		"12845568": "Invalid message from BVA", 
+		"5335144": "Event Information : max braking and vehicle speed detection", 
+		"12849664": "Invalid message from USM", 
+		"5334646": "Clutch : wrong mountig position (always at maximum limit)", 
+		"12853760": "Invalid message from BCM", 
+		"5294868": "Diode Palette : circuit short to ground or open", 
+		"5294866": "Diode Palette : circuit short to battery", 
+		"5262226": "Brake Unit stroke shortage"
+	}
+	}, 
+	"FF_VehiculeSpeed": {
+	"scaled": true, 
+	"step": 1.28, 
+	"unit": "km/h"
+	}, 
+	"Etat mode Temic": {
+	"lists": {
+		"1": "Active", 
+		"2": "Not active"
+	}
+	}, 
+	"Reserved Renault Tracability": {
+	"bytescount": 12, 
+	"byte": true, 
+	"bitscount": 96
+	}, 
+	"tko-P-C-theta-emb 2 W": {
+	"scaled": true
+	}, 
+	"Release command": {
+	"lists": {
+		"137": "TRUE", 
+		"52": "FALSE"
+	}
+	}, 
+	"Type direction": {
+	"lists": {
+		"0": "GAUCHE", 
+		"1": "DROITE", 
+		"255": "FF"
+	}
+	}, 
+	"Diagnostic": {
+	"lists": {
+		"128": "D\u00e9veloppement Temic", 
+		"160": "D\u00e9veloppement Renault", 
+		"133": "D\u00e9veloppement Kuster", 
+		"192": "Normal", 
+		"176": "Usine Renault", 
+		"184": "Usine Kuster", 
+		"185": "Usine Temic"
+	}
+	}, 
+	"Motor start release force change threshold": {
+	"scaled": true
+	}, 
+	"Stop desserrage PWM": {
+	"lists": {
+		"1": "ACTIVE", 
+		"2": "NOT ACTIVE"
+	}
+	}, 
+	"YAW.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Fr\u00e9quence d\u00e9faut a": {
+	"bitscount": 4, 
+	"lists": {
+		"15": "Intermittant"
+	}
+	}, 
+	"Output Control Command": {
+	"comment": "Mode de pilotage", 
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"Fr\u00e9quence d\u00e9faut c": {
+	"bitscount": 4, 
+	"lists": {
+		"15": "Intermittant"
+	}
+	}, 
+	"LPG.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"tko-P-C-theta-emb 1 R": {
+	"scaled": true
+	}, 
+	"EngineStopDriverRequested": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"tko-P-C-theta-emb 1 W": {
+	"scaled": true
+	}, 
+	"P_flagProcess": {
+	"scaled": true
+	}, 
+	"Brake force normalisation low": {
+	"scaled": true
+	}, 
+	"BCM/SEC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"test message interval": {
+	"scaled": true
+	}, 
+	"Status Of Repositionning": {
+	"lists": {
+		"0": "Repositionning no tried in Renault1", 
+		"1": "Reserved", 
+		"2": "Repositionning tried and failed in Renault1", 
+		"3": "Repositionning tried and succeed in Renault 1"
+	}
+	}, 
+	"AB-SRS.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ST Brake force value read": {
+	"scaled": true
+	}, 
+	"Value Can test message identifier high": {
+	"scaled": true
+	}, 
+	"DPC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Motor brake runout time max": {
+	"scaled": true
+	}, 
+	"Brake force dynamic min": {
+	"scaled": true
+	}, 
+	"LPG.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Motor PWM Max emergency release": {
+	"scaled": true
+	}, 
+	"Battery counter init": {
+	"scaled": true
+	}, 
+	"PMR speed emb0": {
+	"byte": true
+	}, 
+	"Etat moteur": {
+	"scaled": true
+	}, 
+	"ABS valeur indisponible": {
+	"scaled": true
+	}, 
+	"Status DTC": {
+	"lists": {
+		"33": "Circuit ouvert - P", 
+		"34": "Court circuit \u00e0 la masse - P", 
+		"35": "Court circuit au +batt - P", 
+		"36": "Param\u00e8tre en but\u00e9e min - P", 
+		"37": "Param\u00e8tre en but\u00e9e max - P", 
+		"38": "Incoh\u00e9rence non plausible - P", 
+		"39": "Pas de signal - P", 
+		"40": "En dessous du seuil mini - P", 
+		"41": "Au dessus du seuil maxi - P", 
+		"42": "Niveau bas permanent - P", 
+		"43": "Niveau haut permanent - P", 
+		"44": "Lignes en court circuit - P", 
+		"45": "Anomalie \u00e9lectrique interne - P", 
+		"46": "Anomalie r\u00e9seau - P", 
+		"47": "Diagnostic distant - P", 
+		"48": "Communication perturb\u00e9e - P", 
+		"49": "Microcoupure - P", 
+		"50": "Tension anormale - P", 
+		"51": "Valeur hors limite - P", 
+		"65": "Circuit ouvert - M", 
+		"66": "Court circuit \u00e0 la masse - M", 
+		"67": "Court circuit au +batt - M", 
+		"68": "Param\u00e8tre en but\u00e9e min - M", 
+		"69": "Param\u00e8tre en but\u00e9e max - M", 
+		"70": "Incoh\u00e9rence non plausible - M", 
+		"71": "Pas de signal - M", 
+		"72": "En dessous du seuil mini - M", 
+		"73": "En dessous du seuil maxi - M", 
+		"74": "Niveau bas permanent - M", 
+		"75": "Niveau haut permanent - M", 
+		"76": "Ligne en court circuit - M", 
+		"77": "Anomalie \u00e9lectrique interne - M", 
+		"78": "Anomalie r\u00e9seau - M", 
+		"79": "Diagnostic distant - M", 
+		"80": "Communication perturb\u00e9e - M", 
+		"81": "Microcoupure - M", 
+		"82": "Tension anormale - M", 
+		"83": "Valeur hors limite - M", 
+		"97": "Circuit ouvert - P et M", 
+		"98": "Court circuit \u00e0 la masse - P et M", 
+		"99": "Court circuit au + batt - P et M", 
+		"100": "Param\u00e8tre en but\u00e9e min - P et M", 
+		"101": "Param\u00e8tre en but\u00e9e max - P et M", 
+		"102": "Incoh\u00e9rence non plausible - P et M", 
+		"103": "Pas de signal - P et M", 
+		"104": "En dessous du seuil mini - P et M", 
+		"105": "Au dessus du seuil maxi - P et M", 
+		"106": "Niveau bas permanent - P et M", 
+		"107": "Niveau haut permanent - P et M", 
+		"108": "Ligne en court circuit - P et M", 
+		"109": "Anomalie \u00e9lec. interne - P et M", 
+		"110": "Anomalie r\u00e9seau - P et M", 
+		"111": "Diagnostic distant - P et M", 
+		"112": "Communication perturb\u00e9e - P et M", 
+		"113": "Microcoupure - P et M", 
+		"114": "Tension anormale - P et M", 
+		"115": "Valeur hors limite - P et M", 
+		"160": " -P", 
+		"161": "Trame absente ou valeur invalide - P", 
+		"162": "Consigne non atteinte durant serrage - P", 
+		"163": "Sous tension - P", 
+		"164": "Sur tension - P", 
+		"165": "D\u00e9faut alimentation - P", 
+		"166": "Unit\u00e9 de freinage d\u00e9verrouill\u00e9e - P", 
+		"167": "Powerstage test 1 - P", 
+		"168": "Powerstage test 2 - P", 
+		"169": "Powerstage test 3 - P", 
+		"170": "Powerstage test 4 - P", 
+		"171": "External watchdog test - P", 
+		"172": "Powerstage short test - P", 
+		"173": "Powerstage short - P", 
+		"174": "Passage mode client avec d\u00e9faut P", 
+		"175": "Non test\u00e9e en CEPRAZ  - P", 
+		"176": "Rom test failure - P", 
+		"177": "Ram test failure - P", 
+		"178": "blocage m\u00e9canique de la ligne de force - P", 
+		"179": "d\u00e9tect\u00e9 par odom\u00e9trie - P", 
+		"180": "CC \u00e9tage puissance d\u00e9tect\u00e9 par SW - P", 
+		"181": "Consigne non atteinte durant desserrage - P", 
+		"182": "Consigne plus atteinte (chute) - P", 
+		"183": "Pas de courant d\u00e9tect\u00e9 durant commande moteur - P", 
+		"184": "Resets \u00e0 chaud multiples", 
+		"192": " - M", 
+		"193": "Trame absente ou valeur invalide - M", 
+		"194": "Consigne non atteinte durant serrage - M", 
+		"195": "Sous tension - M", 
+		"196": "Sur tension - M", 
+		"197": "D\u00e9faut alimentation - M", 
+		"198": "Unit\u00e9 de freinage d\u00e9verrouill\u00e9e - M", 
+		"199": "Powerstage test 1 - M", 
+		"200": "Powerstage test 2 - M", 
+		"201": "Powerstage test 3 - M", 
+		"202": "Powerstage test 4 - M", 
+		"203": "External watchdog test - M", 
+		"204": "Powerstage short test - M", 
+		"205": "Powerstage short - M", 
+		"206": "D\u00e9faut pr\u00e9sent lors du passage en mode client - M", 
+		"207": "Non test\u00e9 en CEPRAZ - M", 
+		"208": "ROM Test erreur  - M", 
+		"209": "RAM Test erreur - M", 
+		"210": "Blocage m\u00e9canique de la ligne de force - M", 
+		"211": "D\u00e9tect\u00e9 par odom\u00e9trie - M", 
+		"212": "CC \u00e9tage puissance d\u00e9tect\u00e9 par SW - M", 
+		"213": "Consigne non atteinte durant desserrage - M", 
+		"214": "Consigne plus atteinte (chute) - M", 
+		"215": "Pas de courant d\u00e9tect\u00e9 durant commande moteur - M", 
+		"216": "fr\u00e9quence  Reset \u00e0 chaud  anormale", 
+		"225": "Trame absente - P et M", 
+		"226": "Consigne non atteinte - P et M", 
+		"227": "Sous tension - P et M", 
+		"228": "Sur tension - P et M", 
+		"229": "D\u00e9faut alimentation - P et M", 
+		"230": "Unit\u00e9 de freinage d\u00e9verrouill\u00e9e - P et M", 
+		"231": "Powerstage test 1 - P et M", 
+		"232": "Powerstage test 2 - P et M", 
+		"233": "Powerstage test 3 - P et M", 
+		"234": "Powerstage test 4 - P et M", 
+		"235": "External watchdog test - P et M", 
+		"236": "Powerstage short test - P et M", 
+		"237": "Powerstage short - P et M", 
+		"255": ""
+	}
+	}, 
+	"SessionName": {
+	"lists": {
+		"192": "ExtendedDiagSession", 
+		"129": "DefaultSession"
+	}
+	}, 
+	"New": {
+	"scaled": true
+	}, 
+	"PartNumber": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"Powertraingain": {
+	"scaled": true, 
+	"step": 0.25
+	}, 
+	"Mute Module": {
+	"scaled": true
+	}, 
+	"TIRE-P.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"UPA.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Palette mode": {
+	"scaled": true
+	}, 
+	"Failure CAN": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No CAN failure", 
+		"1": "Bus off"
+	}
+	}, 
+	"Checksum Highbyte-Y": {
+	"scaled": true
+	}, 
+	"Mois Kuster": {
+	"byte": true
+	}, 
+	"Data readed by Adress1 high": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"UCH Absent": {
+	"scaled": true
+	}, 
+	"ONDULEUR.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"P C theta emb min": {
+	"byte": true
+	}, 
+	"Brake force failure mode": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"FF_BrakeForce": {
+	"scaled": true, 
+	"unit": "Digits"
+	}, 
+	"TCU.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"AT/CVT DISP.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"CLUSTER absent": {
+	"scaled": true
+	}, 
+	"Y3-Y": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Y3-X": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"LPG.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"tko-P-C-theta-emb 2 R": {
+	"scaled": true
+	}, 
+	"N\u00b0Calibration": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"MAPCalibrationData": {
+	"bytescount": 52, 
+	"byte": true, 
+	"bitscount": 416
+	}, 
+	"BUSOFF DIAG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Brake force AD value min": {
+	"scaled": true
+	}, 
+	"ST Brake PWM value read": {
+	"scaled": true
+	}, 
+	"ASD.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Failure datum c": {
+	"scaled": true
+	}, 
+	"Y4-X": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Y4-Y": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"TRANSMIT DIAG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"P_Checksum": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"MotorPWM c": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"unit": "%"
+	}, 
+	"ETC.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"MotorPWM a": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"unit": "%"
+	}, 
+	"AFS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Y-Checksum highbyte": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 4 W": {
+	"scaled": true
+	}, 
+	"Config vehicule brute": {
+	"bytescount": 52, 
+	"byte": true, 
+	"bitscount": 416
+	}, 
+	"Force sensor calibration": {
+	"bytescount": 22, 
+	"byte": true, 
+	"bitscount": 176
+	}, 
+	"ENG-ST.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Left Right direction": {
+	"lists": {
+		"0": "Gauche", 
+		"1": "Droite"
+	}
+	}, 
+	"Battery voltage sleep": {
+	"scaled": true
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"4WD.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Kr1 High": {
+	"scaled": true
+	}, 
+	"Start Test Messages": {
+	"lists": {
+		"0": "Continue", 
+		"32": "Impulsionnelle"
+	}
+	}, 
+	"P_VehiclConf": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Index table renault": {
+	"byte": true
+	}, 
+	"Mode S": {
+	"lists": {
+		"0": "Continue", 
+		"32": "Impulsionnelle"
+	}
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"Etat repositionnement": {
+	"lists": {
+		"1": "In progress", 
+		"2": "Ended"
+	}
+	}, 
+	"Gearlevelposition": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"Vitesse roue arri\u00e8re gauche": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "Km/h"
+	}, 
+	"Mode D": {
+	"lists": {
+		"0": "Continue", 
+		"32": "Impulsionnelle"
+	}
+	}, 
+	"requette Buzzer": {
+	"byte": true
+	}, 
+	"FF_LastBrakeOperation": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "None (reset)", 
+		"1": "Dynamic Braking", 
+		"2": "Dynamic Release", 
+		"3": "Static Braking", 
+		"4": "Release", 
+		"5": "Static Braking at low speed", 
+		"6": "Init Static Braking at low speed", 
+		"7": "Relocking after Emergency"
+	}
+	}, 
+	"AT/CVT.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"AT/CVT DISP.r.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DPC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"tko-P-C-theta-emb 8 R": {
+	"scaled": true
+	}, 
+	"SAP working Block": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"Y-Checksum lowbyte": {
+	"scaled": true
+	}, 
+	"ETC.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Table rap": {
+	"bytescount": 7, 
+	"byte": true, 
+	"bitscount": 56
+	}, 
+	"Motor current max": {
+	"scaled": true
+	}, 
+	"Mode Temic": {
+	"lists": {
+		"0": "Start", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"ONDULEUR.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"P_Slope_BrakeForcemax": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"INJ valeur indisponible": {
+	"scaled": true
+	}, 
+	"HLS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"FF_GenericApplicativeDiagEnable": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"AT/CVT DISP.r.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Can failure mode c": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No", 
+		"1": "CAN", 
+		"2": "INJ", 
+		"3": "ABS", 
+		"4": "UCH", 
+		"5": "TRANSM"
+	}
+	}, 
+	"Can failure mode a": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "No", 
+		"1": "CAN", 
+		"2": "INJ", 
+		"3": "ABS", 
+		"4": "UCH", 
+		"5": "TRANSM"
+	}
+	}, 
+	"Y-Y1": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Last brake operation a": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "None", 
+		"1": "Dynamic braking", 
+		"2": "Dynamic release", 
+		"3": "Static braking", 
+		"4": "Release", 
+		"5": "Static braking at low speed", 
+		"6": "Init static braking at low speed", 
+		"7": "Relocking after emergency"
+	}
+	}, 
+	"Last brake operation c": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "None", 
+		"1": "Dynamic braking", 
+		"2": "Dynamic release", 
+		"3": "Static braking", 
+		"4": "Release", 
+		"5": "Static braking at low speed", 
+		"6": "Init static braking at low speed", 
+		"7": "Relocking after emergency"
+	}
+	}, 
+	"TIRE-P.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"BVA valeur indisponible": {
+	"scaled": true
+	}, 
+	"X-X4": {
+	"scaled": true
+	}, 
+	"UPA.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"VDOM Factor": {
+	"byte": true
+	}, 
+	"ST Release PWM Value write": {
+	"scaled": true
+	}, 
+	"ITM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ACC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"R\u00e9gime moteur": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.125, 
+	"bitscount": 16, 
+	"unit": "Tr/mn"
+	}, 
+	"TIRE-P.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Data Readed by Adress2 low": {
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"FF_FailureDatum": {
+	"scaled": true
+	}, 
+	"tko-P-C-theta-emb 5 W": {
+	"scaled": true
+	}, 
+	"Consigne effort freinage": {
+	"scaled": true, 
+	"unit": "digit", 
+	"format": "000"
+	}, 
+	"tko-P-C-theta-emb 5 R": {
+	"scaled": true
+	}, 
+	"FF_MotorPWM": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%"
+	}, 
+	"BCM_WakeUpSleepCommand": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"STRG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Recording Data APB FHSA": {
+	"byte": true
+	}, 
+	"DISPLAY.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"SP Brake PWM value read": {
+	"scaled": true
+	}, 
+	"AB-SRS.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Y2-X": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Y2-Y": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Battery voltage max": {
+	"scaled": true
+	}, 
+	"Brake force zero value": {
+	"scaled": true
+	}, 
+	"Y1-Y": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Y1-X": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Type v\u00e9hicule": {
+	"lists": {
+		"0": "00", 
+		"1": "B74", 
+		"2": "B73", 
+		"3": "J81 Court", 
+		"4": "J81 Long", 
+		"255": "FF"
+	}
+	}, 
+	"AT/CVT.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DLOCK.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Motor run time static braking": {
+	"scaled": true
+	}, 
+	"Repositionnement usine Renault": {
+	"lists": {
+		"0": "Start", 
+		"1": "Status", 
+		"17": "Stop"
+	}
+	}, 
+	"DTCExtendedData.DTCOccurrenceCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData DTCOccurenceCounter (use by Failure Page to decode data)"
+	}, 
+	"METER/M&A.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"Test parameters": {
+	"lists": {
+		"0": "ENABLE", 
+		"1": "DISABLE"
+	}
+	}, 
+	"Mois kus": {
+	"byte": true
+	}, 
+	"Takeoff state": {
+	"lists": {
+		"0": "disable", 
+		"1": "enable"
+	}
+	}, 
+	"Nominal Dyn brake force": {
+	"scaled": true
+	}, 
+	"TCU.r.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"ACC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"IPDM E/R.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}
+}
+}

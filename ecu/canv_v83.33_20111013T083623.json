@@ -1,0 +1,3243 @@
+{
+"obd": {
+	"baudrate": 250000, 
+	"protocol": "CAN", 
+	"recv_id": "00", 
+	"funcname": "CAN", 
+	"funcaddr": "00", 
+	"send_id": "00"
+}, 
+"devices": [], 
+"ecuname": "canv_v83.33", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"receivebyte_dataitems": {
+		"SeatBeltPresence": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"TankCalibration": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ClockPresence": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RV_LVPresence": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Petrol_Diesel": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ConfigurationStatus": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"GearboxType": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"TransmittingECU": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ESPPresence": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"LPGPresence": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"SpeedOrigin": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"MaintenanceType": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"SensorSpeedCalibration": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "07DA", 
+	"name": "TdB_Config"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_ECM_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_ECM_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07E8", 
+	"name": "ECM_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"SoftwareLockValue": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"SLockValueControl": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ReservedBit": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"RearGearEngaged": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "0386", 
+	"name": "UCH_vers_INJ"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ATTorqueAcknowledgement": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FreeShift": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"BrakeSwitch_EngineControl": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"CruiseControlStatus": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ECM_MechanicalLoadRequest": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"OilDrainAlertDisplay": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"EngineTorque_WithoutGBReq": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PTCCutFreeze": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"KickDownActivated": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"EngineRPM": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ACCompressorAuthorized": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RequestedTorqueAfterProcessing": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DriverRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"MeanEffectiveTorque": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "00FA", 
+	"name": "INJ_Base_Rapide"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DistanceTotalizer": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DistanceTotalizerBeforeMaintenan": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MilLampState": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"OilDrainingRange": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"OilLevel": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"FuelLevel": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"MaintenanceStatus": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 7, 
+	"sentbytes": "07D1", 
+	"name": "TdB_Services"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"WheelSpeed_R_R": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"LongitudinalAcceleration": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ABSMalfunction": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ABSinRegulation": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DriverBrake": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MSRinRegulation": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"WheelSpeed_R_L": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"BrakeSwitch_ABS": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MSRDisabled": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0101", 
+	"name": "FREINS_Base_Rapide"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_OBDRespTransm_": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_OBDRespTransm_": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "060E", 
+	"name": "Reponse_OBD_Transm"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ParticulateFilterFailureDisplay": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Oil_wear": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"NominalFuelConsumption": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"EngineCoolantFlowStatus": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "06CA", 
+	"name": "INJ_Base_Lente_2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_DTOOL_to_ALLUCEOBD": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_DTOOL_to_ALLUCEOBD": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07DF", 
+	"name": "DTOOL_to_ALLUCEOBD"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"RadioType": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ExternalTemp_84": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ResetInfo_RNAV": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "07D3", 
+	"name": "Radio_Base"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"BrakeSwitchCopy": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Vehicle_Speed": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "0102", 
+	"name": "TdB_Vitesse"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_DTOOL_to_CLIM": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_DTOOL_to_CLIM": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0744", 
+	"name": "DTOOL_to_CLIM"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PrimaryShaftGearboxSpeed": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"DragReduction_DriveParkNeutre_": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"TorqueConverterState": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"MajorFailure": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"GBFanRequest": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TransmRangeEngaged": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"GearLeverPosition": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"MILReqGB": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Limit_TorqReqORLimit_SlowTorqReq": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ShiftInProgress": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IdleSpeedIncreaseRequest": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AT_Clock": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"PowerTrainGain": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"TorqueReductionAGB_discrete_": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ModulatingTorqReqORFastTorqReq": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"AC_CompressorInhibit_GB_": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "01AE", 
+	"name": "TRANSM_Base_Rapide"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ASR_MSRAcknowledgement": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DriverOverride": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ACCTorqueAcknowledgment": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FrictionTorque": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ACCTorqueStatusControl": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AcceleratorPedalPosition": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ClutchSwitch": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"TorqueRequestStatus": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ACCMainSwitch": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"MaximumInstantTorque": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ACCDriverCommands": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"MeanEffectiveTorque_Copy_": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "01BA", 
+	"name": "INJ_HdG"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DayRheostatedLightMaxPercent": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ExternalTemp": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"NightRheostatedLightMaxPercent": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Oil_level": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"DisplayedSpeed": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"SafetyBeltLampState": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"OilDrainAlertResetRequest": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"OilGaugeDiagnosis": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 7, 
+	"sentbytes": "0731", 
+	"name": "TdB_Base2"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ResetInfo_TRANSM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Underdrive": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"GearShiftRefused": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ShiftLockCommandON": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AT_MinimumIdleSpeedRequest": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FullLoad": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PositionDisplayBlinking": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CrankingAuthorization": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"GBPositionDisplay": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"AGBProgSelect": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"AT_Torque": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"GB_Buzzer": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"GearboxOilTemperature": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"GBFaults_States": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"GearboxType": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 7, 
+	"sentbytes": "05CE", 
+	"name": "TRANSM_Base_Lente"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"VehicleID": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "069F", 
+	"name": "VehicleID_CANHS_R_01"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PumpActivationRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"HeaterUnitSetPoint": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"RearDefrostPushInvalid": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ClimateCoolingSelect": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"MinimumVoltagebyAC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ResetInfo_CLIM_84": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"RearDefrostPush": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"AC_StopAutoForbidden": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CabinFanState": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"RearDefrostAutoSelect": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"EvaporatorTemperature": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 4, 
+	"sentbytes": "0374", 
+	"name": "CLIM_ControlFrame"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_SoftwareLockRequest": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PART1_SoftwareLockRequest": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"SLockRequestControl": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 7, 
+	"sentbytes": "049A", 
+	"name": "INJ_Verlog"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_CLUSTER_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_CLUSTER_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0763", 
+	"name": "CLUSTER_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"StartPush": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FlashingIndicators": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"RearGearEngaged": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Splash": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"WindshieldWiperOperatingMode": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VAPowerSteeringMalfunctionLamp": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"FilamentsMalfunction": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"IgnitionONRelayFailure_SERV": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"HeatedBackliteLamp": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"SteeringLockFailure_SERV": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"PositionLights": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PowerLatchGB": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ExternalTemp": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"WipingMalfunction_SERV": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ResetInfo_UCH": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ALSFunctionDeactivated": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"PowerlatchABS": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ClutchSwitchMaximumTravel": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DoorsLocked": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Badge_battery_low": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Keyless_information_display": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DashboardSleepModePermission": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AntithiefSystemFailure_STOP": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"KeyNumber": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DoorSwitches": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"OverSpeedFunctionPresence": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Buzzer": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"IgnitionSwitch": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"SteeringLockConfigFailure_STOP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"TrailerPresence": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"SSPPInhibition": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"StopLightsFilamentMalfunction": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"ManualGearBoxPosition": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0766", 
+	"name": "UCH_Base"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"AfterSalePassengerAIRBAGInhibit": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ValidAIRBAGInformation": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PassengerUnsafe": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Crash_DetectionOutOfOrder": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"AIRBAGMalfunction": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"CrashDetected": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ResetInfo_AIRBAG": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"AIRBAG_OFF": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "07A3", 
+	"name": "AIRBAG_Base"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_DTOOL_to_CLUSTER": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_DTOOL_to_CLUSTER": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0743", 
+	"name": "DTOOL_to_CLUSTER"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"DistanceTotalizer": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"MatrixControlStageDiagnosis": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ClusterDrivenLampsAutoCheck": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"DiagMuxOnCopy": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FuelLow": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"AIRBAGMalfunctionLampOperational": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"FuelLevel": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"BabyOKLampOperational": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ParkingBrakeSwitch": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"AIRBAGMalfunctionLampState": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BabyOKLampState": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RearFogLight": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ParkingBrakeSwitchInvalidInfo": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"VehicleType": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"OdometerResetState": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DiagFuelGauge": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"LPGLow": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ResetInfo_TdB": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"BrakeSystemMalfunction": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Displayed_vehicle_speed": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0711", 
+	"name": "TdB_Base"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_REQOBD": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_REQOBD": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0633", 
+	"name": "Requete_OBD_Passerelle"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART1_CLIM_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"PART2_CLIM_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0764", 
+	"name": "CLIM_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ASRinRegulation": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"Clock": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ESPDeactivated": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"AYCinRegulation": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"SWA_turn_Confirmation": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"SteeringWheelAngle_MK60_": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ESPMalfunction": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ShiftingAuthorization": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ASRStaticTorqueRequest": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"EarlyGearShiftUp": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"TorqueControlType": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"MSRTorqueRequest": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AccurateOdometer": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ASRDynamicTorqueRequest": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "0201", 
+	"name": "FREINS_ESP"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_DTOOL_to_ALL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_DTOOL_to_ALL": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07D0", 
+	"name": "DTOOL_to_ALL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"EngineStatus": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Petrol_Diesel": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EngineFanSpeedRequest": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DieselPreHeating": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EngineCoolantTemp": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"DiagMuxOn": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RequestedSpeedBlink": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ResetInfo_INJ": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"IdleSpeedControlRequest": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ParticulateFilterState": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"EngineOverSpeedCutOffThreshold": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"FuelConsumptionType": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"CruiseControlLamp": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"LiquidPetroleumGasVehicle": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EngineControlFailureLevel1": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EngineControlFailureLevel2": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"DieselFilterWaterDetection": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"MILLamp": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"MaximumAuthorizedPower": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"WarningWaterTemp": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"FuelConsumption": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"RearDefrostRequest_ECM": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Oil_Wear_Estimation": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"RequestedSpeed": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "077A", 
+	"name": "INJ_Base_Lente"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"AIRBAG1": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"AIRBAG2": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "0022", 
+	"name": "AIRBAG_Crash"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_DTOOL_to_AT": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_DTOOL_to_AT": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07E1", 
+	"name": "DTOOL_to_AT"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_AT_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_AT_to_DTOOL": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07E9", 
+	"name": "AT_to_DTOOL"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"ResetInfo_ABS": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"VehicleSpeed": {
+		"ref": true, 
+		"firstbyte": 1
+		}, 
+		"ABS_EBVMalfunctionLamp": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"BASPresence": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ABS_ESPLampsAutoCheck": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Odometer": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"BAS_ESPStatesLamps": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ESPPresence": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"WarningRequest": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"BrakeSwitch_ABS_Copy_": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "0741", 
+	"name": "FREINS_Base_Lente"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"PART2_DTOOL_to_ECM": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"PART1_DTOOL_to_ECM": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 8, 
+	"sentbytes": "07E0", 
+	"name": "DTOOL_to_ECM"
+	}
+], 
+"data": {
+	"DistanceTotalizer": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"unit": "km"
+	}, 
+	"RearGearEngaged": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Rear Gear not Engaged", 
+		"1": "Rear Gear Engaged"
+	}
+	}, 
+	"FlashingIndicators": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"ClusterDrivenLampsAutoCheck": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no self-test in progress", 
+		"1": "self-test in progress"
+	}
+	}, 
+	"MSRinRegulation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no MSR regulation", 
+		"1": "MSR in regulation"
+	}
+	}, 
+	"ACCTorqueAcknowledgment": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "incorrect dialogue", 
+		"1": "correct dialogue"
+	}
+	}, 
+	"WarningWaterTemp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Warning Water Temp", 
+		"1": "Warning Water Temp"
+	}
+	}, 
+	"AT_Torque": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "Nm"
+	}, 
+	"MaintenanceType": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "sans prestation maintenance", 
+		"1": "Maintenance BG", 
+		"2": "Maintenance HG", 
+		"3": "Plan 1 (entretien r\u00e9seau)", 
+		"4": "Plan 1 (entretien manuel)", 
+		"5": "Plan 2 (entretien r\u00e9seau)", 
+		"6": "Plan 2 (entretien manuel)", 
+		"7": "invalide"
+	}
+	}, 
+	"ECM_MechanicalLoadRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No mechanical load requested by ", 
+		"1": "Mechanical load requested by ECM"
+	}
+	}, 
+	"MatrixControlStageDiagnosis": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No default", 
+		"1": "Default", 
+		"2": "Reserved", 
+		"3": "Invalid"
+	}
+	}, 
+	"DieselFilterWaterDetection": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no water detected in diesel", 
+		"1": "water detected in diesel"
+	}
+	}, 
+	"PART1_DTOOL_to_ALLUCEOBD": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ASRDynamicTorqueRequest": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"SeatBeltPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "seat belt buzzer absent", 
+		"1": "seat belt buzzer absent_1"
+	}
+	}, 
+	"HeatedBackliteLamp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Lamp off", 
+		"1": "Lamp on"
+	}
+	}, 
+	"MILReqGB": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"Oil_wear": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 64.0, 
+	"bitscount": 12, 
+	"unit": "km"
+	}, 
+	"ASR_MSRAcknowledgement": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "incorrect dialogue", 
+		"1": "correct dialogue"
+	}
+	}, 
+	"PART1_DTOOL_to_ALL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"WheelSpeed_R_R": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"DistanceTotalizerBeforeMaintenan": {
+	"scaled": true, 
+	"step": 500.0, 
+	"unit": "km"
+	}, 
+	"PART2_DTOOL_to_ALLUCEOBD": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RV_LVPresence": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "RV/LV not present", 
+		"1": "RV/LV Present (VP)", 
+		"2": "RV Eco present (VU)", 
+		"3": "Statutory LV present (VU)"
+	}
+	}, 
+	"GBPositionDisplay": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "parking (normal mode)", 
+		"1": "reverse (normal mode)", 
+		"2": "neutral (normal mode)", 
+		"3": "drive (normal mode)", 
+		"4": "4th gear (manual mode)", 
+		"5": "3rd gear (manual mode)", 
+		"6": "2nd gear (manual mode)", 
+		"7": "1st gear (manual mode)", 
+		"8": "intemediate P/R or N/R", 
+		"9": "intermediate N/D", 
+		"10": "intermediate", 
+		"11": "RB in automatic mode", 
+		"12": "6th gear (manual mode)", 
+		"13": "7th gear (manual mode)", 
+		"14": "5th gear (manual mode)", 
+		"15": "lever switches failure"
+	}
+	}, 
+	"DiagMuxOn": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "accounting and memorization of m", 
+		"1": "accounting and memorization of m_1"
+	}
+	}, 
+	"SteeringWheelAngle_MK60_": {
+	"bitscount": 16, 
+	"signed": true, 
+	"scaled": true, 
+	"step": 0.04375, 
+	"bytescount": 2, 
+	"unit": "\u00b0"
+	}, 
+	"PART2_DTOOL_to_ECM": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ASRStaticTorqueRequest": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"PART1_DTOOL_to_AT": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"SoftwareLockValue": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"WheelSpeed_R_L": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"MeanEffectiveTorque_Copy_": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"SensorSpeedCalibration": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"DashboardSleepModePermission": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Dashboard Sleep not Permit", 
+		"1": "Dashboard Sleep Permission"
+	}
+	}, 
+	"FuelConsumptionType": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Fuel Consumption", 
+		"1": "liquified petroleum gaz Consumpt"
+	}
+	}, 
+	"TorqueConverterState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "unlocked converter", 
+		"1": "sliding converter", 
+		"2": "locked-up converter", 
+		"3": "invalid"
+	}
+	}, 
+	"PART2_AT_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"NominalFuelConsumption": {
+	"scaled": true, 
+	"step": 80.0, 
+	"unit": "mm3"
+	}, 
+	"SWA_turn_Confirmation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SWA turn not confirmed", 
+		"1": "SWA turn confirmed"
+	}
+	}, 
+	"ClutchSwitch": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "foot not pressed ( clutched )", 
+		"1": "pressed foot", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"ESPPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ESP function absent", 
+		"1": "ESP function present"
+	}
+	}, 
+	"AIRBAGMalfunction": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Airbag OK", 
+		"1": "Airbag Malfunction"
+	}
+	}, 
+	"BrakeSystemMalfunction": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no brake system malfunction", 
+		"1": "brake system malfunction"
+	}
+	}, 
+	"HeaterUnitSetPoint": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"Underdrive": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not underdrive", 
+		"1": "underdrive"
+	}
+	}, 
+	"EngineOverSpeedCutOffThreshold": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "low Threshold", 
+		"1": "high Threshold"
+	}
+	}, 
+	"RadioType": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "reserved", 
+		"1": "radio - low range navigation"
+	}
+	}, 
+	"Vehicle_Speed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"ACCompressorAuthorized": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no running authorized", 
+		"1": "running authorized"
+	}
+	}, 
+	"SLockRequestControl": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"DriverBrake": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "driver not braking", 
+		"1": "driver braking", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"Oil_Wear_Estimation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No request for oil draining", 
+		"1": "Request for oil draining"
+	}
+	}, 
+	"OilGaugeDiagnosis": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "gauge OK", 
+		"1": "gauge open circuit", 
+		"2": "gauge short circuit", 
+		"3": "reserved"
+	}
+	}, 
+	"MSRDisabled": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "MSR available", 
+		"1": "MSR deactivated"
+	}
+	}, 
+	"AccurateOdometer": {
+	"scaled": true, 
+	"step": 4.0, 
+	"bitscount": 5, 
+	"unit": "cm", 
+	"signed": true
+	}, 
+	"ASRinRegulation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no ASR regulation", 
+		"1": "ASR in regulation"
+	}
+	}, 
+	"ResetInfo_ABS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"PART2_DTOOL_to_AT": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Clock": {
+	"scaled": true
+	}, 
+	"EngineFanSpeedRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "no engine fan  requested", 
+		"1": "low speed engine fan request", 
+		"2": "mid speed engine fan request", 
+		"3": "high speed engine fan  request"
+	}
+	}, 
+	"Odometer": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.1, 
+	"bitscount": 16, 
+	"unit": "m"
+	}, 
+	"CruiseControlLamp": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "Cruise Control OFF", 
+		"1": "limitor active", 
+		"2": "limitor ON and inactive", 
+		"3": "reserved", 
+		"4": "regulator active", 
+		"5": "regulator ON and inactive", 
+		"6": "reserved_6", 
+		"7": "Cruise Control not present on th"
+	}
+	}, 
+	"ACCMainSwitch": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "ACC OFF and LV OFF", 
+		"1": "ACC OFF and LV ON", 
+		"2": "ACC ON and LV OFF", 
+		"3": "invalid"
+	}
+	}, 
+	"GearboxOilTemperature": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"FilamentsMalfunction": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"ResetInfo_AIRBAG": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"IgnitionONRelayFailure_SERV": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Ignition ON Relay Failure", 
+		"1": "Ignition ON Relay Failure"
+	}
+	}, 
+	"PART1_DTOOL_to_CLIM": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ExternalTemp_84": {
+	"scaled": true, 
+	"offset": -40.0
+	}, 
+	"GearShiftRefused": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "shift in accepted", 
+		"1": "shift in refused"
+	}
+	}, 
+	"PositionLights": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "position lights OFF", 
+		"1": "position lights ON"
+	}
+	}, 
+	"DieselPreHeating": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "lamp OFF", 
+		"1": "lamp ON"
+	}
+	}, 
+	"EngineCoolantTemp": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"PowerLatchGB": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "powerlatch holding not requested", 
+		"1": "powerlatch holding requested"
+	}
+	}, 
+	"VehicleSpeed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"GearLeverPosition": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "parking", 
+		"1": "reverse", 
+		"2": "neutral", 
+		"3": "drive", 
+		"4": "4th gear", 
+		"5": "3rd gear", 
+		"6": "2nd gear", 
+		"7": "1st gear", 
+		"8": "intermediate P/R or N/R", 
+		"9": "intermediate N/D", 
+		"10": "intermediate", 
+		"11": "manual mode", 
+		"12": "6th gear", 
+		"13": "7th gear", 
+		"14": "5th gear", 
+		"15": "not available (init or lever swi"
+	}
+	}, 
+	"DriverRequest": {
+	"scaled": true
+	}, 
+	"RequestedSpeedBlink": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "fixed display", 
+		"1": "blinking display"
+	}
+	}, 
+	"PowerlatchABS": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "powerlatch hold not requested", 
+		"1": "powerlatch hold requested"
+	}
+	}, 
+	"ShiftingAuthorization": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "gear shift forbidden", 
+		"1": "shift down authorized", 
+		"2": "shift up authorized", 
+		"3": "shift up or down authorized"
+	}
+	}, 
+	"AGBProgSelect": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "automatic mode", 
+		"1": "sport mode", 
+		"2": "impulsive mode", 
+		"3": "snow mode"
+	}
+	}, 
+	"ParticulateFilterState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No warning message", 
+		"1": "Warning clog up filter"
+	}
+	}, 
+	"ClutchSwitchMaximumTravel": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "maximum travel not attain", 
+		"1": "pressed foot ( maximum travel st", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"EvaporatorTemperature": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"ResetInfo_TRANSM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"FuelLevel": {
+	"scaled": true, 
+	"bitscount": 7, 
+	"unit": "l"
+	}, 
+	"PositionDisplayBlinking": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no blinking request", 
+		"1": "blinking request"
+	}
+	}, 
+	"ExternalTemp": {
+	"scaled": true, 
+	"unit": "\u00b0C", 
+	"offset": -40.0
+	}, 
+	"PART2_DTOOL_to_CLUSTER": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_DTOOL_to_CLUSTER": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RearDefrostRequest_ECM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no rear defrost request", 
+		"1": "rear defrost request"
+	}
+	}, 
+	"AT_Clock": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"KeyNumber": {
+	"bitscount": 4, 
+	"lists": {
+		"8": "key or card n\u00b04 identified by th", 
+		"1": "key or card n\u00b01identified by the", 
+		"2": "key or card n\u00b02identified by the", 
+		"4": "key or card n\u00b03 identified by th", 
+		"15": "invalid"
+	}
+	}, 
+	"ABSMalfunction": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no ABS malfunction", 
+		"1": "ABS malfunction"
+	}
+	}, 
+	"EarlyGearShiftUp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no shift up request", 
+		"1": "shift up request"
+	}
+	}, 
+	"TransmRangeEngaged": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "declutched at rest", 
+		"1": "1st Range", 
+		"2": "2nd Range", 
+		"3": "3rd Range", 
+		"4": "4th Range", 
+		"5": "5th Range", 
+		"6": "6th Range", 
+		"9": "Reverse", 
+		"10": "Neutral or Parking", 
+		"15": "GB limphome"
+	}
+	}, 
+	"ESPMalfunction": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no ESP malfunction", 
+		"1": "ESP malfunction"
+	}
+	}, 
+	"DriverOverride": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "driver order <= ACC value", 
+		"1": "driver order > ACC value"
+	}
+	}, 
+	"PART1_OBDRespTransm_": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_SoftwareLockRequest": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Buzzer": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "no buzzer requested", 
+		"1": "side lights-on warning", 
+		"2": "reserved", 
+		"3": "reserved_3", 
+		"4": "reserved_4", 
+		"5": "locking while driving or ALS act", 
+		"6": "locking while driving or ALS dea", 
+		"7": "reserved_7"
+	}
+	}, 
+	"FreeShift": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No display request (no freeshift", 
+		"1": "UpShift display resquest", 
+		"2": "DownShift display request ", 
+		"3": "No Shift change display Request "
+	}
+	}, 
+	"ClockPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "clock absent", 
+		"1": "clock present"
+	}
+	}, 
+	"DayRheostatedLightMaxPercent": {
+	"scaled": true, 
+	"step": 0.4, 
+	"unit": "%"
+	}, 
+	"BrakeSwitchCopy": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "brake not pressed", 
+		"1": "brake pressed", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"ESPDeactivated": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ESP active", 
+		"1": "ESP deactivated by the driver (O"
+	}
+	}, 
+	"MajorFailure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no major failure", 
+		"1": "major failure (engine stop reque"
+	}
+	}, 
+	"AcceleratorPedalPosition": {
+	"scaled": true
+	}, 
+	"MinimumVoltagebyAC": {
+	"scaled": true, 
+	"step": 0.25, 
+	"bitscount": 4, 
+	"unit": "V", 
+	"offset": 11.5
+	}, 
+	"ABS_ESPLampsAutoCheck": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no auto-check in progress", 
+		"1": "auto-check in progress"
+	}
+	}, 
+	"MilLampState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "MIL lamp OFF", 
+		"1": "MIL lamp ON", 
+		"2": "MIL lamp blinking", 
+		"3": "reserved"
+	}
+	}, 
+	"AC_StopAutoForbidden": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unavailable", 
+		"1": "Auto Stop forbidden", 
+		"2": "Auto stop authorized", 
+		"3": "Not used"
+	}
+	}, 
+	"TransmittingECU": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "BCM", 
+		"1": "CLUSTER"
+	}
+	}, 
+	"DiagFuelGauge": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "gauge OK", 
+		"1": "open circuit", 
+		"2": "short circuit", 
+		"3": "reserved"
+	}
+	}, 
+	"CabinFanState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "cabin fan OFF", 
+		"1": "cabin fan ON"
+	}
+	}, 
+	"OdometerResetState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Odometer Reset not pressed", 
+		"1": "Odometer Reset pressed", 
+		"2": "reserved", 
+		"3": "unavailable"
+	}
+	}, 
+	"FuelConsumption": {
+	"scaled": true, 
+	"step": 80.0, 
+	"unit": "mm3"
+	}, 
+	"TorqueControlType": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "no torque request", 
+		"1": "Reserved", 
+		"2": "Reserved_2", 
+		"3": "Reserved_3", 
+		"4": "Reserved_4", 
+		"5": "ASR torque request (decrease tor", 
+		"6": "MSR torque request (increase tor", 
+		"7": "Reserved_7"
+	}
+	}, 
+	"DoorSwitches": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"BrakeSwitch_ABS_Copy_": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "brake not active", 
+		"1": "brake active", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"BrakeSwitch_ABS": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "brake not active", 
+		"1": "brake active", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"RequestedSpeed": {
+	"scaled": true, 
+	"unit": "km/h"
+	}, 
+	"PART2_REQOBD": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_REQOBD": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"PART1_ECM_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"RearDefrostPush": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Petrol_Diesel": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "diesel", 
+		"1": "petrol"
+	}
+	}, 
+	"CruiseControlStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "CC and SL inactive", 
+		"1": "pedal return", 
+		"2": "CC or SL active", 
+		"3": "reserved"
+	}
+	}, 
+	"ABSinRegulation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no ABS regulation", 
+		"1": "ABS in regulation"
+	}
+	}, 
+	"LPGLow": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "LPG level OK", 
+		"1": "LPG level low"
+	}
+	}, 
+	"CrashDetected": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no crash detected", 
+		"1": "crash detected"
+	}
+	}, 
+	"PART2_DTOOL_to_CLIM": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"SteeringLockFailure_SERV": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Steering Lock Failure", 
+		"1": "Steering Lock Failure"
+	}
+	}, 
+	"GBFaults_States": {
+	"scaled": true, 
+	"bitscount": 4
+	}, 
+	"Displayed_vehicle_speed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.5, 
+	"bitscount": 10, 
+	"unit": "km/h"
+	}, 
+	"LPGPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no LPG", 
+		"1": "LPG"
+	}
+	}, 
+	"OilDrainingRange": {
+	"scaled": true, 
+	"step": 150.0, 
+	"unit": "km"
+	}, 
+	"AYCinRegulation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no AYC regulation", 
+		"1": "AYC in regulation"
+	}
+	}, 
+	"LongitudinalAcceleration": {
+	"scaled": true, 
+	"step": 0.05, 
+	"unit": "m/s2", 
+	"offset": -10.0
+	}, 
+	"ResetInfo_UCH": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"ALSFunctionDeactivated": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ALS function active or not prese", 
+		"1": "ALS function deactivated"
+	}
+	}, 
+	"ModulatingTorqReqORFastTorqReq": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"WarningRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no warning lamp request", 
+		"1": "warning lamp request"
+	}
+	}, 
+	"PART1_CLIM_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ResetInfo_INJ": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"PART2_OBDRespTransm_": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"ShiftLockCommandON": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "shiftlock lamp OFF", 
+		"1": "shiftlock lamp ON"
+	}
+	}, 
+	"TorqueRequestStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "normal", 
+		"1": "Exact torque request cannot be a", 
+		"2": "Transient state preventing torqu", 
+		"3": "torque request can not be achiev"
+	}
+	}, 
+	"Keyless_information_display": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "no display request", 
+		"1": "welcome", 
+		"2": "insert card", 
+		"3": "card unknown", 
+		"4": "move steering wheel", 
+		"5": "shift gear lever to 'P' or 'N'", 
+		"6": "push Start button + Declutch", 
+		"7": "push Start button", 
+		"8": "press Brake pedal", 
+		"9": "push Start button + press Brake ", 
+		"16": "'P' blinking request", 
+		"17": "badge out of the vehicle while e", 
+		"31": "clear"
+	}
+	}, 
+	"ResetInfo_RNAV": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"ATTorqueAcknowledgement": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "data received in frame AT_Torque", 
+		"1": "data received  in frame AT_Torqu"
+	}
+	}, 
+	"ParticulateFilterFailureDisplay": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Particulate filter failure wa", 
+		"1": "Particulate filter failure warni"
+	}
+	}, 
+	"ACCTorqueStatusControl": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "no correct ACC status", 
+		"3": "correct ACC status"
+	}
+	}, 
+	"ResetInfo_CLIM_84": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"PassengerUnsafe": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Passenger absent or fastened  ", 
+		"1": "Passenger present and not fasten"
+	}
+	}, 
+	"Oil_level": {
+	"scaled": true, 
+	"step": 0.393, 
+	"unit": "%"
+	}, 
+	"CrankingAuthorization": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "cranking authorized", 
+		"1": "cranking not authorized", 
+		"2": "reserved", 
+		"3": "invalid (initialization or malfu"
+	}
+	}, 
+	"LiquidPetroleumGasVehicle": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "vehicle not equipped with LPG", 
+		"1": "vehicle equipped with LPG"
+	}
+	}, 
+	"KickDownActivated": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "kick down off", 
+		"1": "kick down activated"
+	}
+	}, 
+	"IgnitionSwitch": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"SafetyBeltLampState": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "lamp OFF (safety belt fastened)", 
+		"1": "lamp ON (safety belt not fastene", 
+		"2": "lamp blinking (safety belt not f", 
+		"3": "reserved"
+	}
+	}, 
+	"PART1_AT_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Badge_battery_low": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "badge battery OK", 
+		"1": "badge battery low"
+	}
+	}, 
+	"EngineTorque_WithoutGBReq": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"PART1_CLUSTER_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"AC_CompressorInhibit_GB_": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"RearDefrostPushInvalid": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "rear defrost push data valid", 
+		"1": "Rear defrost push dat invalid"
+	}
+	}, 
+	"MILLamp": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "MIL lamp OFF", 
+		"1": "MIL lamp ON", 
+		"2": "MIL lamp blinking", 
+		"3": "MIL lamp Autotest"
+	}
+	}, 
+	"DiagMuxOnCopy": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "accounting and memorizing mute a", 
+		"1": "accounting and memorizing mute a_1"
+	}
+	}, 
+	"MaximumAuthorizedPower": {
+	"scaled": true, 
+	"step": 25.0, 
+	"unit": "W"
+	}, 
+	"FrictionTorque": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"AT_MinimumIdleSpeedRequest": {
+	"scaled": true, 
+	"step": 8.0, 
+	"unit": "rpm"
+	}, 
+	"OilDrainAlertDisplay": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "No alert display requested", 
+		"1": "Oil drain to be anticipated", 
+		"2": "Oil drain requested", 
+		"3": "Not used"
+	}
+	}, 
+	"BrakeSwitch_EngineControl": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "brake not active", 
+		"1": "brake active", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"IdleSpeedIncreaseRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Idle Speed Increase Request", 
+		"1": "Idle Speed Increase Request"
+	}
+	}, 
+	"GBFanRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no fan request", 
+		"1": "fan request"
+	}
+	}, 
+	"StopLightsFilamentMalfunction": {
+	"scaled": true, 
+	"bitscount": 3
+	}, 
+	"MSRTorqueRequest": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"ManualGearBoxPosition": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "dead point", 
+		"1": "clutch gear", 
+		"2": "reserved", 
+		"3": "invalid"
+	}
+	}, 
+	"StartPush": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Start push", 
+		"1": "Start push"
+	}
+	}, 
+	"PART1_DTOOL_to_ECM": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"VehicleType": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "X74", 
+		"1": "X73", 
+		"2": "X81", 
+		"3": "X65 ph2", 
+		"4": "D66", 
+		"5": "X76", 
+		"6": "X83", 
+		"7": "X70", 
+		"8": "F200", 
+		"9": "X74ph2", 
+		"10": "X61", 
+		"11": "X85", 
+		"12": "J77", 
+		"13": "B84", 
+		"14": "J84", 
+		"15": "non document\u00e9 (erreur programmat"
+	}
+	}, 
+	"EngineStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "engine stopped", 
+		"1": "engine jammed", 
+		"2": " independant  running engine  ", 
+		"3": "running engine-driven"
+	}
+	}, 
+	"BabyOKLampOperational": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Faulty BABY_OK indicator", 
+		"1": "BABY_OK indicator operational"
+	}
+	}, 
+	"MaintenanceStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Donn\u00e9es maintenance", 
+		"1": "Maintenance OK"
+	}
+	}, 
+	"RearFogLight": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "rear fog light OFF", 
+		"1": "rear fog light ON"
+	}
+	}, 
+	"Splash": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no splash", 
+		"1": "splash"
+	}
+	}, 
+	"BAS_ESPStatesLamps": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "ESP OK and BAS OK", 
+		"1": "ESP failure and BAS OK", 
+		"2": "ESP desactived and BAS OK", 
+		"3": "IDVU reserved", 
+		"4": "ESP regulating without failure a", 
+		"5": "ESP regulating with failure and ", 
+		"8": "ESP OK and BAS failure", 
+		"9": "ESP failure and BAS failure", 
+		"10": "ESP desactived and BAS failure", 
+		"12": "ESP regulating without failure a_12", 
+		"13": "ESP regulating with failure and _13", 
+		"15": "ESP and BAS in calibration (diag"
+	}
+	}, 
+	"WindshieldWiperOperatingMode": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Windshield Wiper stopped", 
+		"1": "rithmical windshield wiper  ", 
+		"2": "Windshield Wiper low speed", 
+		"3": "Windshield Wiper high speed"
+	}
+	}, 
+	"VAPowerSteeringMalfunctionLamp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Malfunction Lamp OFF", 
+		"1": "Malfunction Lamp ON"
+	}
+	}, 
+	"Limit_TorqReqORLimit_SlowTorqReq": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"OilDrainAlertResetRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No OilDrainAlert reset requested", 
+		"1": "OilDrainAlert reset requested"
+	}
+	}, 
+	"ResetInfo_TdB": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no exit from reset", 
+		"1": "exit from reset"
+	}
+	}, 
+	"SpeedOrigin": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "gearbox sensor", 
+		"1": "ABS or ESP"
+	}
+	}, 
+	"GearboxType": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "automatic gearbox", 
+		"1": "robotized gearbox"
+	}
+	}, 
+	"AfterSalePassengerAIRBAGInhibit": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "passenger AIRBAGS not deactivate", 
+		"1": "passenger AIRBAGS deactivated (A"
+	}
+	}, 
+	"DragReduction_DriveParkNeutre_": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "P or N", 
+		"1": "declutched at rest", 
+		"2": "clutched", 
+		"3": "invalid"
+	}
+	}, 
+	"PART2_CLUSTER_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"BASPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "BAS function absent", 
+		"1": "BAS function present"
+	}
+	}, 
+	"ConfigurationStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "waiting for configuration", 
+		"1": "configuration OK", 
+		"2": "BCM waiting for configuration by", 
+		"3": "configuration error"
+	}
+	}, 
+	"PTCCutFreeze": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "no request", 
+		"1": "PTC freeze request", 
+		"2": "PTC cut request", 
+		"3": "invalid"
+	}
+	}, 
+	"SLockValueControl": {
+	"scaled": true, 
+	"bitscount": 5
+	}, 
+	"OilLevel": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "warning", 
+		"1": "1 bargraph element", 
+		"2": "2 bargraph elements", 
+		"3": "3 bargraph elements", 
+		"4": "4 bargraph elements", 
+		"5": "5 bargraph elements", 
+		"6": "6 bargraph elements", 
+		"7": "7 bargraph elements", 
+		"8": "8 bargraph elements", 
+		"15": "not available"
+	}
+	}, 
+	"FullLoad": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Full Load off", 
+		"1": "Full Load on"
+	}
+	}, 
+	"AIRBAG1": {
+	"scaled": true
+	}, 
+	"AIRBAG2": {
+	"scaled": true
+	}, 
+	"BabyOKLampState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "BABY_OK indicator off", 
+		"1": "BABY_OK indicator on"
+	}
+	}, 
+	"ParkingBrakeSwitch": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "parking brake taken off", 
+		"1": "parking brake put on"
+	}
+	}, 
+	"PART2_CLIM_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"DoorsLocked": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Doors not Locked", 
+		"1": "Doors Locked"
+	}
+	}, 
+	"RearDefrostAutoSelect": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no rear defrost automatic select", 
+		"1": "rear defrost automatic selection"
+	}
+	}, 
+	"EngineCoolantFlowStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "No EngineCoolantFlow", 
+		"2": "EngineCoolantFlow", 
+		"3": "Not Used"
+	}
+	}, 
+	"OverSpeedFunctionPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no presence function", 
+		"1": "presence function"
+	}
+	}, 
+	"RequestedTorqueAfterProcessing": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"SteeringLockConfigFailure_STOP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Steering Lock Config Failure", 
+		"1": "Steering Lock Config Failure"
+	}
+	}, 
+	"SSPPInhibition": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "SSPP in the vehicule", 
+		"1": " SSPP Inhibition"
+	}
+	}, 
+	"PART2_ECM_to_DTOOL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"WipingMalfunction_SERV": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Wiping Malfunction", 
+		"1": "Wiping Malfunction"
+	}
+	}, 
+	"TankCalibration": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "Calibration reservoir 'A'", 
+		"1": "Calibration reservoir 'B'", 
+		"2": "Calibration reservoir 'C'", 
+		"3": "Calibration reservoir 'D'", 
+		"4": "Calibration reservoir 'E'", 
+		"5": "Calibration reservoir 'F'", 
+		"6": "Calibration reservoir 'G'", 
+		"7": "Calibration reservoir 'H'", 
+		"8": "Calibration reservoir 'I'", 
+		"12": "Calibration 3 E2PROM", 
+		"13": "Calibration 2 E2PROM", 
+		"14": "Calibration 1 E2PROM", 
+		"15": "invalide"
+	}
+	}, 
+	"PumpActivationRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "Unvailable Value", 
+		"1": "NO Pump Activation Requested", 
+		"2": "Pump Activation Requested", 
+		"3": "Not Used"
+	}
+	}, 
+	"FuelLow": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "fuel level OK", 
+		"1": "fuel low"
+	}
+	}, 
+	"ClimateCoolingSelect": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "climate cooling not requested", 
+		"1": "climate cooling requested"
+	}
+	}, 
+	"PART2_SoftwareLockRequest": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"EngineControlFailureLevel1": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Engine Control Failure Level ", 
+		"1": "Engine Control Failure Level 1"
+	}
+	}, 
+	"AntithiefSystemFailure_STOP": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no antithief system failure", 
+		"1": "antithief system failure"
+	}
+	}, 
+	"PrimaryShaftGearboxSpeed": {
+	"scaled": true, 
+	"step": 16.0, 
+	"unit": "tr/mn"
+	}, 
+	"EngineRPM": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.125, 
+	"bitscount": 16, 
+	"unit": "Tr/min"
+	}, 
+	"ReservedBit": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "reserved bit at 0"
+	}
+	}, 
+	"EngineControlFailureLevel2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Engine Control Failure Level ", 
+		"1": "Engine Control Failure Level 2 c"
+	}
+	}, 
+	"MaximumInstantTorque": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"PART2_DTOOL_to_ALL": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"AIRBAG_OFF": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "lamp OFF", 
+		"1": "lamp ON (AIRBAG_OFF)"
+	}
+	}, 
+	"MeanEffectiveTorque": {
+	"scaled": true, 
+	"step": 0.5, 
+	"unit": "%", 
+	"offset": -25.0
+	}, 
+	"ParkingBrakeSwitchInvalidInfo": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "ParkingBrakeSwitch valid", 
+		"1": "ParkingBrakeSwitch not valid"
+	}
+	}, 
+	"AIRBAGMalfunctionLampOperational": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "lamp malfunction", 
+		"1": "lamp in working order"
+	}
+	}, 
+	"VehicleID": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"NightRheostatedLightMaxPercent": {
+	"scaled": true, 
+	"step": 0.4, 
+	"unit": "%"
+	}, 
+	"GB_Buzzer": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "no buzzer", 
+		"1": "alarm", 
+		"2": "speed threshold reached", 
+		"3": "reserved"
+	}
+	}, 
+	"ABS_EBVMalfunctionLamp": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "ABS OK and REF OK", 
+		"1": "ABS malfunction and REF OK", 
+		"2": "no ABS programmation and REF OK", 
+		"5": "ABS malfunction and REF malfunct", 
+		"7": "ABS and REF in calibration (diag"
+	}
+	}, 
+	"ValidAIRBAGInformation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no valid AIRBAG Information", 
+		"1": "Valid AIRBAG Information"
+	}
+	}, 
+	"Crash_DetectionOutOfOrder": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no Crash Detection Out Of Order", 
+		"1": "Crash Detection Out Of Order"
+	}
+	}, 
+	"AIRBAGMalfunctionLampState": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "lamp OFF (AIRBAG system OK)", 
+		"1": "lamp ON or blinking (AIRBAG syst"
+	}
+	}, 
+	"DisplayedSpeed": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"step": 0.01, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"TrailerPresence": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no trailer detected", 
+		"1": "trailer detected"
+	}
+	}, 
+	"ShiftInProgress": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "stable range", 
+		"1": "shifting in progress"
+	}
+	}, 
+	"IdleSpeedControlRequest": {
+	"scaled": true, 
+	"step": 8.0, 
+	"unit": "tr/mn"
+	}, 
+	"TorqueReductionAGB_discrete_": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "no torque reduction", 
+		"1": "torque reduction downward gear s", 
+		"2": "torque reduction upward gear shi", 
+		"3": "reserved"
+	}
+	}, 
+	"ACCDriverCommands": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "no request", 
+		"1": "increase request of the set spee", 
+		"3": "increase request of the set spee_3", 
+		"5": "decrease request of the set spee", 
+		"6": "restarting request", 
+		"7": "decrease request of the set spee_7", 
+		"12": "suspension request (off)", 
+		"15": "invalid"
+	}
+	}, 
+	"PowerTrainGain": {
+	"scaled": true, 
+	"step": 0.25, 
+	"unit": "N/Nm"
+	}
+}
+}

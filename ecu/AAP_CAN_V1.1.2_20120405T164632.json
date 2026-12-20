@@ -1,0 +1,2637 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "76E", 
+	"funcname": "Aide au parking", 
+	"funcaddr": "0E", 
+	"send_id": "74E"
+}, 
+"devices": [
+	{
+	"dtc": 36866, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Interieur gauche"
+	}, 
+	{
+	"dtc": 36874, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Exterieur Gauche Avant"
+	}, 
+	{
+	"dtc": 36870, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Buzzer Arriere"
+	}, 
+	{
+	"dtc": 36873, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "D\u00e9faut LED"
+	}, 
+	{
+	"dtc": 36868, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Exterieur Droit"
+	}, 
+	{
+	"dtc": 36867, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Interieur Droit"
+	}, 
+	{
+	"dtc": 36869, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut calculateur"
+	}, 
+	{
+	"dtc": 36865, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Exterieur Gauche"
+	}, 
+	{
+	"dtc": 36878, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Buzzer Avant"
+	}, 
+	{
+	"dtc": 36875, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Interieur Gauche Avant"
+	}, 
+	{
+	"dtc": 36876, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Interieur Droit Avant"
+	}, 
+	{
+	"dtc": 36877, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Defaut Capteur Exterieur Droit Avant"
+	}
+], 
+"ecuname": "AAP CAN V1.1.2", 
+"autoidents": [
+	{
+	"diagversion": "12", 
+	"supplier": "AFK", 
+	"version": "5050", 
+	"soft": "0072"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "WDBLI_Volume_Buzzer_Avant", 
+	"replybytes": "7B05", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Controle Volume Buzzer Avant": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0500"
+	}, 
+	{
+	"name": "RDBLI_Volume_Buzzer_Avant", 
+	"replybytes": "610500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Volume Buzzer Avant": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2105"
+	}, 
+	{
+	"name": "RDBLI_DetectionRange_Front", 
+	"replybytes": "61170000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Detection Range Front inner": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Detection Range Front outer": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2117"
+	}, 
+	{
+	"name": "RDBLI_Geometrie_Avant", 
+	"replybytes": "61A100000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Distance corner and centre sensors front": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Ton Continu capteur avant": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Offset centre sensors front": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Distance centre sensors front": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Measurement range corner sensors front": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Measurement range centre sensors front": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Offset corner sensors front": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "21A1"
+	}, 
+	{
+	"name": "WDBLI _Volume_Buzzer_Arriere", 
+	"replybytes": "7B03", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Controle volume buzzer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0300"
+	}, 
+	{
+	"name": "WDBLI_Speed_Th_Deactivation", 
+	"replybytes": "7B1A", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Threshold Speed Deactivation": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1A00"
+	}, 
+	{
+	"name": "RDBLI_Speed_Th_Activation", 
+	"replybytes": "611900", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Threshold Speed Activation": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2119"
+	}, 
+	{
+	"name": "Msg_Raz_Pannes", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "14FF00", 
+	"replybytes": "54FF00"
+	}, 
+	{
+	"name": "RDBLI_MuxDiag", 
+	"replybytes": "618200000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Module Mute Compteur Parameter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"C_Mute Parameter": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Bus off Compteur Parameter": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Module Mute Status Parameter": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Messagerie CAN": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Bus off Status Parameter": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"C_Bus off Parameter": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "WDBLI VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "WDBLI_Speed_Th_Activation", 
+	"replybytes": "7B19", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Threshold Speed Activation": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1900"
+	}, 
+	{
+	"name": "WDBLI_Seuils Front corner sensors", 
+	"replybytes": "7B97", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Front level ext 7ms": {
+		"firstbyte": 12
+		}, 
+		"Front level ext 5ms": {
+		"firstbyte": 10
+		}, 
+		"Front level ext 9ms": {
+		"firstbyte": 14
+		}, 
+		"Front level ext 4,5ms": {
+		"firstbyte": 9
+		}, 
+		"Front level ext 1,5ms": {
+		"firstbyte": 3
+		}, 
+		"Front level ext 3,5ms": {
+		"firstbyte": 7
+		}, 
+		"Front level ext 2,5ms": {
+		"firstbyte": 5
+		}, 
+		"Front level ext 4ms": {
+		"firstbyte": 8
+		}, 
+		"Front level ext 2ms": {
+		"firstbyte": 4
+		}, 
+		"Front ext flag": {
+		"firstbyte": 15
+		}, 
+		"Front level ext 8ms": {
+		"firstbyte": 13
+		}, 
+		"Front level ext 3ms": {
+		"firstbyte": 6
+		}, 
+		"Front level ext 6ms": {
+		"firstbyte": 11
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B9700000000000000000000000000"
+	}, 
+	{
+	"name": "WDBLI_Seuils Front centre sensors", 
+	"replybytes": "7B96", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Front center flag": {
+		"firstbyte": 15
+		}, 
+		"Front level center 2,5ms": {
+		"firstbyte": 5
+		}, 
+		"Front level center 5ms": {
+		"firstbyte": 10
+		}, 
+		"Front level center 3,5ms": {
+		"firstbyte": 7
+		}, 
+		"Front level center 6ms": {
+		"firstbyte": 11
+		}, 
+		"Front level center 3ms": {
+		"firstbyte": 6
+		}, 
+		"Front level center 4ms": {
+		"firstbyte": 8
+		}, 
+		"Front level center 2ms": {
+		"firstbyte": 4
+		}, 
+		"Front level center 4,5ms": {
+		"firstbyte": 9
+		}, 
+		"Front level center 8ms": {
+		"firstbyte": 13
+		}, 
+		"Front level center 1,5ms": {
+		"firstbyte": 3
+		}, 
+		"Front level center 7ms": {
+		"firstbyte": 12
+		}, 
+		"Front level center 9ms": {
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B9600000000000000000000000000"
+	}, 
+	{
+	"name": "WDBLI_Zone_remorque", 
+	"replybytes": "7B08", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Zone de detection remorque": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0800"
+	}, 
+	{
+	"name": "WDBLI_Frequence_Buzzer_Avant", 
+	"replybytes": "7B06", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Frequence Buzzer Avant": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0600"
+	}, 
+	{
+	"name": "RDBLI_Date_Prog_ECU", 
+	"replybytes": "6102000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Lect Mois Prog ECU": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Lect Jour Prog ECU": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Lect Annee Prog ECU": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "2102"
+	}, 
+	{
+	"name": "Identification Veh", 
+	"replybytes": "7B01", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Choix du Vehicule": {
+		"firstbyte": 3
+		}, 
+		"Type boite de vitesse": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B010000"
+	}, 
+	{
+	"name": "RDBLI_Seuil_Capteur_Avant_Ext", 
+	"replybytes": "619700000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Front level ext 7ms": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Front level ext 5ms": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Front level ext 9ms": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Front level ext 4,5ms": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Front level ext 1,5ms": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Front level ext 3,5ms": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Front level ext 2,5ms": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Front level ext 4ms": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Front level ext 2ms": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Front ext flag": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Front level ext 8ms": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Front level ext 3ms": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Front level ext 6ms": {
+		"ref": true, 
+		"firstbyte": 11
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "2197"
+	}, 
+	{
+	"name": "SRBLI_Desactivation_Buzzer", 
+	"replybytes": "710200", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Status Desactivation buzzer": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Desactivation buzzer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310200"
+	}, 
+	{
+	"name": "WDBLI_TempoValue", 
+	"replybytes": "7B18", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Tempo pour V=0": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1800"
+	}, 
+	{
+	"name": "WDBLI_DateApresVente", 
+	"replybytes": "7BB0", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Jour": {
+		"firstbyte": 5
+		}, 
+		"Annee": {
+		"firstbyte": 3
+		}, 
+		"Mois": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BB0000000"
+	}, 
+	{
+	"name": "WDBLI_Geometrie_Pare_Choc_Avant", 
+	"replybytes": "7BA1", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Distance corner and centre sensors front": {
+		"firstbyte": 3
+		}, 
+		"Ton Continu capteur avant": {
+		"firstbyte": 9
+		}, 
+		"Offset centre sensors front": {
+		"firstbyte": 8
+		}, 
+		"Distance centre sensors front": {
+		"firstbyte": 4
+		}, 
+		"Measurement range corner sensors front": {
+		"firstbyte": 5
+		}, 
+		"Measurement range centre sensors front": {
+		"firstbyte": 6
+		}, 
+		"Offset corner sensors front": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BA100000000000000"
+	}, 
+	{
+	"name": "RDBLI_Trame_Etat", 
+	"replybytes": "6101000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Distance_capt_ext_droit_Avant": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Distance_capt_int_droit": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Status Mode Normal": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Status - Etat du syst\u00e8me": {
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Status reverse": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Status Trailer tow": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Status Long On/Off mode": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Distance_capt_ext_gauche": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Distance_calculee arriere": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Distance_capt_int_gauche": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Status Push Trace": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Distance_capt_ext_droit": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Tension_ECU": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Status Byte2 Etat du systeme": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Tension_Capteur": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Status Gearbox Type": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Distance_capt_ext_gauche_Avant": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Status Handbrake": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Distance_capt_int_gauche_Avant": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Status Mode Manoeuvre": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Distance_calculee Avant": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Status Short On/Off mode": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 16
+		}, 
+		"Distance_capt_int_droit_Avant": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Vit_veh": {
+		"ref": true, 
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 17, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "RDBLI_Frequence_Buzzer", 
+	"replybytes": "610400", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Lect_Freq_Buzzer": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2104"
+	}, 
+	{
+	"name": "RDBLI_Seuils_extern", 
+	"replybytes": "619200000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Level_ext 4ms": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Level_ext 2,5ms": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Level_ext 8ms": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Flags_ext": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Level_ext 3,5ms": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Level_ext 3ms": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Level_ext 1,5ms": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Level_ext 5ms": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Level_ext 7ms": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Level_ext 2ms": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Level_ext 9ms": {
+		"ref": true, 
+		"firstbyte": 14
+		}, 
+		"Level_ext 4,5ms": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Level_ext 6ms": {
+		"ref": true, 
+		"firstbyte": 11
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "2192"
+	}, 
+	{
+	"name": "RDBLI_ECU Tracabilite", 
+	"replybytes": "6184000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Jour de production": {
+		"firstbyte": 9
+		}, 
+		"Numero piece du jour": {
+		"firstbyte": 12
+		}, 
+		"Annee de production": {
+		"firstbyte": 7
+		}, 
+		"Numero ligne assemblage": {
+		"firstbyte": 3
+		}, 
+		"EOLT test equipment": {
+		"firstbyte": 5
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "WDBLI _Seuil Center Sensors", 
+	"replybytes": "7B91", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Seuil a 7ms": {
+		"firstbyte": 12
+		}, 
+		"Seuil a 6ms": {
+		"firstbyte": 11
+		}, 
+		"Seuil a 3ms": {
+		"firstbyte": 6
+		}, 
+		"Flags Seuil": {
+		"firstbyte": 15
+		}, 
+		"Seuil a 2,5ms": {
+		"firstbyte": 5
+		}, 
+		"Seuil a 5ms": {
+		"firstbyte": 10
+		}, 
+		"Seuil a 1,5ms": {
+		"firstbyte": 3
+		}, 
+		"Seuil a 4,5ms": {
+		"firstbyte": 9
+		}, 
+		"Seuil a 8ms": {
+		"firstbyte": 13
+		}, 
+		"Seuil a 4ms": {
+		"firstbyte": 8
+		}, 
+		"Seuil a 9ms": {
+		"firstbyte": 14
+		}, 
+		"Seuil a 2ms": {
+		"firstbyte": 4
+		}, 
+		"Seuil a 3,5ms": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B9100000000000000000000000000"
+	}, 
+	{
+	"name": "RDBLI_Tracabilite_EOLT", 
+	"replybytes": "619500000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"EOLT month": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"EOLT date": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"EOLT test equipment": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"EOLT year": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Tracabilite EOLT": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"EOLT kind of test": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"EOLT test result": {
+		"ref": true, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "2195"
+	}, 
+	{
+	"name": "SRBLI_Activation capteurs", 
+	"replybytes": "710100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Status Activation Systeme": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Activation systeme": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "310100"
+	}, 
+	{
+	"name": "WDBLI_Version_SW", 
+	"replybytes": "7B14", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"N\u00b0 Logiciel": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B140000"
+	}, 
+	{
+	"name": "WDBLI_Code_MPR", 
+	"replybytes": "7B11", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Code MPR": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B110000000000"
+	}, 
+	{
+	"name": "RDBLI_Seuils_centre", 
+	"replybytes": "619100000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Level 2,5ms": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Level 8ms": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Level 4ms": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Level 3ms": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Level 1,5ms": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Level 5ms": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Flags": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Level 3,5ms": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Level 4,5ms": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Level 6ms": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Level 7ms": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Level 2ms": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Level 9ms": {
+		"ref": true, 
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "2191"
+	}, 
+	{
+	"name": "WDBLI _Seuil Corner Sensors", 
+	"replybytes": "7B92", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Seuil Corner a 7ms": {
+		"firstbyte": 12
+		}, 
+		"Seuil Corner a 2,5ms": {
+		"firstbyte": 5
+		}, 
+		"Seuil Corner a 3ms": {
+		"firstbyte": 6
+		}, 
+		"Seuil Corner a 8ms": {
+		"firstbyte": 13
+		}, 
+		"Seuil Corner a 9ms": {
+		"firstbyte": 14
+		}, 
+		"Seuil Corner a 1,5ms": {
+		"firstbyte": 3
+		}, 
+		"Seuil Corner a 6ms": {
+		"firstbyte": 11
+		}, 
+		"Seuil Corner a 3,5ms": {
+		"firstbyte": 7
+		}, 
+		"Seuil Corner a 2ms": {
+		"firstbyte": 4
+		}, 
+		"Seuil Corner a 4,5ms": {
+		"firstbyte": 9
+		}, 
+		"Seuil Corner a 4ms": {
+		"firstbyte": 8
+		}, 
+		"Flags Seuil Corner": {
+		"firstbyte": 15
+		}, 
+		"Seuil Corner a 5ms": {
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B9200000000000000000000000000"
+	}, 
+	{
+	"name": "RDBLI_Seuil_Capteur_Avant_Centre", 
+	"replybytes": "619600000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Front center flag": {
+		"ref": true, 
+		"firstbyte": 15
+		}, 
+		"Front level center 2,5ms": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Front level center 5ms": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"Front level center 3,5ms": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Front level center 6ms": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Front level center 3ms": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Front level center 4ms": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Front level center 2ms": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Front level center 4,5ms": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Front level center 8ms": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"Front level center 1,5ms": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Front level center 7ms": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Front level center 9ms": {
+		"ref": true, 
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "2196"
+	}, 
+	{
+	"name": "RDBLI_UPA_System_Type", 
+	"replybytes": "611500", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"UPA systeme type": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2115"
+	}, 
+	{
+	"name": "RDBLI_Speed_Th_Deactivation", 
+	"replybytes": "611A00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Threshold Speed Deactivation": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "211A"
+	}, 
+	{
+	"name": "RDBLI_Mesures Distances_Arrieres", 
+	"replybytes": "611100000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ARGI-ARDI": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"ARDE": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ARDI": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"ARGI-ARGE": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ARDE-ARDI": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"ARGI": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"ARGE-ARGI": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ARDI-ARGI": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"ARDI-ARDE": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"ARGE": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "2111"
+	}, 
+	{
+	"name": "WDBLI_Geometrie_Pare_Chocs_Arriere", 
+	"replybytes": "7BA0", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Offset center sensors": {
+		"firstbyte": 8
+		}, 
+		"Continuous tone detection range": {
+		"firstbyte": 9
+		}, 
+		"Range corner sensors": {
+		"firstbyte": 5
+		}, 
+		"Range center sensors": {
+		"firstbyte": 6
+		}, 
+		"Distance between corner and center sensors": {
+		"firstbyte": 3
+		}, 
+		"Distance between center sensors": {
+		"firstbyte": 4
+		}, 
+		"Offset corner sensors": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BA000000000000000"
+	}, 
+	{
+	"name": "RDBLI_DetectionRange_Rear", 
+	"replybytes": "61160000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Detection Range Rear inner": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Detection Range Rear outer": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2116"
+	}, 
+	{
+	"name": "RDBLI_Temps Attenuation", 
+	"replybytes": "6194000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Attenuation Time  Sensor ROR": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Attenuation Time  Sensor RIR": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Attenuation Time  Sensor RIL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Attenuation Time  Sensor ROL": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2194"
+	}, 
+	{
+	"name": "RDBLI_Tracabilite_ICT", 
+	"replybytes": "619300000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tracabilit\u00e9 ICT": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Jour de production": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Numero piece du jour": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"Numero ligne assemblage": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Numero serie PCB": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Annee de production": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 15, 
+	"sentbytes": "2193"
+	}, 
+	{
+	"name": "RDBLI_VIN", 
+	"replybytes": "618100000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "RDBLI_Mesures Distances_Avants", 
+	"replybytes": "611200000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"AVGI-AVDI": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"AVGI": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"AVGE": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AVGI-AVGE": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"AVDE-AVDI": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"AVDE": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"AVGE-AVGI": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"AVDI-AVGI": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"AVDI-AVDE": {
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"AVDI": {
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 12, 
+	"sentbytes": "2112"
+	}, 
+	{
+	"name": "RDBLI_Frequence_Buzzer_Avant", 
+	"replybytes": "610600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Frequence Buzzer Avant": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2106"
+	}, 
+	{
+	"name": "RDBLI_Zone _remorque", 
+	"replybytes": "610800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Zone de detection remorque": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2108"
+	}, 
+	{
+	"name": "RDBLI_Volume_Buzzer", 
+	"replybytes": "610300", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Lect_Volume_Buzzer": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2103"
+	}, 
+	{
+	"name": "Start Diagnostic Session", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Session Name": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "RDBLI_TempoValue", 
+	"replybytes": "611800", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Tempo pour V=0": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2118"
+	}, 
+	{
+	"name": "WDBLI_Range Rear sensors", 
+	"replybytes": "7B16", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Detection Range Rear inner": {
+		"firstbyte": 4
+		}, 
+		"Detection Range Rear outer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B160000"
+	}, 
+	{
+	"name": "RDBLI_Front _Attenuation_Time", 
+	"replybytes": "619900000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Attenuation Time FOL": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Attenuation Time FIL": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Attenuation Time FIR": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Attenuation Time FOR": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2199"
+	}, 
+	{
+	"name": "RDBLI_Flag_Config", 
+	"replybytes": "610700", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Flag Emission error tone": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Flag Gearbox": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Flag Parking brake signal": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Flag Config": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Flag Chime ton": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Flag On/Off Button": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2107"
+	}, 
+	{
+	"name": "WDBLI_Version_HW", 
+	"replybytes": "7B12", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Version HW": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B120000000000"
+	}, 
+	{
+	"name": "WDBLI_Version_UCE", 
+	"replybytes": "7B13", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"N\u00b0 Version UCE": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B130000"
+	}, 
+	{
+	"name": "WDBLI_UPA_System_Type", 
+	"replybytes": "7B15", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"UPA systeme type": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1500"
+	}, 
+	{
+	"name": "WDBLI_VDiag", 
+	"replybytes": "7B22", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Code Ident Diag": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B2200"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"replybytes": "5700000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}, 
+		"Standard Fault": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"MoreDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "RDBLI Geometrie Pare-chocs", 
+	"replybytes": "61A000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"distance between inner sensors": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"measurement range outer sensors": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Distance between outer and inner sensors": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"measurement range inner sensors": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Zone arri\u00e8re de d\u00e9tection continue": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"Offset inner sensors": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"Offset outer sensors": {
+		"ref": true, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 9, 
+	"sentbytes": "21A0"
+	}, 
+	{
+	"name": "WDBLI_Range Front sensors", 
+	"replybytes": "7B17", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Detection Range Front inner": {
+		"firstbyte": 4
+		}, 
+		"Detection Range Front outer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B170000"
+	}, 
+	{
+	"name": "RDBLI_Systeme", 
+	"replybytes": "6180000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Choix du Vehicule": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"N\u00b0 Logiciel": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"Code MPR": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"N\u00b0 Version UCE": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"Code ITG Fournisseur": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"N\u00b0 Hardware": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Type boite de vitesse": {
+		"ref": true, 
+		"firstbyte": 22
+		}, 
+		"Code Ident Diag": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "WDBLI _Frequence_Buzzer_Arriere", 
+	"replybytes": "7B04", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Frequence Buzzer": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0400"
+	}, 
+	{
+	"name": "RDBLI_DateApresVente", 
+	"replybytes": "61B0000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Jour": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Annee": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Mois": {
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 5, 
+	"sentbytes": "21B0"
+	}
+], 
+"data": {
+	"ARDI-ARGI": {
+	"scaled": true
+	}, 
+	"AVGI-AVDI": {
+	"scaled": true
+	}, 
+	"Attenuation Time  Sensor RIL": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0, 
+	"unit": "ms"
+	}, 
+	"Level_ext 8ms": {
+	"scaled": true
+	}, 
+	"Frequence Buzzer": {
+	"lists": {
+		"2": "Frequence 800hz", 
+		"3": "Frequence 1000hz", 
+		"4": "Frequence 1500hz", 
+		"5": "Frequence 2000hz"
+	}
+	}, 
+	"Flags_ext": {
+	"scaled": true
+	}, 
+	"Jour de production": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Lect Mois Prog ECU": {
+	"lists": {
+		"1": "janvier", 
+		"2": "Fevrier", 
+		"3": "Mars", 
+		"4": "Avril", 
+		"5": "Mai", 
+		"6": "Juin", 
+		"7": "Juillet", 
+		"8": "Aout", 
+		"9": "Septembre", 
+		"10": "Octobre", 
+		"11": "Novembre", 
+		"12": "Decembre"
+	}
+	}, 
+	"EOLT kind of test": {
+	"scaled": true
+	}, 
+	"Distance between corner and center sensors": {
+	"scaled": true
+	}, 
+	"Attenuation Time  Sensor RIR": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0, 
+	"unit": "ms"
+	}, 
+	"ARDI": {
+	"scaled": true
+	}, 
+	"Front level ext 3ms": {
+	"scaled": true
+	}, 
+	"Front level ext 6ms": {
+	"scaled": true
+	}, 
+	"Attenuation Time FOR": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0, 
+	"unit": "ms"
+	}, 
+	"ARDI-ARDE": {
+	"scaled": true
+	}, 
+	"ARGI-ARGE": {
+	"scaled": true
+	}, 
+	"Front level center 2ms": {
+	"scaled": true
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Numero ligne assemblage": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Flag On/Off Button": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Button", 
+		"1": "Button present"
+	}
+	}, 
+	"Attenuation Time FOL": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0, 
+	"unit": "ms"
+	}, 
+	"Seuil a 9ms": {
+	"scaled": true
+	}, 
+	"Seuil a 3,5ms": {
+	"scaled": true
+	}, 
+	"Code Ident Diag": {
+	"byte": true
+	}, 
+	"Tempo pour V=0": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 5ms": {
+	"scaled": true
+	}, 
+	"EOLT month": {
+	"scaled": true
+	}, 
+	"Front level ext 4,5ms": {
+	"scaled": true
+	}, 
+	"Status Push Trace": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Bus off Status Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Bus ON", 
+		"1": "Bus OFF"
+	}
+	}, 
+	"N\u00b0 Hardware": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Status Byte2 Etat du systeme": {
+	"scaled": true
+	}, 
+	"Activation systeme": {
+	"lists": {
+		"0": "Lancer Routine", 
+		"1": "Status Routine"
+	}
+	}, 
+	"Offset inner sensors": {
+	"scaled": true
+	}, 
+	"AVDI-AVGI": {
+	"scaled": true
+	}, 
+	"Status Gearbox Type": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Level 9ms": {
+	"scaled": true
+	}, 
+	"ARGI-ARDI": {
+	"scaled": true
+	}, 
+	"Front level center 2,5ms": {
+	"scaled": true
+	}, 
+	"Front level ext 9ms": {
+	"scaled": true
+	}, 
+	"Seuil a 2,5ms": {
+	"scaled": true
+	}, 
+	"Front level center 6ms": {
+	"scaled": true
+	}, 
+	"Ton Continu capteur avant": {
+	"scaled": true
+	}, 
+	"Attenuation Time FIL": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0
+	}, 
+	"Seuil a 1,5ms": {
+	"scaled": true
+	}, 
+	"Level_ext 3,5ms": {
+	"scaled": true
+	}, 
+	"Distance_calculee Avant": {
+	"scaled": true
+	}, 
+	"Level 3,5ms": {
+	"scaled": true
+	}, 
+	"Distance_capt_int_droit_Avant": {
+	"scaled": true
+	}, 
+	"Front ext flag": {
+	"scaled": true
+	}, 
+	"Level 2ms": {
+	"scaled": true
+	}, 
+	"Level_ext 4,5ms": {
+	"scaled": true
+	}, 
+	"Distance_capt_ext_droit_Avant": {
+	"scaled": true
+	}, 
+	"Range center sensors": {
+	"scaled": true
+	}, 
+	"Version HW": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Tracabilit\u00e9 ICT": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"ARGI": {
+	"scaled": true
+	}, 
+	"AVGE-AVGI": {
+	"scaled": true
+	}, 
+	"Seuil a 4,5ms": {
+	"scaled": true
+	}, 
+	"Front level ext 4ms": {
+	"scaled": true
+	}, 
+	"Front level ext 2ms": {
+	"scaled": true
+	}, 
+	"Offset corner sensors": {
+	"scaled": true
+	}, 
+	"ARGE": {
+	"scaled": true
+	}, 
+	"Bus off Compteur Parameter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Choix du Vehicule": {
+	"lists": {
+		"3": "X73 Ph2", 
+		"4": "J81 Ph2", 
+		"5": "J81 Ph2 Long"
+	}
+	}, 
+	"Seuil a 7ms": {
+	"scaled": true
+	}, 
+	"Mois": {
+	"lists": {
+		"1": "Janvier", 
+		"2": "Fevrier", 
+		"3": "Mars", 
+		"4": "Avril", 
+		"5": "Mai", 
+		"6": "Juin", 
+		"7": "Juillet", 
+		"8": "Aout", 
+		"9": "Septembre", 
+		"10": "Octobre", 
+		"11": "Novembre", 
+		"12": "Decembre"
+	}
+	}, 
+	"AVGI": {
+	"scaled": true
+	}, 
+	"AVGE": {
+	"scaled": true
+	}, 
+	"Detection Range Rear inner": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 9ms": {
+	"scaled": true
+	}, 
+	"Status Trailer tow": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Front level center 5ms": {
+	"scaled": true
+	}, 
+	"ARGE-ARGI": {
+	"scaled": true
+	}, 
+	"Lect Jour Prog ECU": {
+	"byte": true
+	}, 
+	"Seuil Corner a 6ms": {
+	"scaled": true
+	}, 
+	"Numero piece du jour": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Numero serie PCB": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"Front level ext 2,5ms": {
+	"scaled": true
+	}, 
+	"Distance between center sensors": {
+	"scaled": true
+	}, 
+	"Detection Range Rear outer": {
+	"scaled": true
+	}, 
+	"Detection Range Front outer": {
+	"scaled": true
+	}, 
+	"Offset corner sensors front": {
+	"scaled": true
+	}, 
+	"Level 2,5ms": {
+	"scaled": true
+	}, 
+	"Status - Etat du syst\u00e8me": {
+	"scaled": true
+	}, 
+	"MoreDTC": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Flag Parking brake signal": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not present", 
+		"1": "Present"
+	}
+	}, 
+	"AVGI-AVGE": {
+	"scaled": true
+	}, 
+	"Messagerie CAN": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Level 5ms": {
+	"scaled": true
+	}, 
+	"Volume Buzzer Avant": {
+	"lists": {
+		"2": "Volume faible", 
+		"3": "Volume moyen", 
+		"4": "Volume Moyen fort", 
+		"5": "Volume Fort", 
+		"6": "Volume Fort+", 
+		"7": "Volume Fort++"
+	}
+	}, 
+	"Seuil a 8ms": {
+	"scaled": true
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"36865": "Defaut Capteur Exterieur Gauche", 
+		"36866": "Defaut Capteur Interieur gauche", 
+		"36867": "Defaut Capteur Interieur Droit", 
+		"36868": "Defaut Capteur Exterieur Droit", 
+		"36869": "Defaut calculateur", 
+		"36870": "Defaut Buzzer Arriere", 
+		"36873": "D\u00e9faut LED", 
+		"36874": "Defaut Capteur Exterieur Gauche Avant", 
+		"36875": "Defaut Capteur Interieur Gauche Avant", 
+		"36876": "Defaut Capteur Interieur Droit Avant", 
+		"36877": "Defaut Capteur Exterieur Droit Avant", 
+		"36878": "Defaut Buzzer Avant"
+	}
+	}, 
+	"Zone de detection remorque": {
+	"scaled": true
+	}, 
+	"Tension_Capteur": {
+	"scaled": true
+	}, 
+	"EOLT test equipment": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Type boite de vitesse": {
+	"lists": {
+		"186": "Boite Automatique", 
+		"181": "Boite Manuelle"
+	}
+	}, 
+	"Level_ext 4ms": {
+	"scaled": true
+	}, 
+	"C_Mute Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Mute != 255", 
+		"1": "C_Mute = 255"
+	}
+	}, 
+	"Seuil Corner a 8ms": {
+	"scaled": true
+	}, 
+	"Lect Annee Prog ECU": {
+	"lists": {
+		"0": "2000", 
+		"1": "2001", 
+		"2": "2002", 
+		"3": "2003", 
+		"4": "2004", 
+		"5": "2005", 
+		"6": "2006", 
+		"7": "2007", 
+		"8": "2008", 
+		"9": "2009", 
+		"10": "2010", 
+		"11": "2011", 
+		"12": "2012", 
+		"13": "2013", 
+		"14": "2014", 
+		"15": "2015", 
+		"99": "1999"
+	}
+	}, 
+	"measurement range outer sensors": {
+	"scaled": true
+	}, 
+	"Distance_capt_int_gauche_Avant": {
+	"scaled": true
+	}, 
+	"AVDE": {
+	"scaled": true
+	}, 
+	"Offset centre sensors front": {
+	"scaled": true
+	}, 
+	"Distance centre sensors front": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 3,5ms": {
+	"scaled": true
+	}, 
+	"Front level center 4,5ms": {
+	"scaled": true
+	}, 
+	"Level 4,5ms": {
+	"scaled": true
+	}, 
+	"Level_ext 9ms": {
+	"scaled": true
+	}, 
+	"Front level center 9ms": {
+	"scaled": true
+	}, 
+	"Flag Emission error tone": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Yes", 
+		"1": "Not"
+	}
+	}, 
+	"Jour": {
+	"byte": true
+	}, 
+	"Seuil Corner a 3ms": {
+	"scaled": true
+	}, 
+	"Frequence Buzzer Avant": {
+	"lists": {
+		"2": "Frequence 800Hz", 
+		"3": "Frequence 1000Hz", 
+		"4": "Frequence 1500Hz", 
+		"5": "Frequence 2000Hz"
+	}
+	}, 
+	"AVDE-AVDI": {
+	"scaled": true
+	}, 
+	"Status reverse": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Level 1,5ms": {
+	"scaled": true
+	}, 
+	"EOLT test result": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 4ms": {
+	"scaled": true
+	}, 
+	"Level_ext 2ms": {
+	"scaled": true
+	}, 
+	"Level 7ms": {
+	"scaled": true
+	}, 
+	"C_Bus off Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "C_Mute !=255", 
+		"1": "C_Mute =255"
+	}
+	}, 
+	"Annee de production": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Seuil Corner a 7ms": {
+	"scaled": true
+	}, 
+	"N\u00b0 Logiciel": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"AVDI-AVDE": {
+	"scaled": true
+	}, 
+	"Seuil a 3ms": {
+	"scaled": true
+	}, 
+	"UPA systeme type": {
+	"lists": {
+		"8": "AAP Ar / Av", 
+		"10": "AAP Ar / Av / PSM", 
+		"4": "AAP Ar"
+	}
+	}, 
+	"ARDE-ARDI": {
+	"scaled": true
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"Level_ext 1,5ms": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 2ms": {
+	"scaled": true
+	}, 
+	"Status Long On/Off mode": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Level_ext 6ms": {
+	"scaled": true
+	}, 
+	"Detection Range Front inner": {
+	"scaled": true
+	}, 
+	"Distance_calculee arriere": {
+	"scaled": true
+	}, 
+	"Distance corner and centre sensors front": {
+	"scaled": true
+	}, 
+	"Threshold Speed Activation": {
+	"scaled": true
+	}, 
+	"Level 4ms": {
+	"scaled": true
+	}, 
+	"Distance_capt_int_gauche": {
+	"scaled": true
+	}, 
+	"EOLT year": {
+	"scaled": true
+	}, 
+	"Flag Config": {
+	"lists": {
+		"128": "Bouton on / off present"
+	}
+	}, 
+	"Annee": {
+	"lists": {
+		"4": "2004", 
+		"5": "2005", 
+		"6": "2006", 
+		"7": "2007", 
+		"8": "2008", 
+		"9": "2009", 
+		"10": "2010", 
+		"11": "2011", 
+		"12": "2012", 
+		"13": "2013", 
+		"14": "2014", 
+		"15": "2015", 
+		"16": "2016", 
+		"17": "2017", 
+		"18": "2018", 
+		"19": "2019", 
+		"20": "2020"
+	}
+	}, 
+	"Distance_capt_ext_droit": {
+	"scaled": true
+	}, 
+	"Seuil a 4ms": {
+	"scaled": true
+	}, 
+	"VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136
+	}, 
+	"Module Mute Compteur Parameter": {
+	"scaled": true, 
+	"bitscount": 6, 
+	"format": "000"
+	}, 
+	"Front level center 1,5ms": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 4,5ms": {
+	"scaled": true
+	}, 
+	"Flags Seuil Corner": {
+	"scaled": true
+	}, 
+	"EOLT date": {
+	"scaled": true
+	}, 
+	"Lect_Volume_Buzzer": {
+	"lists": {
+		"0": "d\u00e9tection arri\u00e8re inhib\u00e9e", 
+		"2": "Volume faible", 
+		"3": "Volume moyen", 
+		"4": "Volume Moyen fort", 
+		"5": "Volume Fort", 
+		"6": "Volume Fort+", 
+		"7": "Volume Fort++"
+	}
+	}, 
+	"Front level ext 7ms": {
+	"scaled": true
+	}, 
+	"Level 8ms": {
+	"scaled": true
+	}, 
+	"Level_ext 2,5ms": {
+	"scaled": true
+	}, 
+	"CRC": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Distance between outer and inner sensors": {
+	"scaled": true
+	}, 
+	"Seuil Corner a 2,5ms": {
+	"scaled": true
+	}, 
+	"Front level center 4ms": {
+	"scaled": true
+	}, 
+	"N\u00b0 Version UCE": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Controle volume buzzer": {
+	"lists": {
+		"0": "desactiver la fonction", 
+		"2": "Volume faible", 
+		"3": "Volume moyen", 
+		"4": "Volume moyen fort", 
+		"5": "Volume Fort", 
+		"6": "Volume Fort+", 
+		"7": "Volume Fort++"
+	}
+	}, 
+	"Status Activation Systeme": {
+	"lists": {
+		"1": "En cours d'execution", 
+		"2": "Routine termin\u00e9e Ok", 
+		"4": "Routine termin\u00e9e NOk"
+	}
+	}, 
+	"Seuil Corner a 1,5ms": {
+	"scaled": true
+	}, 
+	"Front level center 3,5ms": {
+	"scaled": true
+	}, 
+	"measurement range inner sensors": {
+	"scaled": true
+	}, 
+	"Status Short On/Off mode": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Vit_veh": {
+	"scaled": true
+	}, 
+	"Attenuation Time  Sensor ROR": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0, 
+	"unit": "ms"
+	}, 
+	"Offset center sensors": {
+	"scaled": true
+	}, 
+	"Range corner sensors": {
+	"scaled": true
+	}, 
+	"Distance_capt_int_droit": {
+	"scaled": true
+	}, 
+	"Desactivation buzzer": {
+	"lists": {
+		"0": "Lancement routine", 
+		"1": "Status routine"
+	}
+	}, 
+	"Seuil a 6ms": {
+	"scaled": true
+	}, 
+	"Status Mode Normal": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Level_ext 3ms": {
+	"scaled": true
+	}, 
+	"Level_ext 5ms": {
+	"scaled": true
+	}, 
+	"Measurement range corner sensors front": {
+	"scaled": true
+	}, 
+	"Level 6ms": {
+	"scaled": true
+	}, 
+	"Seuil a 2ms": {
+	"scaled": true
+	}, 
+	"Attenuation Time  Sensor ROL": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0, 
+	"unit": "ms"
+	}, 
+	"Level 3ms": {
+	"scaled": true
+	}, 
+	"Module Mute Status Parameter": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Mute", 
+		"1": "Mute"
+	}
+	}, 
+	"Status Desactivation buzzer": {
+	"lists": {
+		"1": "Routine en cours d'execution", 
+		"2": "Routine termin\u00e9e : Ok", 
+		"4": "Routine termin\u00e9e : NOk"
+	}
+	}, 
+	"Code ITG Fournisseur": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"Front level center 3ms": {
+	"scaled": true
+	}, 
+	"Controle Volume Buzzer Avant": {
+	"lists": {
+		"2": "Faible", 
+		"3": "Moyen", 
+		"4": "Moyen Fort", 
+		"5": "Fort", 
+		"6": "Fort+", 
+		"7": "Fort++"
+	}
+	}, 
+	"Seuil a 5ms": {
+	"scaled": true
+	}, 
+	"Front level center 8ms": {
+	"scaled": true
+	}, 
+	"Attenuation Time FIR": {
+	"scaled": true, 
+	"divideby": 1000.0, 
+	"step": 16.0
+	}, 
+	"Level_ext 7ms": {
+	"scaled": true
+	}, 
+	"Distance_capt_ext_gauche": {
+	"scaled": true
+	}, 
+	"Measurement range centre sensors front": {
+	"scaled": true
+	}, 
+	"Threshold Speed Deactivation": {
+	"scaled": true
+	}, 
+	"Front center flag": {
+	"scaled": true
+	}, 
+	"Flag Gearbox": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Manual", 
+		"1": "Automatic"
+	}
+	}, 
+	"Lect_Freq_Buzzer": {
+	"lists": {
+		"2": "Frequence 800hz", 
+		"3": "Frequence 1000hz", 
+		"4": "Frequence 1500hz", 
+		"5": "Frequence 2000hz"
+	}
+	}, 
+	"Front level center 7ms": {
+	"scaled": true
+	}, 
+	"Code MPR": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Continuous tone detection range": {
+	"scaled": true
+	}, 
+	"Tracabilite EOLT": {
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80
+	}, 
+	"Flag Chime ton": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No Chime ton", 
+		"1": "Chime ton emission"
+	}
+	}, 
+	"Flags": {
+	"scaled": true
+	}, 
+	"Offset outer sensors": {
+	"scaled": true
+	}, 
+	"Status Handbrake": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"distance between inner sensors": {
+	"scaled": true
+	}, 
+	"Front level ext 5ms": {
+	"scaled": true
+	}, 
+	"Distance_capt_ext_gauche_Avant": {
+	"scaled": true
+	}, 
+	"Tension_ECU": {
+	"scaled": true
+	}, 
+	"Front level ext 1,5ms": {
+	"scaled": true
+	}, 
+	"Flags Seuil": {
+	"scaled": true
+	}, 
+	"ARDE": {
+	"scaled": true
+	}, 
+	"Front level ext 8ms": {
+	"scaled": true
+	}, 
+	"Status Mode Manoeuvre": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Front level ext 3,5ms": {
+	"scaled": true
+	}, 
+	"Zone arri\u00e8re de d\u00e9tection continue": {
+	"scaled": true
+	}, 
+	"Session Name": {
+	"lists": {
+		"192": "Apres-vente / Usine", 
+		"129": "Par defaut", 
+		"250": "Fournisseur", 
+		"134": "BE"
+	}
+	}, 
+	"AVDI": {
+	"scaled": true
+	}, 
+	"Standard Fault": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "not used", 
+		"1": "open circuit", 
+		"2": "short circuit to ground", 
+		"3": "short circuit at+b", 
+		"4": "parameter at min. limit", 
+		"5": "parameter at max limit", 
+		"6": "incoherency , not plausible", 
+		"7": "no signal", 
+		"8": "below min. threshold", 
+		"9": "above max threshold", 
+		"13": "internal error", 
+		"20": "Open circuit or Short circuit to ground"
+	}
+	}
+}
+}

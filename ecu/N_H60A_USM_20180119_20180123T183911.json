@@ -1,0 +1,3796 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "76D", 
+	"funcname": "USM", 
+	"funcaddr": "27", 
+	"send_id": "74D"
+}, 
+"devices": [
+	{
+	"dtc": 41227, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "INHIBIT relay on stuck failure"
+	}, 
+	{
+	"dtc": 41226, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "SL condition SW failure"
+	}, 
+	{
+	"dtc": 41119, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Inhibit Cut OFF Open failure"
+	}, 
+	{
+	"dtc": 53248, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN COMM CIRCUIT FAILURE"
+	}, 
+	{
+	"dtc": 41127, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "External failure for IGN (TBD)"
+	}, 
+	{
+	"dtc": 53264, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CONTROL_UNIT FAILURE"
+	}, 
+	{
+	"dtc": 41229, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Starter relay ON stuck failure"
+	}, 
+	{
+	"dtc": 41121, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "EGI relay ON stuck failure"
+	}, 
+	{
+	"dtc": 41128, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "External failure for ST1 (TBD)"
+	}, 
+	{
+	"dtc": 41231, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "InterLock/NP SW ON stuck failure"
+	}, 
+	{
+	"dtc": 41126, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Fuel relay OFF stuck failure"
+	}, 
+	{
+	"dtc": 41123, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ETC relay ON stuck failure"
+	}, 
+	{
+	"dtc": 41125, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Fuel relay ON stuck failure"
+	}, 
+	{
+	"dtc": 41129, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "External failure for ST2 (TBD)"
+	}, 
+	{
+	"dtc": 41225, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ESCL relay OFF stuck failure"
+	}, 
+	{
+	"dtc": 41224, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ESCL relay ON stuck failure"
+	}, 
+	{
+	"dtc": 41113, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IGN relay OFF stuck failure"
+	}, 
+	{
+	"dtc": 41228, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "INHIBIT relay off stuck failure"
+	}, 
+	{
+	"dtc": 41120, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Inhibit Cut OFF Short failure"
+	}, 
+	{
+	"dtc": 41232, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "InterLock/NP SW OFF stuck failure"
+	}, 
+	{
+	"dtc": 41124, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "ETC relay OFF stuck failure"
+	}, 
+	{
+	"dtc": 41122, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "EGI relay OFF stuck failure"
+	}, 
+	{
+	"dtc": 41230, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Starter relay OFF stuck failure"
+	}, 
+	{
+	"dtc": 41112, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "IGN relay ON stuck failure"
+	}
+], 
+"ecuname": "N_H60A_USM_20180119", 
+"autoidents": [
+	{
+	"diagversion": "16", 
+	"supplier": "174", 
+	"version": "0000", 
+	"soft": "0000"
+	}, 
+	{
+	"diagversion": "17", 
+	"supplier": "174", 
+	"version": "0000", 
+	"soft": "0000"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.DM", 
+	"replybytes": "6110000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DayTimeRunningLightRequest": {
+		"firstbyte": 11
+		}, 
+		"EngineFanSpeedRequest": {
+		"bitoffset": 6, 
+		"firstbyte": 11
+		}, 
+		"LowBeamStatus": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"IgnitionSupplyConfirmation": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LowBeamRequest(BCM)": {
+		"bitoffset": 5, 
+		"firstbyte": 10
+		}, 
+		"HeadLampsWasherStatus": {
+		"firstbyte": 5
+		}, 
+		"FrontFogLightsRequest": {
+		"bitoffset": 7, 
+		"firstbyte": 10
+		}, 
+		"PushSwitch": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"HOOD SW_2": {
+		"firstbyte": 16
+		}, 
+		"CompressorActivation": {
+		"bitoffset": 7, 
+		"firstbyte": 13
+		}, 
+		"HighBeamStatus": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"StarterStatus": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"FrontFogLightStatus": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"PositionLightsRequest(BCM)": {
+		"bitoffset": 4, 
+		"firstbyte": 10
+		}, 
+		"HoodSW": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"HighBeamRequest(BCM)": {
+		"bitoffset": 6, 
+		"firstbyte": 10
+		}, 
+		"DayTimeRunningLightStatus": {
+		"bitoffset": 7, 
+		"firstbyte": 8
+		}, 
+		"EsclRelayRequest": {
+		"bitoffset": 2, 
+		"firstbyte": 11
+		}, 
+		"DetentSwitch": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"InhibitRequest": {
+		"bitoffset": 5, 
+		"firstbyte": 11
+		}, 
+		"GenerationVoltageRequest": {
+		"firstbyte": 12
+		}, 
+		"IgnRelayCondition": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"IgnOnRequest": {
+		"bitoffset": 4, 
+		"firstbyte": 11
+		}, 
+		"EsclRelayCondition": {
+		"firstbyte": 6
+		}, 
+		"InterLock/NPSwitch": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"IgnControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"AntiTheftHornStatus": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"EngineFanSpeedStatus_PWM": {
+		"firstbyte": 8
+		}, 
+		"GenerationVoltageStatus": {
+		"firstbyte": 7
+		}, 
+		"StarterControlStatus": {
+		"bitoffset": 1, 
+		"firstbyte": 11
+		}, 
+		"RearDefrostRequest": {
+		"bitoffset": 2, 
+		"firstbyte": 9
+		}, 
+		"AntiTheftHornRequest": {
+		"firstbyte": 10
+		}, 
+		"FrontWiperStatus": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"Starter/InhibitRelayCondition": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"InterLock/NPSwitch(I-key)": {
+		"bitoffset": 3, 
+		"firstbyte": 11
+		}, 
+		"VehicleSpeed_CLUSTER (copy)": {
+		"firstbyte": 14
+		}, 
+		"OilPressureSW": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"ClimateCoolingStatus": {
+		"firstbyte": 4
+		}, 
+		"HeadLampsWasherRequest": {
+		"bitoffset": 7, 
+		"firstbyte": 9
+		}, 
+		"FrontWipingRequest": {
+		"bitoffset": 4, 
+		"firstbyte": 9
+		}, 
+		"FrontWiperProtection": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"RearDefrostStatus": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"FrontWiperStopPosition(USM)": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"EngineFanSpeedRequest_PWM": {
+		"firstbyte": 13
+		}, 
+		"ColumnLockStatus": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"HornChirp": {
+		"bitoffset": 1, 
+		"firstbyte": 10
+		}, 
+		"StartingMode_BCM": {
+		"firstbyte": 9
+		}, 
+		"PositionLightsStatus_84": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"EngineFanSpeedStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "2110"
+	}, 
+	{
+	"name": "DataRead.Software_SwitchValue", 
+	"replybytes": "61020000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"ALT special type Offset fot Valt_reg": {
+		"firstbyte": 9
+		}, 
+		"Altemator type": {
+		"firstbyte": 3
+		}, 
+		"ALT special type V alt min": {
+		"firstbyte": 10
+		}, 
+		"ALT special type Maximum period": {
+		"firstbyte": 6
+		}, 
+		"ALT special type Inductance": {
+		"firstbyte": 8
+		}, 
+		"ALT special type Minimum period": {
+		"firstbyte": 5
+		}, 
+		"ALT special type Rotor resistance": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "2102"
+	}, 
+	{
+	"name": "DataRead.DM$11", 
+	"replybytes": "611100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DataRead$11#51_VST CONT": {
+		"firstbyte": 51
+		}, 
+		"DataRead$11#59_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 59
+		}, 
+		"DataRead$11#82_VRLY Diag": {
+		"firstbyte": 82
+		}, 
+		"DataRead$11#29_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 29
+		}, 
+		"DataRead$11#86_VETC CONT": {
+		"firstbyte": 86
+		}, 
+		"DataRead$11#17_Vbat(BatteryMonitor)": {
+		"firstbyte": 17
+		}, 
+		"DataRead$11#111_VST CONT": {
+		"firstbyte": 111
+		}, 
+		"DataRead$11#75_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 75
+		}, 
+		"DataRead$11#93_VIGN Signal": {
+		"firstbyte": 93
+		}, 
+		"DataRead$11#80_Vbat STARTER": {
+		"firstbyte": 80
+		}, 
+		"DataRead$11#28_VFuel CONT": {
+		"firstbyte": 28
+		}, 
+		"DataRead$11#119_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 119
+		}, 
+		"DataRead$11#59_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 59
+		}, 
+		"DataRead$11#72_VFuel RLY": {
+		"firstbyte": 72
+		}, 
+		"DataRead$11#70_VETC RLY": {
+		"firstbyte": 70
+		}, 
+		"DataRead$11#113_VEGI RLY": {
+		"firstbyte": 113
+		}, 
+		"DataRead$11#59_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 59
+		}, 
+		"DataRead$11#119_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 119
+		}, 
+		"DataRead$11#104_bit7_RLY Diag": {
+		"firstbyte": 104
+		}, 
+		"DataRead$11#59_bit7_RLY Diag": {
+		"firstbyte": 59
+		}, 
+		"DataRead$11#65_Vbat STARTER": {
+		"firstbyte": 65
+		}, 
+		"DataRead$11#25_VETC RLY": {
+		"firstbyte": 25
+		}, 
+		"DataRead$11#36_VST CONT": {
+		"firstbyte": 36
+		}, 
+		"DataRead$11#73_VFuel CONT": {
+		"firstbyte": 73
+		}, 
+		"DataRead$11#11_About INHIBIT / USM inside": {
+		"firstbyte": 11
+		}, 
+		"DataRead$11#41_VETC CONT": {
+		"firstbyte": 41
+		}, 
+		"DataRead$11#29_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 29
+		}, 
+		"DataRead$11#95_Vbat STARTER": {
+		"firstbyte": 95
+		}, 
+		"DataRead$11#38_VEGI RLY": {
+		"firstbyte": 38
+		}, 
+		"DataRead$11#35_Vbat STARTER": {
+		"firstbyte": 35
+		}, 
+		"DataRead$11#12_About EGI / USM inside": {
+		"firstbyte": 12
+		}, 
+		"DataRead$11#76_Fail Flag": {
+		"firstbyte": 76
+		}, 
+		"DataRead$11#54_VEGI CONT": {
+		"firstbyte": 54
+		}, 
+		"DataRead$11#85_VETC RLY": {
+		"firstbyte": 85
+		}, 
+		"DataRead$11#29_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 29
+		}, 
+		"DataRead$11#49_VRE_READ_IG(AD)": {
+		"firstbyte": 49
+		}, 
+		"DataRead$11#101_VETC CONT": {
+		"firstbyte": 101
+		}, 
+		"DataRead$11#44_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 44
+		}, 
+		"DataRead$11#60_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 60
+		}, 
+		"DataRead$11#60_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 60
+		}, 
+		"DataRead$11#119_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 119
+		}, 
+		"DataRead$11#37_VRLY Diag": {
+		"firstbyte": 37
+		}, 
+		"DataRead$11#22_VRLY Diag": {
+		"firstbyte": 22
+		}, 
+		"DataRead$11#44_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 44
+		}, 
+		"DataRead$11#15_About CAN communication failure": {
+		"firstbyte": 15
+		}, 
+		"DataRead$11#102_VFuel RLY": {
+		"firstbyte": 102
+		}, 
+		"DataRead$11#66_VST CONT": {
+		"firstbyte": 66
+		}, 
+		"DataRead$11#105_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 105
+		}, 
+		"DataRead$11#105_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 105
+		}, 
+		"DataRead$11#44_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 44
+		}, 
+		"DataRead$11#45_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 45
+		}, 
+		"DataRead$11#104_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 104
+		}, 
+		"DataRead$11#99_VEGI CONT": {
+		"firstbyte": 99
+		}, 
+		"DataRead$11#91_Fail Flag": {
+		"firstbyte": 91
+		}, 
+		"DataRead$11#74_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 74
+		}, 
+		"DataRead$11#98_VEGI RLY": {
+		"firstbyte": 98
+		}, 
+		"DataRead$11#53_VEGI RLY": {
+		"firstbyte": 53
+		}, 
+		"DataRead$11#16_Fail Flag": {
+		"firstbyte": 16
+		}, 
+		"DataRead$11#9_About INHIBIT / Old Logic": {
+		"firstbyte": 9
+		}, 
+		"DataRead$11#74_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 74
+		}, 
+		"DataRead$11#4_About IGN / USM outside": {
+		"firstbyte": 4
+		}, 
+		"DataRead$11#119_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 119
+		}, 
+		"DataRead$11#30_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 30
+		}, 
+		"DataRead$11#116_VETC CONT": {
+		"firstbyte": 116
+		}, 
+		"DataRead$11#100_VETC RLY": {
+		"firstbyte": 100
+		}, 
+		"DataRead$11#52_VRLY Diag": {
+		"firstbyte": 52
+		}, 
+		"DataRead$11#115_VETC RLY": {
+		"firstbyte": 115
+		}, 
+		"DataRead$11#81_VST CONT": {
+		"firstbyte": 81
+		}, 
+		"DataRead$11#75_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 75
+		}, 
+		"DataRead$11#89_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 89
+		}, 
+		"DataRead$11#77_Vbat(BatteryMonitor)": {
+		"firstbyte": 77
+		}, 
+		"DataRead$11#117_VFuel RLY": {
+		"firstbyte": 117
+		}, 
+		"DataRead$11#114_VEGI CONT": {
+		"firstbyte": 114
+		}, 
+		"DataRead$11#32_Vbat(BatteryMonitor)": {
+		"firstbyte": 32
+		}, 
+		"DataRead$11#48_VIGN Signal": {
+		"firstbyte": 48
+		}, 
+		"DataRead$11#8_About STARTER / USM inside": {
+		"firstbyte": 8
+		}, 
+		"DataRead$11#44_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 44
+		}, 
+		"DataRead$11#21_VST CONT": {
+		"firstbyte": 21
+		}, 
+		"DataRead$11#109_VRE_READ_IG(AD)": {
+		"firstbyte": 109
+		}, 
+		"DataRead$11#119_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 119
+		}, 
+		"DataRead$11#59_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 59
+		}, 
+		"DataRead$11#55_VETC RLY": {
+		"firstbyte": 55
+		}, 
+		"DataRead$11#20_Vbat STARTER": {
+		"firstbyte": 20
+		}, 
+		"DataRead$11#89_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 89
+		}, 
+		"DataRead$11#103_VFuel CONT": {
+		"firstbyte": 103
+		}, 
+		"DataRead$11#64_VRE_READ_IG(AD)": {
+		"firstbyte": 64
+		}, 
+		"DataRead$11#5_About IGN / USM inside": {
+		"firstbyte": 5
+		}, 
+		"DataRead$11#10_About INHIBIT / USM outside": {
+		"firstbyte": 10
+		}, 
+		"DataRead$11#6_About STARTER / Old Logic": {
+		"firstbyte": 6
+		}, 
+		"DataRead$11#118_VFuel CONT": {
+		"firstbyte": 118
+		}, 
+		"DataRead$11#62_Vbat(BatteryMonitor)": {
+		"firstbyte": 62
+		}, 
+		"DataRead$11#110_Vbat STARTER": {
+		"firstbyte": 110
+		}, 
+		"DataRead$11#90_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 90
+		}, 
+		"DataRead$11#108_VIGN Signal": {
+		"firstbyte": 108
+		}, 
+		"DataRead$11#29_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 29
+		}, 
+		"DataRead$11#61_Fail Flag": {
+		"firstbyte": 61
+		}, 
+		"DataRead$11#29_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 29
+		}, 
+		"DataRead$11#29_bit7_RLY Diag": {
+		"firstbyte": 29
+		}, 
+		"DataRead$11#107_Vbat(BatteryMonitor)": {
+		"firstbyte": 107
+		}, 
+		"DataRead$11#74_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 74
+		}, 
+		"DataRead$11#57_VFuel RLY": {
+		"firstbyte": 57
+		}, 
+		"DataRead$11#92_Vbat(BatteryMonitor)": {
+		"firstbyte": 92
+		}, 
+		"DataRead$11#26_VETC CONT": {
+		"firstbyte": 26
+		}, 
+		"DataRead$11#89_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 89
+		}, 
+		"DataRead$11#58_VFuel CONT": {
+		"firstbyte": 58
+		}, 
+		"DataRead$11#30_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 30
+		}, 
+		"DataRead$11#74_bit7_RLY Diag": {
+		"firstbyte": 74
+		}, 
+		"DataRead$11#112_VRLY Diag": {
+		"firstbyte": 112
+		}, 
+		"DataRead$11#71_VETC CONT": {
+		"firstbyte": 71
+		}, 
+		"DataRead$11#45_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 45
+		}, 
+		"DataRead$11#7_About STARTER / USM outside": {
+		"firstbyte": 7
+		}, 
+		"DataRead$11#104_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 104
+		}, 
+		"DataRead$11#60_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 60
+		}, 
+		"DataRead$11#56_VETC CONT": {
+		"firstbyte": 56
+		}, 
+		"DataRead$11#3_About IGN / Old Logic": {
+		"firstbyte": 3
+		}, 
+		"DataRead$11#89_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 89
+		}, 
+		"DataRead$11#29_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 29
+		}, 
+		"DataRead$11#119_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 119
+		}, 
+		"DataRead$11#13_About ETC / USM inside": {
+		"firstbyte": 13
+		}, 
+		"DataRead$11#106_Fail Flag": {
+		"firstbyte": 106
+		}, 
+		"DataRead$11#45_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 45
+		}, 
+		"DataRead$11#59_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 59
+		}, 
+		"DataRead$11#120_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 120
+		}, 
+		"DataRead$11#87_VFuel RLY": {
+		"firstbyte": 87
+		}, 
+		"DataRead$11#94_VRE_READ_IG(AD)": {
+		"firstbyte": 94
+		}, 
+		"DataRead$11#19_VRE_READ_IG(AD)": {
+		"firstbyte": 19
+		}, 
+		"DataRead$11#59_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 59
+		}, 
+		"DataRead$11#47_Vbat(BatteryMonitor)": {
+		"firstbyte": 47
+		}, 
+		"DataRead$11#74_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 74
+		}, 
+		"DataRead$11#44_bit7_RLY Diag": {
+		"firstbyte": 44
+		}, 
+		"DataRead$11#97_VRLY Diag": {
+		"firstbyte": 97
+		}, 
+		"DataRead$11#78_VIGN Signal": {
+		"firstbyte": 78
+		}, 
+		"DataRead$11#40_VETC RLY": {
+		"firstbyte": 40
+		}, 
+		"DataRead$11#18_VIGN Signal": {
+		"firstbyte": 18
+		}, 
+		"DataRead$11#89_bit5_IGN ON Request": {
+		"bitoffset": 2, 
+		"firstbyte": 89
+		}, 
+		"DataRead$11#84_VEGI CONT": {
+		"firstbyte": 84
+		}, 
+		"DataRead$11#79_VRE_READ_IG(AD)": {
+		"firstbyte": 79
+		}, 
+		"DataRead$11#14_About Fuel / USM inside": {
+		"firstbyte": 14
+		}, 
+		"DataRead$11#74_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 74
+		}, 
+		"DataRead$11#44_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 44
+		}, 
+		"DataRead$11#120_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 120
+		}, 
+		"DataRead$11#104_bit4_IGN SW Input": {
+		"bitoffset": 3, 
+		"firstbyte": 104
+		}, 
+		"DataRead$11#83_VEGI RLY": {
+		"firstbyte": 83
+		}, 
+		"DataRead$11#39_VEGI CONT": {
+		"firstbyte": 39
+		}, 
+		"DataRead$11#24_VEGI CONT": {
+		"firstbyte": 24
+		}, 
+		"DataRead$11#23_VEGI RLY": {
+		"firstbyte": 23
+		}, 
+		"DataRead$11#90_bit6_EsclRelayRequest": {
+		"bitoffset": 1, 
+		"firstbyte": 90
+		}, 
+		"DataRead$11#74_bit2_NP_SW Input": {
+		"bitoffset": 5, 
+		"firstbyte": 74
+		}, 
+		"DataRead$11#69_VEGI CONT": {
+		"firstbyte": 69
+		}, 
+		"DataRead$11#42_VFuel RLY": {
+		"firstbyte": 42
+		}, 
+		"DataRead$11#27_VFuel RLY": {
+		"firstbyte": 27
+		}, 
+		"DataRead$11#88_VFuel CONT": {
+		"firstbyte": 88
+		}, 
+		"DataRead$11#104_bit3_RE_READ_IG1": {
+		"bitoffset": 4, 
+		"firstbyte": 104
+		}, 
+		"DataRead$11#104_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 104
+		}, 
+		"DataRead$11#120_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 120
+		}, 
+		"DataRead$11#119_bit7_RLY Diag": {
+		"firstbyte": 119
+		}, 
+		"DataRead$11#104_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 104
+		}, 
+		"DataRead$11#31_Fail Flag": {
+		"firstbyte": 31
+		}, 
+		"DataRead$11#44_bit1_StarterControlStatus": {
+		"bitoffset": 6, 
+		"firstbyte": 44
+		}, 
+		"DataRead$11#89_bit0_INHIBIT RLY CONT": {
+		"bitoffset": 7, 
+		"firstbyte": 89
+		}, 
+		"DataRead$11#89_bit7_RLY Diag": {
+		"firstbyte": 89
+		}, 
+		"DataRead$11#67_VRLY Diag": {
+		"firstbyte": 67
+		}, 
+		"DataRead$11#96_VST CONT": {
+		"firstbyte": 96
+		}, 
+		"DataRead$11#90_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 90
+		}, 
+		"DataRead$11#68_VEGI RLY": {
+		"firstbyte": 68
+		}, 
+		"DataRead$11#63_VIGN Signal": {
+		"firstbyte": 63
+		}, 
+		"DataRead$11#50_Vbat STARTER": {
+		"firstbyte": 50
+		}, 
+		"DataRead$11#75_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 75
+		}, 
+		"DataRead$11#105_bit5_InterLock/NPSwitch(I-key)": {
+		"bitoffset": 2, 
+		"firstbyte": 105
+		}, 
+		"DataRead$11#34_VRE_READ_IG(AD)": {
+		"firstbyte": 34
+		}, 
+		"DataRead$11#43_VFuel CONT": {
+		"firstbyte": 43
+		}, 
+		"DataRead$11#46_Fail Flag": {
+		"firstbyte": 46
+		}, 
+		"DataRead$11#30_bit7_DiagMuxOn_84(copy)": {
+		"firstbyte": 30
+		}, 
+		"DataRead$11#33_VIGN Signal": {
+		"firstbyte": 33
+		}
+	}, 
+	"minbytes": 120, 
+	"sentbytes": "2111"
+	}, 
+	{
+	"name": "DataRead.DM$12", 
+	"replybytes": "6112000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Alternator C-terminal(InhibitFlag)": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "2112"
+	}, 
+	{
+	"name": "DataWrite.Software_SwitchValue", 
+	"replybytes": "7B02", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"ALT special type Offset fot Valt_reg": {
+		"firstbyte": 9
+		}, 
+		"Altemator type": {
+		"firstbyte": 3
+		}, 
+		"ALT special type V alt min": {
+		"firstbyte": 10
+		}, 
+		"ALT special type Maximum period": {
+		"firstbyte": 6
+		}, 
+		"ALT special type Inductance": {
+		"firstbyte": 8
+		}, 
+		"ALT special type Minimum period": {
+		"firstbyte": 5
+		}, 
+		"ALT special type Rotor resistance": {
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B020000000000000000000000"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"OutputControlStatus": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Rear defroster.param": {
+		"firstbyte": 4
+		}, 
+		"OutputControlCommand": {
+		"firstbyte": 3
+		}, 
+		"External lamp.param": {
+		"firstbyte": 4
+		}, 
+		"OutputTemporaryControlList": {
+		"firstbyte": 2
+		}, 
+		"Head lamp washer.param": {
+		"firstbyte": 4
+		}, 
+		"Horn.param": {
+		"firstbyte": 4
+		}, 
+		"Motor fan.param": {
+		"firstbyte": 4
+		}, 
+		"A/C compressor.param": {
+		"firstbyte": 4
+		}, 
+		"OutputPermanentControlList": {
+		"firstbyte": 2
+		}, 
+		"Front wiper.param": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30000001"
+	}, 
+	{
+	"name": "ReadDTCInformation:Current", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190201", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "5000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"SessionName": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "Supported Lid for RDBLID(01-1F)", 
+	"replybytes": "610000000000", 
+	"deny_sds": [
+		"nosds", 
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"LID$14": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"LID$15": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"LID$16": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"LID$17": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"LID$10": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LID$11": {
+		"firstbyte": 5
+		}, 
+		"LID$12": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LID$13": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"LID$18": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"LID$19": {
+		"firstbyte": 6
+		}, 
+		"LID$0C": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"LID$0B": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"LID$0A": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"LID$0F": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"LID$0E": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"LID$0D": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"LID$03": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"LID$02": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"LID$01": {
+		"firstbyte": 3
+		}, 
+		"LID$07": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"LID$06": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"LID$05": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"LID$04": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"LID$09": {
+		"firstbyte": 4
+		}, 
+		"LID$08": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"LID$1D": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"LID$1E": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"LID$1F": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"LID$1A": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"LID$1B": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"LID$1C": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"LID$20": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2100"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.AgingCounter", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"DTCExtendedData.AgingCounter": {
+		"firstbyte": 8
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}, 
+		"DTCExtendedDataRecordNumber": {
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000081"
+	}, 
+	{
+	"name": "DataRead.Vhcl_Gr_Info", 
+	"replybytes": "61010000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vhcl_Gr_Info.Normal key": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.Horn": {
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.HoodSwitch_2": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"Vhcl_Gr_Info.Motor fan": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.DTRL": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.Push key": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.H/L Washer": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.Motor fan PWM": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"Vhcl_Gr_Info.CAN Communication for AT": {
+		"firstbyte": 4
+		}, 
+		"Vhcl_Gr_Info.CorneringLamp": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "2101"
+	}, 
+	{
+	"name": "ReadDTCInformation:Past", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "190208", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF"
+	}, 
+	{
+	"name": "NissanIdentification", 
+	"replybytes": "6183000000000000000000000000000000000000000000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"N.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}, 
+		"N.SparePartsNumberSuffix": {
+		"firstbyte": 8
+		}, 
+		"N1.SupplierNumber2": {
+		"firstbyte": 10
+		}, 
+		"N.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"N.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"N.SparePartsNumber": {
+		"firstbyte": 3
+		}, 
+		"N.OtherSystemFeatures": {
+		"firstbyte": 23
+		}, 
+		"N.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"N.HardwareNumber": {
+		"firstbyte": 12
+		}, 
+		"N.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"N1.SupplierNumber1": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2183"
+	}, 
+	{
+	"name": "Supported Lid for WDBLID(00-1F)", 
+	"replybytes": "7B0000000000", 
+	"deny_sds": [
+		"nosds", 
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"LID$14": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"LID$15": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"LID$16": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"LID$17": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"LID$10": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LID$11": {
+		"firstbyte": 5
+		}, 
+		"LID$12": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LID$13": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"LID$18": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"LID$19": {
+		"firstbyte": 6
+		}, 
+		"LID$0C": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"LID$0B": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"LID$0A": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"LID$0F": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"LID$0E": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"LID$0D": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"LID$03": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"LID$02": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"LID$01": {
+		"firstbyte": 3
+		}, 
+		"LID$07": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"LID$06": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"LID$05": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"LID$04": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"LID$09": {
+		"firstbyte": 4
+		}, 
+		"LID$08": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"LID$1D": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"LID$1E": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"LID$1F": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"LID$1A": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"LID$1B": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"LID$1C": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"LID$20": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3B00"
+	}, 
+	{
+	"name": "DataWrite.Status_control_Value", 
+	"replybytes": "7B12", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Alternator C-terminal": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B1200"
+	}, 
+	{
+	"name": "StartDiagnosticSession.DefaultSession", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "StartDiagnosticSession.ExtendedDiagSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "59020000000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902AF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "Supported Lid for IOCBLID(01-1F)", 
+	"replybytes": "700000000000", 
+	"deny_sds": [
+		"nosds", 
+		"aftersales"
+	], 
+	"receivebyte_dataitems": {
+		"LID$14": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}, 
+		"LID$15": {
+		"bitoffset": 4, 
+		"firstbyte": 5
+		}, 
+		"LID$16": {
+		"bitoffset": 5, 
+		"firstbyte": 5
+		}, 
+		"LID$17": {
+		"bitoffset": 6, 
+		"firstbyte": 5
+		}, 
+		"LID$10": {
+		"bitoffset": 7, 
+		"firstbyte": 4
+		}, 
+		"LID$11": {
+		"firstbyte": 5
+		}, 
+		"LID$12": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"LID$13": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"LID$18": {
+		"bitoffset": 7, 
+		"firstbyte": 5
+		}, 
+		"LID$19": {
+		"firstbyte": 6
+		}, 
+		"LID$0C": {
+		"bitoffset": 3, 
+		"firstbyte": 4
+		}, 
+		"LID$0B": {
+		"bitoffset": 2, 
+		"firstbyte": 4
+		}, 
+		"LID$0A": {
+		"bitoffset": 1, 
+		"firstbyte": 4
+		}, 
+		"LID$0F": {
+		"bitoffset": 6, 
+		"firstbyte": 4
+		}, 
+		"LID$0E": {
+		"bitoffset": 5, 
+		"firstbyte": 4
+		}, 
+		"LID$0D": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}, 
+		"LID$03": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"LID$02": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"LID$01": {
+		"firstbyte": 3
+		}, 
+		"LID$07": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"LID$06": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"LID$05": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"LID$04": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"LID$09": {
+		"firstbyte": 4
+		}, 
+		"LID$08": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"LID$1D": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"LID$1E": {
+		"bitoffset": 5, 
+		"firstbyte": 6
+		}, 
+		"LID$1F": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"LID$1A": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"LID$1B": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"LID$1C": {
+		"bitoffset": 3, 
+		"firstbyte": 6
+		}, 
+		"LID$20": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3000"
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"replybytes": "7E", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "3E01"
+	}, 
+	{
+	"name": "CAN DIAG SUPPORT MNTR.can", 
+	"replybytes": "61824241000000FF0000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFF00", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"I-KEY.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 38
+		}, 
+		"TRANSMIT DIAG.n.CRRNT.vcan": {
+		"firstbyte": 6
+		}, 
+		"BCM/SEC.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 10
+		}, 
+		"ECM.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"TRANSMIT DIAG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"BCM/SEC.n.CRRNT.vcan": {
+		"firstbyte": 10
+		}, 
+		"TRANSMIT DIAG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"I-KEY.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 38
+		}, 
+		"ECM.n.CRRNT.vcan": {
+		"firstbyte": 7
+		}, 
+		"BUSOFF DIAG.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"MUX messaging reference.-.-.vcan": {
+		"firstbyte": 3
+		}, 
+		"METER/M&A.n.CRRNT.vcan": {
+		"firstbyte": 9
+		}, 
+		"BCM/SEC.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 10
+		}, 
+		"IPDM E/R.n.CRRNT.vcan": {
+		"firstbyte": 26
+		}, 
+		"METER/M&A.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 9
+		}, 
+		"IPDM E/R.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 26
+		}, 
+		"BUSOFF DIAG.n.PRSNT.vcan": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"BUSOFF DIAG.n.CRRNT.vcan": {
+		"firstbyte": 5
+		}, 
+		"METER/M&A.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 9
+		}, 
+		"IPDM E/R.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 26
+		}, 
+		"I-KEY.n.CRRNT.vcan": {
+		"firstbyte": 38
+		}, 
+		"ECM.n.PAST.vcan": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}
+	}, 
+	"minbytes": 38, 
+	"sentbytes": "2182"
+	}
+], 
+"data": {
+	"DataRead$11#51_VST CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#59_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"EsclRelayRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#82_VRLY Diag": {
+	"scaled": true
+	}, 
+	"DataRead$11#29_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"I-KEY.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCExtendedDataRecordNumber": {
+	"lists": {
+		"129": "AgingCounter"
+	}
+	}, 
+	"DataRead$11#17_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"Vhcl_Gr_Info.CAN Communication for AT": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#111_VST CONT": {
+	"scaled": true
+	}, 
+	"LID$04": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"StartingMode_BCM": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "ignition off and starter off", 
+		"1": "starter request", 
+		"2": "ignition request", 
+		"3": "ignition request and starter request"
+	}
+	}, 
+	"N.ManufacturerIdentificationCode": {
+	"lists": {
+		"128": "N1"
+	}
+	}, 
+	"LID$14": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"IgnitionSupplyConfirmation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no primary ignition supply", 
+		"1": "primary ignition supply confirmed"
+	}
+	}, 
+	"ECM.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LID$17": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"HeadLampsWasherStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"LID$11": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$12": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$13": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DataRead$11#59_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ALT special type Maximum period": {
+	"byte": true
+	}, 
+	"METER/M&A.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"LID$18": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$19": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DataRead$11#72_VFuel RLY": {
+	"scaled": true
+	}, 
+	"LID$0C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DataRead$11#70_VETC RLY": {
+	"scaled": true
+	}, 
+	"Rear defroster.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"LID$0F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$0E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"BCM/SEC.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#59_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#119_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#104_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"comment": "TFTMC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Vhcl_Gr_Info.Motor fan": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#59_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"IgnOnRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#25_VETC RLY": {
+	"scaled": true
+	}, 
+	"IgnControlStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#73_VFuel CONT": {
+	"scaled": true
+	}, 
+	"N.HardwareNumber": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"DataRead$11#41_VETC CONT": {
+	"scaled": true
+	}, 
+	"EsclRelayCondition": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#29_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N.DiagnosticIdentificationCode": {
+	"byte": true
+	}, 
+	"DataRead$11#95_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DataRead$11#38_VEGI RLY": {
+	"scaled": true
+	}, 
+	"ColumnLockStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "lock status NG0", 
+		"1": "ESCL lock", 
+		"2": "ESCL unlock", 
+		"3": "lock status NG"
+	}
+	}, 
+	"DataRead$11#12_About EGI / USM inside": {
+	"scaled": true
+	}, 
+	"DataRead$11#60_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#76_Fail Flag": {
+	"scaled": true
+	}, 
+	"DataRead$11#54_VEGI CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#85_VETC RLY": {
+	"scaled": true
+	}, 
+	"FrontWiperStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "front wiper stopped", 
+		"1": "low speed active", 
+		"2": "high speed active", 
+		"3": "invalid"
+	}
+	}, 
+	"BCM/SEC.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#39_VEGI CONT": {
+	"scaled": true
+	}, 
+	"LID$03": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$02": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$01": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"METER/M&A.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"LID$07": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$06": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$05": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"BCM/SEC.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"LID$09": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$08": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DataRead$11#44_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#29_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"LID$1D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$1E": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$1F": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"FrontWiperStopPosition(USM)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "stop position not reached", 
+		"1": "stop position reached"
+	}
+	}, 
+	"LID$1A": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$1B": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"LID$15": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"HornChirp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not request", 
+		"1": "request"
+	}
+	}, 
+	"Front wiper.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "Lo ON", 
+		"2": "Hi ON"
+	}
+	}, 
+	"DataRead$11#22_VRLY Diag": {
+	"scaled": true
+	}, 
+	"LID$1C": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DataRead$11#44_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LID$16": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"FrontFogLightsRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not requested", 
+		"1": "requested"
+	}
+	}, 
+	"DataRead$11#15_About CAN communication failure": {
+	"scaled": true
+	}, 
+	"DataRead$11#37_VRLY Diag": {
+	"scaled": true
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"comment": "TNCSLC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Altemator type": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "[0000] Invalid", 
+		"1": "[0001] Alternator1 (KCB190)", 
+		"2": "[0010] Alternator2 (TG10)", 
+		"3": "[0011] Alternator3 (SG12)", 
+		"4": "[0100] Alternator4 (LIE8 150)", 
+		"5": "[0101] Alternator5 (SG15L)", 
+		"15": "[1111] Special type"
+	}
+	}, 
+	"ALT special type Rotor resistance": {
+	"byte": true
+	}, 
+	"VehicleSpeed_CLUSTER (copy)": {
+	"scaled": true, 
+	"bytescount": 2, 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"unit": "km/h"
+	}, 
+	"LID$10": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"Motor fan.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "Lo speed", 
+		"2": "Hi speed (02h)", 
+		"3": "Hi speed (03h)"
+	}
+	}, 
+	"DataRead$11#118_VFuel CONT": {
+	"scaled": true
+	}, 
+	"ALT special type V alt min": {
+	"byte": true
+	}, 
+	"DataRead$11#105_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#105_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#44_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N.EditionNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DataRead$11#104_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#99_VEGI CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#91_Fail Flag": {
+	"scaled": true
+	}, 
+	"DataRead$11#74_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"EngineFanSpeedRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "motor fan stopped", 
+		"1": "low speed motor fan active", 
+		"2": "mid speed motor fan active", 
+		"3": "high speed motor fan active"
+	}
+	}, 
+	"OutputTemporaryControlList": {
+	"lists": {
+		"12": "Head lamp washer", 
+		"5": "Horn"
+	}
+	}, 
+	"ALT special type Offset fot Valt_reg": {
+	"byte": true
+	}, 
+	"DataRead$11#31_Fail Flag": {
+	"scaled": true
+	}, 
+	"DataRead$11#98_VEGI RLY": {
+	"scaled": true
+	}, 
+	"N.SparePartsNumber": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"TRANSMIT DIAG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"Vhcl_Gr_Info.H/L Washer": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#16_Fail Flag": {
+	"scaled": true
+	}, 
+	"DataRead$11#9_About INHIBIT / Old Logic": {
+	"scaled": true
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"comment": "WIR", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"HOOD SW_2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"MUX messaging reference.-.-.vcan": {
+	"comment": "CAN Monitor", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"DataRead$11#119_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"HighBeamStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DTCExtendedData.AgingCounter": {
+	"scaled": true, 
+	"comment": "Description of the extendedData AgingCounter (use by Failure Page to decode data)"
+	}, 
+	"DataRead$11#117_VFuel RLY": {
+	"scaled": true
+	}, 
+	"HeadLampsWasherRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not requested", 
+		"1": "requested"
+	}
+	}, 
+	"Vhcl_Gr_Info.Normal key": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#100_VETC RLY": {
+	"scaled": true
+	}, 
+	"HighBeamRequest(BCM)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not requested", 
+		"1": "requested"
+	}
+	}, 
+	"DataRead$11#115_VETC RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#81_VST CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#75_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#89_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DetentSwitch": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#77_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"DataRead$11#65_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DataRead$11#59_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RearDefrostRequest": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "rear defrost not requested", 
+		"1": "rear defrost requested and not engaged", 
+		"2": "rear defrost not requested and engaged", 
+		"3": "rear defrost requested and engaged"
+	}
+	}, 
+	"Head lamp washer.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true, 
+	"comment": "DTCSAM"
+	}, 
+	"InterLock/NPSwitch": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"BUSOFF DIAG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DataRead$11#3_About IGN / Old Logic": {
+	"scaled": true
+	}, 
+	"DataRead$11#114_VEGI CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#32_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"AntiTheftHornRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not request", 
+		"1": "request"
+	}
+	}, 
+	"GenerationVoltageStatus": {
+	"scaled": true, 
+	"divideby": 2.0, 
+	"unit": "%"
+	}, 
+	"PositionLightsRequest(BCM)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not requested", 
+		"1": "requested"
+	}
+	}, 
+	"DataRead$11#44_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DTCRecord": {
+	"comment": "DTCASR_DTC", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DataRead$11#21_VST CONT": {
+	"scaled": true
+	}, 
+	"Starter/InhibitRelayCondition": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "ST relay off & INHI relay off", 
+		"1": "ST relay off & INHI relay on", 
+		"2": "Invalid", 
+		"3": "ST relay on"
+	}
+	}, 
+	"IPDM E/R.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"InterLock/NPSwitch(I-key)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"OilPressureSW": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Open", 
+		"1": "Closed"
+	}
+	}, 
+	"ClimateCoolingStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"Vhcl_Gr_Info.Push key": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#55_VETC RLY": {
+	"scaled": true
+	}, 
+	"ALT special type Inductance": {
+	"byte": true
+	}, 
+	"DataRead$11#27_VFuel RLY": {
+	"scaled": true
+	}, 
+	"LID$0D": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"N.SoftwareNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"BUSOFF DIAG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#113_VEGI RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#109_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"DataRead$11#116_VETC CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#104_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FrontWipingRequest": {
+	"bitscount": 3, 
+	"lists": {
+		"0": "front wiper in stop position", 
+		"1": "front wiper forced to stop", 
+		"2": "one low speed wiping requested", 
+		"3": "one high speed wiping requested", 
+		"4": "invalid", 
+		"5": "invalid'", 
+		"6": "low speed wiping requested", 
+		"7": "high speed wiping requested"
+	}
+	}, 
+	"DataRead$11#8_About STARTER / USM inside": {
+	"scaled": true
+	}, 
+	"External lamp.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "Tail ON", 
+		"2": "Lo ON", 
+		"3": "Hi ON", 
+		"4": "Fog ON"
+	}
+	}, 
+	"Horn.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"AntiTheftHornStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#103_VFuel CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#64_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"IPDM E/R.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"comment": "TNCTMC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"FrontWiperProtection": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "no protection", 
+		"1": "protected in LS", 
+		"2": "protected in HS", 
+		"3": "blocked"
+	}
+	}, 
+	"EngineFanSpeedStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "motor fan stopped", 
+		"1": "low speed motor fan active", 
+		"2": "mid speed motor fan active", 
+		"3": "high speed motor fan active"
+	}
+	}, 
+	"BUSOFF DIAG.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DayTimeRunningLightRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not requested", 
+		"1": "requested"
+	}
+	}, 
+	"DataRead$11#88_VFuel CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#10_About INHIBIT / USM outside": {
+	"scaled": true
+	}, 
+	"DataRead$11#6_About STARTER / Old Logic": {
+	"scaled": true
+	}, 
+	"Vhcl_Gr_Info.HoodSwitch_2": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"DataRead$11#29_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#62_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"DataRead$11#110_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DataRead$11#90_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#108_VIGN Signal": {
+	"scaled": true
+	}, 
+	"DataRead$11#86_VETC CONT": {
+	"scaled": true
+	}, 
+	"Alternator C-terminal": {
+	"lists": {
+		"0": "Normal", 
+		"128": "13V Inhibit"
+	}
+	}, 
+	"N.SparePartsNumberSuffix": {
+	"lists": {
+		"0": "xxxxx"
+	}
+	}, 
+	"DTCStatus.pendingDTC": {
+	"comment": "PDTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"FrontFogLightStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#61_Fail Flag": {
+	"scaled": true
+	}, 
+	"HoodSW": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"TRANSMIT DIAG.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DayTimeRunningLightStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#29_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"GenerationVoltageRequest": {
+	"scaled": true, 
+	"divideby": 10.0, 
+	"step": 5.0, 
+	"unit": "%"
+	}, 
+	"DataRead$11#29_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"IgnRelayCondition": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#90_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#74_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#57_VFuel RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#92_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"DataRead$11#26_VETC CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#89_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"A/C compressor.param": {
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"TRANSMIT DIAG.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#58_VFuel CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#49_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"DataRead$11#30_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"StarterControlStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"LowBeamStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#112_VRLY Diag": {
+	"scaled": true
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"DataRead$11#36_VST CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#71_VETC CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#50_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DataRead$11#7_About STARTER / USM outside": {
+	"scaled": true
+	}, 
+	"DataRead$11#20_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DataRead$11#60_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#56_VETC CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#75_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LowBeamRequest(BCM)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not requested", 
+		"1": "requested"
+	}
+	}, 
+	"DataRead$11#89_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#11_About INHIBIT / USM inside": {
+	"scaled": true
+	}, 
+	"DataRead$11#119_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#29_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#119_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RearDefrostStatus": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#13_About ETC / USM inside": {
+	"scaled": true
+	}, 
+	"DataRead$11#106_Fail Flag": {
+	"scaled": true
+	}, 
+	"DataRead$11#45_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#59_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DTCMaskRecord": {
+	"comment": "DTCMREC_DTC", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DataRead$11#120_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Vhcl_Gr_Info.CorneringLamp": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#48_VIGN Signal": {
+	"scaled": true
+	}, 
+	"DataRead$11#87_VFuel RLY": {
+	"scaled": true
+	}, 
+	"LID$20": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "not supported", 
+		"1": "supported"
+	}
+	}, 
+	"DataRead$11#94_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"DataRead$11#19_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"OutputPermanentControlList": {
+	"lists": {
+		"8": "Front wiper", 
+		"9": "Motor fan", 
+		"10": "A/C compressor", 
+		"7": "Rear defroster", 
+		"15": "External lamp"
+	}
+	}, 
+	"DataRead$11#59_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#47_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"DataRead$11#89_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#102_VFuel RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#74_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#44_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"Vhcl_Gr_Info.Horn": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"OutputControlCommand": {
+	"lists": {
+		"0": "Start Temporary", 
+		"1": "Status", 
+		"17": "Stop", 
+		"32": "Start Permanent"
+	}
+	}, 
+	"DataRead$11#97_VRLY Diag": {
+	"scaled": true
+	}, 
+	"DataRead$11#78_VIGN Signal": {
+	"scaled": true
+	}, 
+	"DataRead$11#40_VETC RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#5_About IGN / USM inside": {
+	"scaled": true
+	}, 
+	"DataRead$11#28_VFuel CONT": {
+	"scaled": true
+	}, 
+	"DTCFailureType": {
+	"comment": "Pending", 
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM (Frequency Modulated) / PWM (Pulse Width Modulated) Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal bias level out of range / zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u03bcC failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component or system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"DataRead$11#89_bit5_IGN ON Request": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"PositionLightsStatus_84": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"DataRead$11#84_VEGI CONT": {
+	"scaled": true
+	}, 
+	"InhibitRequest": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"I-KEY.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"PushSwitch": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "OFF", 
+		"1": "ON"
+	}
+	}, 
+	"OutputControlStatus": {
+	"lists": {
+		"1": "Running", 
+		"2": "Stopped", 
+		"17": "Stopped by 'Stop Control'"
+	}
+	}, 
+	"ALT special type Minimum period": {
+	"byte": true
+	}, 
+	"EngineFanSpeedRequest_PWM": {
+	"scaled": true, 
+	"bitscount": 7, 
+	"unit": "%"
+	}, 
+	"N1.SupplierNumber1": {
+	"byte": true, 
+	"bytesascii": true
+	}, 
+	"DataRead$11#79_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"StarterStatus": {
+	"bitscount": 2, 
+	"lists": {
+		"0": "cranking relay switched off", 
+		"1": "short relaxation active", 
+		"2": "long relaxation active", 
+		"3": "cranking relay switched on"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true, 
+	"comment": "DTCASR_SODTC"
+	}, 
+	"DataRead$11#14_About Fuel / USM inside": {
+	"scaled": true
+	}, 
+	"DataRead$11#74_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"DataRead$11#90_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Alternator C-terminal(InhibitFlag)": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Normal", 
+		"1": "13V Inhibit"
+	}
+	}, 
+	"N1.SupplierNumber2": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ECM.n.PAST.vcan": {
+	"scaled": true, 
+	"comment": "CAN Monitor", 
+	"step": -1.0, 
+	"bitscount": 6, 
+	"offset": 40.0
+	}, 
+	"DataRead$11#18_VIGN Signal": {
+	"scaled": true
+	}, 
+	"DataRead$11#60_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#107_Vbat(BatteryMonitor)": {
+	"scaled": true
+	}, 
+	"DataRead$11#44_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#120_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#104_bit4_IGN SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"METER/M&A.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"N.OtherSystemFeatures": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DataRead$11#52_VRLY Diag": {
+	"scaled": true
+	}, 
+	"DataRead$11#83_VEGI RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#4_About IGN / USM outside": {
+	"scaled": true
+	}, 
+	"DataRead$11#93_VIGN Signal": {
+	"scaled": true
+	}, 
+	"I-KEY.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#24_VEGI CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#23_VEGI RLY": {
+	"scaled": true
+	}, 
+	"EngineFanSpeedStatus_PWM": {
+	"scaled": true, 
+	"bitscount": 7, 
+	"unit": "%"
+	}, 
+	"DataRead$11#66_VST CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#74_bit2_NP_SW Input": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#69_VEGI CONT": {
+	"scaled": true
+	}, 
+	"CompressorActivation": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "no requested", 
+		"1": "requested"
+	}
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"comment": "CDTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead$11#74_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#53_VEGI RLY": {
+	"scaled": true
+	}, 
+	"DataRead$11#101_VETC CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#34_VRE_READ_IG(AD)": {
+	"scaled": true
+	}, 
+	"DataRead$11#105_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#30_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#104_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#104_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#120_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Vhcl_Gr_Info.Motor fan PWM": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#45_bit5_InterLock/NPSwitch(I-key)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#119_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"ECM.n.CRRNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#104_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"SessionName": {
+	"comment": "for Start diagnostic session", 
+	"lists": {
+		"192": "ExtendedDiagSession", 
+		"129": "DefaultSession", 
+		"133": "ProgrammingSession", 
+		"134": "DevelopmentSession"
+	}
+	}, 
+	"DataRead$11#119_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#35_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"comment": "TFSLC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead$11#45_bit6_EsclRelayRequest": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#44_bit1_StarterControlStatus": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#80_Vbat STARTER": {
+	"scaled": true
+	}, 
+	"DataRead$11#89_bit0_INHIBIT RLY CONT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#89_bit7_RLY Diag": {
+	"scaled": true, 
+	"bitscount": 2
+	}, 
+	"DataRead$11#67_VRLY Diag": {
+	"scaled": true
+	}, 
+	"DataRead$11#96_VST CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#74_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#68_VEGI RLY": {
+	"scaled": true
+	}, 
+	"N.CalibrationNumber": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Vhcl_Gr_Info.DTRL": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "Not Apply", 
+		"1": "Apply"
+	}
+	}, 
+	"DataRead$11#63_VIGN Signal": {
+	"scaled": true
+	}, 
+	"DataRead$11#119_bit3_RE_READ_IG1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DataRead$11#75_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"53248": "CAN COMM CIRCUIT FAILURE", 
+		"41224": "ESCL relay ON stuck failure", 
+		"41225": "ESCL relay OFF stuck failure", 
+		"41226": "SL condition SW failure", 
+		"41227": "INHIBIT relay on stuck failure", 
+		"41228": "INHIBIT relay off stuck failure", 
+		"41229": "Starter relay ON stuck failure", 
+		"41230": "Starter relay OFF stuck failure", 
+		"41231": "InterLock/NP SW ON stuck failure", 
+		"41232": "InterLock/NP SW OFF stuck failure", 
+		"41112": "IGN relay ON stuck failure", 
+		"41113": "IGN relay OFF stuck failure", 
+		"41119": "Inhibit Cut OFF Open failure", 
+		"41120": "Inhibit Cut OFF Short failure", 
+		"41121": "EGI relay ON stuck failure", 
+		"41122": "EGI relay OFF stuck failure", 
+		"41123": "ETC relay ON stuck failure", 
+		"41124": "ETC relay OFF stuck failure", 
+		"41125": "Fuel relay ON stuck failure", 
+		"41126": "Fuel relay OFF stuck failure", 
+		"41127": "External failure for IGN (TBD)", 
+		"41128": "External failure for ST1 (TBD)", 
+		"41129": "External failure for ST2 (TBD)", 
+		"53264": "CONTROL_UNIT FAILURE"
+	}
+	}, 
+	"DataRead$11#42_VFuel RLY": {
+	"scaled": true
+	}, 
+	"IPDM E/R.n.PRSNT.vcan": {
+	"comment": "CAN Monitor", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "OK", 
+		"1": "UNKWN"
+	}
+	}, 
+	"DataRead$11#43_VFuel CONT": {
+	"scaled": true
+	}, 
+	"DataRead$11#46_Fail Flag": {
+	"scaled": true
+	}, 
+	"DataRead$11#30_bit7_DiagMuxOn_84(copy)": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DTCStatus.testFailed": {
+	"comment": "TF", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"DataRead$11#33_VIGN Signal": {
+	"scaled": true
+	}
+}
+}

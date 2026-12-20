@@ -1,0 +1,1005 @@
+{
+"obd": {
+	"fastinit": true, 
+	"funcname": "HLS", 
+	"kw1": "F1", 
+	"kw2": "7", 
+	"protocol": "KWP2000", 
+	"funcaddr": "07"
+}, 
+"devices": [
+	{
+	"dtc": 36992, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "EEPROM et configuration"
+	}, 
+	{
+	"dtc": 36993, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "ECU not initialized"
+	}, 
+	{
+	"dtc": 37000, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Actuator OutPut CC Battery"
+	}, 
+	{
+	"dtc": 36999, 
+	"devicedata": {}, 
+	"dtctype": 3, 
+	"name": "Actuator OutPut CC ground"
+	}, 
+	{
+	"dtc": 37002, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "ECU not calibarted"
+	}, 
+	{
+	"dtc": 36998, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Vehicule speed over specified limit"
+	}, 
+	{
+	"dtc": 36997, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "LowBeam Signal open line"
+	}, 
+	{
+	"dtc": 36996, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "Supply voltage under limit"
+	}, 
+	{
+	"dtc": 36995, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Sensor Signal not plausible"
+	}, 
+	{
+	"dtc": 36994, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "Sensor Signal out of Range"
+	}
+], 
+"ecuname": "SIECU2 V1.4", 
+"autoidents": [
+	{
+	"diagversion": "4", 
+	"supplier": "267", 
+	"version": "0001", 
+	"soft": "0001"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "Read Process Values", 
+	"replybytes": "61D1", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Vehicle Speed": {
+		"firstbyte": 6
+		}, 
+		"External Sensor": {
+		"firstbyte": 10
+		}, 
+		"External 5V": {
+		"firstbyte": 9
+		}, 
+		"Actuator measured": {
+		"firstbyte": 5
+		}, 
+		"Actuator output": {
+		"firstbyte": 4
+		}, 
+		"Light Signal": {
+		"firstbyte": 7
+		}, 
+		"Supply Voltage": {
+		"firstbyte": 8
+		}, 
+		"Sensor angle": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 10, 
+	"sentbytes": "21D1"
+	}, 
+	{
+	"name": "Write data for initialization", 
+	"deny_sds": [], 
+	"minbytes": 2, 
+	"sentbytes": "3BD30055", 
+	"replybytes": "7BD3"
+	}, 
+	{
+	"name": "Read Parameter set Block", 
+	"replybytes": "61D5", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Y axis interception 4 Read": {
+		"firstbyte": 11
+		}, 
+		"Output Error Default Position Read": {
+		"firstbyte": 5
+		}, 
+		"Sensor Position after system ajustment Read": {
+		"firstbyte": 12
+		}, 
+		"Sensor High Limit Read": {
+		"firstbyte": 3
+		}, 
+		"Y axis interception 1 Read": {
+		"firstbyte": 8
+		}, 
+		"Sensor Incl. factor 1 Read": {
+		"firstbyte": 6
+		}, 
+		"Y axis interception 3 Read": {
+		"firstbyte": 10
+		}, 
+		"Sensor Incl. factor 2 Read": {
+		"firstbyte": 7
+		}, 
+		"Y axis interception 2 Read": {
+		"firstbyte": 9
+		}, 
+		"Sensor Low Limit Read": {
+		"firstbyte": 4
+		}, 
+		"Specific Part Number Read": {
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 19, 
+	"sentbytes": "21D5"
+	}, 
+	{
+	"name": "Read Vehicle parameter", 
+	"replybytes": "61D4", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Sensor Angle 5 Read": {
+		"firstbyte": 7
+		}, 
+		"Sensor Angle 1 Read": {
+		"firstbyte": 3
+		}, 
+		"Sensor Angle 3 Read": {
+		"firstbyte": 5
+		}, 
+		"Sensor Angle 2 Read": {
+		"firstbyte": 4
+		}, 
+		"Sensor Angle 4 Read": {
+		"firstbyte": 6
+		}, 
+		"Sensor Output 7 Read": {
+		"firstbyte": 17
+		}, 
+		"Sensor Output 8 Read": {
+		"firstbyte": 18
+		}, 
+		"Sensor Output 2 Read": {
+		"firstbyte": 12
+		}, 
+		"Sensor Angle 7 Read": {
+		"firstbyte": 9
+		}, 
+		"Sensor Angle 6 Read": {
+		"firstbyte": 8
+		}, 
+		"Sensor Output 6 Read": {
+		"firstbyte": 16
+		}, 
+		"Sensor Angle 8 Read": {
+		"firstbyte": 10
+		}, 
+		"Sensor Output 1 Read": {
+		"firstbyte": 11
+		}, 
+		"Sensor Output 4 Read": {
+		"firstbyte": 14
+		}, 
+		"Sensor Output 5 Read": {
+		"firstbyte": 15
+		}, 
+		"Sensor Output 3 Read": {
+		"firstbyte": 13
+		}
+	}, 
+	"minbytes": 18, 
+	"sentbytes": "21D4"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR2", 
+	"replybytes": "6180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"SupplierNumber.ITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"HardwareNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"PartNumber.LowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "Start Communication", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "81", 
+	"replybytes": "C1D08F"
+	}, 
+	{
+	"name": "Read init parameter", 
+	"replybytes": "61D30055", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Init Parameter 2": {
+		"firstbyte": 4
+		}, 
+		"Init Parameter 1": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "21D3"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54FF00", 
+	"deny_sds": [
+		"nosds"
+	], 
+	"manualsend": true, 
+	"minbytes": 3, 
+	"sentbytes": "14FF00"
+	}, 
+	{
+	"name": "Read Tracability", 
+	"replybytes": "6181", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HELLA variant": {
+		"firstbyte": 9
+		}, 
+		"HELLA Revision": {
+		"firstbyte": 11
+		}, 
+		"Year of manufacture": {
+		"firstbyte": 18
+		}, 
+		"HELLA ECU Serial Number": {
+		"firstbyte": 13
+		}, 
+		"HELLA Part Number": {
+		"firstbyte": 3
+		}, 
+		"Day of manufacture": {
+		"firstbyte": 20
+		}, 
+		"Month of manufacture": {
+		"firstbyte": 19
+		}
+	}, 
+	"minbytes": 20, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "Sent Vehicle parameter", 
+	"replybytes": "7BD4", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Sensor Angle 6 Write": {
+		"firstbyte": 8
+		}, 
+		"Sensor Angle 1 Write": {
+		"firstbyte": 3
+		}, 
+		"Sensor Output 5 Write": {
+		"firstbyte": 15
+		}, 
+		"Sensor Angle 5 Write": {
+		"firstbyte": 7
+		}, 
+		"Sensor Angle 3 Write": {
+		"firstbyte": 5
+		}, 
+		"Sensor Angle 4 Write": {
+		"firstbyte": 6
+		}, 
+		"Sensor Angle 2 Write": {
+		"firstbyte": 4
+		}, 
+		"Sensor Output 8 Write": {
+		"firstbyte": 18
+		}, 
+		"Sensor Output 7 Write": {
+		"firstbyte": 17
+		}, 
+		"Sensor Angle 7 Write": {
+		"firstbyte": 9
+		}, 
+		"Sensor Output 1 Write": {
+		"firstbyte": 11
+		}, 
+		"Sensor Output 6 Write": {
+		"firstbyte": 16
+		}, 
+		"Sensor Output 4 Write": {
+		"firstbyte": 14
+		}, 
+		"Sensor Output 3 Write": {
+		"firstbyte": 13
+		}, 
+		"Sensor Angle 8 Write": {
+		"firstbyte": 10
+		}, 
+		"Sensor Output 2 Write": {
+		"firstbyte": 12
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BD400000000000000000000000000000000"
+	}, 
+	{
+	"name": "Stop Output Control", 
+	"deny_sds": [], 
+	"minbytes": 3, 
+	"sentbytes": "30D611", 
+	"replybytes": "70D611"
+	}, 
+	{
+	"name": "Status OutputControl", 
+	"replybytes": "70D600", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Status IO COntrol": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "30D601"
+	}, 
+	{
+	"name": "Tester present", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "ReadDTC", 
+	"replybytes": "57", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DTC Standard value": {
+		"firstbyte": 5
+		}, 
+		"Historical Failure": {
+		"bitoffset": 1, 
+		"firstbyte": 5
+		}, 
+		"Current Failure": {
+		"bitoffset": 2, 
+		"firstbyte": 5
+		}, 
+		"FirstDTC": {
+		"firstbyte": 3
+		}, 
+		"NDTC": {
+		"firstbyte": 2
+		}, 
+		"Failure Type": {
+		"bitoffset": 3, 
+		"firstbyte": 5
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"MoreDTC": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "17FF00", 
+	"shiftbytescount": 3
+	}, 
+	{
+	"name": "Write Parameter set Block", 
+	"replybytes": "7BD5", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Y axis interception 3 Write": {
+		"firstbyte": 10
+		}, 
+		"Sensor Incl. factor 1 Write": {
+		"firstbyte": 6
+		}, 
+		"Output Error Default Position Write": {
+		"firstbyte": 5
+		}, 
+		"Sensor High Limit Write": {
+		"firstbyte": 3
+		}, 
+		"Y axis interception 1 Write": {
+		"firstbyte": 8
+		}, 
+		"Y axis interception 2 Write": {
+		"firstbyte": 9
+		}, 
+		"Sensor Incl. factor 2 Write": {
+		"firstbyte": 7
+		}, 
+		"Sensor Low Limit Write": {
+		"firstbyte": 4
+		}, 
+		"Y axis interception 4 Write": {
+		"firstbyte": 11
+		}, 
+		"Sensor Position after system ajustment Write": {
+		"firstbyte": 12
+		}, 
+		"Specific Part Number Write": {
+		"firstbyte": 14
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3BD50000000000000000000000000000000000"
+	}, 
+	{
+	"name": "OutputControl", 
+	"replybytes": "70D60100", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Test Position": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "30D60000"
+	}, 
+	{
+	"name": "Read Results of Initialization", 
+	"replybytes": "61D2", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Initialization status": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "21D2"
+	}, 
+	{
+	"name": "Stop Communication", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "82", 
+	"replybytes": "C2"
+	}
+], 
+"data": {
+	"Sensor Angle 5 Write": {
+	"comment": "5th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"HELLA ECU Serial Number": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "53821"
+	}
+	}, 
+	"Sensor Angle 6 Read": {
+	"comment": "6th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Day of manufacture": {
+	"byte": true
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A", 
+		"1": "53821"
+	}
+	}, 
+	"Sensor Angle 2 Read": {
+	"comment": "2nd value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Historical Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Current Failure": {
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Y axis interception 2 Write": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"Sensor Angle 8 Read": {
+	"comment": "8th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 2 Write": {
+	"comment": "2nd value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Angle 6 Write": {
+	"comment": "6th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Angle 1 Write": {
+	"comment": "1st value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Output Error Default Position Write": {
+	"comment": "Value of output sensor in case of error system", 
+	"byte": true
+	}, 
+	"Specific Part Number Read": {
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}, 
+	"Month of manufacture": {
+	"lists": {
+		"1": "Janvier", 
+		"2": "F\u00e9vrier", 
+		"3": "Mars", 
+		"4": "Avril", 
+		"5": "Mai", 
+		"6": "Juin", 
+		"7": "Juillet", 
+		"8": "Aout", 
+		"9": "Septembre", 
+		"10": "Octobre", 
+		"11": "Novembre", 
+		"12": "D\u00e9cembre"
+	}
+	}, 
+	"Y axis interception 4 Read": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"Sensor Position after system ajustment Read": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Sensor Output 1 Read": {
+	"comment": "1st value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Angle 3 Write": {
+	"comment": "3rd value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Y axis interception 1 Write": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"Sensor Low Limit Read": {
+	"comment": "minimum angle value visible by the sensor", 
+	"byte": true
+	}, 
+	"Sensor Output 4 Read": {
+	"comment": "4th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Incl. factor 2 Write": {
+	"scaled": true, 
+	"comment": "Factor used to calculate the flapping of the sensor"
+	}, 
+	"Sensor Angle 4 Read": {
+	"comment": "4th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 6 Write": {
+	"comment": "6th value of sensor Output for the calibration table", 
+	"byte": true
+	}, 
+	"Light Signal": {
+	"comment": "Light Signal", 
+	"lists": {
+		"0": "Feux \u00e9teints"
+	}
+	}, 
+	"Sensor Angle 8 Write": {
+	"comment": "8th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Initialization status": {
+	"comment": "Answer to know the status of initialization", 
+	"lists": {
+		"0": "Initialisation r\u00e9alis\u00e9e", 
+		"1": "Conditions non satisfaites (Vitesse <5km/h)", 
+		"2": "Aucun param\u00e8tres t\u00e9l\u00e9charg\u00e9s", 
+		"3": "Initialisation non r\u00e9alis\u00e9e", 
+		"255": "Calculateur occup\u00e9"
+	}
+	}, 
+	"Vehicle Speed": {
+	"scaled": true, 
+	"comment": "Vehicle speed", 
+	"unit": "km/h"
+	}, 
+	"DTC Standard value": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Y axis interception 1 Read": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"EditionNumber": {
+	"comment": "Software version(edition) number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"PartNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"MoreDTC": {
+	"scaled": true, 
+	"signed": true
+	}, 
+	"Sensor Output 4 Write": {
+	"comment": "4th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Angle 4 Write": {
+	"comment": "4th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 1 Write": {
+	"comment": "1st value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"FirstDTC": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"36992": "EEPROM et configuration", 
+		"36993": "ECU not initialized", 
+		"36994": "Sensor Signal out of Range", 
+		"36995": "Sensor Signal not plausible", 
+		"36996": "Supply voltage under limit", 
+		"36997": "LowBeam Signal open line", 
+		"36998": "Vehicule speed over specified limit", 
+		"36999": "Actuator OutPut CC ground", 
+		"37000": "Actuator OutPut CC Battery", 
+		"37002": "ECU not calibarted"
+	}
+	}, 
+	"Sensor Output 5 Read": {
+	"comment": "5th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Y axis interception 3 Read": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"Specific Part Number Write": {
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48
+	}, 
+	"Sensor Low Limit Write": {
+	"comment": "minimum angle value visible by the sensor", 
+	"byte": true
+	}, 
+	"HELLA Part Number": {
+	"bytesascii": true, 
+	"bytescount": 6, 
+	"byte": true, 
+	"bitscount": 48, 
+	"comment": "HELLA's Reference of the part"
+	}, 
+	"Failure Type": {
+	"bitscount": 5, 
+	"lists": {
+		"0": "No possible classification about the type of fault", 
+		"1": "Open circuit", 
+		"2": "Short circuit to ground", 
+		"3": "Short circuit to battery", 
+		"6": "Incoherecy, not plausible", 
+		"8": "below minimum threshold", 
+		"13": "Internal electronic anomaly", 
+		"19": "Value out of range", 
+		"24": "ECU not calibrated", 
+		"28": "ECU not programmed or coded"
+	}
+	}, 
+	"Sensor Angle 5 Read": {
+	"comment": "5th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Incl. factor 1 Write": {
+	"scaled": true, 
+	"comment": "Factor used to calculate the flapping of the sensor"
+	}, 
+	"HELLA Revision": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Sensor Output 7 Read": {
+	"comment": "7th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Actuator output": {
+	"comment": "Actuator output", 
+	"byte": true
+	}, 
+	"Sensor Angle 7 Read": {
+	"comment": "7th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 6 Read": {
+	"comment": "6th value of sensor Output for the calibration table", 
+	"byte": true
+	}, 
+	"Y axis interception 4 Write": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"HELLA variant": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Sensor High Limit Write": {
+	"comment": "Maximum value angle visble by the sensor", 
+	"byte": true
+	}, 
+	"External Sensor": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"step": 5.0, 
+	"comment": "External Sensor", 
+	"unit": "V"
+	}, 
+	"Test Position": {
+	"comment": "Position for test the actuator", 
+	"lists": {
+		"128": "Middle Position", 
+		"76": "Minimal Position", 
+		"205": "Maximum Position"
+	}
+	}, 
+	"Sensor Angle 2 Write": {
+	"comment": "2nd value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Incl. factor 2 Read": {
+	"scaled": true, 
+	"comment": "Factor used to calculate the flapping of the sensor"
+	}, 
+	"Sensor Output 3 Write": {
+	"comment": "3rd value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 3 Read": {
+	"comment": "3rd value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 8 Write": {
+	"comment": "8th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Output 2 Read": {
+	"comment": "2nd value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor angle": {
+	"comment": "Sensor Value", 
+	"byte": true
+	}, 
+	"Sensor Output 5 Write": {
+	"comment": "5th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Angle 3 Read": {
+	"comment": "3rd value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor Angle 7 Write": {
+	"comment": "7th value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Y axis interception 2 Read": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"Status IO COntrol": {
+	"comment": "Status of the IO control", 
+	"lists": {
+		"1": "IO Control in progress", 
+		"2": "IO Control over", 
+		"17": "IO Control stopped"
+	}
+	}, 
+	"DiagnosticIdentificationCode": {
+	"comment": "Diag evolution number", 
+	"byte": true
+	}, 
+	"Sensor Angle 1 Read": {
+	"comment": "1st value of sensor angle for the calibration table", 
+	"byte": true
+	}, 
+	"Sensor High Limit Read": {
+	"comment": "Maximum value angle visble by the sensor", 
+	"byte": true
+	}, 
+	"Sensor Incl. factor 1 Read": {
+	"scaled": true, 
+	"comment": "Factor used to calculate the flapping of the sensor"
+	}, 
+	"External 5V": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"step": 20.0, 
+	"comment": "External 5V", 
+	"unit": "V"
+	}, 
+	"Actuator measured": {
+	"scaled": true, 
+	"divideby": 255.0, 
+	"comment": "Actuator measured", 
+	"unit": "V"
+	}, 
+	"Output Error Default Position Read": {
+	"comment": "Value of output sensor in case of error system", 
+	"byte": true
+	}, 
+	"ManufacturerIdentificationCode": {
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"129": "Nissan N2", 
+		"136": "5DIGITS", 
+		"255": "Renault R3"
+	}
+	}, 
+	"Supply Voltage": {
+	"scaled": true, 
+	"comment": "Supply Voltage", 
+	"step": 0.1, 
+	"unit": "V"
+	}, 
+	"Y axis interception 3 Write": {
+	"scaled": true, 
+	"comment": "Parameter used to calculate the flapping of the sensor"
+	}, 
+	"SupplierNumber.ITG": {
+	"comment": "Supplier ITG code", 
+	"bytescount": 3, 
+	"bitscount": 24, 
+	"lists": {
+		"267": "HELLA"
+	}
+	}, 
+	"Sensor Position after system ajustment Write": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "N/A"
+	}
+	}, 
+	"CalibrationNumber": {
+	"comment": "Calibration Number in Hexa", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Sensor Output 8 Read": {
+	"comment": "8th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"Init Parameter 2": {
+	"lists": {
+		"85": "Init Parameter 2"
+	}
+	}, 
+	"Init Parameter 1": {
+	"lists": {
+		"0": "Init Parameter 1"
+	}
+	}, 
+	"NDTC": {
+	"scaled": true
+	}, 
+	"Sensor Output 7 Write": {
+	"comment": "7th value of sensor output for the calibration table", 
+	"byte": true
+	}, 
+	"HardwareNumber.LowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"SoftwareNumber": {
+	"comment": "Software identification number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Year of manufacture": {
+	"byte": true
+	}
+}
+}

@@ -1,0 +1,1479 @@
+{
+"obd": {
+	"fastinit": false, 
+	"funcname": "UCBIC/BFR", 
+	"kw1": "D0", 
+	"kw2": "8F", 
+	"protocol": "KWP2000", 
+	"funcaddr": "26"
+}, 
+"devices": [], 
+"ecuname": "BMT X65 ph1 p", 
+"autoidents": [], 
+"endian": "Big", 
+"requests": [
+	{
+	"receivebyte_dataitems": {
+		"Position de la bague de cadencement avant": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Valeur de la tension batterie filtr\u00e9e": {
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Vitesse du v\u00e9hicule": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Valeur du courant dans le shunt clignotant": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Valeur du courant LVI": {
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 9, 
+	"sentbytes": "21A2", 
+	"name": "LECTURE DES VALEURS CODEES"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Commande des feux de d\u00e9tresse": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Commande maintenue Mont\u00e9e LVE": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Commande des lanternes": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Essuie glace AV en arr\u00eat fixe ": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Commande de feux de croisement": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Etat mano pression huile": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Info Choc": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat ouvrant portes arri\u00e9re": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat ouvrant portes avant": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Commande de feux de route": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Demande de cadencement AV": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Demande de cadencement AR": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"V\u00e9hicule roulant": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Commande maintenue Descente LVE": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Commande lave vitre avant": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Commande de condamnaton CPE": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Marche arri\u00e9re enclench\u00e9e": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"Commande lave vitre arri\u00e8re": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Embrayage pilot\u00e9": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Commande de feux de clignotant": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Commande en programmation survitesse": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Commande de d\u00e9-condamnaton CPE": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Essuie glace AR en arr\u00eat fixe ": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Bit SAGEM test": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 9, 
+	"sentbytes": "21A0", 
+	"name": "LECTURE COMMANDES TOUT OU RIEN"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"D\u00e9faut ligne Choc": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 C.C. \u00e0 la masse ou C.O. de la ligne de r\u00e9ception TRP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"FLAG F1M panne relecture ligne m\u00e9moris\u00e9e": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"FLAG F2P panne retour ACK pr\u00e9sente": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 bouton CPEF press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 feux de croisement pr\u00e9sents sans pr\u00e9sence info lantern": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"D\u00e9faut pr\u00e9sent C.C. \u00e0 la masse ou C.O. de la ligne de r\u00e9ception TRP": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut ULQ d\u00e9tect\u00e9": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut pr\u00e9sent mano pression huile absent \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut pr\u00e9sent C.C. au 12V de la ligne de r\u00e9ception TRP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"FLAG F2M panne retour ACK m\u00e9moris\u00e9e": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 bouton CPEO press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut pr\u00e9sent feux de croisement pr\u00e9sents sans pr\u00e9sence info lanterne": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 courant l\u00e8ve vitre conducteur absent": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 bouton lave vitre avant press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 bouton mont\u00e9e vitre conducteur press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"FLAG F1P panne relecture ligne pr\u00e9sente": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 10
+		}, 
+		"D\u00e9faut pr\u00e9sent bouton lave vitre avant press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 mano pression huile absent \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 C.C. au 12V de la ligne de r\u00e9ception TRP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 7
+		}, 
+		"D\u00e9faut pr\u00e9sent bouton CPEF press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut pr\u00e9sent bouton lave vitre arri\u00e9re press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"D\u00e9faut pr\u00e9sent bouton mont\u00e9e vitre conducteur press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 bouton descente vitre conducteur press\u00e9 \u00e0 la mont\u00e9e AP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"D\u00e9faut pr\u00e9sent bouton descente vitre conducteur press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut pr\u00e9sent bouton CPEO press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CT1 Compteur de d\u00e9fauts de ligne": {
+		"ref": true, 
+		"firstbyte": 11
+		}, 
+		"D\u00e9faut pr\u00e9sent courant l\u00e8ve vitre conducteur absent": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"D\u00e9faut m\u00e9moris\u00e9 bouton lave vitre arri\u00e9re press\u00e9 \u00e0 la mont\u00e9e APC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"CT2 Compteur de d\u00e9fauts d acquitement": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Erreur EEPROM": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 9
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 13, 
+	"sentbytes": "21A8", 
+	"name": "LECTURE DES DEFAUTS MEMORISES ET PRESENTS"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"APC pr\u00e9sent": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ACC pr\u00e9sent": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VHPRO": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"BAGUESTARC": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"ANTSCANM": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"APPTRP": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"ACKI": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TRPOK": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"VERLOGI": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"LED ALLUMEE": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TRP VAL": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"TRP RECU": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"COD2TRAPP": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"COD1TRAPP": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"INTCLE": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"VH PROTF": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"DEP DIAG OK": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 7, 
+	"sentbytes": "21A4", 
+	"name": "ETATS TRANSPONDEUR"
+	}, 
+	{
+	"name": "LECTURE CONFIGURATION", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"CARCLIENT": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CALVERDI": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"ALARMELEDCPE": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CALTERMI": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"BOUTCPEIMP": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CALVERMI": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CONDROUL": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"TRF": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"AP1CLE": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Contenu Trame lecture config": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"WARNINGCHOC": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CADBAGAV": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TEMPOPLAF": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CONDTMPO": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"RUNNINGLIGHT": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"caltermi - ecriture": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 8, 
+	"sentbytes": "21A1"
+	}, 
+	{
+	"name": "COMMANDE DES ACTUATEURS", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Num\u00e9ro de la sortie activ\u00e9e": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"Etat de la commande": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Nombre de commandes actuateur": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Param\u00e8tre commande actuateur": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"sortie \u00e0 activer": {
+		"ref": true, 
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "31000000"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C7000000", 
+	"name": "EFFACE CLES TEL ET APPRENT. CLE 1 TEL"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Validation fonction": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Choix fonction": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3BD20000", 
+	"name": "ECRITURE CONFIGURATION"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"IDENTNIVEAUEQUIPEMENT": {
+		"ref": true, 
+		"firstbyte": 23
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "TYPE DE CARTE"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"N\u00b0 VERSION": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"CODE 7700": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"N\u00b0 FOURNISSEUR": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"N\u00b0 HARDWARE": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"TYPE DE CALCULATEUR": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"NUMERO DE SERIE FOURNISSEUR": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"N\u00b0CALIBRATION": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"N\u00b0LOGICIEL": {
+		"ref": true, 
+		"firstbyte": 17
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 26, 
+	"sentbytes": "2180", 
+	"name": "IDENTIFICATION"
+	}, 
+	{
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "31C8000000", 
+	"name": "APPRENT CLE 2 TEL"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"EFFACE DEFAUTS": {
+		"ref": true, 
+		"firstbyte": 1
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "14FF00", 
+	"name": "EFFACE DEFAUTS"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"LF": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CODIRAPP1": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TIR RF VAL": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TIR RF RECU": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"DCODCOND": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"LO": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CONDATMPO": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CPE -TIR": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"CODIRAPP2": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"TIR RF OK": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CONDAROUL": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"APPTIR": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"CODAPV": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 6, 
+	"sentbytes": "21A3", 
+	"name": "ETATS TIR"
+	}, 
+	{
+	"receivebyte_dataitems": {
+		"Etat sortie Code Running Light": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie descente moteur LVE": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie relais Flashing": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Clignotant fr\u00e9quence nominale": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat sortie mont\u00e9e moteur LVE": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie condamnation moteur CPE memo 3s": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie plafonnier": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat sortie relais cadencement arri\u00e9re": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais lave projecteur": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie T\u00e9moin ouvrant": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais APC": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Clignotant fr\u00e9quence double": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"Etat sortie relais clignotant": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie relais cadencement avant": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Etat sortie Lanterne Running Light": {
+		"bitoffset": 1, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Etat sortie d\u00e9-condamnation moteur CPE memo 3s": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 7, 
+	"sentbytes": "21A7", 
+	"name": "LECTURE DE L ETAT DES SORTIES ACTUATEURS"
+	}, 
+	{
+	"sendbyte_dataitems": {
+		"Num\u00e9ro de la fonction": {
+		"ref": true, 
+		"firstbyte": 2
+		}, 
+		"LSB Code manuel": {
+		"ref": true, 
+		"firstbyte": 5
+		}, 
+		"MSB Code manuel": {
+		"ref": true, 
+		"firstbyte": 4
+		}, 
+		"Param\u00e8tre routine": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3100000000", 
+	"name": "LANCEMENT DES ROUTINES"
+	}
+], 
+"data": {
+	"Commande des feux de d\u00e9tresse": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FLAG F1M panne relecture ligne m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CALVERDI": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ACC pr\u00e9sent": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur du courant LVI": {
+	"scaled": true
+	}, 
+	"APPTIR": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N\u00b0CALIBRATION": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"CONDTMPO": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat mano pression huile": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CARCLIENT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 bouton CPEO press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie mont\u00e9e moteur LVE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 bouton mont\u00e9e vitre conducteur press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Clignotant fr\u00e9quence double": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 mano pression huile absent \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent bouton CPEF press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TRPOK": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"AP1CLE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie T\u00e9moin ouvrant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie plafonnier": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent bouton CPEO press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande lave vitre arri\u00e8re": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande de feux de clignotant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"VERLOGI": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TRP RECU": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Vitesse du v\u00e9hicule": {
+	"scaled": true
+	}, 
+	"TEMPOPLAF": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"MSB Code manuel": {
+	"byte": true
+	}, 
+	"D\u00e9faut ligne Choc": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 C.C. \u00e0 la masse ou C.O. de la ligne de r\u00e9ception TRP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FLAG F2P panne retour ACK pr\u00e9sente": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"COD1TRAPP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 feux de croisement pr\u00e9sents sans pr\u00e9sence info lantern": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LED ALLUMEE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Contenu Trame lecture config": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"CONDAROUL": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"COD2TRAPP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent C.C. \u00e0 la masse ou C.O. de la ligne de r\u00e9ception TRP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TIR RF RECU": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ALARMELEDCPE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CODIRAPP2": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais lave projecteur": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 bouton lave vitre avant press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FLAG F1P panne relecture ligne pr\u00e9sente": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LSB Code manuel": {
+	"byte": true
+	}, 
+	"N\u00b0 VERSION": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"VHPRO": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CONDROUL": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TRF": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent bouton descente vitre conducteur press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande maintenue Descente LVE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande des lanternes": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CODAPV": {
+	"scaled": true, 
+	"bitscount": 2, 
+	"format": "00"
+	}, 
+	"Validation fonction": {
+	"lists": {
+		"0": "0", 
+		"1": "1"
+	}
+	}, 
+	"CT1 Compteur de d\u00e9fauts de ligne": {
+	"byte": true
+	}, 
+	"IDENTNIVEAUEQUIPEMENT": {
+	"scaled": true
+	}, 
+	"Commande de d\u00e9-condamnaton CPE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Essuie glace AR en arr\u00eat fixe ": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"RUNNINGLIGHT": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Erreur EEPROM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Num\u00e9ro de la fonction": {
+	"lists": {
+		"192": "Code EVC", 
+		"193": "Emission code absent", 
+		"194": "Dem fiabilit\u00e9", 
+		"195": "Int\u00e9rrogation permanente", 
+		"197": "Emission du CODE MANUEL", 
+		"198": "Arr\u00eat fiabilit\u00e9", 
+		"199": "Eff app TIR et relance app TIR", 
+		"200": "App seconde cl\u00e9f TIR"
+	}
+	}, 
+	"BAGUESTARC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DCODCOND": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N\u00b0LOGICIEL": {
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"EFFACE DEFAUTS": {
+	"scaled": true
+	}, 
+	"Etat sortie relais clignotant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie Lanterne Running Light": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande de feux de croisement": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ANTSCANM": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Info Choc": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 bouton lave vitre arri\u00e9re press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Param\u00e8tre routine": {
+	"lists": {
+		"0": "Lancer routine", 
+		"1": "Demande de status "
+	}
+	}, 
+	"Etat ouvrant portes avant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent feux de croisement pr\u00e9sents sans pr\u00e9sence info lanterne": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat de la commande": {
+	"lists": {
+		"1": "Routine en cours", 
+		"2": "Routine termin\u00e9e OK", 
+		"4": "Routine termin\u00e9e non OK"
+	}
+	}, 
+	"Demande de cadencement AV": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Demande de cadencement AR": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"NUMERO DE SERIE FOURNISSEUR": {
+	"scaled": true, 
+	"bytescount": 3, 
+	"bitscount": 24
+	}, 
+	"caltermi - ecriture": {
+	"lists": {
+		"0": "CALTERMI 0", 
+		"1": "CALTERMI 1"
+	}
+	}, 
+	"Etat sortie Code Running Light": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DEP DIAG OK": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Position de la bague de cadencement avant": {
+	"scaled": true
+	}, 
+	"BOUTCPEIMP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"APPTRP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent bouton lave vitre arri\u00e9re press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CONDATMPO": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CPE -TIR": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"VH PROTF": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 bouton descente vitre conducteur press\u00e9 \u00e0 la mont\u00e9e AP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"sortie \u00e0 activer": {
+	"lists": {
+		"160": "Condamnation CPE", 
+		"161": "D\u00e9condamnation CPE", 
+		"162": "Descente moteur LVI", 
+		"163": "Mont\u00e9e moteur LVI", 
+		"164": "LO", 
+		"165": "LF", 
+		"166": "Ligne Transpondeur", 
+		"167": "Relais Clignotant", 
+		"168": "Relais cadencement avant", 
+		"169": "Relais cadencement arri\u00e8re", 
+		"170": "Relais APC", 
+		"171": "Led Verlog", 
+		"172": "Ligne ECM", 
+		"173": "Relais lave projecteur", 
+		"174": "Buzzer", 
+		"175": "Plafonnier et cave sol", 
+		"176": "T\u00e9moin ouvrants", 
+		"177": "Lanterne running light", 
+		"178": "Code running light", 
+		"179": "Flashing"
+	}
+	}, 
+	"WARNINGCHOC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"INTCLE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 courant l\u00e8ve vitre conducteur absent": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CADBAGAV": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent bouton mont\u00e9e vitre conducteur press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Valeur de la tension batterie filtr\u00e9e": {
+	"scaled": true, 
+	"step": 0.0726, 
+	"format": "00.00000", 
+	"unit": "volt", 
+	"offset": 0.8
+	}, 
+	"Etat sortie condamnation moteur CPE memo 3s": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Nombre de commandes actuateur": {
+	"lists": {
+		"0": "D\u00e9activation", 
+		"1": "1 commande", 
+		"2": "2 commandes", 
+		"3": "3 commandes", 
+		"255": "Commande permanente"
+	}
+	}, 
+	"Marche arri\u00e9re enclench\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Embrayage pilot\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CODIRAPP1": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent C.C. au 12V de la ligne de r\u00e9ception TRP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TYPE DE CALCULATEUR": {
+	"lists": {
+		"1": "BMT N1", 
+		"2": "BMT N2", 
+		"3": "BMT N3", 
+		"4": "BMT N4", 
+		"5": "DECODEUR TRANS", 
+		"6": "DECODEUR TIR TRANS"
+	}
+	}, 
+	"TRP VAL": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CT2 Compteur de d\u00e9fauts d acquitement": {
+	"byte": true
+	}, 
+	"Essuie glace AV en arr\u00eat fixe ": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TIR RF VAL": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent mano pression huile absent \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 bouton CPEF press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande maintenue Mont\u00e9e LVE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"TIR RF OK": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais cadencement arri\u00e9re": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut ULQ d\u00e9tect\u00e9": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"APC pr\u00e9sent": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie descente moteur LVE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Num\u00e9ro de la sortie activ\u00e9e": {
+	"lists": {
+		"160": "Sortie condamnation des moteurs CPE", 
+		"161": "Sortie d\u00e9-condamnation des moteurs CPE", 
+		"162": "Sortie descente du moteur LVI", 
+		"163": "Sortie mont\u00e9e du moteurs LVI", 
+		"164": "Sortie LO", 
+		"165": "Sortie LF", 
+		"166": "Ligne transpondeur", 
+		"167": "Sortie relais clignotant", 
+		"168": "Sortie de relais de cadencement avant", 
+		"169": "Sortie de relais de cadencement arri\u00e8re", 
+		"170": "Sortie relais APC", 
+		"171": "Led VERLOG", 
+		"172": "Ligne ECM", 
+		"173": "Sortie relais lave projecteur", 
+		"174": "Buzzer", 
+		"175": "Sortie plafonnier cave sol", 
+		"176": "Sortie t\u00e9moin ouvrant", 
+		"177": "Sortie lanterne running light", 
+		"178": "Sortie code running light", 
+		"179": "Sortie flashing"
+	}
+	}, 
+	"Etat sortie relais Flashing": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CALTERMI": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"FLAG F2M panne retour ACK m\u00e9moris\u00e9e": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LO": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"ACKI": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CALVERMI": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"CODE 7700": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Valeur du courant dans le shunt clignotant": {
+	"scaled": true
+	}, 
+	"N\u00b0 HARDWARE": {
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Commande de feux de route": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Choix fonction": {
+	"lists": {
+		"0": "CALTERMI", 
+		"1": "CALVERDI", 
+		"2": "AP1CLE", 
+		"3": "TRF", 
+		"4": "WARNINGCHOC", 
+		"5": "BOUTCPEIMP", 
+		"6": "CADBAG", 
+		"7": "CARCLIENT", 
+		"8": "CONDROUL", 
+		"9": "ALARMELEDDCPE", 
+		"10": "TEMPOPLAF", 
+		"11": "CALVRMI", 
+		"12": "RUNLI", 
+		"13": "CONDATMPO", 
+		"14": "reserve1", 
+		"15": "reserve2"
+	}
+	}, 
+	"D\u00e9faut pr\u00e9sent bouton lave vitre avant press\u00e9 \u00e0 la mont\u00e9e APC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"LF": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie d\u00e9-condamnation moteur CPE memo 3s": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Clignotant fr\u00e9quence nominale": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut m\u00e9moris\u00e9 C.C. au 12V de la ligne de r\u00e9ception TRP": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"V\u00e9hicule roulant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Param\u00e8tre commande actuateur": {
+	"lists": {
+		"0": "Lancement Routine", 
+		"1": "Demande de status"
+	}
+	}, 
+	"Commande lave vitre avant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"D\u00e9faut pr\u00e9sent courant l\u00e8ve vitre conducteur absent": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Commande de condamnaton CPE": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat sortie relais cadencement avant": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Etat ouvrant portes arri\u00e9re": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"N\u00b0 FOURNISSEUR": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"Commande en programmation survitesse": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Bit SAGEM test": {
+	"scaled": true, 
+	"bitscount": 1
+	}
+}
+}

@@ -1,0 +1,1946 @@
+{
+"obd": {
+	"baudrate": 10400, 
+	"protocol": "CAN", 
+	"recv_id": "761", 
+	"funcname": "VSP", 
+	"funcaddr": "81", 
+	"send_id": "73F"
+}, 
+"devices": [
+	{
+	"dtc": 43106, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "ECU Missing Configuration"
+	}, 
+	{
+	"dtc": 43104, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "CONTROL UNIT(CAN) *2"
+	}, 
+	{
+	"dtc": 57664, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of ECM ECU"
+	}, 
+	{
+	"dtc": 57679, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of BCM ECU"
+	}, 
+	{
+	"dtc": 57672, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of VDC ECU"
+	}, 
+	{
+	"dtc": 57667, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of HEVC ECU"
+	}, 
+	{
+	"dtc": 49269, 
+	"devicedata": {}, 
+	"dtctype": 0, 
+	"name": "CAN_COMM_CIRCUIT"
+	}, 
+	{
+	"dtc": 43105, 
+	"devicedata": {}, 
+	"dtctype": 2, 
+	"name": "DSC_FAILURE"
+	}, 
+	{
+	"dtc": 57665, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of ATCU ECU"
+	}, 
+	{
+	"dtc": 57691, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of USM ECU"
+	}, 
+	{
+	"dtc": 57678, 
+	"devicedata": {}, 
+	"dtctype": 4, 
+	"name": "Communication Failure of METER ECU"
+	}
+], 
+"ecuname": "VSP_v1a3", 
+"autoidents": [
+	{
+	"diagversion": "56", 
+	"supplier": "93E", 
+	"version": "0406", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "93E", 
+	"version": "0406", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0007", 
+	"soft": "0004"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0008", 
+	"soft": "0004"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0001", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0005", 
+	"soft": "0004"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0000", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0004", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0007", 
+	"soft": "0005"
+	}, 
+	{
+	"diagversion": "4", 
+	"supplier": "U2F", 
+	"version": "0097", 
+	"soft": "0005"
+	}
+], 
+"endian": "Big", 
+"requests": [
+	{
+	"name": "DataRead.VSP Configuration Parameters", 
+	"replybytes": "6109", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VSP Configuration Parameters.CHARGING sound": {
+		"bitoffset": 5, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters. LED_DTC_ENABLE": {
+		"bitoffset": 2, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.REVERSE sound": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.D_R_Identical_sound": {
+		"bitoffset": 6, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.Sound type": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters. SWITCH_DTC_ENABLE": {
+		"bitoffset": 7, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.Activation by switch": {
+		"bitoffset": 3, 
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters. Engine Speed Treshold": {
+		"bitoffset": 4, 
+		"ref": true, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "2109"
+	}, 
+	{
+	"name": "DataWrite.Parameter VSP_Sound_B", 
+	"replybytes": "7B07", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Parameter VSP_Sound_B": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0700"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR1.FC", 
+	"replybytes": "61FC", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"RenaultID.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"RenaultID.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"RenaultID.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"RenaultID.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"RenaultID.PartNumberLowerPart": {
+		"firstbyte": 3
+		}, 
+		"RenaultID.SupplierNumberITG": {
+		"firstbyte": 9
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"RenaultID.HardwareNumberLowerPart": {
+		"firstbyte": 12
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"RenaultID.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FC"
+	}, 
+	{
+	"name": "DataRead.Identification.Daimler", 
+	"replybytes": "61EF", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DaimlerID.SoftwarePartNumber": {
+		"ref": true, 
+		"firstbyte": 13
+		}, 
+		"DaimlerID.HardwarePartNumber": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "21EF"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR2", 
+	"replybytes": "6180", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 24
+		}, 
+		"RenaultID.EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"RenaultID.SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"RenaultID.CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}, 
+		"RenaultID.ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"RenaultID.PartNumberLowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"RenaultID.SupplierNumberITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"PartNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"RenaultID.HardwareNumberLowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"ref": true, 
+		"firstbyte": 25
+		}, 
+		"RenaultID.DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2180"
+	}, 
+	{
+	"name": "DataWrite.Support information", 
+	"replybytes": "7B00", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Support LID data": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "3B00E2000000"
+	}, 
+	{
+	"name": "IO.VSP Speaker request", 
+	"replybytes": "7001", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO.VSP speaker Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"IO.Permanent_Test": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300120"
+	}, 
+	{
+	"name": "IO.Support information", 
+	"replybytes": "7000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"IO.Support information Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"IO.Temporary_Test": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300000"
+	}, 
+	{
+	"name": "DataRead.DTC Occurrence Counter", 
+	"replybytes": "62F0D1", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"DTC Occurrence Counter": {
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 4, 
+	"sentbytes": "22F0D1"
+	}, 
+	{
+	"name": "StartDiagnosticSession", 
+	"replybytes": "50C0", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "10C0"
+	}, 
+	{
+	"name": "DataWrite.DiagMuxDTC_Configuration", 
+	"replybytes": "7B03", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Configuration of DiagMUX DTCs.HEVC_Presence": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"Configuration of DiagMUX DTCs.ECM_Presence": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"Configuration of DiagMUX DTCs.ATCU_Presence": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "3B0300"
+	}, 
+	{
+	"name": "DataRead.SoundVolumeValue ChargingSound", 
+	"replybytes": "6104", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"SoundVolumeValue ChargingSound.SoundVolumeValue_ChargingSound": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 7, 
+	"sentbytes": "2104"
+	}, 
+	{
+	"name": "DataRead.Identification.Nissan", 
+	"replybytes": "6183", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"NissanID.DiagnosticIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 8
+		}, 
+		"NissanID.ManufacturerIdentificationCode": {
+		"ref": true, 
+		"firstbyte": 26
+		}, 
+		"NissanID.HardwareNumberLowerPart": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"NissanID.SoftwareNumber": {
+		"ref": true, 
+		"firstbyte": 17
+		}, 
+		"NissanID.EditionNumber": {
+		"ref": true, 
+		"firstbyte": 19
+		}, 
+		"NissanID.Other system features": {
+		"ref": true, 
+		"firstbyte": 23
+		}, 
+		"NissanID.SupplierNumberITG": {
+		"ref": true, 
+		"firstbyte": 9
+		}, 
+		"NissanID.PartNumberLowerPart": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"NissanID.CalibrationNumber": {
+		"ref": true, 
+		"firstbyte": 21
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "2183"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData", 
+	"replybytes": "590600000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "1906000000FF"
+	}, 
+	{
+	"name": "DataRead.VIN", 
+	"replybytes": "6181", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"VIN.CRC": {
+		"ref": true, 
+		"firstbyte": 20
+		}, 
+		"VIN.VIN": {
+		"ref": true, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 21, 
+	"sentbytes": "2181"
+	}, 
+	{
+	"name": "DataRead.Multiplex network diagnostic request", 
+	"replybytes": "6182", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Multiplex network diagnostic request.BCM Absent_Current_fault status": {
+		"firstbyte": 10
+		}, 
+		"Multiplex network diagnostic request.Mute Module_Confirmed_fault status": {
+		"bitoffset": 1, 
+		"firstbyte": 6
+		}, 
+		"Multiplex network diagnostic request.AT Absent_HEV_Confirmed_fault status": {
+		"bitoffset": 1, 
+		"firstbyte": 15
+		}, 
+		"Multiplex network diagnostic request.BCM Absent_Fault counter": {
+		"bitoffset": 2, 
+		"firstbyte": 10
+		}, 
+		"Multiplex network diagnostic request.METER Absent_Current_fault status": {
+		"firstbyte": 9
+		}, 
+		"Multiplex network diagnostic request.METER Absent_Confirmed_fault status": {
+		"bitoffset": 1, 
+		"firstbyte": 9
+		}, 
+		"Multiplex network diagnostic request.Mute Module_Fault counter": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"Multiplex network diagnostic request.BCM Absent_Confirmed_fault status": {
+		"bitoffset": 1, 
+		"firstbyte": 10
+		}, 
+		"Multiplex network diagnostic request.VCM Absent_Current_fault status": {
+		"firstbyte": 54
+		}, 
+		"Multiplex network diagnostic request.VCM Absent_Fault counter": {
+		"bitoffset": 2, 
+		"firstbyte": 54
+		}, 
+		"Multiplex network diagnostic request.METER Absent_Fault counter": {
+		"bitoffset": 2, 
+		"firstbyte": 9
+		}, 
+		"Multiplex network diagnostic request.AT Absent_HEV_Current_fault status": {
+		"firstbyte": 15
+		}, 
+		"Multiplex network diagnostic request.VCM Absent_Confirmed_fault status": {
+		"bitoffset": 1, 
+		"firstbyte": 54
+		}, 
+		"Multiplex network diagnostic request.Mute Module_Current_fault status": {
+		"firstbyte": 6
+		}, 
+		"Multiplex network diagnostic request.AT Absent_HEV_Fault counter": {
+		"bitoffset": 2, 
+		"firstbyte": 15
+		}
+	}, 
+	"minbytes": 54, 
+	"sentbytes": "2182"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR1.FE", 
+	"replybytes": "61FE", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"RenaultID.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"RenaultID.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"RenaultID.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"RenaultID.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"RenaultID.PartNumberLowerPart": {
+		"firstbyte": 3
+		}, 
+		"RenaultID.SupplierNumberITG": {
+		"firstbyte": 9
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"RenaultID.HardwareNumberLowerPart": {
+		"firstbyte": 12
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"RenaultID.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FE"
+	}, 
+	{
+	"name": "StartDefaultSession", 
+	"replybytes": "5081", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1081"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportSnapshot", 
+	"replybytes": "590400000000F0D0000000F0D100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCRecord": {
+		"firstbyte": 3
+		}, 
+		"Mileage": {
+		"firstbyte": 9
+		}, 
+		"DTCSnapshotRecordNumber": {
+		"firstbyte": 6
+		}, 
+		"DTC Occurrence Counter": {
+		"firstbyte": 14
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 14, 
+	"sentbytes": "1904000000FF"
+	}, 
+	{
+	"name": "DataWrite.SoundVolumeValue_ChargingSound Parameter", 
+	"replybytes": "7B04", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"SoundVolumeValue_ ChargingSound": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B040000000000"
+	}, 
+	{
+	"name": "ClearDiagnosticInformation.All", 
+	"replybytes": "54", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 1, 
+	"sentbytes": "14FFFFFF"
+	}, 
+	{
+	"name": "StartReprogSession", 
+	"replybytes": "5085", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1085"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportExtendedData.Mileage", 
+	"replybytes": "59060000000080000000", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"StatusOfDTC": {
+		"firstbyte": 6
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"DTCMaskRecord": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "190600000080"
+	}, 
+	{
+	"name": "ECUReset.keyoffon", 
+	"replybytes": "5102", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1102"
+	}, 
+	{
+	"name": "DataWrite.Parameter VSP_Sound_C", 
+	"replybytes": "7B08", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Parameter VSP_Sound_C": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0800"
+	}, 
+	{
+	"name": "DataWrite.VIN", 
+	"replybytes": "7B81", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VIN.CRC": {
+		"firstbyte": 20
+		}, 
+		"VIN.VIN": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B8100000000000000000000000000000000000000"
+	}, 
+	{
+	"name": "DataWrite.Parameter VSP_Sound_A", 
+	"replybytes": "7B06", 
+	"deny_sds": [], 
+	"sendbyte_dataitems": {
+		"Parameter VSP_Sound_A": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B0600"
+	}, 
+	{
+	"name": "DataRead.Support information", 
+	"replybytes": "6100", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Support LID data": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 6, 
+	"sentbytes": "2100"
+	}, 
+	{
+	"name": "outputcontrol", 
+	"replybytes": "700000", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"receivebyte_dataitems": {
+		"Output Control Status": {
+		"firstbyte": 3
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Output Control Command": {
+		"firstbyte": 3
+		}, 
+		"Output Temporary Control List": {
+		"firstbyte": 2
+		}, 
+		"Output Permanent Control List": {
+		"firstbyte": 2
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "300000"
+	}, 
+	{
+	"name": "DataRead.Parameter VSP_Sound_C", 
+	"replybytes": "6108", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Parameter VSP_Sound_C": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2108"
+	}, 
+	{
+	"name": "DataRead.Parameter VSP_Sound_B", 
+	"replybytes": "6107", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Parameter VSP_Sound_B": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2107"
+	}, 
+	{
+	"name": "DataRead.Parameter VSP_Sound_A", 
+	"replybytes": "6106", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Parameter VSP_Sound_A": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2106"
+	}, 
+	{
+	"name": "DataRead.Data monitor value request", 
+	"replybytes": "6105", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Data monitor value request.VSPstatusDisplay": {
+		"bitoffset": 1, 
+		"firstbyte": 3
+		}, 
+		"Data monitor value request.ChargingSoundRequest": {
+		"bitoffset": 4, 
+		"firstbyte": 6
+		}, 
+		"Data monitor value request.PeriodicReverseBuzzerTrigger": {
+		"bitoffset": 6, 
+		"firstbyte": 6
+		}, 
+		"Data monitor value request.DiagMuxOn_BCM": {
+		"bitoffset": 7, 
+		"firstbyte": 6
+		}, 
+		"Data monitor value request.PowerTrainStatus": {
+		"firstbyte": 6
+		}, 
+		"Data monitor value request.BrakeInfoStatus": {
+		"firstbyte": 13
+		}, 
+		"Data monitor value request.DayNightForBacklights": {
+		"bitoffset": 2, 
+		"firstbyte": 6
+		}, 
+		"Data monitor value request.VehicleSpeed": {
+		"firstbyte": 7
+		}, 
+		"Data monitor value request.EngineRPM": {
+		"firstbyte": 4
+		}, 
+		"Data monitor value request.DistanceTotalizer": {
+		"bitoffset": 4, 
+		"firstbyte": 9
+		}, 
+		"Data monitor value request.IgnitionSupplyConfirmation": {
+		"firstbyte": 3
+		}, 
+		"Data monitor value request.VehicleStateExtented": {
+		"firstbyte": 9
+		}
+	}, 
+	"minbytes": 13, 
+	"sentbytes": "2105"
+	}, 
+	{
+	"name": "DataRead.Traceability", 
+	"replybytes": "6184", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Traceability.SerialNumber": {
+		"ref": true, 
+		"firstbyte": 12
+		}, 
+		"Traceability.ProductionYear": {
+		"ref": true, 
+		"firstbyte": 6
+		}, 
+		"Traceability.SupplierCode": {
+		"ref": true, 
+		"firstbyte": 3
+		}, 
+		"Traceability.ProductionWeek": {
+		"ref": true, 
+		"firstbyte": 10
+		}
+	}, 
+	"minbytes": 22, 
+	"sentbytes": "2184"
+	}, 
+	{
+	"name": "ECUReset.config", 
+	"replybytes": "5140", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1140"
+	}, 
+	{
+	"name": "ECUReset.hard", 
+	"replybytes": "5101", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"minbytes": 2, 
+	"sentbytes": "1101"
+	}, 
+	{
+	"name": "DataWrite.VSP Configuration Parameters", 
+	"replybytes": "7B09", 
+	"deny_sds": [], 
+	"manualsend": true, 
+	"sendbyte_dataitems": {
+		"VSP Configuration Parameters.CHARGING sound": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters. LED_DTC_ENABLE": {
+		"bitoffset": 2, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.REVERSE sound": {
+		"bitoffset": 4, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.D_R_Identical_sound": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.Sound type": {
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters. SWITCH_DTC_ENABLE": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters.Activation by switch": {
+		"bitoffset": 3, 
+		"firstbyte": 3
+		}, 
+		"VSP Configuration Parameters. Engine Speed Treshold": {
+		"bitoffset": 4, 
+		"firstbyte": 4
+		}
+	}, 
+	"minbytes": 2, 
+	"sentbytes": "3B090000"
+	}, 
+	{
+	"name": "ReadDTCInformation.ReportDTC", 
+	"replybytes": "590239", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"DTCStatus.pendingDTC": {
+		"bitoffset": 5, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceIdentifier": {
+		"firstbyte": 4
+		}, 
+		"DTCStatus.testFailedSinceLastClear": {
+		"bitoffset": 2, 
+		"firstbyte": 7
+		}, 
+		"DTCDeviceAndFailureTypeOBD": {
+		"firstbyte": 4
+		}, 
+		"DTCFailureType.ManufacturerOrSupplier": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType.Category": {
+		"firstbyte": 6
+		}, 
+		"DTCFailureType": {
+		"firstbyte": 6
+		}, 
+		"DTCStatus.testNotCompletedSinceLastClear": {
+		"bitoffset": 3, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testNotCompletedThisMonitoringCycle": {
+		"bitoffset": 1, 
+		"firstbyte": 7
+		}, 
+		"DTCStatusAvailabilityMask": {
+		"firstbyte": 3
+		}, 
+		"DTCStatus.warningIndicatorRequested": {
+		"firstbyte": 7
+		}, 
+		"StatusOfDTC": {
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailedThisMonitoringCycle": {
+		"bitoffset": 6, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.testFailed": {
+		"bitoffset": 7, 
+		"firstbyte": 7
+		}, 
+		"DTCStatus.confirmedDTC": {
+		"bitoffset": 4, 
+		"firstbyte": 7
+		}
+	}, 
+	"sendbyte_dataitems": {
+		"Status mask": {
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "1902FF", 
+	"shiftbytescount": 4
+	}, 
+	{
+	"name": "TesterPresent.WithResponse", 
+	"deny_sds": [], 
+	"minbytes": 1, 
+	"sentbytes": "3E01", 
+	"replybytes": "7E"
+	}, 
+	{
+	"name": "DataRead.Identification.RenaultR1.FA", 
+	"replybytes": "61FA", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"HardwareNumber.BasicPartList": {
+		"firstbyte": 24
+		}, 
+		"RenaultID.EditionNumber": {
+		"firstbyte": 19
+		}, 
+		"RenaultID.SoftwareNumber": {
+		"firstbyte": 17
+		}, 
+		"RenaultID.CalibrationNumber": {
+		"firstbyte": 21
+		}, 
+		"RenaultID.ManufacturerIdentificationCode": {
+		"firstbyte": 26
+		}, 
+		"RenaultID.PartNumberLowerPart": {
+		"firstbyte": 3
+		}, 
+		"RenaultID.SupplierNumberITG": {
+		"firstbyte": 9
+		}, 
+		"PartNumber.BasicPartList": {
+		"firstbyte": 23
+		}, 
+		"RenaultID.HardwareNumberLowerPart": {
+		"firstbyte": 12
+		}, 
+		"ApprovalNumber.BasicPartList": {
+		"firstbyte": 25
+		}, 
+		"RenaultID.DiagnosticIdentificationCode": {
+		"firstbyte": 8
+		}
+	}, 
+	"minbytes": 26, 
+	"sentbytes": "21FA"
+	}, 
+	{
+	"name": "DataRead.DiagMuxDTC_Configuration", 
+	"replybytes": "6103", 
+	"deny_sds": [], 
+	"receivebyte_dataitems": {
+		"Configuration of DiagMUX DTCs.HEVC_Presence": {
+		"bitoffset": 6, 
+		"firstbyte": 3
+		}, 
+		"Configuration of DiagMUX DTCs.ECM_Presence": {
+		"bitoffset": 5, 
+		"firstbyte": 3
+		}, 
+		"Configuration of DiagMUX DTCs.ATCU_Presence": {
+		"bitoffset": 7, 
+		"firstbyte": 3
+		}
+	}, 
+	"minbytes": 3, 
+	"sentbytes": "2103"
+	}
+], 
+"data": {
+	"Traceability.SerialNumber": {
+	"bytesascii": true, 
+	"bytescount": 11, 
+	"byte": true, 
+	"bitscount": 88, 
+	"comment": "ECU Serial Number"
+	}, 
+	"RenaultID.EditionNumber": {
+	"comment": "Identifies the software version (edition) active in the ECU", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Data monitor value request.DiagMuxOn_BCM": {
+	"comment": "DiagMuxOn_BCM", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "counting and storage of CAN mute/absent failures  masked", 
+		"1": "counting and storage of CAN mute/absent failures not masked"
+	}
+	}, 
+	"Data monitor value request.VehicleSpeed": {
+	"comment": "VehicleSpeed", 
+	"divideby": 100.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "km/h"
+	}, 
+	"SoundVolumeValue VSP.SoundVolumeValue_VSP_R": {
+	"comment": "SoundVolumeValue_VSP_R", 
+	"byte": true
+	}, 
+	"PartNumber.BasicPartList": {
+	"lists": {
+		"0": "NA", 
+		"1": "256A8", 
+		"2": "285N6"
+	}
+	}, 
+	"IO.Permanent_Test": {
+	"comment": "test control", 
+	"lists": {
+		"32": "Start permanent test", 
+		"1": "Status request", 
+		"17": "Stop test"
+	}
+	}, 
+	"VSP Configuration Parameters.REVERSE sound": {
+	"comment": "REVERSE sound", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"HardwareNumber.BasicPartList": {
+	"lists": {
+		"0": "HARDW", 
+		"1": "285J9"
+	}
+	}, 
+	"Parameter VSP_Sound_B": {
+	"comment": "Parameter VSP_Sound_B", 
+	"byte": true
+	}, 
+	"Parameter VSP_Sound_C": {
+	"comment": "Parameter VSP_Sound_C", 
+	"byte": true
+	}, 
+	"Output Temporary Control List": {
+	"comment": "IOControl tests list", 
+	"lists": {
+		"0": "Support information"
+	}
+	}, 
+	"Parameter VSP_Sound_A": {
+	"comment": "Parameter VSP_Sound_A", 
+	"byte": true
+	}, 
+	"Output Control Command": {
+	"lists": {
+		"0": "Start temporary control", 
+		"1": "Status request", 
+		"17": "Stop control", 
+		"32": "Start permanent control"
+	}
+	}, 
+	"Multiplex network diagnostic request.METER Absent_Fault counter": {
+	"scaled": true, 
+	"comment": "Fault counter", 
+	"bitscount": 6
+	}, 
+	"Data monitor value request.IgnitionSupplyConfirmation": {
+	"comment": "IgnitionSupplyConfirmation", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "no primary ignition supply", 
+		"1": "primary ignition supply on"
+	}
+	}, 
+	"Data monitor value request.VehicleStateExtented": {
+	"comment": "VehicleStateExtented", 
+	"bitscount": 4, 
+	"lists": {
+		"0": "Sleeping", 
+		"1": "Technical Wakeup", 
+		"2": "CutOffPending", 
+		"3": "BatTempoLevel", 
+		"4": "AccessoryLevel", 
+		"5": "IgnitionLevel", 
+		"6": "StartingInProgress", 
+		"7": "EngineRunning", 
+		"8": "AutoStart", 
+		"9": "EngineSystemStop", 
+		"10": "UnvailableValue"
+	}
+	}, 
+	"IO.Temporary_Test": {
+	"comment": "test control temporary", 
+	"lists": {
+		"0": "Start temporary test", 
+		"1": "Status request"
+	}
+	}, 
+	"RenaultID.SoftwareNumber": {
+	"comment": "Identifies the software version active in the ECU", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Multiplex network diagnostic request.METER Absent_Current_fault status": {
+	"comment": "Current_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"Multiplex network diagnostic request.BCM Absent_Confirmed_fault status": {
+	"comment": "Confirmed_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"DTCDeviceIdentifier": {
+	"bytescount": 2, 
+	"bitscount": 16, 
+	"lists": {
+		"43104": "CONTROL UNIT(CAN) *2", 
+		"43105": "DSC_FAILURE", 
+		"43106": "ECU Missing Configuration", 
+		"57667": "Communication Failure of HEVC ECU", 
+		"57665": "Communication Failure of ATCU ECU", 
+		"57672": "Communication Failure of VDC ECU", 
+		"57678": "Communication Failure of METER ECU", 
+		"57679": "Communication Failure of BCM ECU", 
+		"57664": "Communication Failure of ECM ECU", 
+		"49269": "CAN_COMM_CIRCUIT", 
+		"57691": "Communication Failure of USM ECU"
+	}
+	}, 
+	"Support LID data": {
+	"comment": "Support LID data", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"VID": {
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"NissanID.HardwareNumberLowerPart": {
+	"comment": "Identifies the hardware version of the ECU", 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40
+	}, 
+	"Output Control Status": {
+	"comment": "Front display test card status", 
+	"lists": {
+		"1": "Control in progress", 
+		"2": "Control complete and OK", 
+		"17": "Control stopped by ControlOption parameter set to \"Stop Control\" (11)"
+	}
+	}, 
+	"Data monitor value request.PowerTrainStatus": {
+	"comment": "PowerTrainStatus", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Powertrain Stopped", 
+		"1": "Reserved", 
+		"2": "Powertrain Running", 
+		"3": "Powertrain Starting"
+	}
+	}, 
+	"DTCStatus.testNotCompletedSinceLastClear": {
+	"comment": "DTC Test not complete since last clear", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"IO.Support information Status": {
+	"comment": "Support information Status", 
+	"lists": {
+		"1": "Control in progress", 
+		"2": "Control complete and OK", 
+		"17": "Control stopped by ControlOption parameter set to \"Stop Control\" (11)"
+	}
+	}, 
+	"VehicleManufacturerSparePartReference": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Part Number"
+	}, 
+	"DTC Occurrence Counter": {
+	"scaled": true, 
+	"comment": "DTC Occurrence Counter"
+	}, 
+	"VIN.CRC": {
+	"comment": "key code confirming the validity of the VIN, written at Renault factory", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"NissanID.ManufacturerIdentificationCode": {
+	"comment": "Renault unified references", 
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"136": "5DIGITS", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"Multiplex network diagnostic request.VCM Absent_Fault counter": {
+	"scaled": true, 
+	"comment": "Fault counter", 
+	"bitscount": 6
+	}, 
+	"Traceability.SupplierCode": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier code"
+	}, 
+	"DTCStatus.warningIndicatorRequested": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"Configuration of DiagMUX DTCs.HEVC_Presence": {
+	"comment": "ECM_Presence", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Present"
+	}
+	}, 
+	"RenaultID.DiagnosticIdentificationCode": {
+	"comment": "Fixed value (identifies a break in the ECU diag definition)", 
+	"byte": true
+	}, 
+	"SoundVolumeValue ChargingSound.SoundVolumeValue_ChargingSound": {
+	"comment": "SoundVolumeValue_ChargingSound", 
+	"byte": true
+	}, 
+	"Mileage": {
+	"comment": "Mileage", 
+	"divideby": 100.0, 
+	"bitscount": 24, 
+	"scaled": true, 
+	"bytescount": 3, 
+	"unit": "km"
+	}, 
+	"SoundVolumeValue ChargingSound.Fixed": {
+	"comment": "Fixed $00", 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32
+	}, 
+	"VSP Configuration Parameters.D_R_Identical_sound": {
+	"comment": "D_R_Identical_sound", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"IO.Status": {
+	"lists": {
+		"1": "Test in progress", 
+		"2": "No test in progress. Test OK", 
+		"19": "Test NOK", 
+		"18": "Internal problem", 
+		"255": "Error : no status"
+	}
+	}, 
+	"Multiplex network diagnostic request.VCM Absent_Current_fault status": {
+	"comment": "Current_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"DTCStatusAvailabilityMask": {
+	"scaled": true
+	}, 
+	"Status mask": {
+	"comment": "Mask of DTC status to reply with 1 byte", 
+	"lists": {
+		"0": "Test Failed", 
+		"3": "Confirmed DTC", 
+		"4": "Test Not Complete Since Last Clear", 
+		"5": "Test Failed Since Last Clear"
+	}
+	}, 
+	"Output Permanent Control List": {
+	"comment": "IOControl tests list", 
+	"lists": {
+		"1": "VSP Speaker request"
+	}
+	}, 
+	"Configuration of DiagMUX DTCs.ATCU_Presence": {
+	"comment": "ATCU_Presence", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Present"
+	}
+	}, 
+	"DTCRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"DTCStatus.testNotCompletedThisMonitoringCycle": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"DaimlerID.HardwarePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Daimler ID Hardware part number"
+	}, 
+	"Multiplex network diagnostic request.BCM Absent_Fault counter": {
+	"scaled": true, 
+	"comment": "Fault counter", 
+	"bitscount": 6
+	}, 
+	"Multiplex network diagnostic request.METER Absent_Confirmed_fault status": {
+	"comment": "Confirmed_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"VSP Configuration Parameters.Sound type": {
+	"comment": "Sound type", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Sound 1", 
+		"1": "Sound 2", 
+		"2": "Sound 3"
+	}
+	}, 
+	"VSP Configuration Parameters.START sound": {
+	"comment": "START sound", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"DaimlerID.SoftwarePartNumber": {
+	"bytesascii": true, 
+	"bytescount": 10, 
+	"byte": true, 
+	"bitscount": 80, 
+	"comment": "Daimler ID Software part number"
+	}, 
+	"VSP Configuration Parameters.CHARGING sound": {
+	"comment": "CHARGING sound", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"Data monitor value request.ChargingSoundRequest": {
+	"comment": "ChargingSoundRequest", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "No request", 
+		"1": "Play charging plug sound request", 
+		"2": "Play Admit to charge battery sound request", 
+		"3": "Play Unlock charging plug sound request"
+	}
+	}, 
+	"Multiplex network diagnostic request.AT Absent_HEV_Current_fault status": {
+	"comment": "Current_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"Configuration of DiagMUX DTCs.ECM_Presence": {
+	"comment": "HEVC_Presence", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Present"
+	}
+	}, 
+	"DTCFailureType.Category": {
+	"bitscount": 4, 
+	"lists": {
+		"0": "General Failure Information", 
+		"1": "General Electrical Failures", 
+		"2": "General Signal Failures", 
+		"3": "FM / PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"15": "Vehicle manufacturer / System supplier specific"
+	}
+	}, 
+	"RenaultID.PartNumberLowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Reference software number lower part"
+	}, 
+	"VIN.VIN": {
+	"bytesascii": true, 
+	"bytescount": 17, 
+	"byte": true, 
+	"bitscount": 136, 
+	"comment": "Serial number of the car, written at Renault factory"
+	}, 
+	"DTCStatus.pendingDTC": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"NissanID.DiagnosticIdentificationCode": {
+	"comment": "Fixed value (identifies a break in the ECU diag definition)", 
+	"byte": true
+	}, 
+	"Multiplex network diagnostic request.Mute Module_Confirmed_fault status": {
+	"comment": "Confirmed_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"RenaultID.CalibrationNumber": {
+	"comment": "Calibration number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Data monitor value request.DayNightForBacklights": {
+	"comment": "DayNightForBacklights", 
+	"bitscount": 2, 
+	"lists": {
+		"0": "Day", 
+		"1": "Twilight", 
+		"2": "Night", 
+		"3": "Unavailable"
+	}
+	}, 
+	"DTCSnapshotRecordNumber": {
+	"scaled": true
+	}, 
+	"Multiplex network diagnostic request.Mute Module_Current_fault status": {
+	"comment": "Current_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"Data monitor value request.VSPstatusDisplay": {
+	"comment": "VSPstatusDisplay", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "VSP deactivated not request", 
+		"1": "VSP deactivated request"
+	}
+	}, 
+	"VSP Configuration Parameters. LED_DTC_ENABLE": {
+	"comment": "LED_DTC_ENABLE", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Present"
+	}
+	}, 
+	"DTCFailureType.ManufacturerOrSupplier": {
+	"bitscount": 4
+	}, 
+	"NissanID.SoftwareNumber": {
+	"comment": "Identifies the software version active in the ECU", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"Data monitor value request.BrakeInfoStatus": {
+	"comment": "BrakeInfoStatus", 
+	"bitscount": 3, 
+	"lists": {
+		"0": "Not used", 
+		"1": "Brake pedal not pressed", 
+		"2": "Brake pedal pressed", 
+		"4": "Brake pedal confirmed pressed", 
+		"7": "unavailable"
+	}
+	}, 
+	"NissanID.SupplierNumberITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"DTCStatus.testFailedThisMonitoringCycle": {
+	"scaled": true, 
+	"bitscount": 1
+	}, 
+	"IO.VSP speaker Status": {
+	"comment": ".VSP speaker Status", 
+	"lists": {
+		"1": "Control in progress", 
+		"2": "Control complete and OK", 
+		"17": "Control stopped by ControlOption parameter set to \"Stop Control\" (11)"
+	}
+	}, 
+	"Multiplex network diagnostic request.AT Absent_HEV_Fault counter": {
+	"scaled": true, 
+	"comment": "Fault counter", 
+	"bitscount": 6
+	}, 
+	"Multiplex network diagnostic request.AT Absent_HEV_Confirmed_fault status": {
+	"comment": "Confirmed_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"Multiplex network diagnostic request.Mute Module_Fault counter": {
+	"scaled": true, 
+	"comment": "Fault counter", 
+	"bitscount": 6
+	}, 
+	"VSP Configuration Parameters.Activation by switch": {
+	"comment": "Activation by switch", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "absent", 
+		"1": "present"
+	}
+	}, 
+	"DTCMaskRecord": {
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"NissanID.CalibrationNumber": {
+	"comment": "Calibration number", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"RenaultID.ManufacturerIdentificationCode": {
+	"comment": "Renault unified references", 
+	"lists": {
+		"0": "Renault R1", 
+		"128": "Nissan N1", 
+		"130": "Nissan N3", 
+		"136": "5DIGITS", 
+		"129": "Nissan N2"
+	}
+	}, 
+	"RenaultID.SupplierNumberITG": {
+	"bytesascii": true, 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24, 
+	"comment": "Supplier ITG code"
+	}, 
+	"DTCFailureType": {
+	"lists": {
+		"0": "Device and failure type ODB codding", 
+		"1": "General Electrical Failure", 
+		"2": "General signal failure", 
+		"3": "FM / PWM Failures", 
+		"4": "System Internal Failures", 
+		"5": "System Programming Failures", 
+		"6": "Algorithm Based Failures", 
+		"7": "Mechanical Failures", 
+		"8": "Bus Signal / Message Failures", 
+		"9": "Component Failures", 
+		"17": "circuit short to ground", 
+		"18": "circuit short to battery", 
+		"19": "circuit open", 
+		"20": "circuit short to ground or open", 
+		"21": "circuit short to battery or open", 
+		"22": "circuit voltage below threshold", 
+		"23": "circuit voltage above threshold", 
+		"24": "circuit current below threshold", 
+		"25": "circuit current above threshold", 
+		"26": "circuit resistance below threshold", 
+		"27": "circuit resistance above threshold", 
+		"28": "circuit voltage out of range", 
+		"29": "circuit current out of range", 
+		"30": "circuit resistance out of range", 
+		"31": "circuit intermittent", 
+		"33": "signal amplitude < minimum", 
+		"34": "signal amplitude > maximum", 
+		"35": "signal stuck low", 
+		"36": "signal stuck high", 
+		"37": "signal shape / waveform failure", 
+		"38": "signal rate of change below threshold", 
+		"39": "signal rate of change above threshold", 
+		"40": "signal level out of range/zero adjustment failure", 
+		"41": "signal signal invalid", 
+		"47": "signal erratic", 
+		"49": "no signal", 
+		"50": "signal low time < minimum", 
+		"51": "signal low time > maximum", 
+		"52": "signal high time < minimum", 
+		"53": "signal high time > maximum", 
+		"54": "signal frequency too low", 
+		"55": "signal frequency too high", 
+		"56": "signal frequency incorrect", 
+		"57": "incorrect has too few pulses", 
+		"58": "incorrect has too many pulses", 
+		"65": "general checksum failure", 
+		"66": "general memory failure", 
+		"67": "special memory failure", 
+		"68": "data memory failure", 
+		"69": "program memory failure", 
+		"70": "calibration / parameter memory failure", 
+		"71": "watchdog / safety \u00b5C failure", 
+		"72": "supervision software failure", 
+		"73": "internal electronic failure", 
+		"74": "incorrect component installed", 
+		"75": "over temperature", 
+		"81": "not programmed", 
+		"82": "not activated", 
+		"83": "deactivated", 
+		"84": "missing calibration", 
+		"85": "not configured", 
+		"97": "signal calculation failure", 
+		"98": "signal compare failure", 
+		"99": "circuit / component protection time-out", 
+		"100": "signal plausibility failure", 
+		"101": "signal has too few transitions / events", 
+		"102": "signal has too many transitions / events", 
+		"103": "signal incorrect after event", 
+		"104": "event information", 
+		"113": "actuator stuck", 
+		"114": "actuator stuck open", 
+		"115": "actuator stuck closed", 
+		"116": "actuator slipping", 
+		"117": "emergency position not reachable", 
+		"118": "wrong mounting position", 
+		"119": "commanded position not reachable", 
+		"120": "alignment or adjustment incorrect", 
+		"121": "mechanical linkage failure", 
+		"122": "fluid leak or seal failure", 
+		"123": "low fluid level", 
+		"129": "invalid serial data received", 
+		"130": "alive / sequence counter incorrect / not updated", 
+		"131": "value of signal protection calculation incorrect", 
+		"132": "signal below allowable range", 
+		"133": "signal above allowable range", 
+		"134": "signal invalid", 
+		"135": "missing message", 
+		"136": "bus off", 
+		"143": "erratic", 
+		"145": "parametric", 
+		"146": "performance or incorrect operation", 
+		"147": "no operation", 
+		"148": "unexpected operation", 
+		"149": "incorrect assembly", 
+		"150": "component internal failure", 
+		"151": "Component | system operation obstructed or blocked", 
+		"152": "component or system over temperature"
+	}
+	}, 
+	"Multiplex network diagnostic request.VCM Absent_Confirmed_fault status": {
+	"comment": "Confirmed_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"StatusOfDTC": {
+	"scaled": true
+	}, 
+	"DTCDeviceAndFailureTypeOBD": {
+	"bytescount": 2, 
+	"bitscount": 16
+	}, 
+	"SoundVolumeValue VSP.SoundVolumeValue_VSP_S": {
+	"comment": "SoundVolumeValue_VSP_S", 
+	"byte": true
+	}, 
+	"Traceability.ProductionWeek": {
+	"bytesascii": true, 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16, 
+	"comment": "week number in the year"
+	}, 
+	"Multiplex network diagnostic request.BCM Absent_Current_fault status": {
+	"comment": "Current_fault status", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "failure absent", 
+		"1": "failure present"
+	}
+	}, 
+	"SoundVolumeValue VSP.SoundVolumeValue_VSP_D": {
+	"comment": "SoundVolumeValue_VSP_D", 
+	"byte": true
+	}, 
+	"Data monitor value request.DistanceTotalizer": {
+	"comment": "DistanceTotalizer", 
+	"divideby": 100.0, 
+	"bitscount": 28, 
+	"scaled": true, 
+	"bytescount": 4, 
+	"unit": "km"
+	}, 
+	"DTCStatus.confirmedDTC": {
+	"comment": "Confirmation of DTC", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"Data Monitor parameter": {
+	"comment": "Data Monitor parameter", 
+	"bytescount": 15, 
+	"byte": true, 
+	"bitscount": 120
+	}, 
+	"Vehicle group information data": {
+	"comment": "Vehicle group information data", 
+	"bytescount": 8, 
+	"byte": true, 
+	"bitscount": 64
+	}, 
+	"RenaultID.HardwareNumberLowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Identifies the hardware version of the ECU"
+	}, 
+	"NissanID.PartNumberLowerPart": {
+	"bytesascii": true, 
+	"bytescount": 5, 
+	"byte": true, 
+	"bitscount": 40, 
+	"comment": "Reference software number lower part"
+	}, 
+	"SoundVolumeValue_ ChargingSound": {
+	"comment": "SoundVolumeValue_ ChargingSound", 
+	"byte": true
+	}, 
+	"DTCStatus.testFailedSinceLastClear": {
+	"comment": "DTC Test failes since last clear", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}, 
+	"NissanID.EditionNumber": {
+	"comment": "Identifies the software version (edition) active in the ECU", 
+	"bytescount": 2, 
+	"byte": true, 
+	"bitscount": 16
+	}, 
+	"VSP Configuration Parameters. SWITCH_DTC_ENABLE": {
+	"comment": "SWITCH_DTC_ENABLE", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "Absent", 
+		"1": "Present"
+	}
+	}, 
+	"NissanID.Other system features": {
+	"comment": "Nissan's Other system features", 
+	"bytescount": 3, 
+	"byte": true, 
+	"bitscount": 24
+	}, 
+	"ApprovalNumber.BasicPartList": {
+	"lists": {
+		"0": "NA"
+	}
+	}, 
+	"Data monitor value request.PeriodicReverseBuzzerTrigger": {
+	"comment": "PeriodicReverseBuzzerTrigger", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No request", 
+		"1": "Reverse alert trigger"
+	}
+	}, 
+	"Data monitor value request.EngineRPM": {
+	"comment": "EngineRPM", 
+	"divideby": 8.0, 
+	"bitscount": 16, 
+	"scaled": true, 
+	"bytescount": 2, 
+	"unit": "rpm"
+	}, 
+	"Traceability.ProductionYear": {
+	"bytesascii": true, 
+	"bytescount": 4, 
+	"byte": true, 
+	"bitscount": 32, 
+	"comment": "Year of production"
+	}, 
+	"VSP Configuration Parameters. Engine Speed Treshold": {
+	"comment": "Engine speed treshold for hybrid vehicle", 
+	"bitscount": 4, 
+	"lists": {
+		"0": "300rpm", 
+		"1": "400rpm", 
+		"2": "500rpm", 
+		"3": "600rpm", 
+		"4": "700rpm", 
+		"5": "800rpm", 
+		"6": "900rpm", 
+		"7": "1000rpm", 
+		"8": "1100rpm", 
+		"9": "1200rpm", 
+		"10": "1300rpm", 
+		"11": "1400rpm", 
+		"12": "1500rpm", 
+		"13": "1600rpm", 
+		"14": "1700rpm", 
+		"15": "1800rpm"
+	}
+	}, 
+	"DTCStatus.testFailed": {
+	"comment": "DTC Test failed", 
+	"bitscount": 1, 
+	"lists": {
+		"0": "No", 
+		"1": "Yes"
+	}
+	}
+}
+}
