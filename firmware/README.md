@@ -48,7 +48,7 @@ Cursor: install the Espressif ESP-IDF extension, open this folder, select the `e
 
 ## CI / Prebuilt Firmware Releases
 
-GitHub Actions workflow `.github/workflows/build-firmware.yml` runs host unit tests and builds ESP32-S3 firmware with official ESP-IDF 5.5.1. Pull requests upload workflow artifacts. Pushes to `main`, `v*` tags, and manual `workflow_dispatch` publish GitHub Releases.
+GitHub Actions workflow `.github/workflows/build-firmware.yml` runs host unit tests and builds ESP32-S3 firmware with official ESP-IDF 5.5.1. The workflow upgrades `idf-component-manager` to 2.5.3 inside the `espressif/idf:v5.5.1` image so managed dependencies stay on the locked LVGL 8.4.0 set. Pull requests upload workflow artifacts. Pushes to `main`, `v*` tags, and manual `workflow_dispatch` publish GitHub Releases.
 
 - `koleos_obd_gauge.bin` — P5 OTA image for `http://192.168.4.1/` or URL OTA. URL OTA defaults to `https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin`.
 - `koleos_obd_gauge_merged.bin` — single USB full-flash image starting at `0x0`:

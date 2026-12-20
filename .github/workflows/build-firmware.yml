@@ -47,6 +47,9 @@ jobs:
       - name: Build ESP32-S3 firmware
         run: |
           . /opt/esp/idf/export.sh
+          # The v5.5.1 image ships idf-component-manager 2.3.0, which re-solves
+          # LVGL to 9.x during the Kconfig retry and breaks this LVGL 8 project.
+          python -m pip install "idf-component-manager==2.5.3"
           idf.py -C firmware set-target esp32s3
           idf.py -C firmware build
 
