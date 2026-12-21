@@ -123,7 +123,7 @@ Palette: background `#000000`, normal `#18D97A` / `#38BDF8`, secondary `#8E9299`
 All five pages stay inside the 466×466 circular safe zone. Labels are English only.
 
 - **P1 Main:** outer RPM arc `0–6500` filled by rpm, colored by speed (green at 0 km/h, blue at 80, yellow at 120, red from 160); status line, 96 px speed, `km/h`, cyan gear badge, coolant and fuel readouts, footer voltage and odometer. CVT oil stays off P1 unless over threshold, then a tappable `CVT` badge opens P3.
-- **P2 TPMS:** `TPMS` title, cyan top-down SUV wireframe, inward FL/FR/RL/RR cards with pressure, `°C`, and `OK` / `LOW` / `OFFLINE` pills. Offline uses a red empty frame. Footer: `TPMS: NORMAL | 4-WHEEL` or a warning summary.
+- **P2 TPMS:** `TPMS` title, cyan top-down SUV wireframe, and borderless inward FL/FR/RL/RR readouts. Each wheel shows the name, a 36 px pressure value, and `bar` plus `°C`. Normal pressure is green, low/high/hot is amber, and an offline wheel shows `--` with `OFFLINE` in red. Footer: `TPMS OK`, `CHECK PRESSURE`, or `SENSOR OFFLINE`.
 - **P3:** `TELEMETRY & POWER`, attitude crosshair with pitch/roll, steering arc, amber battery card, cyan CVT/load card, caption `KOLEOS CMF LIVE`.
 - **P4 G-Meter:** radar dial with `0.5G` / `1.0G` / `1.5G` rings, `ACCEL`/`BRAKE`/`L`/`R` axes, live ball coloured by magnitude, fading trail, `TOTAL` / `LAT` / `LON` / `PEAK` readouts, and a `ZERO` pill.
 - **P5 OTA:** `OTA UPDATE`, firmware version and running slot, status badge, progress bar, and `AP OTA` / `URL OTA` / `STOP`. Wi-Fi stays off until a P5 start button is pressed.

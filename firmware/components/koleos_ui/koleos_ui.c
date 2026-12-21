@@ -69,9 +69,6 @@ static lv_obj_t *s_tire_name[4];
 static lv_obj_t *s_tire_press[4];
 static lv_obj_t *s_tire_temp[4];
 static lv_obj_t *s_tpms_status;
-static bool s_tire_offline[4];
-static bool s_tire_drawn_offline[4];
-static bool s_p2_drawn;
 
 static lv_obj_t *s_att_meter;
 static lv_obj_t *s_cross_h;
@@ -405,34 +402,6 @@ static lv_obj_t *make_att_mark(lv_obj_t *page, const char *text, lv_coord_t dx, 
     return lbl;
 }
 
-static void on_tire_draw(lv_event_t *e)
-{
-    int i = (int)(intptr_t)lv_event_get_user_data(e);
-    if (i < 0 || i > 3 || !s_tire_offline[i]) {
-        return;
-    }
-    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
-    lv_obj_t *card = lv_event_get_target(e);
-    lv_area_t a;
-    lv_obj_get_coords(card, &a);
-
-    lv_draw_line_dsc_t dsc;
-    lv_draw_line_dsc_init(&dsc);
-    dsc.color = COL_RED;
-    dsc.width = 2;
-    dsc.dash_width = 5;
-    dsc.dash_gap = 4;
-
-    lv_point_t top[2] = {{a.x1 + 8, a.y1 + 1}, {a.x2 - 8, a.y1 + 1}};
-    lv_point_t bot[2] = {{a.x1 + 8, a.y2 - 1}, {a.x2 - 8, a.y2 - 1}};
-    lv_point_t left[2] = {{a.x1 + 1, a.y1 + 8}, {a.x1 + 1, a.y2 - 8}};
-    lv_point_t right[2] = {{a.x2 - 1, a.y1 + 8}, {a.x2 - 1, a.y2 - 8}};
-    lv_draw_line(draw_ctx, &dsc, &top[0], &top[1]);
-    lv_draw_line(draw_ctx, &dsc, &bot[0], &bot[1]);
-    lv_draw_line(draw_ctx, &dsc, &left[0], &left[1]);
-    lv_draw_line(draw_ctx, &dsc, &right[0], &right[1]);
-}
-
 static void build_p1(lv_obj_t *page)
 {
     s_rpm_arc = make_arc(page, 438, 135, 45, COL_RPM_BG, COL_OK, 22);
@@ -501,27 +470,38 @@ static void build_p1(lv_obj_t *page)
 static void build_tire_card(lv_obj_t *page, int i, lv_coord_t x, lv_coord_t y)
 {
     static const char *names[4] = {"FL", "FR", "RR", "RL"};
+    bool left = (i == 0 || i == 3);
+    lv_align_t align = left ? LV_ALIGN_TOP_RIGHT : LV_ALIGN_TOP_LEFT;
+    lv_text_align_t text_align = left ? LV_TEXT_ALIGN_RIGHT : LV_TEXT_ALIGN_LEFT;
 
     s_tire_card[i] = lv_obj_create(page);
-    lv_obj_set_size(s_tire_card[i], 108, 82);
+    lv_obj_set_size(s_tire_card[i], 112, 92);
     lv_obj_set_pos(s_tire_card[i], x, y);
-    lv_obj_set_style_bg_color(s_tire_card[i], COL_CARD, 0);
-    lv_obj_set_style_border_color(s_tire_card[i], COL_OK, 0);
-    lv_obj_set_style_border_width(s_tire_card[i], 2, 0);
-    lv_obj_set_style_radius(s_tire_card[i], 14, 0);
-    lv_obj_set_style_pad_all(s_tire_card[i], 6, 0);
+    lv_obj_set_style_bg_opa(s_tire_card[i], LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_tire_card[i], 0, 0);
+    lv_obj_set_style_outline_width(s_tire_card[i], 0, 0);
+    lv_obj_set_style_shadow_width(s_tire_card[i], 0, 0);
+    lv_obj_set_style_pad_all(s_tire_card[i], 0, 0);
     lv_obj_clear_flag(s_tire_card[i], LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_event_cb(s_tire_card[i], on_tire_draw, LV_EVENT_DRAW_POST, (void *)(intptr_t)i);
+    lv_obj_clear_flag(s_tire_card[i], LV_OBJ_FLAG_CLICKABLE);
 
     s_tire_name[i] = make_label(s_tire_card[i], &lv_font_montserrat_18, COL_SEC);
     lv_label_set_text(s_tire_name[i], names[i]);
-    lv_obj_align(s_tire_name[i], LV_ALIGN_TOP_LEFT, 2, 0);
+    lv_obj_set_width(s_tire_name[i], 112);
+    lv_obj_set_style_text_align(s_tire_name[i], text_align, 0);
+    lv_obj_align(s_tire_name[i], align, 0, 0);
 
-    s_tire_press[i] = make_label(s_tire_card[i], &lv_font_montserrat_18, COL_WHITE);
-    lv_obj_align(s_tire_press[i], LV_ALIGN_TOP_LEFT, 2, 22);
+    s_tire_press[i] = make_label(s_tire_card[i], &lv_font_montserrat_36, COL_OK);
+    lv_label_set_text(s_tire_press[i], "--");
+    lv_obj_set_width(s_tire_press[i], 112);
+    lv_obj_set_style_text_align(s_tire_press[i], text_align, 0);
+    lv_obj_align(s_tire_press[i], align, 0, 20);
 
     s_tire_temp[i] = make_label(s_tire_card[i], &lv_font_montserrat_18, COL_SEC);
-    lv_obj_align(s_tire_temp[i], LV_ALIGN_TOP_LEFT, 2, 44);
+    lv_label_set_text(s_tire_temp[i], "bar  --°C");
+    lv_obj_set_width(s_tire_temp[i], 112);
+    lv_obj_set_style_text_align(s_tire_temp[i], text_align, 0);
+    lv_obj_align(s_tire_temp[i], align, 0, 64);
 }
 
 static void build_p2(lv_obj_t *page)
@@ -535,11 +515,11 @@ static void build_p2(lv_obj_t *page)
     lv_obj_align(s_car_img, LV_ALIGN_CENTER, 0, 6);
     lv_obj_clear_flag(s_car_img, LV_OBJ_FLAG_CLICKABLE);
 
-    /* Cards stay inside radius 220 and clear of the photo car. */
-    build_tire_card(page, 0, 70, 98);
-    build_tire_card(page, 1, 288, 98);
-    build_tire_card(page, 2, 288, 258);
-    build_tire_card(page, 3, 70, 258);
+    /* Borderless readouts stay inside the 466 px circle and clear of the car. */
+    build_tire_card(page, 0, 64, 90);
+    build_tire_card(page, 1, 290, 90);
+    build_tire_card(page, 2, 290, 256);
+    build_tire_card(page, 3, 64, 256);
 
     s_tpms_status = make_label(page, &lv_font_montserrat_24, COL_OK);
     lv_label_set_text(s_tpms_status, "TPMS OK");
@@ -1142,33 +1122,25 @@ static void update_p2(const vehicle_telemetry_t *t)
         const koleos_tire_t *tire = &t->tire[i];
         bool offline = !tire->online || !tire->pressure_valid ||
                        tire->pressure_raw == KOLEOS_TPMS_OFFLINE_RAW;
-        bool offline_changed = !s_p2_drawn || s_tire_drawn_offline[i] != offline;
-        s_tire_offline[i] = offline;
-        s_tire_drawn_offline[i] = offline;
         if (offline) {
             static const char *wheel_name[4] = {"FL", "FR", "RR", "RL"};
             offline_n++;
             set_label_text(s_tire_name[i], wheel_name[i]);
-            set_text_color(s_tire_name[i], COL_WHITE);
-            set_label_text(s_tire_press[i], "OFFLINE");
+            set_text_color(s_tire_name[i], COL_SEC);
+            set_label_text(s_tire_press[i], "--");
             set_text_color(s_tire_press[i], COL_RED);
-            set_label_text(s_tire_temp[i], "");
-            set_border_width(s_tire_card[i], 0);
-            if (offline_changed) {
-                lv_obj_invalidate(s_tire_card[i]);
-            }
+            set_label_text(s_tire_temp[i], "OFFLINE");
+            set_text_color(s_tire_temp[i], COL_RED);
             continue;
         }
 
-        set_border_width(s_tire_card[i], 2);
         set_text_color(s_tire_name[i], COL_SEC);
-        snprintf(buf, sizeof(buf), "%.2f bar", tire->pressure_bar);
+        snprintf(buf, sizeof(buf), "%.2f", tire->pressure_bar);
         set_label_text(s_tire_press[i], buf);
-        set_text_color(s_tire_press[i], COL_WHITE);
         if (tire->temp_valid && isfinite(tire->temp_c)) {
-            snprintf(buf, sizeof(buf), "%ld°C", (long)lroundf(tire->temp_c));
+            snprintf(buf, sizeof(buf), "bar  %ld°C", (long)lroundf(tire->temp_c));
         } else {
-            snprintf(buf, sizeof(buf), "--°C");
+            snprintf(buf, sizeof(buf), "bar  --°C");
         }
         set_label_text(s_tire_temp[i], buf);
 
@@ -1177,14 +1149,9 @@ static void update_p2(const vehicle_telemetry_t *t)
         if (warn) {
             warn_n++;
         }
-        lv_color_t c = warn ? COL_AMBER : COL_OK;
-        set_border_color(s_tire_card[i], c);
+        set_text_color(s_tire_press[i], warn ? COL_AMBER : COL_OK);
         set_text_color(s_tire_temp[i], warn ? COL_AMBER : COL_SEC);
-        if (offline_changed) {
-            lv_obj_invalidate(s_tire_card[i]);
-        }
     }
-    s_p2_drawn = true;
 
     if (offline_n > 0) {
         set_label_text(s_tpms_status, "SENSOR OFFLINE");
