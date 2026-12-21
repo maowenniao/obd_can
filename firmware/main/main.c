@@ -18,6 +18,7 @@
 static const char *TAG = "koleos";
 
 static koleos_fsm_t s_fsm;
+static bool s_input_busy;
 
 static uint32_t now_ms(void)
 {
@@ -58,7 +59,10 @@ static void ui_task(void *arg)
 #if CONFIG_KOLEOS_DEMO_MODE
         koleos_can_inject_demo(t);
 #endif
-        (void)koleos_imu_sample();
+        /* Touch CST9217 and QMI8658 share I2C GPIO 14/15. Leave the bus free while a swipe is active. */
+        if (!s_input_busy) {
+            (void)koleos_imu_sample();
+        }
 
         koleos_snapshot_t snap;
         koleos_can_snapshot(&snap);
@@ -82,9 +86,12 @@ static void ui_task(void *arg)
 #endif
 
         koleos_attitude_t att = {0};
-        bool imu_ok = koleos_board_read_attitude(&att);
+        bool imu_ok = false;
+        if (!s_input_busy) {
+            imu_ok = koleos_board_read_attitude(&att);
+        }
 
-        if (!hour_valid || (t - last_hour_ms) >= 45000u) {
+        if (!s_input_busy && (!hour_valid || (t - last_hour_ms) >= 45000u)) {
             hour = koleos_board_hour_local();
             last_hour_ms = t;
             hour_valid = true;
@@ -94,7 +101,10 @@ static void ui_task(void *arg)
         koleos_ota_snapshot(&ota);
 
         if (koleos_board_lock()) {
-            koleos_ui_tick(&snap, &s_fsm, &ota, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
+            s_input_busy = koleos_ui_input_busy();
+            if (!s_input_busy) {
+                koleos_ui_tick(&snap, &s_fsm, &ota, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
+            }
             koleos_board_unlock();
         }
 
