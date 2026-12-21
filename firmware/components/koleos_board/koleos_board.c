@@ -230,11 +230,40 @@ bool koleos_board_init(void)
         return false;
     }
 
-    lv_display_t *disp = bsp_display_start();
+    /* Upside-down mount: rotate the UI and touch 180°.
+     *
+     * Waveshare BSP 3.0.1 drives this QSPI CO5300 through esp_lvgl_adapter
+     * PANEL_IF_OTHER. That path ignores adapter/LVGL software rotation
+     * (sw_rotate is unset, and lv_disp_set_rotation(LV_DISP_ROT_180) would
+     * only invert LVGL pointer coordinates). CO5300 implements hardware
+     * MADCTL mirror, and CST9217 has no HW mirror callbacks, so
+     * esp_lcd_touch applies mirror_x/y in software.
+     *
+     * Display: bsp_display_rotation_set(BSP_DISPLAY_ROTATE_180) writes
+     * MADCTL 0xC0, the same MX|MY bits as esp_lcd_panel_mirror(true, true).
+     * Touch: BSP defaults are mirror_x=1, mirror_y=1; 180° inverts both so
+     * taps and swipes stay aligned with the rotated pixels.
+     */
+    bsp_display_cfg_t disp_cfg = {
+        .lv_adapter_cfg = ESP_LV_ADAPTER_DEFAULT_CONFIG(),
+        .rotation = ESP_LV_ADAPTER_ROTATE_0,
+        .tear_avoid_mode = ESP_LV_ADAPTER_TEAR_AVOID_MODE_NONE,
+        .touch_flags = {
+            .swap_xy = 0,
+            .mirror_x = 0,
+            .mirror_y = 0,
+        },
+    };
+    lv_display_t *disp = bsp_display_start_with_config(&disp_cfg);
     if (disp == NULL) {
         ESP_LOGE(TAG, "CO5300/CST9217 display start failed");
         return false;
     }
+    if (bsp_display_rotation_set(BSP_DISPLAY_ROTATE_180) != ESP_OK) {
+        ESP_LOGE(TAG, "CO5300 180° MADCTL rotation failed");
+        return false;
+    }
+    ESP_LOGI(TAG, "Display and CST9217 touch rotated 180° for upside-down mount");
     s_display_ready = true;
     koleos_board_set_brightness(80);
 
