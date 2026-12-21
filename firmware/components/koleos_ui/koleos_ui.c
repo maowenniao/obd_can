@@ -12,6 +12,8 @@
 #include "lvgl.h"
 #include "sdkconfig.h"
 
+LV_FONT_DECLARE(koleos_font_speed_96)
+
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -27,6 +29,10 @@
 #define COL_RPM_BG   lv_color_hex(0x1F2937)
 #define COL_FUEL_BG  lv_color_hex(0x1E293B)
 #define COL_TRACK    lv_color_hex(0x1F2937)
+#define COL_SPD_GREEN  lv_color_hex(0x18D97A)
+#define COL_SPD_BLUE   lv_color_hex(0x2F6BFF)
+#define COL_SPD_YELLOW lv_color_hex(0xF5D000)
+#define COL_SPD_RED    lv_color_hex(0xFF3B30)
 
 #define CVT_ALERT_C     105.0f
 #define COOLANT_WARN_C   98.0f
@@ -35,7 +41,6 @@
 #define TPMS_HIGH_BAR     3.0f
 #define TPMS_HOT_C       75.0f
 #define FUEL_AMBER_PCT   18.0f
-#define RPM_RED          5500
 
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
@@ -164,6 +169,34 @@ static void set_arc_color(lv_obj_t *arc, lv_color_t color)
         return;
     }
     lv_obj_set_style_arc_color(arc, color, LV_PART_INDICATOR);
+}
+
+static lv_color_t rpm_arc_color_for_speed(float kmh)
+{
+    lv_color_t from;
+    lv_color_t to;
+    float t;
+
+    if (!isfinite(kmh) || kmh <= 0.0f) {
+        return COL_SPD_GREEN;
+    }
+    if (kmh >= 160.0f) {
+        return COL_SPD_RED;
+    }
+    if (kmh < 80.0f) {
+        from = COL_SPD_GREEN;
+        to = COL_SPD_BLUE;
+        t = kmh / 80.0f;
+    } else if (kmh < 120.0f) {
+        from = COL_SPD_BLUE;
+        to = COL_SPD_YELLOW;
+        t = (kmh - 80.0f) / 40.0f;
+    } else {
+        from = COL_SPD_YELLOW;
+        to = COL_SPD_RED;
+        t = (kmh - 120.0f) / 40.0f;
+    }
+    return lv_color_mix(to, from, (uint8_t)(t * 255.0f + 0.5f));
 }
 
 static void set_border_width(lv_obj_t *obj, lv_coord_t width)
@@ -366,7 +399,7 @@ static void on_att_tick(lv_event_t *e)
 
 static lv_obj_t *make_att_mark(lv_obj_t *page, const char *text, lv_coord_t dx, lv_coord_t dy)
 {
-    lv_obj_t *lbl = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_obj_t *lbl = make_label(page, &lv_font_montserrat_18, COL_SEC);
     lv_label_set_text(lbl, text);
     lv_obj_align_to(lbl, s_att_meter, LV_ALIGN_CENTER, dx, dy);
     return lbl;
@@ -407,56 +440,56 @@ static void build_p1(lv_obj_t *page)
 
     s_fuel_arc = make_arc(page, 384, 55, 125, COL_FUEL_BG, COL_INFO, 12);
 
-    s_status = make_label(page, &lv_font_montserrat_16, COL_OK);
+    s_status = make_label(page, &lv_font_montserrat_24, COL_OK);
     lv_label_set_text(s_status, "OBD OK");
-    lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -78);
+    lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -71);
 
-    s_speed = make_label(page, &lv_font_montserrat_48, COL_WHITE);
+    s_speed = make_label(page, &koleos_font_speed_96, COL_WHITE);
     lv_label_set_text(s_speed, "0");
     lv_obj_align(s_speed, LV_ALIGN_CENTER, 0, -16);
 
-    lv_obj_t *unit = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_obj_t *unit = make_label(page, &lv_font_montserrat_20, COL_SEC);
     lv_label_set_text(unit, "km/h");
-    lv_obj_align(unit, LV_ALIGN_CENTER, 0, 18);
+    lv_obj_align(unit, LV_ALIGN_CENTER, 0, 36);
 
     lv_obj_t *gear_box = lv_obj_create(page);
-    lv_obj_set_size(gear_box, 76, 54);
-    lv_obj_align(gear_box, LV_ALIGN_CENTER, 0, 68);
+    lv_obj_set_size(gear_box, 88, 58);
+    lv_obj_align(gear_box, LV_ALIGN_CENTER, 0, 82);
     lv_obj_set_style_bg_color(gear_box, COL_CARD, 0);
     lv_obj_set_style_border_color(gear_box, COL_INFO, 0);
     lv_obj_set_style_border_width(gear_box, 2, 0);
     lv_obj_set_style_radius(gear_box, 12, 0);
     lv_obj_set_style_pad_all(gear_box, 0, 0);
     lv_obj_clear_flag(gear_box, LV_OBJ_FLAG_SCROLLABLE);
-    s_gear = make_label(gear_box, &lv_font_montserrat_28, COL_WHITE);
+    s_gear = make_label(gear_box, &lv_font_montserrat_32, COL_WHITE);
     lv_label_set_text(s_gear, "-");
     lv_obj_center(s_gear);
 
-    s_cool_val = make_label(page, &lv_font_montserrat_20, COL_INFO);
+    s_cool_val = make_label(page, &lv_font_montserrat_28, COL_INFO);
     lv_label_set_text(s_cool_val, "--°C");
     lv_obj_set_style_text_align(s_cool_val, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(s_cool_val, LV_ALIGN_BOTTOM_LEFT, 108, -118);
-    s_cool_cap = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_obj_align(s_cool_val, LV_ALIGN_BOTTOM_LEFT, 78, -168);
+    s_cool_cap = make_label(page, &lv_font_montserrat_18, COL_SEC);
     lv_label_set_text(s_cool_cap, "COOLANT");
-    lv_obj_align(s_cool_cap, LV_ALIGN_BOTTOM_LEFT, 100, -94);
+    lv_obj_align(s_cool_cap, LV_ALIGN_BOTTOM_LEFT, 72, -141);
 
-    s_fuel_val = make_label(page, &lv_font_montserrat_20, COL_INFO);
+    s_fuel_val = make_label(page, &lv_font_montserrat_28, COL_INFO);
     lv_label_set_text(s_fuel_val, "-- L");
     lv_obj_set_style_text_align(s_fuel_val, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -108, -118);
-    s_fuel_cap = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -78, -168);
+    s_fuel_cap = make_label(page, &lv_font_montserrat_18, COL_SEC);
     lv_label_set_text(s_fuel_cap, "FUEL");
-    lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -118, -94);
+    lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -72, -141);
 
-    s_footer = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    s_footer = make_label(page, &lv_font_montserrat_20, COL_SEC);
     lv_label_set_text(s_footer, "--.-V  |  -- km");
-    lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -70);
+    lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -94);
 
     s_alert = lv_btn_create(page);
-    lv_obj_set_size(s_alert, 52, 22);
-    lv_obj_align(s_alert, LV_ALIGN_TOP_RIGHT, -92, 118);
+    lv_obj_set_size(s_alert, 64, 28);
+    lv_obj_align(s_alert, LV_ALIGN_TOP_RIGHT, -92, 108);
     lv_obj_set_style_bg_color(s_alert, COL_AMBER, 0);
-    lv_obj_set_style_radius(s_alert, 11, 0);
+    lv_obj_set_style_radius(s_alert, 14, 0);
     lv_obj_t *al = lv_label_create(s_alert);
     lv_label_set_text(al, "CVT");
     lv_obj_set_style_text_color(al, COL_BG, 0);
@@ -480,20 +513,20 @@ static void build_tire_card(lv_obj_t *page, int i, lv_coord_t x, lv_coord_t y)
     lv_obj_clear_flag(s_tire_card[i], LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_event_cb(s_tire_card[i], on_tire_draw, LV_EVENT_DRAW_POST, (void *)(intptr_t)i);
 
-    s_tire_name[i] = make_label(s_tire_card[i], &lv_font_montserrat_14, COL_SEC);
+    s_tire_name[i] = make_label(s_tire_card[i], &lv_font_montserrat_18, COL_SEC);
     lv_label_set_text(s_tire_name[i], names[i]);
     lv_obj_align(s_tire_name[i], LV_ALIGN_TOP_LEFT, 2, 0);
 
-    s_tire_press[i] = make_label(s_tire_card[i], &lv_font_montserrat_14, COL_WHITE);
-    lv_obj_align(s_tire_press[i], LV_ALIGN_TOP_LEFT, 2, 20);
+    s_tire_press[i] = make_label(s_tire_card[i], &lv_font_montserrat_18, COL_WHITE);
+    lv_obj_align(s_tire_press[i], LV_ALIGN_TOP_LEFT, 2, 22);
 
-    s_tire_temp[i] = make_label(s_tire_card[i], &lv_font_montserrat_14, COL_SEC);
-    lv_obj_align(s_tire_temp[i], LV_ALIGN_TOP_LEFT, 2, 40);
+    s_tire_temp[i] = make_label(s_tire_card[i], &lv_font_montserrat_18, COL_SEC);
+    lv_obj_align(s_tire_temp[i], LV_ALIGN_TOP_LEFT, 2, 44);
 }
 
 static void build_p2(lv_obj_t *page)
 {
-    lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
+    lv_obj_t *title = make_label(page, &lv_font_montserrat_24, COL_WHITE);
     lv_label_set_text(title, "TPMS");
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
 
@@ -508,9 +541,9 @@ static void build_p2(lv_obj_t *page)
     build_tire_card(page, 2, 288, 258);
     build_tire_card(page, 3, 70, 258);
 
-    s_tpms_status = make_label(page, &lv_font_montserrat_14, COL_OK);
+    s_tpms_status = make_label(page, &lv_font_montserrat_24, COL_OK);
     lv_label_set_text(s_tpms_status, "TPMS OK");
-    lv_obj_align(s_tpms_status, LV_ALIGN_BOTTOM_MID, 0, -32);
+    lv_obj_align(s_tpms_status, LV_ALIGN_BOTTOM_MID, 0, -40);
 }
 
 static lv_obj_t *make_card(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_color_t accent)
@@ -529,9 +562,9 @@ static lv_obj_t *make_card(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_colo
 
 static void build_p3(lv_obj_t *page)
 {
-    lv_obj_t *title = make_label(page, &lv_font_montserrat_14, COL_WHITE);
+    lv_obj_t *title = make_label(page, &lv_font_montserrat_20, COL_WHITE);
     lv_label_set_text(title, "TELEMETRY & POWER");
-    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 26);
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 32);
 
     s_steer_arc = lv_arc_create(page);
     lv_obj_set_size(s_steer_arc, 96, 96);
@@ -548,16 +581,16 @@ static void build_p3(lv_obj_t *page)
     lv_obj_set_style_arc_color(s_steer_arc, COL_INFO, LV_PART_INDICATOR);
     lv_obj_set_style_bg_opa(s_steer_arc, LV_OPA_TRANSP, 0);
 
-    lv_obj_t *steer_cap = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_obj_t *steer_cap = make_label(page, &lv_font_montserrat_18, COL_SEC);
     lv_label_set_text(steer_cap, "STEERING");
-    lv_obj_align(steer_cap, LV_ALIGN_LEFT_MID, 40, -82);
-    s_steer_val = make_label(page, &lv_font_montserrat_14, COL_INFO);
+    lv_obj_align(steer_cap, LV_ALIGN_LEFT_MID, 40, -94);
+    s_steer_val = make_label(page, &lv_font_montserrat_18, COL_INFO);
     lv_label_set_text(s_steer_val, "STR --");
-    lv_obj_align(s_steer_val, LV_ALIGN_LEFT_MID, 36, 8);
+    lv_obj_align(s_steer_val, LV_ALIGN_LEFT_MID, 40, 16);
 
     s_att_meter = lv_meter_create(page);
     lv_obj_set_size(s_att_meter, 214, 214);
-    lv_obj_align(s_att_meter, LV_ALIGN_TOP_MID, 18, 44);
+    lv_obj_align(s_att_meter, LV_ALIGN_TOP_MID, 18, 58);
     lv_obj_set_style_bg_opa(s_att_meter, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_att_meter, 0, 0);
     lv_obj_clear_flag(s_att_meter, LV_OBJ_FLAG_CLICKABLE);
@@ -589,10 +622,10 @@ static void build_p3(lv_obj_t *page)
     lv_obj_set_style_line_rounded(s_cross_h, true, 0);
     lv_obj_set_style_line_rounded(s_cross_v, true, 0);
 
-    s_pitch_lbl = make_label(page, &lv_font_montserrat_14, COL_WHITE);
-    lv_obj_align_to(s_pitch_lbl, s_att_meter, LV_ALIGN_OUT_BOTTOM_MID, -42, 4);
-    s_roll_lbl = make_label(page, &lv_font_montserrat_14, COL_INFO);
-    lv_obj_align_to(s_roll_lbl, s_att_meter, LV_ALIGN_OUT_BOTTOM_MID, 46, 4);
+    s_pitch_lbl = make_label(page, &lv_font_montserrat_18, COL_WHITE);
+    lv_obj_align_to(s_pitch_lbl, s_att_meter, LV_ALIGN_OUT_BOTTOM_MID, -74, 2);
+    s_roll_lbl = make_label(page, &lv_font_montserrat_18, COL_INFO);
+    lv_obj_align_to(s_roll_lbl, s_att_meter, LV_ALIGN_OUT_BOTTOM_MID, 54, 2);
 
     lv_obj_t *batt = make_card(page, 58, 300, COL_AMBER);
     s_batt_line = make_label(batt, &lv_font_montserrat_14, COL_AMBER);
@@ -1248,7 +1281,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
 
     if (s_page == 0) {
         lv_arc_set_value(s_rpm_arc, rpm_i);
-        set_arc_color(s_rpm_arc, rpm_i >= RPM_RED ? COL_RED : COL_OK);
+        set_arc_color(s_rpm_arc, rpm_arc_color_for_speed(s_disp_speed));
 
         bool eco = !t->accel_pct.valid || t->accel_pct.value < 40.0f;
 #if CONFIG_KOLEOS_DEMO_MODE
