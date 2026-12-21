@@ -81,14 +81,14 @@ The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing,
 
 | Device | Driver |
 | --- | --- |
-| CO5300 466×466 AMOLED + CST9217 touch | `waveshare/esp32_s3_touch_amoled_1_75` 3.0.1 (`bsp_display_start`) |
+| CO5300 466×466 AMOLED + CST9217 touch | `waveshare/esp32_s3_touch_amoled_1_75` 3.0.1 (`bsp_display_start_with_config`, 180° MADCTL + inverted touch mirrors) |
 | Shared I2C GPIO 14/15 | BSP `bsp_i2c_init` |
 | AXP2101 | Local I2C driver on the shared bus, chip-id `0x4A`, VBAT ADC |
 | QMI8658 | `koleos_imu` on the shared BSP I2C bus, `waveshare/qmi8658` 2.0.2, address `0x6B`, ±4 g |
 | PCF85063 | `waveshare/pcf85063a` 2.1.0, address `0x51` |
 | ES8311 + NS4150B | BSP `bsp_audio_codec_speaker_init` |
 
-LVGL flush, touch input, and the LVGL task come from the BSP / `esp_lvgl_adapter`. Brightness uses CO5300 command `0x51`. P3 roll/pitch and the P4 G-Meter come from QMI8658 accelerometer samples. The IMU driver reuses the BSP I2C handle and does not re-init GPIO 14/15. Day/night brightness reads the RTC hour. Alert chimes play an 880 Hz tone through ES8311.
+LVGL flush, touch input, and the LVGL task come from the BSP / `esp_lvgl_adapter`. The panel is mounted upside-down, so `koleos_board_init()` rotates the CO5300 180° with MADCTL `0xC0` and inverts the CST9217 `mirror_x`/`mirror_y` flags from the BSP defaults. Brightness uses CO5300 command `0x51`. P3 roll/pitch and the P4 G-Meter come from QMI8658 accelerometer samples. The IMU driver reuses the BSP I2C handle and does not re-init GPIO 14/15. Day/night brightness reads the RTC hour. Alert chimes play an 880 Hz tone through ES8311.
 
 The first flash of a physical board still needs on-hardware confirmation of touch orientation, speaker volume, and RTC time. This tree has not been run on the Waveshare board.
 
