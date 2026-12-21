@@ -59,6 +59,12 @@ static void ui_task(void *arg)
 #if CONFIG_KOLEOS_DEMO_MODE
         koleos_can_inject_demo(t);
 #endif
+        /* Sample swipe state first so IMU/UI work stays off Core 1 for the
+         * whole drag and snap animation. */
+        if (koleos_board_lock()) {
+            s_input_busy = koleos_ui_input_busy();
+            koleos_board_unlock();
+        }
         /* Touch CST9217 and QMI8658 share I2C GPIO 14/15. Leave the bus free while a swipe is active. */
         if (!s_input_busy) {
             (void)koleos_imu_sample();
@@ -100,7 +106,7 @@ static void ui_task(void *arg)
         koleos_ota_snapshot_t ota;
         koleos_ota_snapshot(&ota);
 
-        if (koleos_board_lock()) {
+        if (!s_input_busy && koleos_board_lock()) {
             s_input_busy = koleos_ui_input_busy();
             if (!s_input_busy) {
                 koleos_ui_tick(&snap, &s_fsm, &ota, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
@@ -113,7 +119,9 @@ static void ui_task(void *arg)
             enter_deep_sleep();
         }
 
-        vTaskDelay(pdMS_TO_TICKS(30));
+        /* Yield so the Core 1 LVGL task can finish the swipe without waiting
+         * on koleos_board_lock() for a telemetry redraw. */
+        vTaskDelay(pdMS_TO_TICKS(s_input_busy ? 10 : 30));
     }
 }
 
