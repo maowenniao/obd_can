@@ -402,10 +402,10 @@ static void on_tire_draw(lv_event_t *e)
 
 static void build_p1(lv_obj_t *page)
 {
-    s_rpm_arc = make_arc(page, 430, 135, 45, COL_RPM_BG, COL_OK, 14);
+    s_rpm_arc = make_arc(page, 438, 135, 45, COL_RPM_BG, COL_OK, 22);
     lv_arc_set_range(s_rpm_arc, 0, 6500);
 
-    s_fuel_arc = make_arc(page, 392, 55, 125, COL_FUEL_BG, COL_INFO, 6);
+    s_fuel_arc = make_arc(page, 384, 55, 125, COL_FUEL_BG, COL_INFO, 12);
 
     s_status = make_label(page, &lv_font_montserrat_16, COL_OK);
     lv_label_set_text(s_status, "OBD OK");
@@ -450,7 +450,7 @@ static void build_p1(lv_obj_t *page)
 
     s_footer = make_label(page, &lv_font_montserrat_14, COL_SEC);
     lv_label_set_text(s_footer, "--.-V  |  -- km");
-    lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -52);
+    lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -70);
 
     s_alert = lv_btn_create(page);
     lv_obj_set_size(s_alert, 52, 22);
@@ -542,8 +542,8 @@ static void build_p3(lv_obj_t *page)
     lv_arc_set_value(s_steer_arc, 50);
     lv_obj_remove_style(s_steer_arc, NULL, LV_PART_KNOB);
     lv_obj_clear_flag(s_steer_arc, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_style_arc_width(s_steer_arc, 7, LV_PART_MAIN);
-    lv_obj_set_style_arc_width(s_steer_arc, 7, LV_PART_INDICATOR);
+    lv_obj_set_style_arc_width(s_steer_arc, 12, LV_PART_MAIN);
+    lv_obj_set_style_arc_width(s_steer_arc, 12, LV_PART_INDICATOR);
     lv_obj_set_style_arc_color(s_steer_arc, COL_TRACK, LV_PART_MAIN);
     lv_obj_set_style_arc_color(s_steer_arc, COL_INFO, LV_PART_INDICATOR);
     lv_obj_set_style_bg_opa(s_steer_arc, LV_OPA_TRANSP, 0);
@@ -584,8 +584,8 @@ static void build_p3(lv_obj_t *page)
     s_cross_v = lv_line_create(page);
     lv_obj_set_style_line_color(s_cross_h, COL_AMBER, 0);
     lv_obj_set_style_line_color(s_cross_v, COL_INFO, 0);
-    lv_obj_set_style_line_width(s_cross_h, 3, 0);
-    lv_obj_set_style_line_width(s_cross_v, 2, 0);
+    lv_obj_set_style_line_width(s_cross_h, 4, 0);
+    lv_obj_set_style_line_width(s_cross_v, 3, 0);
     lv_obj_set_style_line_rounded(s_cross_h, true, 0);
     lv_obj_set_style_line_rounded(s_cross_v, true, 0);
 
@@ -847,18 +847,18 @@ static void build_p5(lv_obj_t *page)
     lv_obj_align(s_ota_info, LV_ALIGN_TOP_MID, 0, 124);
 
     s_ota_bar = lv_bar_create(page);
-    lv_obj_set_size(s_ota_bar, 240, 14);
+    lv_obj_set_size(s_ota_bar, 240, 20);
     lv_obj_align(s_ota_bar, LV_ALIGN_TOP_MID, 0, 158);
     lv_bar_set_range(s_ota_bar, 0, 100);
     lv_bar_set_value(s_ota_bar, 0, LV_ANIM_OFF);
     lv_obj_set_style_bg_color(s_ota_bar, COL_TRACK, LV_PART_MAIN);
     lv_obj_set_style_bg_color(s_ota_bar, COL_INFO, LV_PART_INDICATOR);
-    lv_obj_set_style_radius(s_ota_bar, 7, LV_PART_MAIN);
-    lv_obj_set_style_radius(s_ota_bar, 7, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(s_ota_bar, 10, LV_PART_MAIN);
+    lv_obj_set_style_radius(s_ota_bar, 10, LV_PART_INDICATOR);
 
     s_ota_pct = make_label(page, &lv_font_montserrat_16, COL_WHITE);
     lv_label_set_text(s_ota_pct, "0%");
-    lv_obj_align(s_ota_pct, LV_ALIGN_TOP_MID, 0, 180);
+    lv_obj_align(s_ota_pct, LV_ALIGN_TOP_MID, 0, 186);
 
     s_ota_ap = make_ota_btn(page, "AP OTA", COL_INFO, -68, 220, on_ota_ap);
     s_ota_url = make_ota_btn(page, "URL OTA", COL_AMBER, 68, 220, on_ota_url);
