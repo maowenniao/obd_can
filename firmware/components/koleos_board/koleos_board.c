@@ -32,12 +32,29 @@ static _Atomic bool s_sleep_requested;
 #define M_PI 3.14159265358979323846
 #endif
 
+static float chime_envelope(int idx, int samples, int fade_samples)
+{
+    if (fade_samples <= 0) {
+        return 1.0f;
+    }
+    if (idx < fade_samples) {
+        return (float)idx / (float)fade_samples;
+    }
+    if (idx >= samples - fade_samples) {
+        return (float)(samples - 1 - idx) / (float)fade_samples;
+    }
+    return 1.0f;
+}
+
 static void chime_task(void *arg)
 {
     (void)arg;
     const int sample_rate = 22050;
     const int samples = sample_rate / 8; /* 125 ms */
-    static int16_t buf[256];
+    const int fade_samples = sample_rate / 100; /* 10 ms */
+    const int silence_samples = (sample_rate * 40) / 1000; /* 40 ms */
+    const int frames_per_chunk = 128;
+    static int16_t buf[256]; /* 128 interleaved stereo frames */
 
     while (1) {
         if (!s_chime_sem || xSemaphoreTake(s_chime_sem, portMAX_DELAY) != pdTRUE) {
@@ -50,35 +67,59 @@ static void chime_task(void *arg)
             xSemaphoreGive(s_spk_mux);
             continue;
         }
-        if (!s_codec_open) {
-            esp_codec_dev_sample_info_t fs = {
-                .sample_rate = sample_rate,
-                .channel = 1,
-                .bits_per_sample = 16,
-            };
-            if (esp_codec_dev_open(s_spk, &fs) != ESP_OK) {
-                ESP_LOGW(TAG, "ES8311 open failed");
-                xSemaphoreGive(s_spk_mux);
-                continue;
-            }
-            s_codec_open = true;
+
+        esp_codec_dev_sample_info_t fs = {
+            .sample_rate = 22050,
+            .channel = 2,
+            .bits_per_sample = 16,
+        };
+        if (esp_codec_dev_open(s_spk, &fs) != ESP_OK) {
+            ESP_LOGW(TAG, "ES8311 open failed");
+            xSemaphoreGive(s_spk_mux);
+            continue;
         }
+        s_codec_open = true;
+        (void)esp_codec_dev_set_out_vol(s_spk, 70);
+        (void)esp_codec_dev_set_out_mute(s_spk, false);
+
         int written = 0;
         while (written < samples) {
             int n = samples - written;
-            if (n > 256) {
-                n = 256;
+            if (n > frames_per_chunk) {
+                n = frames_per_chunk;
             }
             for (int i = 0; i < n; ++i) {
-                float t = (float)(written + i) / (float)sample_rate;
-                buf[i] = (int16_t)(sinf(2.0f * (float)M_PI * 880.0f * t) * 12000.0f);
+                int idx = written + i;
+                float t = (float)idx / (float)sample_rate;
+                float env = chime_envelope(idx, samples, fade_samples);
+                int16_t sample = (int16_t)(sinf(2.0f * (float)M_PI * 880.0f * t) * 12000.0f * env);
+                buf[2 * i] = sample;
+                buf[2 * i + 1] = sample;
             }
             if (atomic_load(&s_sleep_requested) ||
-                esp_codec_dev_write(s_spk, buf, n * (int)sizeof(int16_t)) != ESP_OK) {
+                esp_codec_dev_write(s_spk, buf, n * 2 * (int)sizeof(int16_t)) != ESP_OK) {
                 break;
             }
             written += n;
         }
+
+        memset(buf, 0, sizeof(buf));
+        int flushed = 0;
+        while (flushed < silence_samples) {
+            int n = silence_samples - flushed;
+            if (n > frames_per_chunk) {
+                n = frames_per_chunk;
+            }
+            if (atomic_load(&s_sleep_requested) ||
+                esp_codec_dev_write(s_spk, buf, n * 2 * (int)sizeof(int16_t)) != ESP_OK) {
+                break;
+            }
+            flushed += n;
+        }
+
+        (void)esp_codec_dev_set_out_mute(s_spk, true);
+        (void)esp_codec_dev_close(s_spk);
+        s_codec_open = false;
         xSemaphoreGive(s_spk_mux);
     }
 }
@@ -229,7 +270,7 @@ bool koleos_board_init(void)
     if (s_spk == NULL) {
         ESP_LOGW(TAG, "ES8311 speaker init failed");
     } else {
-        (void)esp_codec_dev_set_out_vol(s_spk, 70);
+        (void)esp_codec_dev_set_out_mute(s_spk, true);
         s_chime_sem = xSemaphoreCreateBinary();
         s_spk_mux = xSemaphoreCreateMutex();
         if (!s_chime_sem || !s_spk_mux) {
