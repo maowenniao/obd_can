@@ -2,6 +2,7 @@
 
 #include "axp2101.h"
 #include "bsp/esp-bsp.h"
+#include "lvgl.h"
 #include "esp_codec_dev.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -195,6 +196,19 @@ bool koleos_board_init(void)
     }
     s_display_ready = true;
     koleos_board_set_brightness(80);
+
+    /* 30 ms touch/refresh periods make the tileview trail the finger. */
+    if (koleos_board_lock()) {
+        lv_disp_t *lv_disp = lv_disp_get_default();
+        if (lv_disp && lv_disp->refr_timer) {
+            lv_timer_set_period(lv_disp->refr_timer, 10);
+        }
+        lv_indev_t *indev = bsp_display_get_input_dev();
+        if (indev && indev->driver && indev->driver->read_timer) {
+            lv_timer_set_period(indev->driver->read_timer, 10);
+        }
+        koleos_board_unlock();
+    }
 
     i2c_master_bus_handle_t bus = bsp_i2c_get_handle();
 

@@ -107,6 +107,14 @@ static float s_trail_lon[7];
 static int s_trail_n;
 static float s_disp_lat;
 static float s_disp_lon;
+static lv_coord_t s_gm_ball_dx;
+static lv_coord_t s_gm_ball_dy;
+static bool s_gm_ball_placed;
+static lv_coord_t s_gm_trail_dx[7];
+static lv_coord_t s_gm_trail_dy[7];
+static bool s_gm_trail_placed[7];
+static float s_cross_pitch = 1.0e9f;
+static float s_cross_roll = 1.0e9f;
 
 static float s_disp_rpm;
 static float s_disp_speed;
@@ -121,6 +129,127 @@ static bool s_chime_armed = true;
 static float damp(float cur, float tgt)
 {
     return cur + (tgt - cur) * 0.28f;
+}
+
+static void set_label_text(lv_obj_t *lbl, const char *text)
+{
+    const char *cur;
+    if (lbl == NULL || text == NULL) {
+        return;
+    }
+    cur = lv_label_get_text(lbl);
+    if (cur && strcmp(cur, text) == 0) {
+        return;
+    }
+    lv_label_set_text(lbl, text);
+}
+
+static void set_text_color(lv_obj_t *obj, lv_color_t color)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_text_color(obj, 0).full == color.full) {
+        return;
+    }
+    lv_obj_set_style_text_color(obj, color, 0);
+}
+
+static void set_arc_color(lv_obj_t *arc, lv_color_t color)
+{
+    if (arc == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_arc_color(arc, LV_PART_INDICATOR).full == color.full) {
+        return;
+    }
+    lv_obj_set_style_arc_color(arc, color, LV_PART_INDICATOR);
+}
+
+static void set_border_width(lv_obj_t *obj, lv_coord_t width)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_border_width(obj, 0) == width) {
+        return;
+    }
+    lv_obj_set_style_border_width(obj, width, 0);
+}
+
+static void set_border_color(lv_obj_t *obj, lv_color_t color)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_border_color(obj, 0).full == color.full) {
+        return;
+    }
+    lv_obj_set_style_border_color(obj, color, 0);
+}
+
+static void set_bg_color(lv_obj_t *obj, lv_color_t color)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_bg_color(obj, 0).full == color.full) {
+        return;
+    }
+    lv_obj_set_style_bg_color(obj, color, 0);
+}
+
+static void set_shadow_color(lv_obj_t *obj, lv_color_t color)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_shadow_color(obj, 0).full == color.full) {
+        return;
+    }
+    lv_obj_set_style_shadow_color(obj, color, 0);
+}
+
+static void set_bg_opa(lv_obj_t *obj, lv_opa_t opa)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_bg_opa(obj, 0) == opa) {
+        return;
+    }
+    lv_obj_set_style_bg_opa(obj, opa, 0);
+}
+
+static void set_obj_hidden(lv_obj_t *obj, bool hidden)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_has_flag(obj, LV_OBJ_FLAG_HIDDEN) == hidden) {
+        return;
+    }
+    if (hidden) {
+        lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
+    } else {
+        lv_obj_clear_flag(obj, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+bool koleos_ui_input_busy(void)
+{
+    if (s_tv && lv_obj_is_scrolling(s_tv)) {
+        return true;
+    }
+    lv_indev_t *indev = lv_indev_get_next(NULL);
+    while (indev) {
+        if (lv_indev_get_type(indev) == LV_INDEV_TYPE_POINTER &&
+            indev->proc.state == LV_INDEV_STATE_PRESSED) {
+            return true;
+        }
+        indev = lv_indev_get_next(indev);
+    }
+    return false;
 }
 
 static lv_obj_t *make_label(lv_obj_t *parent, const lv_font_t *font, lv_color_t color)
@@ -767,32 +896,38 @@ static void update_p5(const koleos_ota_snapshot_t *ota)
     snprintf(buf, sizeof(buf), "v%s · %s",
              ota->version[0] ? ota->version : "1.0",
              ota->slot[0] ? ota->slot : "ota_0");
-    lv_label_set_text(s_ota_ver, buf);
+    set_label_text(s_ota_ver, buf);
 
     color = ota_state_color(ota->state);
-    lv_label_set_text(s_ota_status, koleos_ota_state_label(ota->state));
-    lv_obj_set_style_text_color(s_ota_status, color, 0);
-    lv_obj_set_style_border_color(s_ota_badge, color, 0);
+    set_label_text(s_ota_status, koleos_ota_state_label(ota->state));
+    set_text_color(s_ota_status, color);
+    set_border_color(s_ota_badge, color);
 
     if (ota->info[0] != '\0') {
-        lv_label_set_text(s_ota_info, ota->info);
+        set_label_text(s_ota_info, ota->info);
     } else {
-        lv_label_set_text(s_ota_info, "Wi-Fi off");
+        set_label_text(s_ota_info, "Wi-Fi off");
     }
-    lv_obj_set_style_text_color(s_ota_info, ota->wifi_on ? COL_INFO : COL_SEC, 0);
+    set_text_color(s_ota_info, ota->wifi_on ? COL_INFO : COL_SEC);
 
-    lv_bar_set_value(s_ota_bar, ota->progress, LV_ANIM_OFF);
+    if (lv_bar_get_value(s_ota_bar) != (int32_t)ota->progress) {
+        lv_bar_set_value(s_ota_bar, ota->progress, LV_ANIM_OFF);
+    }
     snprintf(buf, sizeof(buf), "%u%%", (unsigned)ota->progress);
-    lv_label_set_text(s_ota_pct, buf);
+    set_label_text(s_ota_pct, buf);
 
     if (ota->active) {
-        lv_obj_set_style_border_color(s_ota_stop, COL_RED, 0);
-        lv_obj_set_style_text_color(lv_obj_get_child(s_ota_stop, 0), COL_RED, 0);
-        lv_obj_clear_state(s_ota_stop, LV_STATE_DISABLED);
+        set_border_color(s_ota_stop, COL_RED);
+        set_text_color(lv_obj_get_child(s_ota_stop, 0), COL_RED);
+        if (lv_obj_has_state(s_ota_stop, LV_STATE_DISABLED)) {
+            lv_obj_clear_state(s_ota_stop, LV_STATE_DISABLED);
+        }
     } else {
-        lv_obj_set_style_border_color(s_ota_stop, COL_SEC, 0);
-        lv_obj_set_style_text_color(lv_obj_get_child(s_ota_stop, 0), COL_SEC, 0);
-        lv_obj_add_state(s_ota_stop, LV_STATE_DISABLED);
+        set_border_color(s_ota_stop, COL_SEC);
+        set_text_color(lv_obj_get_child(s_ota_stop, 0), COL_SEC);
+        if (!lv_obj_has_state(s_ota_stop, LV_STATE_DISABLED)) {
+            lv_obj_add_state(s_ota_stop, LV_STATE_DISABLED);
+        }
     }
 }
 
@@ -800,13 +935,19 @@ static void update_p4(const vehicle_telemetry_t *t)
 {
     char buf[32];
     if (!t->imu_valid) {
-        lv_label_set_text(s_gm_total, "TOTAL --");
-        lv_label_set_text(s_gm_lat, "LAT --");
-        lv_label_set_text(s_gm_lon, "LON --");
-        lv_label_set_text(s_gm_peak, "PEAK --");
-        lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, 0, 0);
+        set_label_text(s_gm_total, "TOTAL --");
+        set_label_text(s_gm_lat, "LAT --");
+        set_label_text(s_gm_lon, "LON --");
+        set_label_text(s_gm_peak, "PEAK --");
+        if (!s_gm_ball_placed || s_gm_ball_dx != 0 || s_gm_ball_dy != 0) {
+            lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, 0, 0);
+            s_gm_ball_dx = 0;
+            s_gm_ball_dy = 0;
+            s_gm_ball_placed = true;
+        }
         for (int i = 0; i < 7; ++i) {
-            lv_obj_add_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
+            set_obj_hidden(s_gm_trail[i], true);
+            s_gm_trail_placed[i] = false;
         }
         return;
     }
@@ -816,21 +957,26 @@ static void update_p4(const vehicle_telemetry_t *t)
     float total = koleos_imu_total_g(s_disp_lat, s_disp_lon);
 
     snprintf(buf, sizeof(buf), "TOTAL %.2f", t->total_g);
-    lv_label_set_text(s_gm_total, buf);
-    lv_obj_set_style_text_color(s_gm_total, g_ball_color(t->total_g), 0);
+    set_label_text(s_gm_total, buf);
+    set_text_color(s_gm_total, g_ball_color(t->total_g));
     snprintf(buf, sizeof(buf), "LAT %+.2f", t->lat_g);
-    lv_label_set_text(s_gm_lat, buf);
+    set_label_text(s_gm_lat, buf);
     snprintf(buf, sizeof(buf), "LON %+.2f", t->lon_g);
-    lv_label_set_text(s_gm_lon, buf);
+    set_label_text(s_gm_lon, buf);
     snprintf(buf, sizeof(buf), "PEAK %.2f", t->peak_total_g);
-    lv_label_set_text(s_gm_peak, buf);
+    set_label_text(s_gm_peak, buf);
 
     lv_coord_t dx = 0, dy = 0;
     g_to_dial(s_disp_lat, s_disp_lon, 112, &dx, &dy);
-    lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, dx, dy);
+    if (!s_gm_ball_placed || s_gm_ball_dx != dx || s_gm_ball_dy != dy) {
+        lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, dx, dy);
+        s_gm_ball_dx = dx;
+        s_gm_ball_dy = dy;
+        s_gm_ball_placed = true;
+    }
     lv_color_t bc = g_ball_color(total);
-    lv_obj_set_style_bg_color(s_gm_ball, bc, 0);
-    lv_obj_set_style_shadow_color(s_gm_ball, bc, 0);
+    set_bg_color(s_gm_ball, bc);
+    set_shadow_color(s_gm_ball, bc);
 
     if (s_trail_n < 7) {
         s_trail_lat[s_trail_n] = s_disp_lat;
@@ -846,16 +992,22 @@ static void update_p4(const vehicle_telemetry_t *t)
     }
     for (int i = 0; i < 7; ++i) {
         if (i >= s_trail_n) {
-            lv_obj_add_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
+            set_obj_hidden(s_gm_trail[i], true);
+            s_gm_trail_placed[i] = false;
             continue;
         }
         lv_coord_t tx = 0, ty = 0;
         g_to_dial(s_trail_lat[i], s_trail_lon[i], 112, &tx, &ty);
-        lv_obj_clear_flag(s_gm_trail[i], LV_OBJ_FLAG_HIDDEN);
-        lv_obj_align(s_gm_trail[i], LV_ALIGN_CENTER, tx, ty);
+        set_obj_hidden(s_gm_trail[i], false);
+        if (!s_gm_trail_placed[i] || s_gm_trail_dx[i] != tx || s_gm_trail_dy[i] != ty) {
+            lv_obj_align(s_gm_trail[i], LV_ALIGN_CENTER, tx, ty);
+            s_gm_trail_dx[i] = tx;
+            s_gm_trail_dy[i] = ty;
+            s_gm_trail_placed[i] = true;
+        }
         lv_opa_t opa = (lv_opa_t)(30 + (i * 18));
-        lv_obj_set_style_bg_opa(s_gm_trail[i], opa, 0);
-        lv_obj_set_style_bg_color(s_gm_trail[i], g_ball_color(koleos_imu_total_g(s_trail_lat[i], s_trail_lon[i])), 0);
+        set_bg_opa(s_gm_trail[i], opa);
+        set_bg_color(s_gm_trail[i], g_ball_color(koleos_imu_total_g(s_trail_lat[i], s_trail_lon[i])));
     }
 }
 
@@ -963,29 +1115,29 @@ static void update_p2(const vehicle_telemetry_t *t)
         if (offline) {
             static const char *wheel_name[4] = {"FL", "FR", "RR", "RL"};
             offline_n++;
-            lv_label_set_text(s_tire_name[i], wheel_name[i]);
-            lv_obj_set_style_text_color(s_tire_name[i], COL_WHITE, 0);
-            lv_label_set_text(s_tire_press[i], "OFFLINE");
-            lv_obj_set_style_text_color(s_tire_press[i], COL_RED, 0);
-            lv_label_set_text(s_tire_temp[i], "");
-            lv_obj_set_style_border_width(s_tire_card[i], 0, 0);
+            set_label_text(s_tire_name[i], wheel_name[i]);
+            set_text_color(s_tire_name[i], COL_WHITE);
+            set_label_text(s_tire_press[i], "OFFLINE");
+            set_text_color(s_tire_press[i], COL_RED);
+            set_label_text(s_tire_temp[i], "");
+            set_border_width(s_tire_card[i], 0);
             if (offline_changed) {
                 lv_obj_invalidate(s_tire_card[i]);
             }
             continue;
         }
 
-        lv_obj_set_style_border_width(s_tire_card[i], 2, 0);
-        lv_obj_set_style_text_color(s_tire_name[i], COL_SEC, 0);
+        set_border_width(s_tire_card[i], 2);
+        set_text_color(s_tire_name[i], COL_SEC);
         snprintf(buf, sizeof(buf), "%.2f bar", tire->pressure_bar);
-        lv_label_set_text(s_tire_press[i], buf);
-        lv_obj_set_style_text_color(s_tire_press[i], COL_WHITE, 0);
+        set_label_text(s_tire_press[i], buf);
+        set_text_color(s_tire_press[i], COL_WHITE);
         if (tire->temp_valid && isfinite(tire->temp_c)) {
             snprintf(buf, sizeof(buf), "%ld°C", (long)lroundf(tire->temp_c));
         } else {
             snprintf(buf, sizeof(buf), "--°C");
         }
-        lv_label_set_text(s_tire_temp[i], buf);
+        set_label_text(s_tire_temp[i], buf);
 
         bool warn = tire->pressure_bar < TPMS_LOW_BAR || tire->pressure_bar > TPMS_HIGH_BAR ||
                     (tire->temp_valid && tire->temp_c >= TPMS_HOT_C);
@@ -993,8 +1145,8 @@ static void update_p2(const vehicle_telemetry_t *t)
             warn_n++;
         }
         lv_color_t c = warn ? COL_AMBER : COL_OK;
-        lv_obj_set_style_border_color(s_tire_card[i], c, 0);
-        lv_obj_set_style_text_color(s_tire_temp[i], warn ? COL_AMBER : COL_SEC, 0);
+        set_border_color(s_tire_card[i], c);
+        set_text_color(s_tire_temp[i], warn ? COL_AMBER : COL_SEC);
         if (offline_changed) {
             lv_obj_invalidate(s_tire_card[i]);
         }
@@ -1002,14 +1154,14 @@ static void update_p2(const vehicle_telemetry_t *t)
     s_p2_drawn = true;
 
     if (offline_n > 0) {
-        lv_label_set_text(s_tpms_status, "SENSOR OFFLINE");
-        lv_obj_set_style_text_color(s_tpms_status, COL_RED, 0);
+        set_label_text(s_tpms_status, "SENSOR OFFLINE");
+        set_text_color(s_tpms_status, COL_RED);
     } else if (warn_n > 0) {
-        lv_label_set_text(s_tpms_status, "CHECK PRESSURE");
-        lv_obj_set_style_text_color(s_tpms_status, COL_AMBER, 0);
+        set_label_text(s_tpms_status, "CHECK PRESSURE");
+        set_text_color(s_tpms_status, COL_AMBER);
     } else {
-        lv_label_set_text(s_tpms_status, "TPMS OK");
-        lv_obj_set_style_text_color(s_tpms_status, COL_OK, 0);
+        set_label_text(s_tpms_status, "TPMS OK");
+        set_text_color(s_tpms_status, COL_OK);
     }
 }
 
@@ -1039,6 +1191,13 @@ static void update_crosshair(float pitch, float roll)
     if (dy < -28) {
         dy = -28;
     }
+    if (s_cross_pitch == pitch && s_cross_roll == roll &&
+        s_cross_h_pts[0].x == (lv_coord_t)(cx - 52 + dx) &&
+        s_cross_h_pts[0].y == (lv_coord_t)(cy + dy)) {
+        return;
+    }
+    s_cross_pitch = pitch;
+    s_cross_roll = roll;
     s_cross_h_pts[0].x = cx - 52 + dx;
     s_cross_h_pts[0].y = cy + dy;
     s_cross_h_pts[1].x = cx + 52 + dx;
@@ -1058,6 +1217,9 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     const vehicle_telemetry_t *t;
     char buf[48];
     if (snap == NULL || fsm == NULL) {
+        return;
+    }
+    if (koleos_ui_input_busy()) {
         return;
     }
     t = &snap->telem;
@@ -1086,60 +1248,60 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
 
     if (s_page == 0) {
         lv_arc_set_value(s_rpm_arc, rpm_i);
-        lv_obj_set_style_arc_color(s_rpm_arc, rpm_i >= RPM_RED ? COL_RED : COL_OK, LV_PART_INDICATOR);
+        set_arc_color(s_rpm_arc, rpm_i >= RPM_RED ? COL_RED : COL_OK);
 
         bool eco = !t->accel_pct.valid || t->accel_pct.value < 40.0f;
 #if CONFIG_KOLEOS_DEMO_MODE
-        lv_label_set_text(s_status, eco ? "ECO  DEMO" : "DEMO MODE");
-        lv_obj_set_style_text_color(s_status, COL_AMBER, 0);
+        set_label_text(s_status, eco ? "ECO  DEMO" : "DEMO MODE");
+        set_text_color(s_status, COL_AMBER);
 #else
         if (!snap->can_alive) {
-            lv_label_set_text(s_status, "NO LINK");
-            lv_obj_set_style_text_color(s_status, COL_RED, 0);
+            set_label_text(s_status, "NO LINK");
+            set_text_color(s_status, COL_RED);
         } else if (eco) {
-            lv_label_set_text(s_status, "ECO  OBD");
-            lv_obj_set_style_text_color(s_status, COL_OK, 0);
+            set_label_text(s_status, "ECO  OBD");
+            set_text_color(s_status, COL_OK);
         } else {
-            lv_label_set_text(s_status, "OBD OK");
-            lv_obj_set_style_text_color(s_status, COL_OK, 0);
+            set_label_text(s_status, "OBD OK");
+            set_text_color(s_status, COL_OK);
         }
 #endif
 
         snprintf(buf, sizeof(buf), "%.0f", s_disp_speed);
-        lv_label_set_text(s_speed, t->speed_kmh.valid ? buf : "--");
-        lv_label_set_text(s_gear, t->gear_valid ? koleos_gear_label(t->gear) : "-");
+        set_label_text(s_speed, t->speed_kmh.valid ? buf : "--");
+        set_label_text(s_gear, t->gear_valid ? koleos_gear_label(t->gear) : "-");
 
         if (t->coolant_c.valid && isfinite(s_disp_cool)) {
             snprintf(buf, sizeof(buf), "%ld°C", (long)lroundf(s_disp_cool));
-            lv_label_set_text(s_cool_val, buf);
+            set_label_text(s_cool_val, buf);
             lv_color_t c = COL_INFO;
             if (s_disp_cool >= COOLANT_CRIT_C) {
                 c = COL_RED;
             } else if (s_disp_cool >= COOLANT_WARN_C) {
                 c = COL_AMBER;
             }
-            lv_obj_set_style_text_color(s_cool_val, c, 0);
+            set_text_color(s_cool_val, c);
         } else {
-            lv_label_set_text(s_cool_val, "--°C");
-            lv_obj_set_style_text_color(s_cool_val, COL_INFO, 0);
+            set_label_text(s_cool_val, "--°C");
+            set_text_color(s_cool_val, COL_INFO);
         }
 
         if (snap->fuel.show_dashes) {
-            lv_label_set_text(s_fuel_val, "-- L");
-            lv_obj_set_style_text_color(s_fuel_val, COL_INFO, 0);
+            set_label_text(s_fuel_val, "-- L");
+            set_text_color(s_fuel_val, COL_INFO);
             lv_arc_set_value(s_fuel_arc, 0);
-            lv_obj_set_style_arc_color(s_fuel_arc, COL_INFO, LV_PART_INDICATOR);
+            set_arc_color(s_fuel_arc, COL_INFO);
         } else {
             snprintf(buf, sizeof(buf), "%.0f L", snap->fuel.liters);
-            lv_label_set_text(s_fuel_val, buf);
+            set_label_text(s_fuel_val, buf);
             lv_color_t fc = COL_INFO;
             if (snap->fuel.red) {
                 fc = COL_RED;
             } else if (snap->fuel.percent <= FUEL_AMBER_PCT || snap->fuel.amber) {
                 fc = COL_AMBER;
             }
-            lv_obj_set_style_text_color(s_fuel_val, fc, 0);
-            lv_obj_set_style_arc_color(s_fuel_arc, fc, LV_PART_INDICATOR);
+            set_text_color(s_fuel_val, fc);
+            set_arc_color(s_fuel_arc, fc);
             lv_arc_set_value(s_fuel_arc, (int)s_disp_fuel_pct);
         }
 
@@ -1153,18 +1315,18 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         } else {
             snprintf(buf, sizeof(buf), "--.-V  |  -- km");
         }
-        lv_label_set_text(s_footer, buf);
+        set_label_text(s_footer, buf);
     }
 
     bool cvt_alert = t->cvt_oil_c.valid && t->cvt_oil_c.value >= CVT_ALERT_C;
     if (cvt_alert) {
-        lv_obj_clear_flag(s_alert, LV_OBJ_FLAG_HIDDEN);
+        set_obj_hidden(s_alert, false);
         if (s_chime_armed) {
             koleos_board_chime();
             s_chime_armed = false;
         }
     } else {
-        lv_obj_add_flag(s_alert, LV_OBJ_FLAG_HIDDEN);
+        set_obj_hidden(s_alert, true);
         s_chime_armed = true;
     }
 
@@ -1195,18 +1357,18 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (s_page == 2) {
         if (imu_valid) {
             snprintf(buf, sizeof(buf), "PITCH %+.1f°", s_disp_pitch);
-            lv_label_set_text(s_pitch_lbl, buf);
+            set_label_text(s_pitch_lbl, buf);
             snprintf(buf, sizeof(buf), "ROLL %+.1f°", s_disp_roll);
-            lv_label_set_text(s_roll_lbl, buf);
+            set_label_text(s_roll_lbl, buf);
             update_crosshair(s_disp_pitch, s_disp_roll);
         } else {
-            lv_label_set_text(s_pitch_lbl, "PITCH --");
-            lv_label_set_text(s_roll_lbl, "ROLL --");
+            set_label_text(s_pitch_lbl, "PITCH --");
+            set_label_text(s_roll_lbl, "ROLL --");
         }
 
         if (t->steer_deg.valid) {
             snprintf(buf, sizeof(buf), "STR %+.1f°", s_disp_steer);
-            lv_label_set_text(s_steer_val, buf);
+            set_label_text(s_steer_val, buf);
             int sp = (int)(((s_disp_steer + 45.0f) / 90.0f) * 100.0f);
             if (sp < 0) {
                 sp = 0;
@@ -1216,7 +1378,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             }
             lv_arc_set_value(s_steer_arc, sp);
         } else {
-            lv_label_set_text(s_steer_val, "STR --");
+            set_label_text(s_steer_val, "STR --");
             lv_arc_set_value(s_steer_arc, 50);
         }
 
@@ -1242,47 +1404,47 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         } else {
             snprintf(buf, sizeof(buf), "--.-V  SOC --%%");
         }
-        lv_label_set_text(s_batt_line, buf);
+        set_label_text(s_batt_line, buf);
 
         if (t->cvt_oil_c.valid && isfinite(t->cvt_oil_c.value)) {
             snprintf(buf, sizeof(buf), "CVT %ld°C", (long)lroundf(t->cvt_oil_c.value));
-            lv_label_set_text(s_cvt_line, buf);
-            lv_obj_set_style_text_color(s_cvt_line, t->cvt_oil_c.value >= CVT_ALERT_C ? COL_RED : COL_OK, 0);
+            set_label_text(s_cvt_line, buf);
+            set_text_color(s_cvt_line, t->cvt_oil_c.value >= CVT_ALERT_C ? COL_RED : COL_OK);
         } else {
-            lv_label_set_text(s_cvt_line, "CVT --°C");
-            lv_obj_set_style_text_color(s_cvt_line, COL_OK, 0);
+            set_label_text(s_cvt_line, "CVT --°C");
+            set_text_color(s_cvt_line, COL_OK);
         }
     }
 
     if (fsm->show_summary) {
-        lv_obj_clear_flag(s_summary_bg, LV_OBJ_FLAG_HIDDEN);
+        set_obj_hidden(s_summary_bg, false);
         if (t->max_coolant_valid && isfinite(t->max_coolant_c)) {
             snprintf(buf, sizeof(buf), "MAX COOLANT  %ld°C", (long)lroundf(t->max_coolant_c));
         } else {
             snprintf(buf, sizeof(buf), "MAX COOLANT  --");
         }
-        lv_label_set_text(s_sum_cool, buf);
+        set_label_text(s_sum_cool, buf);
         if (t->max_cvt_valid && isfinite(t->max_cvt_c)) {
             snprintf(buf, sizeof(buf), "MAX CVT  %ld°C", (long)lroundf(t->max_cvt_c));
         } else {
             snprintf(buf, sizeof(buf), "MAX CVT  --");
         }
-        lv_label_set_text(s_sum_cvt, buf);
+        set_label_text(s_sum_cvt, buf);
         if (t->trip_voltage_valid) {
             snprintf(buf, sizeof(buf), "BATT  %.1fV", t->trip_voltage_v);
         } else {
             snprintf(buf, sizeof(buf), "BATT  --");
         }
-        lv_label_set_text(s_sum_volt, buf);
+        set_label_text(s_sum_volt, buf);
     } else {
-        lv_obj_add_flag(s_summary_bg, LV_OBJ_FLAG_HIDDEN);
+        set_obj_hidden(s_summary_bg, true);
     }
 
     if (fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP) {
-        lv_obj_clear_flag(s_fade, LV_OBJ_FLAG_HIDDEN);
+        set_obj_hidden(s_fade, false);
         lv_opa_t opa = (lv_opa_t)(((100 - fsm->fade_pct) * 255) / 100);
-        lv_obj_set_style_bg_opa(s_fade, opa, 0);
+        set_bg_opa(s_fade, opa);
     } else {
-        lv_obj_add_flag(s_fade, LV_OBJ_FLAG_HIDDEN);
+        set_obj_hidden(s_fade, true);
     }
 }
