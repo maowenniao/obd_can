@@ -12,7 +12,7 @@
 #include "lvgl.h"
 #include "sdkconfig.h"
 
-LV_FONT_DECLARE(koleos_font_speed_96)
+LV_FONT_DECLARE(koleos_font_speed_128)
 
 #include <math.h>
 #include <stdio.h>
@@ -229,17 +229,6 @@ static void set_bg_color(lv_obj_t *obj, lv_color_t color)
     lv_obj_set_style_bg_color(obj, color, 0);
 }
 
-static void set_shadow_color(lv_obj_t *obj, lv_color_t color)
-{
-    if (obj == NULL) {
-        return;
-    }
-    if (lv_obj_get_style_shadow_color(obj, 0).full == color.full) {
-        return;
-    }
-    lv_obj_set_style_shadow_color(obj, color, 0);
-}
-
 static void set_bg_opa(lv_obj_t *obj, lv_opa_t opa)
 {
     if (obj == NULL) {
@@ -268,8 +257,32 @@ static void set_obj_hidden(lv_obj_t *obj, bool hidden)
 
 bool koleos_ui_input_busy(void)
 {
-    if (s_tv && lv_obj_is_scrolling(s_tv)) {
-        return true;
+    if (s_tv) {
+        /* lv_obj_is_scrolling() is true only while the finger still owns the
+         * drag. Tileview snap uses lv_obj_scroll_by(..., LV_ANIM_ON) after
+         * release, which clears the indev scroll object before the ease-out
+         * finishes. Treat an unfinished snap as busy so telemetry redraws
+         * cannot stall the page animation. */
+        if (lv_obj_is_scrolling(s_tv)) {
+            return true;
+        }
+        lv_point_t scroll_end;
+        lv_obj_get_scroll_end(s_tv, &scroll_end);
+        if (scroll_end.x != lv_obj_get_scroll_x(s_tv) ||
+            scroll_end.y != lv_obj_get_scroll_y(s_tv)) {
+            return true;
+        }
+        lv_coord_t page_w = lv_obj_get_content_width(s_tv);
+        lv_coord_t scroll_x = lv_obj_get_scroll_x(s_tv);
+        if (page_w > 0) {
+            lv_coord_t rem = scroll_x % page_w;
+            if (rem < 0) {
+                rem += page_w;
+            }
+            if (rem != 0) {
+                return true;
+            }
+        }
     }
     lv_indev_t *indev = lv_indev_get_next(NULL);
     while (indev) {
@@ -411,19 +424,19 @@ static void build_p1(lv_obj_t *page)
 
     s_status = make_label(page, &lv_font_montserrat_24, COL_OK);
     lv_label_set_text(s_status, "OBD OK");
-    lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -71);
+    lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -140);
 
-    s_speed = make_label(page, &koleos_font_speed_96, COL_WHITE);
+    s_speed = make_label(page, &koleos_font_speed_128, COL_WHITE);
     lv_label_set_text(s_speed, "0");
-    lv_obj_align(s_speed, LV_ALIGN_CENTER, 0, -16);
+    lv_obj_align(s_speed, LV_ALIGN_CENTER, 0, -50);
 
     lv_obj_t *unit = make_label(page, &lv_font_montserrat_20, COL_SEC);
     lv_label_set_text(unit, "km/h");
-    lv_obj_align(unit, LV_ALIGN_CENTER, 0, 36);
+    lv_obj_align(unit, LV_ALIGN_CENTER, 0, 20);
 
     lv_obj_t *gear_box = lv_obj_create(page);
     lv_obj_set_size(gear_box, 88, 58);
-    lv_obj_align(gear_box, LV_ALIGN_CENTER, 0, 82);
+    lv_obj_align(gear_box, LV_ALIGN_CENTER, 0, 70);
     lv_obj_set_style_bg_color(gear_box, COL_CARD, 0);
     lv_obj_set_style_border_color(gear_box, COL_INFO, 0);
     lv_obj_set_style_border_width(gear_box, 2, 0);
@@ -756,9 +769,11 @@ static void build_p4(lv_obj_t *page)
     lv_obj_set_style_bg_opa(s_gm_ball, LV_OPA_COVER, 0);
     lv_obj_set_style_border_color(s_gm_ball, COL_WHITE, 0);
     lv_obj_set_style_border_width(s_gm_ball, 2, 0);
-    lv_obj_set_style_shadow_width(s_gm_ball, 16, 0);
-    lv_obj_set_style_shadow_color(s_gm_ball, COL_INFO, 0);
-    lv_obj_set_style_shadow_opa(s_gm_ball, LV_OPA_60, 0);
+    lv_obj_set_style_outline_color(s_gm_ball, COL_INFO, 0);
+    lv_obj_set_style_outline_width(s_gm_ball, 3, 0);
+    lv_obj_set_style_outline_opa(s_gm_ball, LV_OPA_70, 0);
+    lv_obj_set_style_outline_pad(s_gm_ball, 1, 0);
+    lv_obj_set_style_shadow_width(s_gm_ball, 0, 0);
     lv_obj_clear_flag(s_gm_ball, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(s_gm_ball, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_align(s_gm_ball, LV_ALIGN_CENTER, 0, 0);
@@ -989,7 +1004,9 @@ static void update_p4(const vehicle_telemetry_t *t)
     }
     lv_color_t bc = g_ball_color(total);
     set_bg_color(s_gm_ball, bc);
-    set_shadow_color(s_gm_ball, bc);
+    if (lv_obj_get_style_outline_color(s_gm_ball, 0).full != bc.full) {
+        lv_obj_set_style_outline_color(s_gm_ball, bc, 0);
+    }
 
     if (s_trail_n < 7) {
         s_trail_lat[s_trail_n] = s_disp_lat;
@@ -1046,6 +1063,8 @@ void koleos_ui_init(void)
     lv_obj_set_style_border_width(s_tv, 0, 0);
     lv_obj_set_style_pad_all(s_tv, 0, 0);
     lv_obj_set_scrollbar_mode(s_tv, LV_SCROLLBAR_MODE_OFF);
+    lv_obj_clear_flag(s_tv, LV_OBJ_FLAG_SCROLL_ELASTIC);
+    lv_obj_add_flag(s_tv, LV_OBJ_FLAG_SCROLL_ONE);
     lv_obj_add_event_cb(s_tv, on_tile_changed, LV_EVENT_VALUE_CHANGED, NULL);
 
     s_pages[0] = lv_tileview_add_tile(s_tv, 0, 0, LV_DIR_RIGHT);

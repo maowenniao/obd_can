@@ -254,6 +254,14 @@ bool koleos_board_init(void)
             .mirror_y = 0,
         },
     };
+    /* Keep the LVGL worker on Core 1 with the UI task, above telemetry/chime,
+     * and poll at the adapter's lowest 1 ms delay so swipes stay on the finger.
+     * Draw buffers stay at the Waveshare BSP defaults: QSPI DMA, PSRAM,
+     * buffer_height 50, and double buffering. Those already fit octal PSRAM
+     * without taking internal DRAM. */
+    disp_cfg.lv_adapter_cfg.task_core_id = 1;
+    disp_cfg.lv_adapter_cfg.task_priority = 6;
+    disp_cfg.lv_adapter_cfg.task_min_delay_ms = 1;
     lv_display_t *disp = bsp_display_start_with_config(&disp_cfg);
     if (disp == NULL) {
         ESP_LOGE(TAG, "CO5300/CST9217 display start failed");
