@@ -1,5 +1,6 @@
 #include "koleos_ota_logic.h"
 
+#include <stdio.h>
 #include <string.h>
 
 static bool is_printable_ascii(unsigned char c)
@@ -195,4 +196,133 @@ const char *koleos_ota_state_label(koleos_ota_state_t state)
 bool koleos_ota_config_ready_for_url(const char *ssid, const char *url)
 {
     return koleos_ota_ssid_valid(ssid) && koleos_ota_url_valid(url);
+}
+
+bool koleos_ota_json_escape(const char *in, char *out, size_t out_len)
+{
+    size_t w = 0;
+    static const char hex[] = "0123456789abcdef";
+
+    if (out == NULL || out_len == 0) {
+        return false;
+    }
+    out[0] = '\0';
+    if (in == NULL) {
+        return false;
+    }
+    for (; *in != '\0'; ++in) {
+        unsigned char c = (unsigned char)*in;
+        char tmp[6];
+        size_t n;
+
+        if (c == '"' || c == '\\') {
+            tmp[0] = '\\';
+            tmp[1] = (char)c;
+            n = 2;
+        } else if (c < 0x20) {
+            tmp[0] = '\\';
+            tmp[1] = 'u';
+            tmp[2] = '0';
+            tmp[3] = '0';
+            tmp[4] = hex[(c >> 4) & 0x0F];
+            tmp[5] = hex[c & 0x0F];
+            n = 6;
+        } else {
+            tmp[0] = (char)c;
+            n = 1;
+        }
+        if (w + n + 1 > out_len) {
+            out[0] = '\0';
+            return false;
+        }
+        memcpy(out + w, tmp, n);
+        w += n;
+    }
+    out[w] = '\0';
+    return true;
+}
+
+size_t koleos_ota_scan_normalize(koleos_ota_scan_ap_t *aps, size_t count, size_t keep_max)
+{
+    size_t n = 0;
+
+    if (aps == NULL || count == 0) {
+        return 0;
+    }
+    for (size_t i = 0; i < count; ++i) {
+        size_t found;
+        if (aps[i].ssid[0] == '\0') {
+            continue;
+        }
+        aps[i].ssid[KOLEOS_OTA_SSID_MAX] = '\0';
+        found = n;
+        for (size_t j = 0; j < n; ++j) {
+            if (strcmp(aps[j].ssid, aps[i].ssid) == 0) {
+                found = j;
+                break;
+            }
+        }
+        if (found < n) {
+            if (aps[i].rssi > aps[found].rssi) {
+                aps[found] = aps[i];
+            }
+            continue;
+        }
+        if (n != i) {
+            aps[n] = aps[i];
+        }
+        n++;
+    }
+    for (size_t i = 1; i < n; ++i) {
+        koleos_ota_scan_ap_t key = aps[i];
+        size_t j = i;
+        while (j > 0 && aps[j - 1].rssi < key.rssi) {
+            aps[j] = aps[j - 1];
+            --j;
+        }
+        aps[j] = key;
+    }
+    if (keep_max > 0 && n > keep_max) {
+        n = keep_max;
+    }
+    return n;
+}
+
+bool koleos_ota_scan_json(const koleos_ota_scan_ap_t *aps, size_t count, char *out, size_t out_len)
+{
+    size_t used = 0;
+
+    if (out == NULL || out_len < 3) {
+        return false;
+    }
+    out[0] = '\0';
+    if (count > 0 && aps == NULL) {
+        return false;
+    }
+    out[used++] = '[';
+    for (size_t i = 0; i < count; ++i) {
+        char esc[KOLEOS_OTA_JSON_ESC_MAX + 1];
+        char item[KOLEOS_OTA_JSON_ESC_MAX + 48];
+        int n;
+
+        if (!koleos_ota_json_escape(aps[i].ssid, esc, sizeof(esc))) {
+            out[0] = '\0';
+            return false;
+        }
+        n = snprintf(item, sizeof(item), "%s{\"ssid\":\"%s\",\"rssi\":%d,\"auth\":%s}",
+                     i == 0 ? "" : ",", esc, aps[i].rssi, aps[i].auth ? "true" : "false");
+        if (n < 0 || (size_t)n >= sizeof(item) || used + (size_t)n + 2 > out_len) {
+            out[0] = '\0';
+            return false;
+        }
+        memcpy(out + used, item, (size_t)n);
+        used += (size_t)n;
+    }
+    if (used + 2 > out_len) {
+        out[0] = '\0';
+        return false;
+    }
+    out[used++] = ']';
+    out[used] = '\0';
+    return true;
 }
