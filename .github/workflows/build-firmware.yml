@@ -47,6 +47,7 @@ jobs:
       - name: Build ESP32-S3 firmware
         run: |
           . /opt/esp/idf/export.sh
+          python -m pip install --no-cache-dir "idf-component-manager==2.5.3"
           idf.py -C firmware set-target esp32s3
           idf.py -C firmware build
 
