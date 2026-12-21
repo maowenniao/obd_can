@@ -73,7 +73,7 @@ or:
 make -C host_tests test
 ```
 
-The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, the demo G-force trajectory, and OTA URL/SSID validation, progress clamping, state transitions, and sleep-inhibit logic.
+The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, the demo G-force trajectory, OTA URL/SSID validation, progress clamping, state transitions, sleep-inhibit logic, and SoftAP scan JSON escaping plus SSID dedup/sort.
 
 ## Board drivers
 
@@ -104,7 +104,7 @@ Ignition-off sequence: 10 consecutive seconds with no CAN frames → 2.5 s trip 
 
 The 16 MB flash uses a dual-OTA partition table (`ota_0` / `ota_1`, 4 MB each) with bootloader rollback. After `koleos_board_init()` succeeds, the running image is marked valid. Wi-Fi is not started at boot.
 
-- **AP OTA:** SoftAP `Koleos-OBD-OTA` (password `12345678`) and `http://192.168.4.1/` for `.bin` upload. The same page can save station SSID, password, and firmware URL to NVS namespace `koleos_ota`.
+- **AP OTA:** SoftAP `Koleos-OBD-OTA` (password `12345678`) and `http://192.168.4.1/` for `.bin` upload. SoftAP runs in APSTA so the page can scan nearby networks; pick a Station SSID from the list or type a hidden SSID, then save password and firmware URL to NVS namespace `koleos_ota`.
 - **URL OTA:** joins the saved station network and downloads with `esp_https_ota`. If NVS has no custom URL, the default is `https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin`. If SSID is empty, the screen shows `SET WIFI & URL IN AP`.
 - **STOP:** shuts down the HTTP server and Wi-Fi and returns to idle.
 

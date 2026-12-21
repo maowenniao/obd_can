@@ -46,6 +46,8 @@ static const char *TAG = "koleos_ota";
 #define KOLEOS_OTA_CHUNK           4096
 #define KOLEOS_OTA_STA_TIMEOUT_MS  18000
 #define KOLEOS_OTA_WORKER_STACK    10240
+#define KOLEOS_OTA_SCAN_JSON_MAX   6144
+#define KOLEOS_OTA_SCAN_WAIT_MS    20000
 #define KOLEOS_OTA_REQ_NONE        0
 #define KOLEOS_OTA_REQ_AP          1
 #define KOLEOS_OTA_REQ_URL         2
@@ -54,12 +56,14 @@ static const char *TAG = "koleos_ota";
 #define WIFI_FAIL_BIT              BIT1
 
 static SemaphoreHandle_t s_mux;
+static SemaphoreHandle_t s_scan_mux;
 static EventGroupHandle_t s_wifi_evt;
 static koleos_ota_snapshot_t s_snap;
 static _Atomic bool s_inited;
 static _Atomic bool s_active;
 static _Atomic bool s_flashing;
 static _Atomic bool s_abort;
+static _Atomic bool s_sta_connecting;
 static _Atomic int s_req;
 static _Atomic int s_state;
 static TaskHandle_t s_worker;
@@ -79,6 +83,9 @@ static uint8_t s_work[KOLEOS_OTA_CHUNK + 96];
 static char s_sta_ssid[KOLEOS_OTA_SSID_MAX + 1];
 static char s_sta_pass[KOLEOS_OTA_PASS_MAX];
 static char s_ota_url[KOLEOS_OTA_URL_MAX + 1];
+static wifi_ap_record_t s_scan_records[KOLEOS_OTA_SCAN_READ_MAX];
+static koleos_ota_scan_ap_t s_scan_aps[KOLEOS_OTA_SCAN_READ_MAX];
+static char s_scan_json[KOLEOS_OTA_SCAN_JSON_MAX];
 
 static const char INDEX_HTML[] =
     "<!DOCTYPE html><html><head><meta charset='utf-8'>"
@@ -89,9 +96,13 @@ static const char INDEX_HTML[] =
     "h1{color:#38BDF8;font-size:22px;margin:0 0 8px;}"
     "p,label{color:#8E9299;font-size:14px;}"
     ".card{background:#0D1117;border:1px solid #38BDF8;border-radius:12px;padding:14px;margin:12px 0;}"
-    "input,button{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:8px;border:0;}"
-    "input{background:#111;color:#fff;}"
+    "input,button,select{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:8px;border:0;}"
+    "input,select{background:#111;color:#fff;}"
     "button{background:#18D97A;color:#000;font-weight:700;}"
+    ".row{display:flex;gap:8px;align-items:center;}"
+    ".row input{flex:1;}"
+    ".row button{width:auto;flex:0 0 auto;background:#38BDF8;padding:10px 12px;}"
+    "#scanmsg{min-height:18px;margin:4px 0 0;}"
     "#bar{height:10px;background:#1F2937;border-radius:6px;overflow:hidden;}"
     "#fill{height:10px;width:0;background:#38BDF8;}"
     "#pct{color:#F59E0B;}"
@@ -102,7 +113,11 @@ static const char INDEX_HTML[] =
     "<input id='fw' type='file' accept='.bin'>"
     "<button onclick='upload()'>UPLOAD AND FLASH</button>"
     "<div id='bar'><div id='fill'></div></div><p id='pct'>0%</p></div>"
-    "<div class='card'><label>Station SSID</label><input id='ssid' maxlength='32'>"
+    "<div class='card'><label>Station SSID</label>"
+    "<div class='row'><input id='ssid' maxlength='32'>"
+    "<button type='button' onclick='scanWifi()'>SCAN WIFI</button></div>"
+    "<select id='nets'><option value=''>Nearby networks</option></select>"
+    "<p id='scanmsg'></p>"
     "<label>Station password</label><input id='pass' type='password' maxlength='63'>"
     "<label>OTA URL</label><input id='url' maxlength='256' placeholder='https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin'>"
     "<button onclick='save()'>SAVE WIFI AND URL</button><p id='msg'></p></div>"
@@ -111,6 +126,21 @@ static const char INDEX_HTML[] =
     "document.getElementById('meta').textContent=j.version+' · '+j.slot+' · '+j.state;"
     "document.getElementById('ssid').value=j.sta_ssid||'';"
     "document.getElementById('url').value=j.url||'';}catch(e){}}"
+    "function fillNets(list){const sel=document.getElementById('nets');"
+    "sel.innerHTML='';const first=document.createElement('option');first.value='';"
+    "first.textContent=list.length?('Select network ('+list.length+')'):'No networks found';"
+    "sel.appendChild(first);list.forEach(function(n){const o=document.createElement('option');"
+    "o.value=n.ssid;o.textContent=n.ssid+' ('+n.rssi+' dBm, '+(n.auth?'WPA':'OPEN')+')';"
+    "sel.appendChild(o);});}"
+    "async function scanWifi(){const st=document.getElementById('scanmsg');"
+    "st.textContent='Scanning...';try{const r=await fetch('/scan');"
+    "if(!r.ok){st.textContent=r.status==409?'Scan busy, try again':'Scan failed';return;}"
+    "const j=await r.json();if(!Array.isArray(j)){st.textContent='Scan failed';return;}"
+    "fillNets(j);st.textContent=j.length?(j.length+' network(s) found'):'No networks found';}"
+    "catch(e){st.textContent='Scan failed';}}"
+    "document.getElementById('nets').onchange=function(){"
+    "const v=this.value;if(!v){return;}"
+    "document.getElementById('ssid').value=v;document.getElementById('pass').focus();};"
     "function upload(){const f=document.getElementById('fw').files[0];if(!f){return;}"
     "const x=new XMLHttpRequest();x.open('POST','/ota');"
     "x.setRequestHeader('Content-Type','application/octet-stream');"
@@ -125,7 +155,7 @@ static const char INDEX_HTML[] =
     "b.set('url',document.getElementById('url').value);"
     "const r=await fetch('/config',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
     "document.getElementById('msg').textContent=r.ok?'SAVED':'SAVE FAILED';}"
-    "refresh();"
+    "refresh();scanWifi();"
     "</script></main></body></html>";
 
 static void copy_trunc(char *dst, size_t dst_len, const char *src)
@@ -285,8 +315,13 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
 {
     (void)arg;
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
-        (void)esp_wifi_connect();
+        if (atomic_load(&s_sta_connecting)) {
+            (void)esp_wifi_connect();
+        }
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        if (!atomic_load(&s_sta_connecting)) {
+            return;
+        }
         if (s_sta_retries < 8 && !atomic_load(&s_abort)) {
             s_sta_retries++;
             (void)esp_wifi_connect();
@@ -382,6 +417,7 @@ static void http_stop(void)
 static void wifi_shutdown(void)
 {
     http_stop();
+    atomic_store(&s_sta_connecting, false);
     if (s_wifi_started) {
         (void)esp_wifi_disconnect();
         (void)esp_wifi_stop();
@@ -727,6 +763,100 @@ static esp_err_t config_post(httpd_req_t *req)
     return httpd_resp_send(req, "SAVED", HTTPD_RESP_USE_STRLEN);
 }
 
+static void copy_scan_ssid(char *dst, const uint8_t *ssid)
+{
+    size_t n = 0;
+    if (dst == NULL) {
+        return;
+    }
+    dst[0] = '\0';
+    if (ssid == NULL) {
+        return;
+    }
+    while (n < KOLEOS_OTA_SSID_MAX && ssid[n] != 0) {
+        dst[n] = (char)ssid[n];
+        n++;
+    }
+    dst[n] = '\0';
+}
+
+static esp_err_t scan_busy(httpd_req_t *req)
+{
+    httpd_resp_set_status(req, "409 Conflict");
+    httpd_resp_set_type(req, "application/json");
+    return httpd_resp_send(req, "{\"error\":\"busy\"}", HTTPD_RESP_USE_STRLEN);
+}
+
+static esp_err_t scan_fail(httpd_req_t *req)
+{
+    httpd_resp_set_status(req, "500 Internal Server Error");
+    httpd_resp_set_type(req, "application/json");
+    return httpd_resp_send(req, "{\"error\":\"scan failed\"}", HTTPD_RESP_USE_STRLEN);
+}
+
+static esp_err_t scan_get(httpd_req_t *req)
+{
+    wifi_scan_config_t scan_cfg;
+    uint16_t ap_num = 0;
+    uint16_t want = KOLEOS_OTA_SCAN_READ_MAX;
+    size_t kept;
+    esp_err_t err;
+
+    if (atomic_load(&s_flashing)) {
+        return scan_busy(req);
+    }
+    if (s_scan_mux == NULL ||
+        xSemaphoreTake(s_scan_mux, pdMS_TO_TICKS(KOLEOS_OTA_SCAN_WAIT_MS)) != pdTRUE) {
+        return scan_busy(req);
+    }
+    if (atomic_load(&s_flashing) || !s_wifi_started) {
+        xSemaphoreGive(s_scan_mux);
+        return atomic_load(&s_flashing) ? scan_busy(req) : scan_fail(req);
+    }
+
+    memset(&scan_cfg, 0, sizeof(scan_cfg));
+    scan_cfg.show_hidden = false;
+    err = esp_wifi_scan_start(&scan_cfg, true);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "Wi-Fi scan failed: %s", esp_err_to_name(err));
+        xSemaphoreGive(s_scan_mux);
+        return scan_fail(req);
+    }
+    if (esp_wifi_scan_get_ap_num(&ap_num) != ESP_OK) {
+        (void)esp_wifi_clear_ap_list();
+        xSemaphoreGive(s_scan_mux);
+        return scan_fail(req);
+    }
+    if (want > ap_num) {
+        want = ap_num;
+    }
+    memset(s_scan_records, 0, sizeof(s_scan_records));
+    if (want == 0) {
+        (void)esp_wifi_clear_ap_list();
+    } else if (esp_wifi_scan_get_ap_records(&want, s_scan_records) != ESP_OK) {
+        (void)esp_wifi_clear_ap_list();
+        xSemaphoreGive(s_scan_mux);
+        return scan_fail(req);
+    }
+
+    memset(s_scan_aps, 0, sizeof(s_scan_aps));
+    for (uint16_t i = 0; i < want; ++i) {
+        copy_scan_ssid(s_scan_aps[i].ssid, s_scan_records[i].ssid);
+        s_scan_aps[i].rssi = s_scan_records[i].rssi;
+        s_scan_aps[i].auth = s_scan_records[i].authmode != WIFI_AUTH_OPEN;
+    }
+    kept = koleos_ota_scan_normalize(s_scan_aps, want, KOLEOS_OTA_SCAN_KEEP_MAX);
+    if (!koleos_ota_scan_json(s_scan_aps, kept, s_scan_json, sizeof(s_scan_json))) {
+        xSemaphoreGive(s_scan_mux);
+        return scan_fail(req);
+    }
+
+    httpd_resp_set_type(req, "application/json");
+    err = httpd_resp_send(req, s_scan_json, HTTPD_RESP_USE_STRLEN);
+    xSemaphoreGive(s_scan_mux);
+    return err;
+}
+
 static esp_err_t ota_post(httpd_req_t *req)
 {
     bool multipart = content_type_is(req, "multipart/form-data");
@@ -762,15 +892,16 @@ static bool http_start(void)
     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
     httpd_uri_t root = {.uri = "/", .method = HTTP_GET, .handler = root_get};
     httpd_uri_t status = {.uri = "/status", .method = HTTP_GET, .handler = status_get};
+    httpd_uri_t scan = {.uri = "/scan", .method = HTTP_GET, .handler = scan_get};
     httpd_uri_t ota = {.uri = "/ota", .method = HTTP_POST, .handler = ota_post};
     httpd_uri_t config = {.uri = "/config", .method = HTTP_POST, .handler = config_post};
 
     cfg.server_port = 80;
-    cfg.stack_size = 8192;
+    cfg.stack_size = 10240;
     cfg.recv_wait_timeout = 30;
     cfg.send_wait_timeout = 30;
     cfg.lru_purge_enable = true;
-    cfg.max_uri_handlers = 8;
+    cfg.max_uri_handlers = 12;
 
     if (s_httpd != NULL) {
         return true;
@@ -782,6 +913,7 @@ static bool http_start(void)
     }
     if (httpd_register_uri_handler(s_httpd, &root) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &status) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &scan) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &ota) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &config) != ESP_OK) {
         http_stop();
@@ -808,11 +940,12 @@ static bool start_softap(void)
     if (!net_stack_init()) {
         return false;
     }
+    atomic_store(&s_sta_connecting, false);
     if (s_wifi_started) {
         (void)esp_wifi_stop();
         s_wifi_started = false;
     }
-    if (esp_wifi_set_mode(WIFI_MODE_AP) != ESP_OK ||
+    if (esp_wifi_set_mode(WIFI_MODE_APSTA) != ESP_OK ||
         esp_wifi_set_config(WIFI_IF_AP, &cfg) != ESP_OK ||
         esp_wifi_start() != ESP_OK) {
         ESP_LOGE(TAG, "SoftAP start failed");
@@ -857,6 +990,7 @@ static bool start_sta(void)
         s_wifi_started = false;
     }
     s_sta_retries = 0;
+    atomic_store(&s_sta_connecting, true);
     if (s_wifi_evt != NULL) {
         xEventGroupClearBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT);
     }
@@ -1062,6 +1196,13 @@ bool koleos_ota_init(void)
             return false;
         }
     }
+    if (s_scan_mux == NULL) {
+        s_scan_mux = xSemaphoreCreateMutex();
+        if (s_scan_mux == NULL) {
+            ESP_LOGE(TAG, "Scan mutex create failed");
+            return false;
+        }
+    }
     memset(&s_snap, 0, sizeof(s_snap));
     xSemaphoreTake(s_mux, portMAX_DELAY);
     fill_identity_locked();
@@ -1070,6 +1211,7 @@ bool koleos_ota_init(void)
     atomic_store(&s_active, false);
     atomic_store(&s_flashing, false);
     atomic_store(&s_abort, false);
+    atomic_store(&s_sta_connecting, false);
     atomic_store(&s_req, KOLEOS_OTA_REQ_NONE);
     atomic_store(&s_state, (int)KOLEOS_OTA_IDLE);
     (void)nvs_init_once();

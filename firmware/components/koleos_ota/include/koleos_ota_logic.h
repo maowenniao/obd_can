@@ -16,6 +16,9 @@ extern "C" {
 #define KOLEOS_OTA_VERSION_MAX   16
 #define KOLEOS_OTA_SLOT_MAX      16
 #define KOLEOS_OTA_IP_MAX        16
+#define KOLEOS_OTA_SCAN_READ_MAX 24
+#define KOLEOS_OTA_SCAN_KEEP_MAX 20
+#define KOLEOS_OTA_JSON_ESC_MAX  (KOLEOS_OTA_SSID_MAX * 6)
 
 typedef enum {
     KOLEOS_OTA_IDLE = 0,
@@ -40,6 +43,16 @@ bool koleos_ota_state_inhibits_sleep(koleos_ota_state_t state);
 bool koleos_ota_transition_ok(koleos_ota_state_t from, koleos_ota_state_t to);
 const char *koleos_ota_state_label(koleos_ota_state_t state);
 bool koleos_ota_config_ready_for_url(const char *ssid, const char *url);
+
+typedef struct {
+    char ssid[KOLEOS_OTA_SSID_MAX + 1];
+    int rssi;
+    bool auth;
+} koleos_ota_scan_ap_t;
+
+bool koleos_ota_json_escape(const char *in, char *out, size_t out_len);
+size_t koleos_ota_scan_normalize(koleos_ota_scan_ap_t *aps, size_t count, size_t keep_max);
+bool koleos_ota_scan_json(const koleos_ota_scan_ap_t *aps, size_t count, char *out, size_t out_len);
 
 #ifdef __cplusplus
 }

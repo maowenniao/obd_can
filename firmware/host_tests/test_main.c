@@ -29,6 +29,23 @@ static int g_passes;
 
 #define CHECK_NEAR(a, b, eps) CHECK(fabsf((a) - (b)) <= (eps))
 
+static void copy_trunc_test(char *dst, size_t dst_len, const char *src)
+{
+    size_t n = 0;
+    if (dst == NULL || dst_len == 0) {
+        return;
+    }
+    if (src == NULL) {
+        dst[0] = '\0';
+        return;
+    }
+    while (src[n] != '\0' && n + 1 < dst_len) {
+        dst[n] = src[n];
+        n++;
+    }
+    dst[n] = '\0';
+}
+
 static void rx(vehicle_telemetry_t *t, uint64_t now_us)
 {
     vehicle_telemetry_note_rx(t, now_us);
@@ -759,6 +776,82 @@ static void test_ota_logic(void)
         "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"));
 }
 
+static void test_ota_scan_helpers(void)
+{
+    char esc[64];
+    char json[512];
+    char tiny[4];
+    koleos_ota_scan_ap_t aps[8];
+    size_t n;
+
+    CHECK(koleos_ota_json_escape("plain", esc, sizeof(esc)));
+    CHECK(strcmp(esc, "plain") == 0);
+    CHECK(koleos_ota_json_escape("a\"b\\c", esc, sizeof(esc)));
+    CHECK(strcmp(esc, "a\\\"b\\\\c") == 0);
+    CHECK(koleos_ota_json_escape("x\ny\tz", esc, sizeof(esc)));
+    CHECK(strcmp(esc, "x\\u000ay\\u0009z") == 0);
+    CHECK(koleos_ota_json_escape("", esc, sizeof(esc)));
+    CHECK(esc[0] == '\0');
+    CHECK(!koleos_ota_json_escape(NULL, esc, sizeof(esc)));
+    CHECK(!koleos_ota_json_escape("abcd", tiny, sizeof(tiny)));
+    CHECK(tiny[0] == '\0');
+    CHECK(!koleos_ota_json_escape("\"", tiny, 2));
+
+    memset(aps, 0, sizeof(aps));
+    copy_trunc_test(aps[0].ssid, sizeof(aps[0].ssid), "Home");
+    aps[0].rssi = -70;
+    aps[0].auth = true;
+    copy_trunc_test(aps[1].ssid, sizeof(aps[1].ssid), "");
+    aps[1].rssi = -20;
+    copy_trunc_test(aps[2].ssid, sizeof(aps[2].ssid), "Home");
+    aps[2].rssi = -40;
+    aps[2].auth = true;
+    copy_trunc_test(aps[3].ssid, sizeof(aps[3].ssid), "Cafe");
+    aps[3].rssi = -55;
+    aps[3].auth = false;
+    copy_trunc_test(aps[4].ssid, sizeof(aps[4].ssid), "Home");
+    aps[4].rssi = -80;
+    aps[4].auth = false;
+    n = koleos_ota_scan_normalize(aps, 5, KOLEOS_OTA_SCAN_KEEP_MAX);
+    CHECK(n == 2);
+    CHECK(strcmp(aps[0].ssid, "Home") == 0);
+    CHECK(aps[0].rssi == -40);
+    CHECK(aps[0].auth);
+    CHECK(strcmp(aps[1].ssid, "Cafe") == 0);
+    CHECK(aps[1].rssi == -55);
+    CHECK(!aps[1].auth);
+    CHECK(koleos_ota_scan_normalize(NULL, 3, 20) == 0);
+    CHECK(koleos_ota_scan_normalize(aps, 0, 20) == 0);
+
+    memset(aps, 0, sizeof(aps));
+    for (int i = 0; i < 8; ++i) {
+        aps[i].ssid[0] = (char)('A' + i);
+        aps[i].ssid[1] = '\0';
+        aps[i].rssi = -10 * i;
+        aps[i].auth = (i % 2) == 0;
+    }
+    n = koleos_ota_scan_normalize(aps, 8, 3);
+    CHECK(n == 3);
+    CHECK(aps[0].ssid[0] == 'A' && aps[0].rssi == 0);
+    CHECK(aps[1].ssid[0] == 'B' && aps[1].rssi == -10);
+    CHECK(aps[2].ssid[0] == 'C' && aps[2].rssi == -20);
+
+    CHECK(koleos_ota_scan_json(aps, n, json, sizeof(json)));
+    CHECK(strcmp(json,
+                 "[{\"ssid\":\"A\",\"rssi\":0,\"auth\":true},"
+                 "{\"ssid\":\"B\",\"rssi\":-10,\"auth\":false},"
+                 "{\"ssid\":\"C\",\"rssi\":-20,\"auth\":true}]") == 0);
+    CHECK(koleos_ota_scan_json(NULL, 0, json, sizeof(json)));
+    CHECK(strcmp(json, "[]") == 0);
+    copy_trunc_test(aps[0].ssid, sizeof(aps[0].ssid), "Q\"\\");
+    aps[0].rssi = -33;
+    aps[0].auth = true;
+    CHECK(koleos_ota_scan_json(aps, 1, json, sizeof(json)));
+    CHECK(strcmp(json, "[{\"ssid\":\"Q\\\"\\\\\",\"rssi\":-33,\"auth\":true}]") == 0);
+    CHECK(!koleos_ota_scan_json(aps, 1, tiny, sizeof(tiny)));
+    CHECK(!koleos_ota_scan_json(aps, 1, NULL, 16));
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -773,6 +866,7 @@ int main(void)
     test_imu_demo_trajectory();
     test_demo_peak_reset_request();
     test_ota_logic();
+    test_ota_scan_helpers();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }
