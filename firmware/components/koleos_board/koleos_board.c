@@ -149,10 +149,23 @@ void koleos_board_set_brightness(uint8_t percent)
     if (percent == s_brightness) {
         return;
     }
-    s_brightness = percent;
-    if (s_display_ready) {
-        (void)bsp_display_brightness_set(percent);
+    if (!s_display_ready) {
+        s_brightness = percent;
+        return;
     }
+
+    /* Waveshare BSP 3.0.1 writes CO5300 cmd 0x51 with
+     * esp_lcd_panel_io_tx_param() and does not take the LVGL lock.
+     * That SPI helper waits forever for in-flight QSPI color DMA, so it
+     * must not overlap lv_timer_handler() on the adapter worker.
+     * esp_lv_adapter_lock() is a recursive mutex, so callers that already
+     * hold koleos_board_lock() can nest this take safely. */
+    if (!koleos_board_lock()) {
+        return;
+    }
+    s_brightness = percent;
+    (void)bsp_display_brightness_set(percent);
+    koleos_board_unlock();
 }
 
 uint8_t koleos_board_brightness(void)
@@ -289,21 +302,29 @@ bool koleos_board_init(void)
             .mirror_y = 0,
         },
     };
-    /* Keep the LVGL worker on Core 1 with the UI task, above telemetry/chime,
-     * and poll at the adapter's lowest 1 ms delay so swipes stay on the finger.
+    /* Keep ESP_LV_ADAPTER_DEFAULT_CONFIG(): task_core_id -1, priority 6,
+     * task_min_delay_ms 1. Pinning the worker to Core 1 made the first
+     * QSPI flush run in parallel with app_main on Core 0.
      * Draw buffers stay at the Waveshare BSP defaults: QSPI DMA, PSRAM,
      * buffer_height 50, and double buffering. Those already fit octal PSRAM
      * without taking internal DRAM. */
-    disp_cfg.lv_adapter_cfg.task_core_id = 1;
-    disp_cfg.lv_adapter_cfg.task_priority = 6;
-    disp_cfg.lv_adapter_cfg.task_min_delay_ms = 1;
     lv_display_t *disp = bsp_display_start_with_config(&disp_cfg);
     if (disp == NULL) {
         ESP_LOGE(TAG, "CO5300/CST9217 display start failed");
         return false;
     }
+
+    /* bsp_display_start_with_config() starts the LVGL worker before it
+     * returns. Take the adapter lock before MADCTL / brightness so the
+     * worker cannot enter lv_timer_handler() and queue QSPI color DMA
+     * while app_main issues polling tx_param commands. */
+    if (!koleos_board_lock()) {
+        ESP_LOGE(TAG, "LVGL lock failed after display start");
+        return false;
+    }
     if (bsp_display_rotation_set(BSP_DISPLAY_ROTATE_180) != ESP_OK) {
         ESP_LOGE(TAG, "CO5300 180° MADCTL rotation failed");
+        koleos_board_unlock();
         return false;
     }
     ESP_LOGI(TAG, "Display and CST9217 touch rotated 180° for upside-down mount");
@@ -311,17 +332,15 @@ bool koleos_board_init(void)
     koleos_board_set_brightness(80);
 
     /* 30 ms touch/refresh periods make the tileview trail the finger. */
-    if (koleos_board_lock()) {
-        lv_disp_t *lv_disp = lv_disp_get_default();
-        if (lv_disp && lv_disp->refr_timer) {
-            lv_timer_set_period(lv_disp->refr_timer, 10);
-        }
-        lv_indev_t *indev = bsp_display_get_input_dev();
-        if (indev && indev->driver && indev->driver->read_timer) {
-            lv_timer_set_period(indev->driver->read_timer, 10);
-        }
-        koleos_board_unlock();
+    lv_disp_t *lv_disp = lv_disp_get_default();
+    if (lv_disp && lv_disp->refr_timer) {
+        lv_timer_set_period(lv_disp->refr_timer, 10);
     }
+    lv_indev_t *indev = bsp_display_get_input_dev();
+    if (indev && indev->driver && indev->driver->read_timer) {
+        lv_timer_set_period(indev->driver->read_timer, 10);
+    }
+    koleos_board_unlock();
 
     /* Reuse the BSP master already started on GPIO 14/15. Never create a
      * second I2C driver on those pins. Waveshare BSP 3.0.1 does not touch
