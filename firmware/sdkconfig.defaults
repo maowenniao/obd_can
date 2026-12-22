@@ -3,8 +3,10 @@ CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
 CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
 CONFIG_COMPILER_OPTIMIZATION_PERF=y
-CONFIG_ESP32S3_DATA_CACHE_64KB=y
-CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+# Keep ESP-IDF default data cache 32 KB / 32 B. OTA flashes only the app
+# partition, so the 2nd-stage bootloader that programs cache geometry stays
+# unchanged. Waveshare QSPI PSRAM DMA uses a 466×50×2 = 46,600-byte strip
+# buffer, which is 32-byte aligned but not 64-byte aligned.
 CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
 CONFIG_SPIRAM_SPEED_80M=y
