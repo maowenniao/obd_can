@@ -53,6 +53,8 @@ static void ui_task(void *arg)
     int hour = -1;
     uint32_t last_hour_ms = 0;
     bool hour_valid = false;
+    uint32_t last_batt_ms = 0;
+    bool batt_sampled = false;
 
     while (1) {
         uint32_t t = now_ms();
@@ -65,9 +67,16 @@ static void ui_task(void *arg)
             s_input_busy = koleos_ui_input_busy();
             koleos_board_unlock();
         }
-        /* Touch CST9217 and QMI8658 share I2C GPIO 14/15. Leave the bus free while a swipe is active. */
+        /* Touch CST9217, QMI8658, and AXP2101 share I2C GPIO 14/15. Leave the
+         * bus free while a swipe is active so touch reads have no contention. */
         if (!s_input_busy) {
             (void)koleos_imu_sample();
+        }
+        /* Always sample the real onboard Li-Po, including in demo mode. */
+        if (!s_input_busy && (!batt_sampled || (t - last_batt_ms) >= 1500u)) {
+            (void)koleos_board_sample_battery();
+            last_batt_ms = t;
+            batt_sampled = true;
         }
 
         koleos_snapshot_t snap;

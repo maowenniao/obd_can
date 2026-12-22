@@ -1,5 +1,6 @@
 #pragma once
 
+#include "axp2101_decode.h"
 #include "driver/i2c_master.h"
 #include "esp_err.h"
 
@@ -21,6 +22,7 @@ typedef struct {
 
 esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus);
 esp_err_t axp2101_read_battery_mv(axp2101_t *pmu, uint16_t *mv);
+esp_err_t axp2101_read_battery(axp2101_t *pmu, axp2101_battery_t *out);
 esp_err_t axp2101_prepare_sleep(axp2101_t *pmu);
 
 #ifdef __cplusplus

@@ -5,7 +5,6 @@
 static const char *TAG = "axp2101";
 
 enum {
-    AXP2101_REG_STATUS1 = 0x00,
     AXP2101_REG_CHIP_ID = 0x03,
     AXP2101_REG_ADC_CTRL = 0x30,
     AXP2101_REG_VBAT_H = 0x34,
@@ -21,6 +20,19 @@ static esp_err_t write_reg(axp2101_t *pmu, uint8_t reg, uint8_t val)
 static esp_err_t read_reg(axp2101_t *pmu, uint8_t reg, uint8_t *val)
 {
     return i2c_master_transmit_receive(pmu->dev, &reg, 1, val, 1, 100);
+}
+
+static esp_err_t set_reg_bits(axp2101_t *pmu, uint8_t reg, uint8_t bits)
+{
+    uint8_t val = 0;
+    esp_err_t err = read_reg(pmu, reg, &val);
+    if (err != ESP_OK) {
+        return err;
+    }
+    if ((val & bits) == bits) {
+        return ESP_OK;
+    }
+    return write_reg(pmu, reg, (uint8_t)(val | bits));
 }
 
 esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
@@ -56,7 +68,8 @@ esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
         return ESP_ERR_NOT_FOUND;
     }
 
-    /* Enable VBAT / VBUS / VSYS ADC channels used for board telemetry. */
+    /* Enable VBAT / VBUS / VSYS ADC channels used for board telemetry.
+     * Leave DCDC/LDO rail voltages untouched. */
     uint8_t adc = 0;
     err = read_reg(pmu, AXP2101_REG_ADC_CTRL, &adc);
     if (err != ESP_OK) {
@@ -72,12 +85,29 @@ esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
         return err;
     }
 
+    /* Fuel gauge and battery detect default on; re-enable only those bits
+     * so a previous firmware cannot leave percentage stuck at 0. */
+    err = set_reg_bits(pmu, AXP2101_REG_GAUGE_CTRL, AXP2101_GAUGE_ENABLE);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "AXP2101 fuel gauge enable failed");
+    }
+    err = set_reg_bits(pmu, AXP2101_REG_BAT_DET, AXP2101_BAT_DET_ENABLE);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "AXP2101 battery detect enable failed");
+    }
+
     pmu->ready = true;
-    uint16_t mv = 0;
-    if (axp2101_read_battery_mv(pmu, &mv) == ESP_OK) {
-        ESP_LOGI(TAG, "AXP2101 ready, battery %u mV", mv);
+    axp2101_battery_t batt;
+    if (axp2101_read_battery(pmu, &batt) == ESP_OK && batt.valid) {
+        ESP_LOGI(TAG, "AXP2101 ready, battery %u%%%s", (unsigned)batt.percent,
+                 axp2101_is_charging(&batt) ? " charging" : "");
     } else {
-        ESP_LOGI(TAG, "AXP2101 ready");
+        uint16_t mv = 0;
+        if (axp2101_read_battery_mv(pmu, &mv) == ESP_OK) {
+            ESP_LOGI(TAG, "AXP2101 ready, battery %u mV", mv);
+        } else {
+            ESP_LOGI(TAG, "AXP2101 ready");
+        }
     }
     return ESP_OK;
 }
@@ -98,6 +128,35 @@ esp_err_t axp2101_read_battery_mv(axp2101_t *pmu, uint16_t *mv)
         return err;
     }
     *mv = (uint16_t)(((hi & 0x1F) << 8) | lo);
+    return ESP_OK;
+}
+
+esp_err_t axp2101_read_battery(axp2101_t *pmu, axp2101_battery_t *out)
+{
+    if (out == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    axp2101_battery_clear(out);
+    if (pmu == NULL || !pmu->ready) {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    uint8_t status1 = 0;
+    uint8_t status2 = 0;
+    uint8_t percent = 0;
+    esp_err_t err = read_reg(pmu, AXP2101_REG_STATUS1, &status1);
+    if (err != ESP_OK) {
+        return err;
+    }
+    err = read_reg(pmu, AXP2101_REG_STATUS2, &status2);
+    if (err != ESP_OK) {
+        return err;
+    }
+    err = read_reg(pmu, AXP2101_REG_BATT_PERCENT, &percent);
+    if (err != ESP_OK) {
+        return err;
+    }
+    axp2101_decode_battery(status1, status2, percent, true, out);
     return ESP_OK;
 }
 

@@ -6,14 +6,16 @@ INCLUDES := -I$(ROOT)/components/koleos_protocol/include \
             -I$(ROOT)/components/koleos_fsm/include \
             -I$(ROOT)/components/koleos_demo/include \
             -I$(ROOT)/components/koleos_imu/include \
-            -I$(ROOT)/components/koleos_ota/include
+            -I$(ROOT)/components/koleos_ota/include \
+            -I$(ROOT)/components/koleos_board/include
 SRCS := test_main.c \
         $(ROOT)/components/koleos_protocol/koleos_protocol.c \
         $(ROOT)/components/koleos_fuel/koleos_fuel.c \
         $(ROOT)/components/koleos_fsm/koleos_fsm.c \
         $(ROOT)/components/koleos_demo/koleos_demo.c \
         $(ROOT)/components/koleos_imu/koleos_imu_math.c \
-        $(ROOT)/components/koleos_ota/koleos_ota_logic.c
+        $(ROOT)/components/koleos_ota/koleos_ota_logic.c \
+        $(ROOT)/components/koleos_board/axp2101_decode.c
 
 .PHONY: test clean
 

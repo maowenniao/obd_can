@@ -1,6 +1,7 @@
 #include "koleos_ui.h"
 #include "koleos_suv_img.h"
 
+#include "axp2101_decode.h"
 #include "koleos_board.h"
 #include "koleos_demo.h"
 #include "koleos_fuel.h"
@@ -80,6 +81,7 @@ static lv_obj_t *s_roll_lbl;
 static lv_obj_t *s_steer_arc;
 static lv_obj_t *s_steer_val;
 static lv_obj_t *s_batt_line;
+static lv_obj_t *s_dev_batt;
 static lv_obj_t *s_cvt_line;
 
 static lv_obj_t *s_sum_title;
@@ -463,9 +465,10 @@ static void build_p1(lv_obj_t *page)
     lv_label_set_text(s_fuel_cap, "FUEL");
     lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -72, -141);
 
-    s_footer = make_label(page, &lv_font_montserrat_20, COL_SEC);
-    lv_label_set_text(s_footer, "--.-V  |  -- km");
-    lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -94);
+    s_footer = make_label(page, &lv_font_montserrat_16, COL_SEC);
+    lv_label_set_text(s_footer, "--.-V | -- km | --%");
+    lv_obj_set_style_text_align(s_footer, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -96);
 
     s_alert = lv_btn_create(page);
     lv_obj_set_size(s_alert, 64, 28);
@@ -623,7 +626,16 @@ static void build_p3(lv_obj_t *page)
     lv_obj_t *batt = make_card(page, 58, 300, COL_AMBER);
     s_batt_line = make_label(batt, &lv_font_montserrat_14, COL_AMBER);
     lv_label_set_text(s_batt_line, "--.-V  SOC --%");
-    lv_obj_center(s_batt_line);
+    lv_obj_set_width(s_batt_line, 148);
+    lv_label_set_long_mode(s_batt_line, LV_LABEL_LONG_CLIP);
+    lv_obj_set_style_text_align(s_batt_line, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_batt_line, LV_ALIGN_TOP_MID, 0, 6);
+    s_dev_batt = make_label(batt, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_dev_batt, "DEV --%");
+    lv_obj_set_width(s_dev_batt, 148);
+    lv_label_set_long_mode(s_dev_batt, LV_LABEL_LONG_CLIP);
+    lv_obj_set_style_text_align(s_dev_batt, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_dev_batt, LV_ALIGN_BOTTOM_MID, 0, -6);
 
     lv_obj_t *pwr = make_card(page, 240, 300, COL_INFO);
     s_cvt_line = make_label(pwr, &lv_font_montserrat_16, COL_OK);
@@ -1234,7 +1246,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                     bool imu_valid, int hour_local)
 {
     const vehicle_telemetry_t *t;
-    char buf[48];
+    char buf[64];
     if (snap == NULL || fsm == NULL) {
         return;
     }
@@ -1324,17 +1336,14 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             lv_arc_set_value(s_fuel_arc, (int)s_disp_fuel_pct);
         }
 
-        if (t->module_voltage_v.valid && t->odometer_km.valid) {
-            snprintf(buf, sizeof(buf), "%.1fV  |  %u km", t->module_voltage_v.value,
-                     (unsigned)t->odometer_km.value);
-        } else if (t->module_voltage_v.valid) {
-            snprintf(buf, sizeof(buf), "%.1fV  |  -- km", t->module_voltage_v.value);
-        } else if (t->odometer_km.valid) {
-            snprintf(buf, sizeof(buf), "--.-V  |  %u km", (unsigned)t->odometer_km.value);
-        } else {
-            snprintf(buf, sizeof(buf), "--.-V  |  -- km");
+        {
+            axp2101_battery_t board_batt;
+            koleos_board_copy_battery(&board_batt);
+            axp2101_format_p1_footer(t->module_voltage_v.valid, t->module_voltage_v.value,
+                                     t->odometer_km.valid, t->odometer_km.value, &board_batt, buf,
+                                     sizeof(buf));
+            set_label_text(s_footer, buf);
         }
-        set_label_text(s_footer, buf);
     }
 
     bool cvt_alert = t->cvt_oil_c.valid && t->cvt_oil_c.value >= CVT_ALERT_C;
@@ -1413,17 +1422,42 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             }
             soc = (unsigned)lroundf(soc_f);
         }
-        bool charging = t->module_voltage_v.valid && t->module_voltage_v.value >= 13.2f;
         if (t->module_voltage_v.valid && soc_ok) {
-            snprintf(buf, sizeof(buf), "%.1fV  SOC %u%%%s", t->module_voltage_v.value, soc,
-                     charging ? " CHG" : "");
+            snprintf(buf, sizeof(buf), "%.1fV  SOC %u%%", t->module_voltage_v.value, soc);
         } else if (t->module_voltage_v.valid) {
-            snprintf(buf, sizeof(buf), "%.1fV  SOC --%%%s", t->module_voltage_v.value,
-                     charging ? " CHG" : "");
+            snprintf(buf, sizeof(buf), "%.1fV  SOC --%%", t->module_voltage_v.value);
         } else {
             snprintf(buf, sizeof(buf), "--.-V  SOC --%%");
         }
         set_label_text(s_batt_line, buf);
+        set_text_color(s_batt_line, COL_AMBER);
+
+        {
+            axp2101_battery_t board_batt;
+            lv_color_t dev_color = COL_SEC;
+            koleos_board_copy_battery(&board_batt);
+            axp2101_format_p3_dev(&board_batt, buf, sizeof(buf));
+            set_label_text(s_dev_batt, buf);
+            switch (axp2101_display_level(&board_batt)) {
+            case AXP2101_LEVEL_CHARGING:
+                dev_color = COL_INFO;
+                break;
+            case AXP2101_LEVEL_HIGH:
+                dev_color = COL_OK;
+                break;
+            case AXP2101_LEVEL_MID:
+                dev_color = COL_AMBER;
+                break;
+            case AXP2101_LEVEL_LOW:
+                dev_color = COL_RED;
+                break;
+            case AXP2101_LEVEL_UNKNOWN:
+            default:
+                dev_color = COL_SEC;
+                break;
+            }
+            set_text_color(s_dev_batt, dev_color);
+        }
 
         if (t->cvt_oil_c.valid && isfinite(t->cvt_oil_c.value)) {
             snprintf(buf, sizeof(buf), "CVT %ld°C", (long)lroundf(t->cvt_oil_c.value));

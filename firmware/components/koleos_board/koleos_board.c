@@ -22,6 +22,8 @@ static uint8_t s_brightness = 0xFF;
 static pcf85063a_dev_t s_rtc;
 static bool s_rtc_ready;
 static axp2101_t s_pmu;
+static SemaphoreHandle_t s_pmu_mux;
+static axp2101_battery_t s_batt;
 static esp_codec_dev_handle_t s_spk;
 static SemaphoreHandle_t s_chime_sem;
 static SemaphoreHandle_t s_spk_mux;
@@ -180,6 +182,30 @@ void koleos_board_chime(void)
     }
 }
 
+bool koleos_board_sample_battery(void)
+{
+    axp2101_battery_t next;
+    axp2101_battery_clear(&next);
+    if (s_pmu_mux == NULL || xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(20)) != pdTRUE) {
+        return false;
+    }
+    bool ok = axp2101_read_battery(&s_pmu, &next) == ESP_OK;
+    xSemaphoreGive(s_pmu_mux);
+    if (!ok) {
+        axp2101_battery_clear(&next);
+    }
+    s_batt = next;
+    return ok && next.valid;
+}
+
+void koleos_board_copy_battery(axp2101_battery_t *out)
+{
+    if (out == NULL) {
+        return;
+    }
+    *out = s_batt;
+}
+
 void koleos_board_pmu_prepare_sleep(void)
 {
     atomic_store(&s_sleep_requested, true);
@@ -199,7 +225,12 @@ void koleos_board_pmu_prepare_sleep(void)
         (void)esp_codec_dev_close(s_spk);
         s_codec_open = false;
     }
-    (void)axp2101_prepare_sleep(&s_pmu);
+    if (s_pmu_mux && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
+        (void)axp2101_prepare_sleep(&s_pmu);
+        xSemaphoreGive(s_pmu_mux);
+    } else {
+        (void)axp2101_prepare_sleep(&s_pmu);
+    }
 }
 
 int koleos_board_hour_local(void)
@@ -224,6 +255,10 @@ bool koleos_board_init(void)
              KOLEOS_PIN_I2C_SCL, KOLEOS_PIN_I2C_SDA, KOLEOS_PIN_TWAI_TX, KOLEOS_PIN_TWAI_RX);
 
     atomic_store(&s_sleep_requested, false);
+    axp2101_battery_clear(&s_batt);
+    if (s_pmu_mux == NULL) {
+        s_pmu_mux = xSemaphoreCreateMutex();
+    }
 
     if (bsp_i2c_init() != ESP_OK) {
         ESP_LOGE(TAG, "Shared I2C init failed");
@@ -288,10 +323,15 @@ bool koleos_board_init(void)
         koleos_board_unlock();
     }
 
+    /* Reuse the BSP master already started on GPIO 14/15. Never create a
+     * second I2C driver on those pins. Waveshare BSP 3.0.1 does not touch
+     * AXP2101; this driver only adds a device on the shared handle. */
     i2c_master_bus_handle_t bus = bsp_i2c_get_handle();
 
     if (axp2101_init(&s_pmu, bus) != ESP_OK) {
         ESP_LOGW(TAG, "AXP2101 init failed");
+    } else {
+        (void)koleos_board_sample_battery();
     }
 
     /* QMI8658 is owned by koleos_imu on this same shared bus handle. */
