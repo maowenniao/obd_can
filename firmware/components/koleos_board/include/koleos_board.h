@@ -1,5 +1,7 @@
 #pragma once
 
+#include "axp2101_decode.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -58,6 +60,8 @@ uint8_t koleos_board_brightness(void);
 bool koleos_board_read_attitude(koleos_attitude_t *out);
 void koleos_board_chime(void);
 void koleos_board_pmu_prepare_sleep(void);
+bool koleos_board_sample_battery(void);
+void koleos_board_copy_battery(axp2101_battery_t *out);
 int koleos_board_hour_local(void); /* 0-23, or -1 if RTC unavailable */
 bool koleos_board_lock(void);
 void koleos_board_unlock(void);

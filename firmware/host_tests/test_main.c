@@ -1,3 +1,4 @@
+#include "axp2101_decode.h"
 #include "koleos_demo.h"
 #include "koleos_fsm.h"
 #include "koleos_fuel.h"
@@ -852,6 +853,92 @@ static void test_ota_scan_helpers(void)
     CHECK(!koleos_ota_scan_json(aps, 1, NULL, 16));
 }
 
+static void test_axp2101_decode_and_format(void)
+{
+    axp2101_battery_t b;
+    char buf[40];
+
+    /* Present, discharging, 85%. STATUS1 bit3=present, bit5=vbus; STATUS2 bits6:5=10. */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 85, true, &b);
+    CHECK(b.valid);
+    CHECK(b.bat_present);
+    CHECK(b.vbus_good);
+    CHECK(b.chg_status == AXP2101_CHG_DISCHARGING);
+    CHECK(b.percent == 85);
+    CHECK(!axp2101_is_charging(&b));
+    CHECK(axp2101_display_level(&b) == AXP2101_LEVEL_HIGH);
+    axp2101_format_footer_pct(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "85%") == 0);
+    axp2101_format_p3_dev(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "DEV 85%") == 0);
+    axp2101_format_p1_footer(true, 14.0f, true, 48210, &b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "14.0V | 48210 km | 85%") == 0);
+
+    /* Charging uses 85%+ on the footer and DEV 85% CHG on P3. */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 85, true, &b);
+    CHECK(b.valid);
+    CHECK(axp2101_is_charging(&b));
+    CHECK(axp2101_display_level(&b) == AXP2101_LEVEL_CHARGING);
+    axp2101_format_footer_pct(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "85%+") == 0);
+    axp2101_format_p3_dev(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "DEV 85% CHG") == 0);
+
+    /* Standby / full is not marked charging. */
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_STANDBY << 5), 100, true, &b);
+    CHECK(b.valid);
+    CHECK(!b.vbus_good);
+    CHECK(b.chg_status == AXP2101_CHG_STANDBY);
+    CHECK(!axp2101_is_charging(&b));
+    axp2101_format_footer_pct(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "100%") == 0);
+
+    /* Absent battery is invalid even if the gauge reports 0%. */
+    axp2101_decode_battery(0x20, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 0, true, &b);
+    CHECK(!b.valid);
+    CHECK(!b.bat_present);
+    CHECK(b.vbus_good);
+    axp2101_format_footer_pct(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "--%") == 0);
+    axp2101_format_p3_dev(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "DEV --%") == 0);
+    CHECK(axp2101_display_level(&b) == AXP2101_LEVEL_UNKNOWN);
+
+    /* I2C failure is invalid. */
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_CHARGING << 5), 50, false, &b);
+    CHECK(!b.valid);
+    axp2101_format_p1_footer(false, 0.0f, false, 0, &b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "--.-V | -- km | --%") == 0);
+
+    /* Percent > 100 is rejected, never clamped into a fake 100%. */
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 101, true, &b);
+    CHECK(!b.valid);
+    CHECK(b.bat_present);
+    axp2101_format_footer_pct(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "--%") == 0);
+    axp2101_decode_battery(0x08, 0, 255, true, &b);
+    CHECK(!b.valid);
+
+    /* Charge-level bands. */
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 19, true, &b);
+    CHECK(axp2101_display_level(&b) == AXP2101_LEVEL_LOW);
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 20, true, &b);
+    CHECK(axp2101_display_level(&b) == AXP2101_LEVEL_MID);
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 35, true, &b);
+    CHECK(axp2101_display_level(&b) == AXP2101_LEVEL_HIGH);
+    axp2101_decode_battery(0x08, (uint8_t)(AXP2101_CHG_DISCHARGING << 5), 0, true, &b);
+    CHECK(b.valid);
+    CHECK(b.percent == 0);
+    axp2101_format_footer_pct(&b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "0%") == 0);
+
+    /* Max-length footer stays concise. */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 100, true, &b);
+    axp2101_format_p1_footer(true, 14.4f, true, 199999, &b, buf, sizeof(buf));
+    CHECK(strcmp(buf, "14.4V | 199999 km | 100%+") == 0);
+    CHECK(strlen(buf) <= 26);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -867,6 +954,7 @@ int main(void)
     test_demo_peak_reset_request();
     test_ota_logic();
     test_ota_scan_helpers();
+    test_axp2101_decode_and_format();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

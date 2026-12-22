@@ -73,7 +73,7 @@ or:
 make -C host_tests test
 ```
 
-The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, the demo G-force trajectory, OTA URL/SSID validation, progress clamping, state transitions, sleep-inhibit logic, and SoftAP scan JSON escaping plus SSID dedup/sort.
+The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, the demo G-force trajectory, OTA URL/SSID validation, progress clamping, state transitions, sleep-inhibit logic, SoftAP scan JSON escaping plus SSID dedup/sort, and AXP2101 register decode plus P1/P3 battery formatting.
 
 ## Board drivers
 
@@ -83,12 +83,12 @@ The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing,
 | --- | --- |
 | CO5300 466×466 AMOLED + CST9217 touch | `waveshare/esp32_s3_touch_amoled_1_75` 3.0.1 (`bsp_display_start_with_config`, 180° MADCTL + inverted touch mirrors) |
 | Shared I2C GPIO 14/15 | BSP `bsp_i2c_init` |
-| AXP2101 | Local I2C driver on the shared bus, chip-id `0x4A`, VBAT ADC |
+| AXP2101 | Local I2C driver on the shared bus, chip-id `0x4A`, VBAT ADC, fuel-gauge `%` from `0xA4` |
 | QMI8658 | `koleos_imu` on the shared BSP I2C bus, `waveshare/qmi8658` 2.0.2, address `0x6B`, ±4 g |
 | PCF85063 | `waveshare/pcf85063a` 2.1.0, address `0x51` |
 | ES8311 + NS4150B | BSP `bsp_audio_codec_speaker_init` |
 
-LVGL flush, touch input, and the LVGL task come from the BSP / `esp_lvgl_adapter`. The panel is mounted upside-down, so `koleos_board_init()` rotates the CO5300 180° with MADCTL `0xC0` and inverts the CST9217 `mirror_x`/`mirror_y` flags from the BSP defaults. Brightness uses CO5300 command `0x51`. P3 roll/pitch and the P4 G-Meter come from QMI8658 accelerometer samples. The IMU driver reuses the BSP I2C handle and does not re-init GPIO 14/15. Day/night brightness reads the RTC hour. Alert chimes play an 880 Hz tone through ES8311.
+LVGL flush, touch input, and the LVGL task come from the BSP / `esp_lvgl_adapter`. The Waveshare BSP starts the shared I2C master on GPIO 14/15 and does not initialize AXP2101. `koleos_board` adds the AXP2101 device on that existing `i2c_master_bus_handle_t` and never creates a second driver on those pins. The fuel gauge (`REG 0x18` bit 3) and battery detect (`REG 0x68` bit 0) are enabled without changing DCDC/LDO rails. `ui_task` samples STATUS1/`0x00`, STATUS2/`0x01`, and battery percent/`0xA4` every 1.5 s, and skips the read while `koleos_ui_input_busy()` so CST9217 swipes keep the bus. Demo mode still reads the real onboard Li-Po. A missing battery, I2C error, or percent `> 100` is invalid and the UI shows `--%`. The panel is mounted upside-down, so `koleos_board_init()` rotates the CO5300 180° with MADCTL `0xC0` and inverts the CST9217 `mirror_x`/`mirror_y` flags from the BSP defaults. Brightness uses CO5300 command `0x51`. P3 roll/pitch and the P4 G-Meter come from QMI8658 accelerometer samples. The IMU driver reuses the BSP I2C handle and does not re-init GPIO 14/15. Day/night brightness reads the RTC hour. Alert chimes play an 880 Hz tone through ES8311.
 
 The first flash of a physical board still needs on-hardware confirmation of touch orientation, speaker volume, and RTC time. This tree has not been run on the Waveshare board.
 
@@ -122,9 +122,9 @@ Palette: background `#000000`, normal `#18D97A` / `#38BDF8`, secondary `#8E9299`
 
 All five pages stay inside the 466×466 circular safe zone. Labels are English only.
 
-- **P1 Main:** outer RPM arc `0–6500` filled by rpm, colored by speed (green at 0 km/h, blue at 80, yellow at 120, red from 160); status line, 128 px speed, `km/h`, cyan gear badge, coolant and fuel readouts, footer voltage and odometer. CVT oil stays off P1 unless over threshold, then a tappable `CVT` badge opens P3.
+- **P1 Main:** outer RPM arc `0–6500` filled by rpm, colored by speed (green at 0 km/h, blue at 80, yellow at 120, red from 160); status line, 128 px speed, `km/h`, cyan gear badge, coolant and fuel readouts, footer voltage, odometer, and onboard Li-Po percent (`14.0V | 48210 km | 85%`, `85%+` while charging, `--%` if absent). CVT oil stays off P1 unless over threshold, then a tappable `CVT` badge opens P3.
 - **P2 TPMS:** `TPMS` title, cyan top-down SUV wireframe, and borderless inward FL/FR/RL/RR readouts. Each wheel shows the name, a 36 px pressure value, and `bar` plus `°C`. Normal pressure is green, low/high/hot is amber, and an offline wheel shows `--` with `OFFLINE` in red. Footer: `TPMS OK`, `CHECK PRESSURE`, or `SENSOR OFFLINE`.
-- **P3:** `TELEMETRY & POWER`, attitude crosshair with pitch/roll, steering arc, amber battery card, cyan CVT/load card, caption `KOLEOS CMF LIVE`.
+- **P3:** `TELEMETRY & POWER`, attitude crosshair with pitch/roll, steering arc, amber battery card, cyan CVT/load card. The amber card keeps the 12 V module voltage and car SOC on the first line and shows the onboard pack as `DEV 85%` / `DEV 85% CHG` / `DEV --%` (red `<20%`, amber `20–35%`, green `>=35%`, cyan while charging).
 - **P4 G-Meter:** radar dial with `0.5G` / `1.0G` / `1.5G` rings, `ACCEL`/`BRAKE`/`L`/`R` axes, live ball coloured by magnitude, fading trail, `TOTAL` / `LAT` / `LON` / `PEAK` readouts, and a `ZERO` pill.
 - **P5 OTA:** `OTA UPDATE`, firmware version and running slot, status badge, progress bar, and `AP OTA` / `URL OTA` / `STOP`. Wi-Fi stays off until a P5 start button is pressed.
 - **Trip summary:** dimmed backdrop and English card `TRIP SUMMARY` / `COOLANT MAX` / `CVT MAX` / `BATTERY`.
@@ -219,6 +219,6 @@ components/
   koleos_can/          TWAI + UDS scheduler
   koleos_ui/           LVGL P1/P2/P3/P4/P5
   koleos_ota/          on-demand Wi-Fi OTA + host-testable logic
-  koleos_board/        Waveshare BSP, AXP2101, RTC, ES8311
+  koleos_board/        Waveshare BSP, AXP2101 (incl. host-testable decode), RTC, ES8311
 host_tests/            gcc/CMake tests
 ```
