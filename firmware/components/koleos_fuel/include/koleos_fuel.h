@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-/* Koleos II tank is typically listed at 60–65 L. This firmware uses 65.0 L. */
-#define KOLEOS_TANK_CAPACITY_L     65.0f
+/* Vehicle fuel tank maximum capacity: 58.0 L. */
+#define KOLEOS_TANK_CAPACITY_L     58.0f
 #define KOLEOS_FUEL_MA_WINDOW_MS   3000u
 #define KOLEOS_FUEL_STALE_MS       1000u
 #define KOLEOS_FUEL_LOW_PCT        15.0f

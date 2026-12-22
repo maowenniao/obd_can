@@ -1,0 +1,851 @@
+import { useState } from 'react';
+import {
+  Activity,
+  Car,
+  Radio,
+  RotateCcw,
+  ShieldCheck,
+  Terminal,
+  Volume2,
+  VolumeX,
+  Wifi,
+} from 'lucide-react';
+import { FsmState, KoleosFsm } from '../firmware/fsm';
+import { FuelView, KOLEOS_TANK_CAPACITY_L } from '../firmware/fuel';
+import {
+  DEFAULT_OTA_URL,
+  OtaScanAp,
+  otaConfigReadyForUrl,
+  otaScanJson,
+  otaSsidValid,
+  otaStaPasswordValid,
+  otaStateInhibitsSleep,
+  otaUrlIsHttps,
+  otaUrlValid,
+  OtaSnapshot,
+} from '../firmware/ota';
+import {
+  gearLabel,
+  KoleosGear,
+  KOLEOS_ID_BATT_VOLT,
+  KOLEOS_ID_COOLANT,
+  KOLEOS_ID_CVT_OIL,
+  KOLEOS_ID_ENGINE,
+  KOLEOS_ID_FUEL,
+  KOLEOS_ID_GEAR_DISPLAY,
+  KOLEOS_ID_ODOMETER,
+  KOLEOS_ID_SOC,
+  KOLEOS_ID_STEERING,
+  KOLEOS_ID_TPMS,
+  KOLEOS_ID_WHEEL_FRONT,
+  KOLEOS_UDS_BCM_RSP,
+  KOLEOS_UDS_ECM_RSP,
+  KOLEOS_UDS_JOBS,
+  KOLEOS_UDS_TCM_RSP,
+  KOLEOS_UDS_USM_RSP,
+  VehicleTelemetry,
+} from '../firmware/protocol';
+
+export type SimMode = 'demo' | 'manual' | 'offline';
+
+export interface ManualState {
+  rpm: number;
+  speedKmh: number;
+  gear: KoleosGear;
+  coolantC: number;
+  cvtOilC: number;
+  fuelL: number;
+  dropFuelFrame: boolean;
+  voltageV: number;
+  socPct: number;
+  steerDeg: number;
+  odometerKm: number;
+  rlOffline: boolean;
+  tpmsPressBar: number;
+  tpmsTempC: number;
+  latG: number;
+  lonG: number;
+}
+
+export interface FrameLogEntry {
+  id: number;
+  ts: string;
+  source: 'PASSIVE' | 'UDS';
+  canIdHex: string;
+  dataHex: string;
+  result: string;
+  ok: boolean;
+}
+
+const PASSIVE_PRESETS: { id: number; label: string; hex: string }[] = [
+  { id: KOLEOS_ID_ENGINE, label: '0x15C Engine (RPM/Trq/Acc)', hex: '46 50 3E 80 00 1E 00 00' },
+  { id: KOLEOS_ID_WHEEL_FRONT, label: '0x29A Front Wheels & Speed', hex: '06 40 06 40 27 10 00 00' },
+  { id: KOLEOS_ID_GEAR_DISPLAY, label: '0x41F Gear Display (D=4)', hex: '20 00 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_COOLANT, label: '0x411 Coolant (92°C)', hex: '84 00 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_CVT_OIL, label: '0x3A8 CVT Oil (112°C)', hex: '98 00 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_FUEL, label: '0x44E Fuel Level (42 L)', hex: '00 00 00 00 2A 00 00 00' },
+  { id: KOLEOS_ID_TPMS, label: '0x549 TPMS (RL offline)', hex: '01 00 4D 4E FF 50 00 00' },
+  { id: KOLEOS_ID_BATT_VOLT, label: '0x450 Battery Volt (14.1V)', hex: '00 87 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_SOC, label: '0x224 Battery SOC (84%)', hex: '00 00 1E 00 00 00 00 00' },
+  { id: KOLEOS_ID_STEERING, label: '0x0E1 Steering (+25.0°)', hex: '80 F9 7F FF 00 00 00 00' },
+  { id: KOLEOS_ID_ODOMETER, label: '0x36F Odometer (51200 km)', hex: '00 C8 00 00 00 00 00 00' },
+];
+
+const UDS_PRESETS: { rspId: number; did: number; label: string; hex: string }[] = [
+  { rspId: KOLEOS_UDS_TCM_RSP, did: 0x110c, label: 'TCM 0x7E9 DID 110C CVT 96°C', hex: '04 62 11 0C 88 00 00 00' },
+  { rspId: KOLEOS_UDS_ECM_RSP, did: 0x1201, label: 'ECM 0x7E8 DID 1201 RPM 2500', hex: '05 62 12 01 00 C8 00 00' },
+  { rspId: KOLEOS_UDS_USM_RSP, did: 0x6005, label: 'USM 0x76D DID 6005 Volt 14.2V', hex: '05 62 60 05 37 78 00 00' },
+  { rspId: KOLEOS_UDS_BCM_RSP, did: 0x800a, label: 'BCM 0x765 DID 800A Slot0 2.4bar', hex: '05 62 80 0A 01 40 00 00' },
+  { rspId: KOLEOS_UDS_BCM_RSP, did: 0x800b, label: 'BCM 0x765 DID 800B Slot0 31°C', hex: '04 62 80 0B 3D 00 00 00' },
+  { rspId: KOLEOS_UDS_ECM_RSP, did: 0x1101, label: 'ECM 0x7E8 DID 1101 Neg Resp', hex: '03 7F 22 31 00 00 00 00' },
+];
+
+const SAMPLE_SCAN_APS: OtaScanAp[] = [
+  { ssid: 'Garage-WiFi', rssi: -64, auth: true },
+  { ssid: 'Garage-WiFi', rssi: -48, auth: true },
+  { ssid: 'iPhone-Hotspot', rssi: -52, auth: true },
+  { ssid: '', rssi: -70, auth: false },
+  { ssid: 'Neighbor-5G', rssi: -81, auth: true },
+  { ssid: 'OpenBench', rssi: -60, auth: false },
+];
+
+interface BenchPanelProps {
+  simMode: SimMode;
+  onSimModeChange: (m: SimMode) => void;
+  manual: ManualState;
+  onManualChange: (patch: Partial<ManualState>) => void;
+  telemetry: VehicleTelemetry;
+  fuel: FuelView;
+  fsm: KoleosFsm;
+  canIdleSec: number;
+  hourLocal: number;
+  onHourChange: (h: number) => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
+  onWakeCan: () => void;
+  onInjectPassive: (canId: number, hex: string) => void;
+  onInjectUds: (rspId: number, expectedDid: number, hex: string) => void;
+  frameLog: FrameLogEntry[];
+  ota: OtaSnapshot;
+  otaSsid: string;
+  otaPass: string;
+  otaUrl: string;
+  onOtaConfigChange: (ssid: string, pass: string, url: string) => void;
+  onOtaAp: () => void;
+  onOtaUrl: () => void;
+  onOtaStop: () => void;
+  onResetTrip: () => void;
+  devBattPresent: boolean;
+  devBattCharging: boolean;
+  devBattPct: number;
+  onDevBattChange: (patch: { present?: boolean; charging?: boolean; pct?: number }) => void;
+}
+
+export function BenchPanel({
+  simMode,
+  onSimModeChange,
+  manual,
+  onManualChange,
+  telemetry,
+  fuel,
+  fsm,
+  canIdleSec,
+  hourLocal,
+  onHourChange,
+  soundEnabled,
+  onToggleSound,
+  onWakeCan,
+  onInjectPassive,
+  onInjectUds,
+  frameLog,
+  ota,
+  otaSsid,
+  otaPass,
+  otaUrl,
+  onOtaConfigChange,
+  onOtaAp,
+  onOtaUrl,
+  onOtaStop,
+  onResetTrip,
+  devBattPresent,
+  devBattCharging,
+  devBattPct,
+  onDevBattChange,
+}: BenchPanelProps) {
+  const [tab, setTab] = useState<'bench' | 'can' | 'ota'>('bench');
+  const [canKind, setCanKind] = useState<'passive' | 'uds'>('passive');
+  const [selectedPassiveId, setSelectedPassiveId] = useState<number>(KOLEOS_ID_ENGINE);
+  const [selectedUdsIdx, setSelectedUdsIdx] = useState<number>(0);
+  const [hexPayload, setHexPayload] = useState<string>(PASSIVE_PRESETS[0].hex);
+  const [showScanJson, setShowScanJson] = useState(false);
+
+  const ssidOk = otaSsidValid(otaSsid);
+  const passOk = otaStaPasswordValid(otaPass);
+  const urlOk = otaUrlValid(otaUrl);
+  const httpsOk = otaUrlIsHttps(otaUrl);
+  const urlReady = otaConfigReadyForUrl(otaSsid, otaUrl);
+  const sleepInhibited = otaStateInhibitsSleep(ota.state);
+
+  return (
+    <div className="flex w-full max-w-[480px] lg:h-full lg:w-[440px] lg:min-h-0 flex-col rounded-2xl border border-white/10 bg-[#0D1117]/95 shadow-2xl overflow-hidden">
+      {/* Header & Mode Switcher */}
+      <div className="shrink-0 border-b border-white/10 px-4 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Car className="h-4 w-4 text-[#38BDF8]" />
+            <span className="font-mono text-[12px] font-bold tracking-wider text-white">
+              BENCH WORKBENCH
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onToggleSound}
+              title={soundEnabled ? 'Mute 880 Hz CVT chime' : 'Enable 880 Hz CVT chime'}
+              className={`rounded-md p-1.5 transition cursor-pointer ${
+                soundEnabled ? 'bg-[#38BDF8]/15 text-[#38BDF8]' : 'bg-white/5 text-[#8E9299] hover:text-white'
+              }`}
+            >
+              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={onResetTrip}
+              title="Reset trip max values"
+              className="rounded-md bg-white/5 p-1.5 text-[#8E9299] hover:text-white transition cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Source mode buttons */}
+        <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-lg bg-black/50 p-1">
+          {(
+            [
+              { id: 'demo', label: 'Demo Bench' },
+              { id: 'manual', label: 'Manual' },
+              { id: 'offline', label: 'CAN Off' },
+            ] as const
+          ).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => onSimModeChange(m.id)}
+              className={`rounded-md py-1.5 font-mono text-[11px] font-semibold transition cursor-pointer ${
+                simMode === m.id
+                  ? m.id === 'offline'
+                    ? 'bg-[#FF3B30]/20 text-[#FF3B30] ring-1 ring-[#FF3B30]/50'
+                    : m.id === 'demo'
+                      ? 'bg-[#F59E0B]/20 text-[#F59E0B] ring-1 ring-[#F59E0B]/50'
+                      : 'bg-[#18D97A]/20 text-[#18D97A] ring-1 ring-[#18D97A]/50'
+                  : 'text-[#8E9299] hover:text-white'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="shrink-0 grid grid-cols-3 border-b border-white/10 bg-black/30">
+        {[
+          { id: 'bench', label: 'Controls', icon: Activity },
+          { id: 'can', label: 'CAN / UDS', icon: Terminal },
+          { id: 'ota', label: 'OTA Logic', icon: Wifi },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id as 'bench' | 'can' | 'ota')}
+              className={`flex items-center justify-center gap-1.5 py-2.5 font-mono text-[11px] font-semibold border-b-2 transition cursor-pointer ${
+                active
+                  ? 'border-[#38BDF8] text-[#38BDF8] bg-[#38BDF8]/5'
+                  : 'border-transparent text-[#8E9299] hover:text-white'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab Body (single page scroll on narrow viewports; internal scroll on desktop) */}
+      <div className="p-4 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+        {/* ================= TAB 1: BENCH CONTROLS ================= */}
+        {tab === 'bench' && (
+          <>
+            {/* FSM & Sleep state strip */}
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                  IGNITION / SLEEP FSM
+                </span>
+                <span
+                  className={`font-mono text-[11px] font-bold uppercase ${
+                    fsm.state === FsmState.RUNNING
+                      ? 'text-[#18D97A]'
+                      : fsm.state === FsmState.SUMMARY
+                        ? 'text-[#F59E0B]'
+                        : 'text-[#FF3B30]'
+                  }`}
+                >
+                  {fsm.state}
+                </span>
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-2 text-[11px] font-mono text-[#8E9299]">
+                <span>
+                  {fsm.demoHold
+                    ? 'Demo hold active'
+                    : fsm.sleepHold
+                      ? 'Held awake by OTA'
+                      : `No CAN: ${canIdleSec.toFixed(1)}s / 10.0s`}
+                </span>
+                {simMode === 'offline' && (
+                  <button
+                    type="button"
+                    onClick={onWakeCan}
+                    className="rounded bg-[#18D97A]/15 px-2 py-0.5 text-[#18D97A] hover:bg-[#18D97A]/25 transition cursor-pointer"
+                  >
+                    Wake CAN
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* RTC Day/Night Brightness */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between font-mono text-[11px]">
+                <span className="text-[#8E9299]">RTC Hour (Day/Night Dim)</span>
+                <span className={hourLocal >= 20 || hourLocal < 6 ? 'text-[#F59E0B]' : 'text-[#38BDF8]'}>
+                  {String(hourLocal).padStart(2, '0')}:00 · {hourLocal >= 20 || hourLocal < 6 ? 'NIGHT 35%' : 'DAY 90%'}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={23}
+                value={hourLocal}
+                onChange={(e) => onHourChange(Number(e.target.value))}
+                className="gauge-slider w-full"
+              />
+            </div>
+
+            {/* Onboard AXP2101 Li-Po Battery (PR #15) */}
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                  AXP2101 LI-PO (P1 / P3)
+                </span>
+                <div className="flex gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onDevBattChange({ present: !devBattPresent })}
+                    className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold cursor-pointer ${
+                      devBattPresent
+                        ? 'bg-[#18D97A]/20 text-[#18D97A]'
+                        : 'bg-white/10 text-[#8E9299]'
+                    }`}
+                  >
+                    {devBattPresent ? 'Present' : 'Absent (--)'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!devBattPresent}
+                    onClick={() => onDevBattChange({ charging: !devBattCharging })}
+                    className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold disabled:opacity-40 cursor-pointer ${
+                      devBattCharging && devBattPresent
+                        ? 'bg-[#38BDF8]/20 text-[#38BDF8]'
+                        : 'bg-white/10 text-[#8E9299]'
+                    }`}
+                  >
+                    {devBattCharging ? 'CHG' : 'Dischg'}
+                  </button>
+                </div>
+              </div>
+              <SliderRow
+                label="Onboard Battery %"
+                value={
+                  !devBattPresent
+                    ? '--%'
+                    : devBattCharging
+                      ? `${devBattPct}%+ (CHG)`
+                      : `${devBattPct}%`
+                }
+                min={0}
+                max={100}
+                valueNum={devBattPct}
+                onChange={(v) => onDevBattChange({ pct: v, present: true })}
+              />
+            </div>
+
+            {simMode !== 'manual' ? (
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3 space-y-2 text-[12px] text-[#8E9299]">
+                {simMode === 'demo' ? (
+                  <p>
+                    Running <span className="font-mono text-[#F59E0B]">koleos_demo_fill</span>: sine-wave RPM/speed,
+                    rear-left TPMS offline toggle every 8 s, CVT 124 °C alert every 10 s, and smooth G-meter trajectory.
+                  </p>
+                ) : (
+                  <p>
+                    CAN bus silence simulated. After 10 s, <span className="font-mono text-white">koleos_fsm</span> displays
+                    the 2.5 s Shutdown Summary, fades out over 1.0 s, and enters deep sleep (unless held awake by OTA on P5).
+                  </p>
+                )}
+                <div className="flex items-center justify-between pt-1 font-mono text-[11px] text-[#8E9299]">
+                  <span>Fuel Filter (3s MA):</span>
+                  <span className={fuel.showDashes ? 'text-[#FF3B30]' : fuel.red ? 'text-[#FF3B30]' : fuel.amber ? 'text-[#F59E0B]' : 'text-[#18D97A]'}>
+                    {fuel.showDashes ? '-- (stale)' : `${fuel.liters.toFixed(1)} L (${fuel.percent.toFixed(0)}%)`}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onSimModeChange('manual')}
+                  className="w-full rounded-lg bg-[#38BDF8]/15 py-1.5 font-mono text-[11px] font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25 transition cursor-pointer"
+                >
+                  Switch to Manual Sliders
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <SliderRow
+                    label="Speed"
+                    value={`${Math.round(manual.speedKmh)} km/h`}
+                    min={0}
+                    max={200}
+                    valueNum={manual.speedKmh}
+                    onChange={(v) => onManualChange({ speedKmh: v })}
+                  />
+                  <SliderRow
+                    label="Engine RPM"
+                    value={`${Math.round(manual.rpm)} rpm`}
+                    min={0}
+                    max={6500}
+                    step={50}
+                    valueNum={manual.rpm}
+                    onChange={(v) => onManualChange({ rpm: v })}
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-[#8E9299]">Gear</span>
+                  <div className="flex gap-1">
+                    {[
+                      KoleosGear.P,
+                      KoleosGear.R,
+                      KoleosGear.N,
+                      KoleosGear.D,
+                      KoleosGear.S,
+                      KoleosGear.M2,
+                    ].map((g) => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => onManualChange({ gear: g })}
+                        className={`h-7 min-w-[30px] rounded px-1.5 font-mono text-[11px] font-bold cursor-pointer ${
+                          manual.gear === g
+                            ? 'bg-[#38BDF8]/25 text-[#38BDF8] ring-1 ring-[#38BDF8]/60'
+                            : 'bg-white/5 text-[#8E9299] hover:text-white'
+                        }`}
+                      >
+                        {gearLabel(g)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <SliderRow
+                    label="Coolant Temp"
+                    value={`${manual.coolantC}°C`}
+                    min={50}
+                    max={120}
+                    valueNum={manual.coolantC}
+                    onChange={(v) => onManualChange({ coolantC: v })}
+                  />
+                  <SliderRow
+                    label="CVT Oil Temp"
+                    value={`${manual.cvtOilC}°C`}
+                    min={40}
+                    max={135}
+                    valueNum={manual.cvtOilC}
+                    onChange={(v) => onManualChange({ cvtOilC: v })}
+                  />
+                </div>
+                <SliderRow
+                  label={`Fuel Level (${KOLEOS_TANK_CAPACITY_L} L tank)`}
+                  value={manual.dropFuelFrame ? 'DROPPED' : `${manual.fuelL.toFixed(0)} L (${Math.round((manual.fuelL / KOLEOS_TANK_CAPACITY_L) * 100)}%)`}
+                  min={0}
+                  max={KOLEOS_TANK_CAPACITY_L}
+                  valueNum={Math.min(manual.fuelL, KOLEOS_TANK_CAPACITY_L)}
+                  onChange={(v) => onManualChange({ fuelL: v, dropFuelFrame: false })}
+                />
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ dropFuelFrame: !manual.dropFuelFrame })}
+                    className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.dropFuelFrame
+                        ? 'bg-[#FF3B30]/20 text-[#FF3B30] ring-[#FF3B30]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.dropFuelFrame ? 'Resume 0x44E Fuel' : 'Drop 0x44E (test --)'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ rlOffline: !manual.rlOffline })}
+                    className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.rlOffline
+                        ? 'bg-[#FF3B30]/20 text-[#FF3B30] ring-[#FF3B30]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.rlOffline ? 'RL TPMS Offline' : 'Set RL Offline'}
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <SliderRow
+                    label="Battery Voltage"
+                    value={`${manual.voltageV.toFixed(1)} V`}
+                    min={11.0}
+                    max={15.2}
+                    step={0.1}
+                    valueNum={manual.voltageV}
+                    onChange={(v) => onManualChange({ voltageV: v })}
+                  />
+                  <SliderRow
+                    label="Steering Angle"
+                    value={`${manual.steerDeg >= 0 ? '+' : ''}${manual.steerDeg}°`}
+                    min={-45}
+                    max={45}
+                    valueNum={manual.steerDeg}
+                    onChange={(v) => onManualChange({ steerDeg: v })}
+                  />
+                  <SliderRow
+                    label="Lateral G (P4)"
+                    value={`${manual.latG >= 0 ? '+' : ''}${manual.latG.toFixed(2)} g`}
+                    min={-1.5}
+                    max={1.5}
+                    step={0.05}
+                    valueNum={manual.latG}
+                    onChange={(v) => onManualChange({ latG: v })}
+                  />
+                  <SliderRow
+                    label="Longitudinal G (P4)"
+                    value={`${manual.lonG >= 0 ? '+' : ''}${manual.lonG.toFixed(2)} g`}
+                    min={-1.5}
+                    max={1.5}
+                    step={0.05}
+                    valueNum={manual.lonG}
+                    onChange={(v) => onManualChange({ lonG: v })}
+                  />
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ================= TAB 2: CAN / UDS INJECTOR ================= */}
+        {tab === 'can' && (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-black/50 p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setCanKind('passive');
+                  const preset = PASSIVE_PRESETS.find((p) => p.id === selectedPassiveId) ?? PASSIVE_PRESETS[0];
+                  setHexPayload(preset.hex);
+                }}
+                className={`rounded-md py-1.5 font-mono text-[11px] font-semibold cursor-pointer ${
+                  canKind === 'passive' ? 'bg-[#38BDF8]/20 text-[#38BDF8]' : 'text-[#8E9299]'
+                }`}
+              >
+                Passive Frame
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCanKind('uds');
+                  setHexPayload(UDS_PRESETS[selectedUdsIdx].hex);
+                }}
+                className={`rounded-md py-1.5 font-mono text-[11px] font-semibold cursor-pointer ${
+                  canKind === 'uds' ? 'bg-[#F59E0B]/20 text-[#F59E0B]' : 'text-[#8E9299]'
+                }`}
+              >
+                UDS 0x22 Resp
+              </button>
+            </div>
+
+            {canKind === 'passive' ? (
+              <select
+                value={selectedPassiveId}
+                onChange={(e) => {
+                  const id = Number(e.target.value);
+                  setSelectedPassiveId(id);
+                  const found = PASSIVE_PRESETS.find((p) => p.id === id);
+                  if (found) setHexPayload(found.hex);
+                }}
+                className="w-full rounded-lg border border-white/10 bg-black/60 px-3 py-2 font-mono text-[12px] text-white outline-none focus:border-[#38BDF8]"
+              >
+                {PASSIVE_PRESETS.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <select
+                value={selectedUdsIdx}
+                onChange={(e) => {
+                  const idx = Number(e.target.value);
+                  setSelectedUdsIdx(idx);
+                  setHexPayload(UDS_PRESETS[idx].hex);
+                }}
+                className="w-full rounded-lg border border-white/10 bg-black/60 px-3 py-2 font-mono text-[12px] text-white outline-none focus:border-[#F59E0B]"
+              >
+                {UDS_PRESETS.map((u, i) => (
+                  <option key={i} value={i}>
+                    {u.label}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <div>
+              <label className="mb-1 block font-mono text-[10px] tracking-wider text-[#8E9299]">
+                8-BYTE HEX PAYLOAD (BIG-ENDIAN)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={hexPayload}
+                  onChange={(e) => setHexPayload(e.target.value)}
+                  className="flex-1 rounded-lg border border-white/10 bg-black/60 px-3 py-2 font-mono text-[12px] text-[#38BDF8] uppercase outline-none focus:border-[#38BDF8]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (canKind === 'passive') {
+                      onInjectPassive(selectedPassiveId, hexPayload);
+                    } else {
+                      const u = UDS_PRESETS[selectedUdsIdx];
+                      onInjectUds(u.rspId, u.did, hexPayload);
+                    }
+                  }}
+                  className="rounded-lg bg-[#38BDF8] px-3 py-2 font-mono text-[11px] font-bold text-black hover:bg-[#7DD3FC] transition cursor-pointer"
+                >
+                  Inject
+                </button>
+              </div>
+              <p className="mt-1.5 text-[11px] text-[#8E9299]">
+                Injecting switches to Manual mode so frames are not overwritten. Passive samples hold priority over UDS fallback for 1.0 s.
+              </p>
+            </div>
+
+            {/* Decoded log */}
+            <div className="rounded-xl border border-white/10 bg-black/50 p-2.5">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#8E9299]">
+                  <Radio className="h-3 w-3 text-[#18D97A]" />
+                  DECODE LOG ({telemetry.frameCount} RX)
+                </span>
+                <span className="font-mono text-[10px] text-[#8E9299]">
+                  {KOLEOS_UDS_JOBS.length} UDS JOBS
+                </span>
+              </div>
+              {frameLog.length === 0 ? (
+                <div className="py-4 text-center font-mono text-[11px] text-[#8E9299]">
+                  Send a CAN or UDS frame above to inspect decoding.
+                </div>
+              ) : (
+                <div className="space-y-1.5 max-h-[160px] overflow-y-auto">
+                  {frameLog.map((e) => (
+                    <div
+                      key={e.id}
+                      className="rounded-md bg-[#0D1117] px-2 py-1.5 font-mono text-[10px] leading-relaxed"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className={e.source === 'PASSIVE' ? 'text-[#38BDF8]' : 'text-[#F59E0B]'}>
+                          {e.source} {e.canIdHex}
+                        </span>
+                        <span className="text-[#8E9299]">{e.ts}</span>
+                      </div>
+                      <div className="text-white/70">{e.dataHex}</div>
+                      <div className={e.ok ? 'text-[#18D97A]' : 'text-[#FF3B30]'}>{e.result}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 3: OTA VALIDATOR ================= */}
+        {tab === 'ota' && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[11px]">
+              <span className="flex items-center gap-1.5 text-[#8E9299]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
+                Sleep Inhibit
+              </span>
+              <span className={sleepInhibited ? 'font-bold text-[#F59E0B]' : 'text-[#8E9299]'}>
+                {sleepInhibited ? 'ACTIVE (OTA running)' : 'OFF'}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <ValidatedInput
+                label="Station SSID (1-32 ASCII)"
+                value={otaSsid}
+                onChange={(v) => onOtaConfigChange(v, otaPass, otaUrl)}
+                valid={ssidOk}
+                hint={ssidOk ? 'Valid SSID' : 'Empty or >32 chars / non-ASCII'}
+              />
+              <ValidatedInput
+                label="Wi-Fi Password (open or 8-63 ASCII)"
+                value={otaPass}
+                onChange={(v) => onOtaConfigChange(otaSsid, v, otaUrl)}
+                valid={passOk}
+                hint={otaPass.length === 0 ? 'Open network allowed' : passOk ? 'Valid WPA2 key' : 'Must be 0 or 8-63 chars'}
+              />
+              <ValidatedInput
+                label="Firmware URL"
+                value={otaUrl}
+                onChange={(v) => onOtaConfigChange(otaSsid, otaPass, v)}
+                valid={urlOk}
+                hint={
+                  !urlOk
+                    ? 'Invalid http(s):// URL'
+                    : httpsOk
+                      ? 'Valid HTTPS OTA URL'
+                      : 'Valid HTTP (non-TLS) URL'
+                }
+                placeholder={DEFAULT_OTA_URL}
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={onOtaAp}
+                className="rounded-lg bg-[#38BDF8]/15 py-2 font-mono text-[11px] font-bold text-[#38BDF8] ring-1 ring-[#38BDF8]/40 hover:bg-[#38BDF8]/25 cursor-pointer"
+              >
+                Start AP
+              </button>
+              <button
+                type="button"
+                onClick={onOtaUrl}
+                className="rounded-lg bg-[#F59E0B]/15 py-2 font-mono text-[11px] font-bold text-[#F59E0B] ring-1 ring-[#F59E0B]/40 hover:bg-[#F59E0B]/25 cursor-pointer"
+              >
+                URL OTA
+              </button>
+              <button
+                type="button"
+                disabled={!ota.active}
+                onClick={onOtaStop}
+                className="rounded-lg bg-[#FF3B30]/15 py-2 font-mono text-[11px] font-bold text-[#FF3B30] ring-1 ring-[#FF3B30]/40 hover:bg-[#FF3B30]/25 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Stop
+              </button>
+            </div>
+
+            <div className="rounded-lg border border-white/10 bg-black/40 p-2.5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-wider text-[#8E9299]">
+                  URL OTA READY: {urlReady ? 'YES' : 'NO'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowScanJson((s) => !s)}
+                  className="font-mono text-[10px] text-[#38BDF8] hover:underline cursor-pointer"
+                >
+                  {showScanJson ? 'Hide scan JSON' : 'Test AP scan dedup/sort'}
+                </button>
+              </div>
+              {showScanJson && (
+                <pre className="mt-2 overflow-x-auto rounded bg-black/70 p-2 font-mono text-[10px] text-[#18D97A]">
+                  {otaScanJson(SAMPLE_SCAN_APS)}
+                </pre>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SliderRow({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  valueNum,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  min: number;
+  max: number;
+  step?: number;
+  valueNum: number;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center justify-between font-mono text-[11px]">
+        <span className="text-[#8E9299]">{label}</span>
+        <span className="text-white tabular-nums">{value}</span>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={valueNum}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="gauge-slider w-full"
+      />
+    </div>
+  );
+}
+
+function ValidatedInput({
+  label,
+  value,
+  onChange,
+  valid,
+  hint,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  valid: boolean;
+  hint: string;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <div className="mb-1 flex items-center justify-between font-mono text-[10px]">
+        <span className="text-[#8E9299]">{label}</span>
+        <span className={valid ? 'text-[#18D97A]' : 'text-[#FF3B30]'}>{hint}</span>
+      </div>
+      <input
+        type="text"
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        className={`w-full rounded-lg border bg-black/60 px-2.5 py-1.5 font-mono text-[11px] text-white outline-none transition ${
+          valid ? 'border-white/10 focus:border-[#38BDF8]' : 'border-[#FF3B30]/60'
+        }`}
+      />
+    </div>
+  );
+}

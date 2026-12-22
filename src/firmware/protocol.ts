@@ -1,0 +1,818 @@
+// Faithful TypeScript port of firmware/components/koleos_protocol/koleos_protocol.c
+
+export const KOLEOS_CAN_BITRATE_KBPS = 500;
+export const KOLEOS_CAN_MAX_DLC = 8;
+
+// Passive IDs from 15_40__CAN_V_M5H_v6.0 (xZJ)
+export const KOLEOS_ID_ENGINE = 0x15c;
+export const KOLEOS_ID_PT_SETPOINT = 0x15a;
+export const KOLEOS_ID_STEERING = 0x0e1;
+export const KOLEOS_ID_WHEEL_FRONT = 0x29a;
+export const KOLEOS_ID_WHEEL_REAR = 0x1de;
+export const KOLEOS_ID_GEAR_LEVER = 0x18d;
+export const KOLEOS_ID_RANGE = 0x194;
+export const KOLEOS_ID_GEAR_DISPLAY = 0x41f;
+export const KOLEOS_ID_COOLANT = 0x411;
+export const KOLEOS_ID_FUEL_INJ = 0x412;
+export const KOLEOS_ID_ODOMETER = 0x36f;
+export const KOLEOS_ID_FUEL = 0x44e;
+export const KOLEOS_ID_TPMS = 0x549;
+export const KOLEOS_ID_SOC = 0x224;
+export const KOLEOS_ID_BATT_VOLT = 0x450;
+export const KOLEOS_ID_CVT_OIL = 0x3a8;
+
+export const KOLEOS_UDS_ECM_REQ = 0x7e0;
+export const KOLEOS_UDS_ECM_RSP = 0x7e8;
+export const KOLEOS_UDS_TCM_REQ = 0x7e1;
+export const KOLEOS_UDS_TCM_RSP = 0x7e9;
+export const KOLEOS_UDS_BCM_REQ = 0x745;
+export const KOLEOS_UDS_BCM_RSP = 0x765;
+export const KOLEOS_UDS_USM_REQ = 0x74d;
+export const KOLEOS_UDS_USM_RSP = 0x76d;
+
+export const KOLEOS_UDS_SID_READ = 0x22;
+export const KOLEOS_UDS_SID_POS = 0x62;
+export const KOLEOS_UDS_SID_NEG = 0x7f;
+
+export const KOLEOS_DID_TCM_CVT_OIL = 0x110c;
+export const KOLEOS_DID_TCM_GEAR = 0x1119;
+export const KOLEOS_DID_BCM_PRESS_0 = 0x800a;
+export const KOLEOS_DID_BCM_PRESS_1 = 0x8012;
+export const KOLEOS_DID_BCM_PRESS_2 = 0x8019;
+export const KOLEOS_DID_BCM_PRESS_3 = 0x8020;
+export const KOLEOS_DID_BCM_TEMP_0 = 0x800b;
+export const KOLEOS_DID_BCM_TEMP_1 = 0x8013;
+export const KOLEOS_DID_BCM_TEMP_2 = 0x801a;
+export const KOLEOS_DID_BCM_TEMP_3 = 0x8021;
+export const KOLEOS_DID_BCM_TPMS_STATE = 0x40ee;
+export const KOLEOS_DID_BCM_TPMS_POS = 0x4102;
+export const KOLEOS_DID_USM_SOC = 0x6037;
+export const KOLEOS_DID_USM_VOLT = 0x6005;
+export const KOLEOS_DID_ECM_RPM = 0x1201;
+export const KOLEOS_DID_ECM_COOLANT = 0x1101;
+export const KOLEOS_DID_ECM_VOLT = 0x1103;
+export const KOLEOS_DID_ECM_PEDAL = 0x117c;
+export const KOLEOS_DID_ECM_TORQUE = 0x2004;
+export const KOLEOS_DID_ECM_SOC = 0x2958;
+export const KOLEOS_DID_ECM_SPEED = 0x121a;
+
+export const KOLEOS_TPMS_OFFLINE_RAW = 0xff;
+export const KOLEOS_TIRE_FL = 0;
+export const KOLEOS_TIRE_FR = 1;
+export const KOLEOS_TIRE_RR = 2;
+export const KOLEOS_TIRE_RL = 3;
+export const KOLEOS_TIRE_COUNT = 4;
+export const KOLEOS_TPMS_SLOT_COUNT = 4;
+
+// Passive sample stays preferred over UDS fallback for 1 s.
+export const KOLEOS_PASSIVE_HOLD_US = 1_000_000;
+
+export enum KoleosGear {
+  P = 0,
+  R = 1,
+  N = 2,
+  D = 3,
+  M = 4,
+  S = 5,
+  L = 6,
+  M1 = 16,
+  M2 = 17,
+  M3 = 18,
+  M4 = 19,
+  M5 = 20,
+  M6 = 21,
+  M7 = 22,
+  M8 = 23,
+  UNKNOWN = 0xff,
+}
+
+export enum KoleosUdsStatus {
+  OK = 'OK',
+  NEGATIVE = 'NEGATIVE',
+  MALFORMED = 'MALFORMED',
+  DID_MISMATCH = 'DID_MISMATCH',
+}
+
+export interface SigFloat {
+  valid: boolean;
+  value: number;
+}
+
+export interface SigU32 {
+  valid: boolean;
+  value: number;
+}
+
+export interface KoleosTire {
+  online: boolean;
+  pressureValid: boolean;
+  tempValid: boolean;
+  pressureBar: number;
+  tempC: number;
+  pressureRaw: number;
+  status: number;
+}
+
+export interface KoleosTpmsSlot {
+  pressureValid: boolean;
+  tempValid: boolean;
+  pressureBar: number;
+  tempC: number;
+  pressureRaw: number;
+  tempRaw: number;
+}
+
+export interface VehicleTelemetry {
+  lastRxUs: number;
+  frameCount: number;
+
+  rpm: SigFloat;
+  accelPct: SigFloat;
+  torqueNm: SigFloat;
+  ptSetpointPct: SigFloat;
+  wheelFrRpm: SigFloat;
+  wheelFlRpm: SigFloat;
+  wheelRrRpm: SigFloat;
+  wheelRlRpm: SigFloat;
+  speedKmh: SigFloat;
+  refSpeedKmh: SigFloat;
+  steerDeg: SigFloat;
+  steerRateDps: SigFloat;
+  gearValid: boolean;
+  gear: KoleosGear;
+  coolantC: SigFloat;
+  fuelInjMm3: SigFloat;
+  fuelRateLph: SigFloat;
+  odometerKm: SigU32;
+  fuelRawL: SigFloat;
+
+  tire: [KoleosTire, KoleosTire, KoleosTire, KoleosTire];
+  tpmsSlot: [KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot];
+  tpmsStateValid: boolean;
+  tpmsState: [number, number, number, number];
+  tpmsPosValid: boolean;
+  tpmsPos: [number, number, number, number];
+
+  batterySocPct: SigFloat;
+  cvtOilC: SigFloat;
+  moduleVoltageV: SigFloat;
+
+  latG: number;
+  lonG: number;
+  totalG: number;
+  peakLatG: number;
+  peakLonG: number;
+  peakTotalG: number;
+  imuValid: boolean;
+
+  maxCoolantValid: boolean;
+  maxCoolantC: number;
+  maxCvtValid: boolean;
+  maxCvtC: number;
+  tripVoltageValid: boolean;
+  tripVoltageV: number;
+
+  passiveRpmUs: number;
+  passiveAccelUs: number;
+  passiveTorqueUs: number;
+  passiveSpeedUs: number;
+  passiveCoolantUs: number;
+  passiveSocUs: number;
+  passiveVoltUs: number;
+  passiveCvtUs: number;
+  passiveGearUs: number;
+  passiveTpmsUs: number;
+  usmSocUs: number;
+  usmVoltUs: number;
+}
+
+export interface UdsJob {
+  reqId: number;
+  rspId: number;
+  did: number;
+  minPayload: number;
+  ecu: string;
+  desc: string;
+}
+
+export const KOLEOS_UDS_JOBS: readonly UdsJob[] = [
+  { reqId: KOLEOS_UDS_TCM_REQ, rspId: KOLEOS_UDS_TCM_RSP, did: KOLEOS_DID_TCM_CVT_OIL, minPayload: 1, ecu: 'TCM', desc: 'CVT oil temp' },
+  { reqId: KOLEOS_UDS_TCM_REQ, rspId: KOLEOS_UDS_TCM_RSP, did: KOLEOS_DID_TCM_GEAR, minPayload: 1, ecu: 'TCM', desc: 'Gear display' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_PRESS_0, minPayload: 2, ecu: 'BCM', desc: 'TPMS press slot 0' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_PRESS_1, minPayload: 2, ecu: 'BCM', desc: 'TPMS press slot 1' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_PRESS_2, minPayload: 2, ecu: 'BCM', desc: 'TPMS press slot 2' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_PRESS_3, minPayload: 2, ecu: 'BCM', desc: 'TPMS press slot 3' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_TEMP_0, minPayload: 1, ecu: 'BCM', desc: 'TPMS temp slot 0' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_TEMP_1, minPayload: 1, ecu: 'BCM', desc: 'TPMS temp slot 1' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_TEMP_2, minPayload: 1, ecu: 'BCM', desc: 'TPMS temp slot 2' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_TEMP_3, minPayload: 1, ecu: 'BCM', desc: 'TPMS temp slot 3' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_TPMS_STATE, minPayload: 4, ecu: 'BCM', desc: 'TPMS status (4B)' },
+  { reqId: KOLEOS_UDS_BCM_REQ, rspId: KOLEOS_UDS_BCM_RSP, did: KOLEOS_DID_BCM_TPMS_POS, minPayload: 4, ecu: 'BCM', desc: 'TPMS slot pos (4B)' },
+  { reqId: KOLEOS_UDS_USM_REQ, rspId: KOLEOS_UDS_USM_RSP, did: KOLEOS_DID_USM_SOC, minPayload: 2, ecu: 'USM', desc: 'Battery SOC' },
+  { reqId: KOLEOS_UDS_USM_REQ, rspId: KOLEOS_UDS_USM_RSP, did: KOLEOS_DID_USM_VOLT, minPayload: 2, ecu: 'USM', desc: 'Battery voltage' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_RPM, minPayload: 2, ecu: 'ECM', desc: 'RPM fallback' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_COOLANT, minPayload: 1, ecu: 'ECM', desc: 'Coolant fallback' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_VOLT, minPayload: 1, ecu: 'ECM', desc: 'Voltage fallback' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_PEDAL, minPayload: 1, ecu: 'ECM', desc: 'Pedal fallback' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_TORQUE, minPayload: 2, ecu: 'ECM', desc: 'Torque fallback' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_SOC, minPayload: 1, ecu: 'ECM', desc: 'SOC fallback' },
+  { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_SPEED, minPayload: 2, ecu: 'ECM', desc: 'Speed fallback' },
+];
+
+const emptySigF = (): SigFloat => ({ valid: false, value: 0 });
+const emptyTire = (): KoleosTire => ({
+  online: false,
+  pressureValid: false,
+  tempValid: false,
+  pressureBar: 0,
+  tempC: 0,
+  pressureRaw: KOLEOS_TPMS_OFFLINE_RAW,
+  status: 0,
+});
+const emptySlot = (): KoleosTpmsSlot => ({
+  pressureValid: false,
+  tempValid: false,
+  pressureBar: 0,
+  tempC: 0,
+  pressureRaw: 0,
+  tempRaw: 0,
+});
+
+export function createVehicleTelemetry(): VehicleTelemetry {
+  return {
+    lastRxUs: 0,
+    frameCount: 0,
+    rpm: emptySigF(),
+    accelPct: emptySigF(),
+    torqueNm: emptySigF(),
+    ptSetpointPct: emptySigF(),
+    wheelFrRpm: emptySigF(),
+    wheelFlRpm: emptySigF(),
+    wheelRrRpm: emptySigF(),
+    wheelRlRpm: emptySigF(),
+    speedKmh: emptySigF(),
+    refSpeedKmh: emptySigF(),
+    steerDeg: emptySigF(),
+    steerRateDps: emptySigF(),
+    gearValid: false,
+    gear: KoleosGear.UNKNOWN,
+    coolantC: emptySigF(),
+    fuelInjMm3: emptySigF(),
+    fuelRateLph: emptySigF(),
+    odometerKm: { valid: false, value: 0 },
+    fuelRawL: emptySigF(),
+    tire: [emptyTire(), emptyTire(), emptyTire(), emptyTire()],
+    tpmsSlot: [emptySlot(), emptySlot(), emptySlot(), emptySlot()],
+    tpmsStateValid: false,
+    tpmsState: [0, 0, 0, 0],
+    tpmsPosValid: false,
+    tpmsPos: [0, 0, 0, 0],
+    batterySocPct: emptySigF(),
+    cvtOilC: emptySigF(),
+    moduleVoltageV: emptySigF(),
+    latG: 0,
+    lonG: 0,
+    totalG: 0,
+    peakLatG: 0,
+    peakLonG: 0,
+    peakTotalG: 0,
+    imuValid: false,
+    maxCoolantValid: false,
+    maxCoolantC: 0,
+    maxCvtValid: false,
+    maxCvtC: 0,
+    tripVoltageValid: false,
+    tripVoltageV: 0,
+    passiveRpmUs: 0,
+    passiveAccelUs: 0,
+    passiveTorqueUs: 0,
+    passiveSpeedUs: 0,
+    passiveCoolantUs: 0,
+    passiveSocUs: 0,
+    passiveVoltUs: 0,
+    passiveCvtUs: 0,
+    passiveGearUs: 0,
+    passiveTpmsUs: 0,
+    usmSocUs: 0,
+    usmVoltUs: 0,
+  };
+}
+
+function be16(data: Uint8Array, off: number): number {
+  return ((data[off] << 8) | data[off + 1]) & 0xffff;
+}
+
+function be16s(data: Uint8Array, off: number): number {
+  const u = be16(data, off);
+  return u >= 0x8000 ? u - 0x10000 : u;
+}
+
+function setF(s: SigFloat, v: number): void {
+  s.valid = true;
+  s.value = v;
+}
+
+function extractBits(
+  data: Uint8Array,
+  dlc: number,
+  byteIdx: number,
+  bitOffset: number,
+  bitLen: number,
+): number | null {
+  if (bitLen <= 0 || bitLen > 32 || bitOffset < 0 || bitOffset > 7) {
+    return null;
+  }
+  const start = byteIdx * 8 + bitOffset;
+  const end = start + bitLen;
+  if (dlc < Math.floor((end + 7) / 8)) {
+    return null;
+  }
+  let v = 0;
+  for (let k = 0; k < bitLen; k++) {
+    const bit = start + k;
+    const b = Math.floor(bit / 8);
+    const shift = 7 - (bit % 8);
+    v = (v * 2) + ((data[b] >> shift) & 1);
+  }
+  return v >>> 0;
+}
+
+function stampOf(t: VehicleTelemetry): number {
+  return t.lastRxUs ? t.lastRxUs : 1;
+}
+
+function passiveFresh(t: VehicleTelemetry, stamp: number): boolean {
+  if (stamp === 0) return false;
+  const now = stampOf(t);
+  if (now < stamp) return true;
+  return now - stamp < KOLEOS_PASSIVE_HOLD_US;
+}
+
+function setGear(t: VehicleTelemetry, gear: KoleosGear, valid: boolean): void {
+  t.gear = valid ? gear : KoleosGear.UNKNOWN;
+  t.gearValid = valid;
+}
+
+export function clampCanDlc(dlc: number): number {
+  return Math.max(0, Math.min(KOLEOS_CAN_MAX_DLC, dlc | 0));
+}
+
+export function noteTelemetryRx(t: VehicleTelemetry, nowUs: number): void {
+  t.lastRxUs = nowUs;
+  t.frameCount++;
+}
+
+export function updateTripMax(t: VehicleTelemetry): void {
+  if (t.coolantC.valid) {
+    if (!t.maxCoolantValid || t.coolantC.value > t.maxCoolantC) {
+      t.maxCoolantC = t.coolantC.value;
+      t.maxCoolantValid = true;
+    }
+  }
+  if (t.cvtOilC.valid) {
+    if (!t.maxCvtValid || t.cvtOilC.value > t.maxCvtC) {
+      t.maxCvtC = t.cvtOilC.value;
+      t.maxCvtValid = true;
+    }
+  }
+  if (t.moduleVoltageV.valid) {
+    t.tripVoltageV = t.moduleVoltageV.value;
+    t.tripVoltageValid = true;
+  }
+}
+
+function decodeGearDisplay(raw: number): KoleosGear | null {
+  switch (raw) {
+    case 1: return KoleosGear.P;
+    case 2: return KoleosGear.R;
+    case 3: return KoleosGear.N;
+    case 4: return KoleosGear.D;
+    case 5: return KoleosGear.S;
+    case 6: return KoleosGear.L;
+    default:
+      if (raw >= 16 && raw <= 23) return raw as KoleosGear;
+      return null;
+  }
+}
+
+function applyTpmsWheel(tire: KoleosTire, status: number, raw: number): void {
+  tire.status = status;
+  if (status === 1) {
+    tire.online = false;
+    tire.pressureValid = false;
+    tire.pressureBar = 0;
+    tire.pressureRaw = KOLEOS_TPMS_OFFLINE_RAW;
+    return;
+  }
+  tire.online = true;
+  tire.pressureValid = true;
+  tire.pressureRaw = raw;
+  tire.pressureBar = raw * 0.03; // raw * 30 mbar
+}
+
+export function decodePassive(
+  t: VehicleTelemetry,
+  canId: number,
+  data: Uint8Array,
+  dlcRaw: number,
+): boolean {
+  const dlc = clampCanDlc(dlcRaw);
+  const now = stampOf(t);
+
+  switch (canId) {
+    case KOLEOS_ID_ENGINE: {
+      const rpmRaw = extractBits(data, dlc, 0, 0, 16);
+      const trqRaw = extractBits(data, dlc, 2, 0, 12);
+      const accRaw = extractBits(data, dlc, 5, 0, 10);
+      if (rpmRaw === null || trqRaw === null || accRaw === null) return false;
+      setF(t.rpm, rpmRaw * 0.125);
+      t.passiveRpmUs = now;
+      setF(t.torqueNm, trqRaw * 0.5 - 400.0);
+      t.passiveTorqueUs = now;
+      setF(t.accelPct, accRaw * 0.125);
+      t.passiveAccelUs = now;
+      return true;
+    }
+    case KOLEOS_ID_PT_SETPOINT: {
+      const raw = extractBits(data, dlc, 2, 0, 10);
+      if (raw === null) return false;
+      setF(t.ptSetpointPct, raw * 0.125);
+      return true;
+    }
+    case KOLEOS_ID_STEERING: {
+      if (dlc < 4) return false;
+      setF(t.steerDeg, be16(data, 0) * 0.1 - 3276.7);
+      setF(t.steerRateDps, be16(data, 2) * 0.1 - 3276.7);
+      return true;
+    }
+    case KOLEOS_ID_WHEEL_FRONT: {
+      if (dlc < 6) return false;
+      setF(t.wheelFrRpm, be16(data, 0) * 0.0417);
+      setF(t.wheelFlRpm, be16(data, 2) * 0.0417);
+      setF(t.speedKmh, be16(data, 4) * 0.01);
+      t.passiveSpeedUs = now;
+      return true;
+    }
+    case KOLEOS_ID_WHEEL_REAR: {
+      if (dlc < 6) return false;
+      setF(t.wheelRlRpm, be16(data, 0) * 0.0417);
+      setF(t.wheelRrRpm, be16(data, 2) * 0.0417);
+      setF(t.refSpeedKmh, be16(data, 4) * 0.01);
+      if (!passiveFresh(t, t.passiveSpeedUs)) {
+        setF(t.speedKmh, t.refSpeedKmh.value);
+      }
+      return true;
+    }
+    case KOLEOS_ID_GEAR_LEVER: {
+      const raw = extractBits(data, dlc, 5, 4, 4);
+      if (raw === null) return false;
+      if (passiveFresh(t, t.passiveGearUs)) return true;
+      if (raw <= 3) setGear(t, raw as KoleosGear, true);
+      else if (raw === 11) setGear(t, KoleosGear.M, true);
+      else setGear(t, KoleosGear.UNKNOWN, false);
+      return true;
+    }
+    case KOLEOS_ID_RANGE: {
+      const raw = extractBits(data, dlc, 4, 5, 3);
+      if (raw === null) return false;
+      if (
+        passiveFresh(t, t.passiveGearUs) &&
+        (t.gear === KoleosGear.S ||
+          t.gear === KoleosGear.L ||
+          (t.gear >= KoleosGear.M1 && t.gear <= KoleosGear.M8))
+      ) {
+        return true;
+      }
+      if (raw <= 4) {
+        setGear(t, raw as KoleosGear, true);
+        t.passiveGearUs = now;
+      } else if (!passiveFresh(t, t.passiveGearUs)) {
+        setGear(t, KoleosGear.UNKNOWN, false);
+      }
+      return true;
+    }
+    case KOLEOS_ID_GEAR_DISPLAY: {
+      const raw = extractBits(data, dlc, 0, 0, 5);
+      if (raw === null) return false;
+      const g = decodeGearDisplay(raw);
+      if (g !== null) {
+        setGear(t, g, true);
+        t.passiveGearUs = now;
+      } else if (!passiveFresh(t, t.passiveGearUs) || t.gear === KoleosGear.UNKNOWN) {
+        setGear(t, KoleosGear.UNKNOWN, false);
+      }
+      return true;
+    }
+    case KOLEOS_ID_COOLANT: {
+      if (dlc < 1) return false;
+      setF(t.coolantC, data[0] - 40.0);
+      t.passiveCoolantUs = now;
+      return true;
+    }
+    case KOLEOS_ID_FUEL_INJ: {
+      if (dlc < 1) return false;
+      setF(t.fuelInjMm3, data[0] * 80.0);
+      t.fuelRateLph.valid = false;
+      return true;
+    }
+    case KOLEOS_ID_ODOMETER: {
+      if (dlc < 3) return false;
+      t.odometerKm.valid = true;
+      t.odometerKm.value = ((data[0] << 16) | (data[1] << 8) | data[2]) >>> 0;
+      return true;
+    }
+    case KOLEOS_ID_FUEL: {
+      const raw = extractBits(data, dlc, 4, 1, 7);
+      if (raw === null) {
+        t.fuelRawL.valid = false;
+        return false;
+      }
+      setF(t.fuelRawL, raw);
+      return true;
+    }
+    case KOLEOS_ID_TPMS: {
+      if (dlc < 6) return false;
+      const stRr = extractBits(data, dlc, 0, 2, 3);
+      const stRl = extractBits(data, dlc, 0, 5, 3);
+      const stFr = extractBits(data, dlc, 1, 0, 3);
+      const stFl = extractBits(data, dlc, 1, 3, 3);
+      if (stRr === null || stRl === null || stFr === null || stFl === null) return false;
+      applyTpmsWheel(t.tire[KOLEOS_TIRE_FL], stFl, data[2]);
+      applyTpmsWheel(t.tire[KOLEOS_TIRE_FR], stFr, data[3]);
+      applyTpmsWheel(t.tire[KOLEOS_TIRE_RL], stRl, data[4]);
+      applyTpmsWheel(t.tire[KOLEOS_TIRE_RR], stRr, data[5]);
+      t.passiveTpmsUs = now;
+      return true;
+    }
+    case KOLEOS_ID_SOC: {
+      const raw = extractBits(data, dlc, 2, 2, 6);
+      if (raw === null) return false;
+      setF(t.batterySocPct, raw * 0.5 + 69.0);
+      t.passiveSocUs = now;
+      return true;
+    }
+    case KOLEOS_ID_BATT_VOLT: {
+      if (dlc < 2) return false;
+      setF(t.moduleVoltageV, data[1] * 0.06 + 6.0);
+      t.passiveVoltUs = now;
+      return true;
+    }
+    case KOLEOS_ID_CVT_OIL: {
+      if (dlc < 1) return false;
+      setF(t.cvtOilC, data[0] - 40.0);
+      t.passiveCvtUs = now;
+      return true;
+    }
+    default:
+      return false;
+  }
+}
+
+export function udsBuildRequest(did: number): Uint8Array {
+  const out = new Uint8Array(8);
+  out[0] = 0x03;
+  out[1] = KOLEOS_UDS_SID_READ;
+  out[2] = (did >> 8) & 0xff;
+  out[3] = did & 0xff;
+  return out;
+}
+
+export function isotpParseSf(data: Uint8Array, dlcRaw: number): { status: KoleosUdsStatus; payload: Uint8Array } {
+  const dlc = clampCanDlc(dlcRaw);
+  if (dlc < 1 || (data[0] & 0xf0) !== 0x00) {
+    return { status: KoleosUdsStatus.MALFORMED, payload: new Uint8Array(0) };
+  }
+  const len = data[0] & 0x0f;
+  if (len === 0 || len > 7 || dlc < 1 + len) {
+    return { status: KoleosUdsStatus.MALFORMED, payload: new Uint8Array(0) };
+  }
+  return { status: KoleosUdsStatus.OK, payload: data.slice(1, 1 + len) };
+}
+
+export function udsDidFromFrame(data: Uint8Array, dlcRaw: number): number | null {
+  const sf = isotpParseSf(data, dlcRaw);
+  if (sf.status !== KoleosUdsStatus.OK || sf.payload.length < 3 || sf.payload[0] !== KOLEOS_UDS_SID_POS) {
+    return null;
+  }
+  return ((sf.payload[1] << 8) | sf.payload[2]) & 0xffff;
+}
+
+export function udsParseReadResponse(
+  data: Uint8Array,
+  dlcRaw: number,
+  expectedDid: number,
+): { status: KoleosUdsStatus; did: number | null; payload: Uint8Array } {
+  const sf = isotpParseSf(data, dlcRaw);
+  if (sf.status !== KoleosUdsStatus.OK) {
+    return { status: sf.status, did: null, payload: new Uint8Array(0) };
+  }
+  if (sf.payload.length >= 3 && sf.payload[0] === KOLEOS_UDS_SID_NEG) {
+    return { status: KoleosUdsStatus.NEGATIVE, did: null, payload: sf.payload.slice(1) };
+  }
+  if (sf.payload.length < 3 || sf.payload[0] !== KOLEOS_UDS_SID_POS) {
+    return { status: KoleosUdsStatus.MALFORMED, did: null, payload: new Uint8Array(0) };
+  }
+  const did = ((sf.payload[1] << 8) | sf.payload[2]) & 0xffff;
+  if (did !== expectedDid) {
+    return { status: KoleosUdsStatus.DID_MISMATCH, did, payload: new Uint8Array(0) };
+  }
+  return { status: KoleosUdsStatus.OK, did, payload: sf.payload.slice(3) };
+}
+
+function bcmPressSlot(did: number): number {
+  switch (did) {
+    case KOLEOS_DID_BCM_PRESS_0: return 0;
+    case KOLEOS_DID_BCM_PRESS_1: return 1;
+    case KOLEOS_DID_BCM_PRESS_2: return 2;
+    case KOLEOS_DID_BCM_PRESS_3: return 3;
+    default: return -1;
+  }
+}
+
+function bcmTempSlot(did: number): number {
+  switch (did) {
+    case KOLEOS_DID_BCM_TEMP_0: return 0;
+    case KOLEOS_DID_BCM_TEMP_1: return 1;
+    case KOLEOS_DID_BCM_TEMP_2: return 2;
+    case KOLEOS_DID_BCM_TEMP_3: return 3;
+    default: return -1;
+  }
+}
+
+export function udsApplyPayload(
+  t: VehicleTelemetry,
+  rspId: number,
+  did: number,
+  payload: Uint8Array,
+): { applied: boolean; overriddenByPassive: boolean } {
+  const len = payload.length;
+
+  if (rspId === KOLEOS_UDS_TCM_RSP) {
+    if (did === KOLEOS_DID_TCM_CVT_OIL) {
+      if (len < 1) return { applied: false, overriddenByPassive: false };
+      if (!passiveFresh(t, t.passiveCvtUs)) {
+        setF(t.cvtOilC, payload[0] - 40.0);
+        return { applied: true, overriddenByPassive: false };
+      }
+      return { applied: true, overriddenByPassive: true };
+    }
+    if (did === KOLEOS_DID_TCM_GEAR) {
+      if (len < 1) return { applied: false, overriddenByPassive: false };
+      if (!passiveFresh(t, t.passiveGearUs)) {
+        const g = decodeGearDisplay(payload[0]);
+        setGear(t, g ?? KoleosGear.UNKNOWN, g !== null);
+        return { applied: true, overriddenByPassive: false };
+      }
+      return { applied: true, overriddenByPassive: true };
+    }
+    return { applied: false, overriddenByPassive: false };
+  }
+
+  if (rspId === KOLEOS_UDS_BCM_RSP) {
+    const pSlot = bcmPressSlot(did);
+    if (pSlot >= 0) {
+      if (len < 2) return { applied: false, overriddenByPassive: false };
+      const raw = be16(payload, 0);
+      t.tpmsSlot[pSlot].pressureRaw = raw;
+      t.tpmsSlot[pSlot].pressureValid = true;
+      t.tpmsSlot[pSlot].pressureBar = raw * 0.0075;
+      return { applied: true, overriddenByPassive: false };
+    }
+    const tSlot = bcmTempSlot(did);
+    if (tSlot >= 0) {
+      if (len < 1) return { applied: false, overriddenByPassive: false };
+      t.tpmsSlot[tSlot].tempRaw = payload[0];
+      t.tpmsSlot[tSlot].tempValid = true;
+      t.tpmsSlot[tSlot].tempC = payload[0] - 30.0;
+      return { applied: true, overriddenByPassive: false };
+    }
+    if (did === KOLEOS_DID_BCM_TPMS_STATE && len >= 4) {
+      t.tpmsState = [payload[0], payload[1], payload[2], payload[3]];
+      t.tpmsStateValid = true;
+      return { applied: true, overriddenByPassive: false };
+    }
+    if (did === KOLEOS_DID_BCM_TPMS_POS && len >= 4) {
+      t.tpmsPos = [payload[0], payload[1], payload[2], payload[3]];
+      t.tpmsPosValid = true;
+      return { applied: true, overriddenByPassive: false };
+    }
+    return { applied: false, overriddenByPassive: false };
+  }
+
+  if (rspId === KOLEOS_UDS_USM_RSP) {
+    if (did === KOLEOS_DID_USM_SOC && len >= 2) {
+      if (!passiveFresh(t, t.passiveSocUs)) {
+        setF(t.batterySocPct, be16(payload, 0) * 0.01);
+        t.usmSocUs = stampOf(t);
+        return { applied: true, overriddenByPassive: false };
+      }
+      return { applied: true, overriddenByPassive: true };
+    }
+    if (did === KOLEOS_DID_USM_VOLT && len >= 2) {
+      if (!passiveFresh(t, t.passiveVoltUs)) {
+        setF(t.moduleVoltageV, be16(payload, 0) * 0.001);
+        t.usmVoltUs = stampOf(t);
+        return { applied: true, overriddenByPassive: false };
+      }
+      return { applied: true, overriddenByPassive: true };
+    }
+    return { applied: false, overriddenByPassive: false };
+  }
+
+  if (rspId === KOLEOS_UDS_ECM_RSP) {
+    switch (did) {
+      case KOLEOS_DID_ECM_RPM:
+        if (len < 2) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveRpmUs)) {
+          setF(t.rpm, be16(payload, 0) * 12.5);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      case KOLEOS_DID_ECM_COOLANT:
+        if (len < 1) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveCoolantUs)) {
+          setF(t.coolantC, payload[0] - 50.0);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      case KOLEOS_DID_ECM_VOLT:
+        if (len < 1) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveVoltUs) && !passiveFresh(t, t.usmVoltUs)) {
+          setF(t.moduleVoltageV, payload[0] * 0.08);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      case KOLEOS_DID_ECM_PEDAL:
+        if (len < 1) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveAccelUs)) {
+          setF(t.accelPct, payload[0] / 2.0);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      case KOLEOS_DID_ECM_TORQUE:
+        if (len < 2) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveTorqueUs)) {
+          setF(t.torqueNm, (be16(payload, 0) - 800.0) / 2.0);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      case KOLEOS_DID_ECM_SOC:
+        if (len < 1) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveSocUs) && !passiveFresh(t, t.usmSocUs)) {
+          setF(t.batterySocPct, payload[0] * 0.5 + 69.0);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      case KOLEOS_DID_ECM_SPEED:
+        if (len < 2) return { applied: false, overriddenByPassive: false };
+        if (!passiveFresh(t, t.passiveSpeedUs)) {
+          setF(t.speedKmh, be16s(payload, 0) / 10.0);
+          return { applied: true, overriddenByPassive: false };
+        }
+        return { applied: true, overriddenByPassive: true };
+      default:
+        return { applied: false, overriddenByPassive: false };
+    }
+  }
+
+  return { applied: false, overriddenByPassive: false };
+}
+
+export function gearLabel(gear: KoleosGear): string {
+  switch (gear) {
+    case KoleosGear.P: return 'P';
+    case KoleosGear.R: return 'R';
+    case KoleosGear.N: return 'N';
+    case KoleosGear.D: return 'D';
+    case KoleosGear.M: return 'M';
+    case KoleosGear.S: return 'S';
+    case KoleosGear.L: return 'L';
+    case KoleosGear.M1: return 'M1';
+    case KoleosGear.M2: return 'M2';
+    case KoleosGear.M3: return 'M3';
+    case KoleosGear.M4: return 'M4';
+    case KoleosGear.M5: return 'M5';
+    case KoleosGear.M6: return 'M6';
+    case KoleosGear.M7: return 'M7';
+    case KoleosGear.M8: return 'M8';
+    default: return '-';
+  }
+}
+
+export function parseHexBytes(input: string): Uint8Array | null {
+  const cleaned = input.replace(/[^0-9a-fA-F]/g, '');
+  if (cleaned.length === 0 || cleaned.length % 2 !== 0 || cleaned.length > 16) {
+    return null;
+  }
+  const out = new Uint8Array(cleaned.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(cleaned.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+export function formatHexBytes(bytes: Uint8Array): string {
+  return Array.from(bytes)
+    .map((b) => b.toString(16).toUpperCase().padStart(2, '0'))
+    .join(' ');
+}

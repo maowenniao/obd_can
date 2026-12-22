@@ -366,7 +366,7 @@ static void test_fuel_filter(void)
 {
     koleos_fuel_filter_t f;
     koleos_fuel_init(&f);
-    CHECK_NEAR(f.tank_capacity_l, 65.0f, 0.01f);
+    CHECK_NEAR(f.tank_capacity_l, 58.0f, 0.01f);
 
     koleos_fuel_view_t v;
     koleos_fuel_view(&f, &v);
@@ -380,7 +380,7 @@ static void test_fuel_filter(void)
     koleos_fuel_view(&f, &v);
     CHECK(v.show_numeric);
     CHECK_NEAR(v.liters, 40.0f, 0.01f);
-    CHECK_NEAR(v.percent, koleos_fuel_percent(40.0f, 65.0f), 0.05f);
+    CHECK_NEAR(v.percent, koleos_fuel_percent(40.0f, 58.0f), 0.05f);
 
     /* Old samples fall out of the 3 s window. */
     koleos_fuel_push(&f, 3600, true, 20.0f);
@@ -407,9 +407,9 @@ static void test_fuel_filter(void)
     CHECK(!v.amber);
     CHECK(!v.red);
 
-    /* Low fuel amber below 15% of 65 L = 9.75 L. */
+    /* Low fuel amber below 15% of 58 L = 8.7 L. */
     koleos_fuel_reset(&f);
-    koleos_fuel_push(&f, 0, true, 9.0f);
+    koleos_fuel_push(&f, 0, true, 8.0f);
     koleos_fuel_view(&f, &v);
     CHECK(v.amber);
     CHECK(v.level == KOLEOS_FUEL_LOW);

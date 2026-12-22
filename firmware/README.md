@@ -133,7 +133,7 @@ Day/night brightness uses the RTC hour when available (dim 20:00–06:00).
 
 ## Fuel
 
-- Tank capacity default: **65.0 L** (`KOLEOS_TANK_CAPACITY_L` in `koleos_fuel.h` and Kconfig). Koleos II tanks are typically listed at 60–65 L.
+- Tank capacity default: **58.0 L** (`KOLEOS_TANK_CAPACITY_L` in `koleos_fuel.h` and Kconfig).
 - Fuel percent = litres / capacity.
 - 3 s moving average on `0x44E` (inside the required 2–5 s window) to suppress slosh.
 - Missing or invalid frames show `--`. The filter never zeros the tank or raises a false low-fuel alarm from a dropout.

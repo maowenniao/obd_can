@@ -1,0 +1,558 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BenchPanel, FrameLogEntry, ManualState, SimMode } from './components/BenchPanel';
+import { GaugeDisplay, TrailPoint } from './components/GaugeDisplay';
+import {
+  AXP2101_CHG_CHARGING,
+  AXP2101_STATUS1_BAT_PRESENT,
+  AXP2101_STATUS1_VBUS_GOOD,
+  axp2101DecodeBattery,
+} from './firmware/axp2101';
+import { demoFill } from './firmware/demo';
+import { createFsm, fsmOnCan, fsmTick, FsmState } from './firmware/fsm';
+import { createFuelFilter, fuelPush, fuelTick, fuelView } from './firmware/fuel';
+import {
+  createImuFilter,
+  imuFilterPushVehicle,
+  imuFilterResetPeaks,
+  imuFilterTare,
+} from './firmware/imu';
+import {
+  DEFAULT_OTA_URL,
+  otaConfigReadyForUrl,
+  otaStateInhibitsSleep,
+  OtaSnapshot,
+  OtaState,
+} from './firmware/ota';
+import {
+  createVehicleTelemetry,
+  decodePassive,
+  formatHexBytes,
+  KoleosGear,
+  KOLEOS_TIRE_RL,
+  KOLEOS_TPMS_OFFLINE_RAW,
+  KoleosUdsStatus,
+  noteTelemetryRx,
+  parseHexBytes,
+  udsApplyPayload,
+  udsParseReadResponse,
+  updateTripMax,
+  VehicleTelemetry,
+} from './firmware/protocol';
+
+const INITIAL_MANUAL: ManualState = {
+  rpm: 2150,
+  speedKmh: 76,
+  gear: KoleosGear.D,
+  coolantC: 90,
+  cvtOilC: 88,
+  fuelL: 42,
+  dropFuelFrame: false,
+  voltageV: 14.1,
+  socPct: 84,
+  steerDeg: 12,
+  odometerKm: 48210,
+  rlOffline: false,
+  tpmsPressBar: 2.35,
+  tpmsTempC: 31,
+  latG: 0.28,
+  lonG: -0.15,
+};
+
+function playChime880() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.28);
+    osc.onended = () => ctx.close();
+  } catch {
+    // Audio playback blocked before user interaction
+  }
+}
+
+export function App() {
+  const [page, setPage] = useState(0);
+  const [simMode, setSimMode] = useState<SimMode>('demo');
+  const [manual, setManual] = useState<ManualState>(INITIAL_MANUAL);
+  const [hourLocal, setHourLocal] = useState(14);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [devBattPresent, setDevBattPresent] = useState(true);
+  const [devBattCharging, setDevBattCharging] = useState(false);
+  const [devBattPct, setDevBattPct] = useState(84);
+
+  const [otaSsid, setOtaSsid] = useState('');
+  const [otaPass, setOtaPass] = useState('');
+  const [otaUrl, setOtaUrl] = useState(DEFAULT_OTA_URL);
+  const [ota, setOta] = useState<OtaSnapshot>({
+    state: OtaState.IDLE,
+    version: '1.0',
+    slot: 'ota_0',
+    info: 'Wi-Fi off',
+    progress: 0,
+    wifiOn: false,
+    active: false,
+  });
+
+  const [frameLog, setFrameLog] = useState<FrameLogEntry[]>([]);
+
+  // Mutable simulation refs so the 20 Hz loop stays zero-overhead and faithful to C firmware
+  const telemRef = useRef<VehicleTelemetry>(createVehicleTelemetry());
+  const fuelRef = useRef(createFuelFilter());
+  const fsmRef = useRef(createFsm());
+  const imuRef = useRef(createImuFilter());
+  const trailRef = useRef<TrailPoint[]>([]);
+  const startTimeRef = useRef<number>(performance.now());
+  const lastSampleRef = useRef<number>(0);
+  const chimeArmedRef = useRef<boolean>(true);
+  const logIdRef = useRef<number>(1);
+  const injectedHoldRef = useRef<boolean>(false);
+  const otaTimerRef = useRef<number | null>(null);
+
+  const simModeRef = useRef(simMode);
+  simModeRef.current = simMode;
+  const manualRef = useRef(manual);
+  manualRef.current = manual;
+  const soundRef = useRef(soundEnabled);
+  soundRef.current = soundEnabled;
+  const otaRef = useRef(ota);
+  otaRef.current = ota;
+
+  const [, setTick] = useState(0);
+
+  // Keyboard arrow navigation between P1–P5
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'SELECT') {
+        return;
+      }
+      if (e.key === 'ArrowRight') setPage((p) => Math.min(4, p + 1));
+      else if (e.key === 'ArrowLeft') setPage((p) => Math.max(0, p - 1));
+      else if (e.key >= '1' && e.key <= '5') setPage(Number(e.key) - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Main 20 Hz firmware simulation tick (replaces Core 0 CAN + Core 1 LVGL loop)
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const nowMs = Math.floor(performance.now() - startTimeRef.current);
+      const t = telemRef.current;
+      const fuel = fuelRef.current;
+      const fsm = fsmRef.current;
+      const imu = imuRef.current;
+      const mode = simModeRef.current;
+
+      fsm.demoHold = mode === 'demo';
+      fsm.sleepHold = otaStateInhibitsSleep(otaRef.current.state);
+
+      if (mode === 'demo') {
+        demoFill(t, imu, nowMs);
+        fsmOnCan(fsm, nowMs);
+        fuelPush(fuel, nowMs, t.fuelRawL.valid, t.fuelRawL.value);
+      } else if (mode === 'manual') {
+        fsmOnCan(fsm, nowMs);
+        if (!injectedHoldRef.current) {
+          const m = manualRef.current;
+          noteTelemetryRx(t, nowMs * 1000);
+          t.rpm = { valid: true, value: m.rpm };
+          t.accelPct = { valid: true, value: Math.min(100, (m.rpm / 6500) * 85) };
+          t.torqueNm = { valid: true, value: Math.round((m.rpm / 6500) * 195) };
+          t.speedKmh = { valid: true, value: m.speedKmh };
+          t.gearValid = true;
+          t.gear = m.gear;
+          t.coolantC = { valid: true, value: m.coolantC };
+          t.cvtOilC = { valid: true, value: m.cvtOilC };
+          t.moduleVoltageV = { valid: true, value: m.voltageV };
+          t.batterySocPct = { valid: true, value: m.socPct };
+          t.steerDeg = { valid: true, value: m.steerDeg };
+          t.odometerKm = { valid: true, value: m.odometerKm };
+          t.fuelRawL = { valid: !m.dropFuelFrame, value: m.fuelL };
+
+          for (let i = 0; i < 4; i++) {
+            if (i === KOLEOS_TIRE_RL && m.rlOffline) {
+              t.tire[i] = {
+                online: false,
+                pressureValid: false,
+                tempValid: false,
+                pressureRaw: KOLEOS_TPMS_OFFLINE_RAW,
+                pressureBar: 0,
+                tempC: 0,
+                status: 1,
+              };
+            } else {
+              t.tire[i] = {
+                online: true,
+                pressureValid: true,
+                tempValid: true,
+                pressureRaw: Math.round(m.tpmsPressBar / 0.03),
+                pressureBar: m.tpmsPressBar + (i === 1 ? 0.03 : 0),
+                tempC: m.tpmsTempC + i,
+                status: 0,
+              };
+            }
+          }
+
+          imuFilterPushVehicle(imu, m.latG, m.lonG);
+          t.latG = imu.latG;
+          t.lonG = imu.lonG;
+          t.totalG = imu.totalG;
+          t.peakLatG = imu.peakLatG;
+          t.peakLonG = imu.peakLonG;
+          t.peakTotalG = imu.peakTotalG;
+          t.imuValid = true;
+
+          updateTripMax(t);
+          fuelPush(fuel, nowMs, !m.dropFuelFrame, m.fuelL);
+        } else {
+          // Keep passive timestamp aging realistic during direct CAN injection testing
+          fuelTick(fuel, nowMs);
+        }
+      } else {
+        // Offline CAN mode — do not call fsmOnCan; let 10 s timeout run
+        fuelTick(fuel, nowMs);
+      }
+
+      fsmTick(fsm, nowMs);
+
+      // Update G-meter 7-point fading trail ~every 80ms
+      if (t.imuValid && nowMs - lastSampleRef.current >= 80) {
+        lastSampleRef.current = nowMs;
+        trailRef.current.push({ lat: t.latG, lon: t.lonG });
+        if (trailRef.current.length > 7) trailRef.current.shift();
+      }
+
+      // ES8311 880 Hz chime edge trigger on CVT >= 105°C
+      const cvtHot = t.cvtOilC.valid && t.cvtOilC.value >= 105.0;
+      if (cvtHot) {
+        if (chimeArmedRef.current) {
+          if (soundRef.current) playChime880();
+          chimeArmedRef.current = false;
+        }
+      } else {
+        chimeArmedRef.current = true;
+      }
+
+      setTick((n) => (n + 1) % 1000000);
+    }, 50);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const clearOtaTimer = useCallback(() => {
+    if (otaTimerRef.current !== null) {
+      window.clearInterval(otaTimerRef.current);
+      otaTimerRef.current = null;
+    }
+  }, []);
+
+  const handleOtaStop = useCallback(() => {
+    clearOtaTimer();
+    setOta((prev) => ({
+      ...prev,
+      state: OtaState.IDLE,
+      info: 'Wi-Fi off',
+      progress: 0,
+      wifiOn: false,
+      active: false,
+    }));
+  }, [clearOtaTimer]);
+
+  const handleOtaAp = useCallback(() => {
+    clearOtaTimer();
+    setPage(4);
+    setOta((prev) => ({
+      ...prev,
+      state: OtaState.STARTING,
+      info: 'Starting SoftAP...',
+      progress: 0,
+      wifiOn: true,
+      active: true,
+    }));
+    window.setTimeout(() => {
+      setOta((prev) => {
+        if (!prev.active) return prev;
+        return {
+          ...prev,
+          state: OtaState.AP_READY,
+          info: 'AP Koleos-OBD-OTA · 192.168.4.1',
+          progress: 0,
+          wifiOn: true,
+          active: true,
+        };
+      });
+    }, 550);
+  }, [clearOtaTimer]);
+
+  const handleOtaUrl = useCallback(() => {
+    clearOtaTimer();
+    setPage(4);
+    if (!otaConfigReadyForUrl(otaSsid, otaUrl)) {
+      setOta((prev) => ({
+        ...prev,
+        state: OtaState.ERROR,
+        info: 'SET WIFI & URL IN AP',
+        progress: 0,
+        wifiOn: false,
+        active: false,
+      }));
+      return;
+    }
+    setOta((prev) => ({
+      ...prev,
+      state: OtaState.CONNECTING,
+      info: `Joining ${otaSsid}...`,
+      progress: 4,
+      wifiOn: true,
+      active: true,
+    }));
+    let pct = 4;
+    otaTimerRef.current = window.setInterval(() => {
+      pct = Math.min(100, pct + 8);
+      if (pct < 24) {
+        setOta((p) => ({ ...p, state: OtaState.CONNECTING, info: `Joining ${otaSsid}...`, progress: pct }));
+      } else if (pct < 76) {
+        setOta((p) => ({ ...p, state: OtaState.DOWNLOADING, info: 'Downloading image...', progress: pct }));
+      } else if (pct < 96) {
+        setOta((p) => ({ ...p, state: OtaState.FLASHING, info: 'Writing ota_1 slot...', progress: pct }));
+      } else if (pct < 100) {
+        setOta((p) => ({ ...p, state: OtaState.REBOOTING, info: 'Marking slot valid...', progress: 98 }));
+      } else {
+        clearOtaTimer();
+        setOta((p) => ({
+          ...p,
+          state: OtaState.DONE,
+          slot: p.slot === 'ota_0' ? 'ota_1' : 'ota_0',
+          version: p.version === '1.0' ? '1.1' : '1.0',
+          info: 'Update simulated OK',
+          progress: 100,
+          wifiOn: false,
+          active: false,
+        }));
+      }
+    }, 260);
+  }, [clearOtaTimer, otaSsid, otaUrl]);
+
+  useEffect(() => () => clearOtaTimer(), [clearOtaTimer]);
+
+  const handleSimModeChange = (m: SimMode) => {
+    injectedHoldRef.current = false;
+    setSimMode(m);
+    const nowMs = Math.floor(performance.now() - startTimeRef.current);
+    if (m === 'offline') {
+      fsmRef.current.sawCan = true;
+      fsmRef.current.lastCanMs = nowMs;
+      fsmRef.current.state = FsmState.RUNNING;
+    } else {
+      fsmOnCan(fsmRef.current, nowMs);
+    }
+  };
+
+  const handleManualChange = (patch: Partial<ManualState>) => {
+    injectedHoldRef.current = false;
+    setManual((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleGZero = () => {
+    imuFilterTare(imuRef.current);
+    imuFilterResetPeaks(imuRef.current);
+    trailRef.current = [];
+  };
+
+  const handleResetTrip = () => {
+    telemRef.current.maxCoolantValid = false;
+    telemRef.current.maxCvtValid = false;
+    telemRef.current.tripVoltageValid = false;
+    imuFilterResetPeaks(imuRef.current);
+  };
+
+  const pushLog = (entry: Omit<FrameLogEntry, 'id' | 'ts'>) => {
+    const now = new Date();
+    const ts = now.toTimeString().slice(0, 8);
+    setFrameLog((prev) => [{ ...entry, id: logIdRef.current++, ts }, ...prev].slice(0, 20));
+  };
+
+  const handleInjectPassive = (canId: number, hex: string) => {
+    const bytes = parseHexBytes(hex);
+    if (!bytes) {
+      pushLog({
+        source: 'PASSIVE',
+        canIdHex: `0x${canId.toString(16).toUpperCase()}`,
+        dataHex: hex,
+        result: 'Invalid hex payload (need 1–8 bytes)',
+        ok: false,
+      });
+      return;
+    }
+    injectedHoldRef.current = true;
+    setSimMode('manual');
+    const nowMs = Math.floor(performance.now() - startTimeRef.current);
+    noteTelemetryRx(telemRef.current, nowMs * 1000);
+    fsmOnCan(fsmRef.current, nowMs);
+    const ok = decodePassive(telemRef.current, canId, bytes, bytes.length);
+    if (canId === 0x44e && telemRef.current.fuelRawL.valid) {
+      fuelPush(fuelRef.current, nowMs, true, telemRef.current.fuelRawL.value);
+    }
+    updateTripMax(telemRef.current);
+    pushLog({
+      source: 'PASSIVE',
+      canIdHex: `0x${canId.toString(16).toUpperCase().padStart(3, '0')}`,
+      dataHex: formatHexBytes(bytes),
+      result: ok ? 'Decoded & applied to telemetry snapshot' : 'Rejected (DLC too short or unknown ID)',
+      ok,
+    });
+  };
+
+  const handleInjectUds = (rspId: number, expectedDid: number, hex: string) => {
+    const bytes = parseHexBytes(hex);
+    if (!bytes) {
+      pushLog({
+        source: 'UDS',
+        canIdHex: `0x${rspId.toString(16).toUpperCase()}`,
+        dataHex: hex,
+        result: 'Invalid hex payload',
+        ok: false,
+      });
+      return;
+    }
+    injectedHoldRef.current = true;
+    setSimMode('manual');
+    const nowMs = Math.floor(performance.now() - startTimeRef.current);
+    noteTelemetryRx(telemRef.current, nowMs * 1000);
+    fsmOnCan(fsmRef.current, nowMs);
+    const parsed = udsParseReadResponse(bytes, bytes.length, expectedDid);
+    if (parsed.status !== KoleosUdsStatus.OK || parsed.did === null) {
+      pushLog({
+        source: 'UDS',
+        canIdHex: `0x${rspId.toString(16).toUpperCase()}`,
+        dataHex: formatHexBytes(bytes),
+        result: `UDS rejected: ${parsed.status}`,
+        ok: false,
+      });
+      return;
+    }
+    const res = udsApplyPayload(telemRef.current, rspId, parsed.did, parsed.payload);
+    pushLog({
+      source: 'UDS',
+      canIdHex: `0x${rspId.toString(16).toUpperCase()}`,
+      dataHex: formatHexBytes(bytes),
+      result: !res.applied
+        ? 'DID payload rejected'
+        : res.overriddenByPassive
+          ? 'Valid UDS, ignored (passive sample <1s fresh)'
+          : `Applied DID 0x${parsed.did.toString(16).toUpperCase()}`,
+      ok: res.applied,
+    });
+  };
+
+  const nowMs = Math.floor(performance.now() - startTimeRef.current);
+  const canIdleSec = Math.max(0, (nowMs - fsmRef.current.lastCanMs) / 1000);
+  const fv = fuelView(fuelRef.current);
+  const status1 =
+    (devBattPresent ? AXP2101_STATUS1_BAT_PRESENT : 0) |
+    (devBattCharging ? AXP2101_STATUS1_VBUS_GOOD : 0);
+  const status2 = devBattCharging ? AXP2101_CHG_CHARGING << 5 : 0;
+  const boardBattery = axp2101DecodeBattery(status1, status2, devBattPct, true);
+
+  return (
+    <div className="min-h-screen w-full bg-[#05070A] text-white flex flex-col lg:h-dvh lg:overflow-hidden">
+      {/* Compact top header */}
+      <header className="shrink-0 border-b border-white/5 bg-[#070A0F]/80 backdrop-blur px-5 py-2.5 lg:py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" />
+            <div>
+              <h1 className="font-sans text-[14px] font-bold tracking-wide text-white">
+                Koleos II OBD-II Digital Gauge
+              </h1>
+              <p className="font-mono text-[10px] tracking-wider text-[#8E9299]">
+                ESP32-S3-Touch-AMOLED-1.75 (466×466) · Firmware @ 4106a38
+              </p>
+            </div>
+          </div>
+          <div className="hidden sm:flex items-center gap-3 font-mono text-[10px] text-[#8E9299]">
+            <span>Swipe or ←/→ keys</span>
+            <span>·</span>
+            <span>Double-tap → P1</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main layout: sticky gauge on narrow viewports, viewport-locked side-by-side on desktop */}
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center lg:flex-row lg:items-center lg:justify-center lg:gap-10 lg:px-6 lg:py-4 lg:min-h-0 lg:overflow-hidden">
+        <div className="sticky top-0 z-20 flex w-full shrink-0 justify-center border-b border-white/10 bg-[#05070A]/95 px-4 py-2.5 backdrop-blur-md lg:static lg:w-auto lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <GaugeDisplay
+            page={page}
+            onPageChange={setPage}
+            telemetry={telemRef.current}
+            fuel={fv}
+            fsm={fsmRef.current}
+            ota={ota}
+            boardBattery={boardBattery}
+            isDemoMode={simMode === 'demo'}
+            canAlive={simMode !== 'offline'}
+            hourLocal={hourLocal}
+            trail={trailRef.current}
+            onGZero={handleGZero}
+            onOtaAp={handleOtaAp}
+            onOtaUrl={handleOtaUrl}
+            onOtaStop={handleOtaStop}
+          />
+        </div>
+
+        <div className="flex w-full justify-center px-4 py-4 lg:h-full lg:max-h-[700px] lg:w-auto lg:min-h-0 lg:px-0 lg:py-0">
+          <BenchPanel
+          simMode={simMode}
+          onSimModeChange={handleSimModeChange}
+          manual={manual}
+          onManualChange={handleManualChange}
+          telemetry={telemRef.current}
+          fuel={fv}
+          fsm={fsmRef.current}
+          canIdleSec={canIdleSec}
+          hourLocal={hourLocal}
+          onHourChange={setHourLocal}
+          soundEnabled={soundEnabled}
+          onToggleSound={() => setSoundEnabled((s) => !s)}
+          onWakeCan={() => handleSimModeChange('manual')}
+          onInjectPassive={handleInjectPassive}
+          onInjectUds={handleInjectUds}
+          frameLog={frameLog}
+          ota={ota}
+          otaSsid={otaSsid}
+          otaPass={otaPass}
+          otaUrl={otaUrl}
+          onOtaConfigChange={(ssid, pass, url) => {
+            setOtaSsid(ssid);
+            setOtaPass(pass);
+            setOtaUrl(url);
+          }}
+          onOtaAp={handleOtaAp}
+          onOtaUrl={handleOtaUrl}
+          onOtaStop={handleOtaStop}
+          onResetTrip={handleResetTrip}
+          devBattPresent={devBattPresent}
+          devBattCharging={devBattCharging}
+          devBattPct={devBattPct}
+          onDevBattChange={(patch) => {
+            if (patch.present !== undefined) setDevBattPresent(patch.present);
+            if (patch.charging !== undefined) setDevBattCharging(patch.charging);
+            if (patch.pct !== undefined) setDevBattPct(patch.pct);
+          }}
+        />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;
