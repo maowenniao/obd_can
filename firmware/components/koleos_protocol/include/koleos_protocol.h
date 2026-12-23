@@ -28,6 +28,10 @@ extern "C" {
 #define KOLEOS_ID_SOC             0x224u
 #define KOLEOS_ID_BATT_VOLT       0x450u
 #define KOLEOS_ID_CVT_OIL         0x3A8u
+#define KOLEOS_ID_CLUSTER_R4      0x2BEu
+#define KOLEOS_ID_BCM_STATUS_R1   0x459u
+#define KOLEOS_ID_USER_PREF_R2    0x503u
+#define KOLEOS_ID_MM_MMI_R1       0x529u
 
 #define KOLEOS_UDS_ECM_REQ       0x7E0u
 #define KOLEOS_UDS_ECM_RSP       0x7E8u
@@ -94,6 +98,13 @@ typedef enum {
     KOLEOS_GEAR_UNKNOWN = 0xFF
 } koleos_gear_t;
 
+typedef enum {
+    KOLEOS_SKIN_ECO = 0,
+    KOLEOS_SKIN_COMFORT = 1,
+    KOLEOS_SKIN_NORMAL = 2,
+    KOLEOS_SKIN_DYNAMIC = 3
+} koleos_cluster_skin_t;
+
 typedef struct {
     bool valid;
     float value;
@@ -148,6 +159,16 @@ typedef struct {
     koleos_sig_u32_t odometer_km;
     koleos_sig_f_t fuel_raw_l;
 
+    /* Cluster theme, ambient lighting, light sensor, and dimmer dial signals. */
+    bool cluster_skin_valid;
+    koleos_cluster_skin_t cluster_skin;
+    koleos_sig_f_t dimmer_pct;
+    bool ambi_color_valid;
+    uint8_t ambi_color; /* 1..15 from 0x529 AmbiLightColorStatus */
+    koleos_sig_f_t ambi_intensity_pct;
+    bool day_night_valid;
+    bool is_night;
+
     koleos_tire_t tire[KOLEOS_TIRE_COUNT];
     koleos_tpms_slot_t tpms_slot[KOLEOS_TPMS_SLOT_COUNT];
     bool tpms_state_valid;
@@ -185,6 +206,9 @@ typedef struct {
     uint64_t passive_cvt_us;
     uint64_t passive_gear_us;
     uint64_t passive_tpms_us;
+    uint64_t passive_skin_status_us;
+    uint64_t passive_dimmer_status_us;
+    uint64_t passive_daynight_cluster_us;
     uint64_t usm_soc_us;
     uint64_t usm_volt_us;
 } vehicle_telemetry_t;

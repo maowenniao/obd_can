@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BenchPanel, FrameLogEntry, ManualState, SimMode } from './components/BenchPanel';
+import { BenchPanel, FrameLogEntry, ManualState, SimMode, ThemeOverrideState } from './components/BenchPanel';
 import { GaugeDisplay, TrailPoint } from './components/GaugeDisplay';
 import {
   AXP2101_CHG_CHARGING,
@@ -27,6 +27,11 @@ import {
   createVehicleTelemetry,
   decodePassive,
   formatHexBytes,
+  KOLEOS_ID_BCM_STATUS_R1,
+  KOLEOS_ID_CLUSTER_R4,
+  KOLEOS_ID_FUEL,
+  KOLEOS_ID_MM_MMI_R1,
+  KOLEOS_ID_USER_PREF_R2,
   KoleosGear,
   KOLEOS_TIRE_RL,
   KOLEOS_TPMS_OFFLINE_RAW,
@@ -38,6 +43,7 @@ import {
   updateTripMax,
   VehicleTelemetry,
 } from './firmware/protocol';
+import { computeTargetBrightness } from './firmware/theme';
 
 const INITIAL_MANUAL: ManualState = {
   rpm: 2150,
@@ -88,6 +94,12 @@ export function App() {
   const [devBattPresent, setDevBattPresent] = useState(true);
   const [devBattCharging, setDevBattCharging] = useState(false);
   const [devBattPct, setDevBattPct] = useState(84);
+  const [themeOverride, setThemeOverride] = useState<ThemeOverrideState>({
+    skin: 'auto',
+    ambi: 'auto',
+    light: 'auto',
+    dimmer: 'auto',
+  });
 
   const [otaSsid, setOtaSsid] = useState('');
   const [otaPass, setOtaPass] = useState('');
@@ -125,6 +137,11 @@ export function App() {
   soundRef.current = soundEnabled;
   const otaRef = useRef(ota);
   otaRef.current = ota;
+  const hourRef = useRef(hourLocal);
+  hourRef.current = hourLocal;
+  const themeOverrideRef = useRef(themeOverride);
+  themeOverrideRef.current = themeOverride;
+  const dispBriRef = useRef<number>(-1);
 
   const [, setTick] = useState(0);
 
@@ -220,6 +237,35 @@ export function App() {
       } else {
         // Offline CAN mode — do not call fsmOnCan; let 10 s timeout run
         fuelTick(fuel, nowMs);
+      }
+
+      // Apply manual theme / ambient / light-sensor / dimmer overrides across Demo & Manual modes
+      const ov = themeOverrideRef.current;
+      if (ov.skin !== 'auto') {
+        t.clusterSkinValid = true;
+        t.clusterSkin = ov.skin;
+      }
+      if (ov.ambi !== 'auto') {
+        t.ambiColorValid = ov.ambi >= 1 && ov.ambi <= 15;
+        t.ambiColor = ov.ambi;
+      }
+      if (ov.light !== 'auto') {
+        t.dayNightValid = true;
+        t.isNight = ov.light === 'night';
+      }
+      if (ov.dimmer !== 'auto') {
+        t.dimmerPct = { valid: true, value: ov.dimmer };
+      }
+
+      // Stepless damped brightness tracking (matches koleos_ui.c)
+      const targetBri = computeTargetBrightness(t, hourRef.current).targetPct;
+      if (dispBriRef.current < 0) {
+        dispBriRef.current = targetBri;
+      } else {
+        dispBriRef.current += (targetBri - dispBriRef.current) * 0.22;
+        if (Math.abs(targetBri - dispBriRef.current) < 0.45) {
+          dispBriRef.current = targetBri;
+        }
       }
 
       fsmTick(fsm, nowMs);
@@ -399,8 +445,17 @@ export function App() {
     noteTelemetryRx(telemRef.current, nowMs * 1000);
     fsmOnCan(fsmRef.current, nowMs);
     const ok = decodePassive(telemRef.current, canId, bytes, bytes.length);
-    if (canId === 0x44e && telemRef.current.fuelRawL.valid) {
+    if (canId === KOLEOS_ID_FUEL && telemRef.current.fuelRawL.valid) {
       fuelPush(fuelRef.current, nowMs, true, telemRef.current.fuelRawL.value);
+    }
+    if (ok) {
+      if (canId === KOLEOS_ID_CLUSTER_R4 || canId === KOLEOS_ID_USER_PREF_R2) {
+        setThemeOverride((prev) => ({ ...prev, skin: 'auto', dimmer: 'auto' }));
+      } else if (canId === KOLEOS_ID_MM_MMI_R1) {
+        setThemeOverride((prev) => ({ ...prev, ambi: 'auto' }));
+      } else if (canId === KOLEOS_ID_BCM_STATUS_R1 || (canId === KOLEOS_ID_FUEL && bytes.length >= 6)) {
+        setThemeOverride((prev) => ({ ...prev, light: 'auto' }));
+      }
     }
     updateTripMax(telemRef.current);
     pushLog({
@@ -462,6 +517,10 @@ export function App() {
     (devBattCharging ? AXP2101_STATUS1_VBUS_GOOD : 0);
   const status2 = devBattCharging ? AXP2101_CHG_CHARGING << 5 : 0;
   const boardBattery = axp2101DecodeBattery(status1, status2, devBattPct, true);
+  const currentBrightnessPct =
+    dispBriRef.current < 0
+      ? computeTargetBrightness(telemRef.current, hourLocal).targetPct
+      : dispBriRef.current;
 
   return (
     <div className="min-h-screen w-full bg-[#05070A] text-white flex flex-col lg:h-dvh lg:overflow-hidden">
@@ -501,6 +560,7 @@ export function App() {
             isDemoMode={simMode === 'demo'}
             canAlive={simMode !== 'offline'}
             hourLocal={hourLocal}
+            brightnessPct={currentBrightnessPct}
             trail={trailRef.current}
             onGZero={handleGZero}
             onOtaAp={handleOtaAp}
@@ -548,6 +608,9 @@ export function App() {
             if (patch.charging !== undefined) setDevBattCharging(patch.charging);
             if (patch.pct !== undefined) setDevBattPct(patch.pct);
           }}
+          themeOverride={themeOverride}
+          onThemeOverrideChange={(patch) => setThemeOverride((prev) => ({ ...prev, ...patch }))}
+          brightnessPct={currentBrightnessPct}
         />
         </div>
       </main>

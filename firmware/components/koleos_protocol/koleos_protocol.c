@@ -68,6 +68,7 @@ void vehicle_telemetry_init(vehicle_telemetry_t *t)
 {
     memset(t, 0, sizeof(*t));
     t->gear = KOLEOS_GEAR_UNKNOWN;
+    t->cluster_skin = KOLEOS_SKIN_NORMAL;
     for (int i = 0; i < KOLEOS_TIRE_COUNT; ++i) {
         t->tire[i].pressure_raw = KOLEOS_TPMS_OFFLINE_RAW;
     }
@@ -283,6 +284,13 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
             return false;
         }
         set_f(&t->fuel_raw_l, (float)raw);
+        /* CLUSTER_R1 len=7 also carries DayNightStatusForBacklights (byte 5, bit 6, 1 bit).
+         * Keep optional so legacy 5-byte fuel frames continue to decode cleanly. */
+        if (extract_bits(data, dlc, 5, 6, 1, &raw)) {
+            t->day_night_valid = true;
+            t->is_night = (raw != 0u);
+            t->passive_daynight_cluster_us = now;
+        }
         return true;
 
     case KOLEOS_ID_TPMS: {
@@ -325,6 +333,83 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         set_f(&t->cvt_oil_c, (float)data[0] - 40.0f);
         t->passive_cvt_us = now;
         return true;
+
+    case KOLEOS_ID_CLUSTER_R4: {
+        uint32_t skin_raw = 0;
+        uint32_t dim_raw = 0;
+        if (!extract_bits(data, dlc, 0, 0, 2, &skin_raw) ||
+            !extract_bits(data, dlc, 1, 0, 6, &dim_raw)) {
+            return false;
+        }
+        t->cluster_skin_valid = true;
+        t->cluster_skin = (koleos_cluster_skin_t)(skin_raw & 0x03u);
+        t->passive_skin_status_us = now;
+        {
+            float pct = (float)dim_raw * 5.0f;
+            if (pct > 100.0f) {
+                pct = 100.0f;
+            }
+            set_f(&t->dimmer_pct, pct);
+            t->passive_dimmer_status_us = now;
+        }
+        return true;
+    }
+
+    case KOLEOS_ID_BCM_STATUS_R1:
+        if (!extract_bits(data, dlc, 7, 1, 1, &raw)) {
+            return false;
+        }
+        if (!passive_fresh(t, t->passive_daynight_cluster_us)) {
+            t->day_night_valid = true;
+            t->is_night = (raw != 0u);
+        }
+        return true;
+
+    case KOLEOS_ID_USER_PREF_R2: {
+        uint32_t skin_req = 0;
+        uint32_t dim_req = 0;
+        if (!extract_bits(data, dlc, 0, 1, 3, &skin_req) ||
+            !extract_bits(data, dlc, 5, 2, 6, &dim_req)) {
+            return false;
+        }
+        if (skin_req >= 1u && skin_req <= 4u &&
+            !passive_fresh(t, t->passive_skin_status_us)) {
+            t->cluster_skin_valid = true;
+            t->cluster_skin = (koleos_cluster_skin_t)(skin_req - 1u);
+        }
+        if (!passive_fresh(t, t->passive_dimmer_status_us)) {
+            float pct = (float)dim_req * 5.0f;
+            if (pct > 100.0f) {
+                pct = 100.0f;
+            }
+            set_f(&t->dimmer_pct, pct);
+        }
+        return true;
+    }
+
+    case KOLEOS_ID_MM_MMI_R1: {
+        uint32_t col_raw = 0;
+        uint32_t int_raw = 0;
+        if (!extract_bits(data, dlc, 3, 1, 4, &col_raw) ||
+            !extract_bits(data, dlc, 3, 5, 5, &int_raw)) {
+            return false;
+        }
+        if (col_raw >= 1u && col_raw <= 15u) {
+            t->ambi_color_valid = true;
+            t->ambi_color = (uint8_t)col_raw;
+        } else {
+            t->ambi_color_valid = false;
+            t->ambi_color = 0u;
+        }
+        {
+            float pct = (float)int_raw * 5.0f;
+            if (pct > 100.0f) {
+                pct = 100.0f;
+            }
+            set_f(&t->ambi_intensity_pct, pct);
+        }
+        return true;
+    }
 
     default:
         return false;

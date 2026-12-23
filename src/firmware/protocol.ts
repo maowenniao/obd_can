@@ -20,6 +20,10 @@ export const KOLEOS_ID_TPMS = 0x549;
 export const KOLEOS_ID_SOC = 0x224;
 export const KOLEOS_ID_BATT_VOLT = 0x450;
 export const KOLEOS_ID_CVT_OIL = 0x3a8;
+export const KOLEOS_ID_CLUSTER_R4 = 0x2be;
+export const KOLEOS_ID_BCM_STATUS_R1 = 0x459;
+export const KOLEOS_ID_USER_PREF_R2 = 0x503;
+export const KOLEOS_ID_MM_MMI_R1 = 0x529;
 
 export const KOLEOS_UDS_ECM_REQ = 0x7e0;
 export const KOLEOS_UDS_ECM_RSP = 0x7e8;
@@ -86,6 +90,13 @@ export enum KoleosGear {
   UNKNOWN = 0xff,
 }
 
+export enum KoleosClusterSkin {
+  ECO = 0,
+  COMFORT = 1,
+  NORMAL = 2,
+  DYNAMIC = 3,
+}
+
 export enum KoleosUdsStatus {
   OK = 'OK',
   NEGATIVE = 'NEGATIVE',
@@ -146,6 +157,15 @@ export interface VehicleTelemetry {
   odometerKm: SigU32;
   fuelRawL: SigFloat;
 
+  clusterSkinValid: boolean;
+  clusterSkin: KoleosClusterSkin;
+  dimmerPct: SigFloat;
+  ambiColorValid: boolean;
+  ambiColor: number; // 1..15 from 0x529 AmbiLightColorStatus
+  ambiIntensityPct: SigFloat;
+  dayNightValid: boolean;
+  isNight: boolean;
+
   tire: [KoleosTire, KoleosTire, KoleosTire, KoleosTire];
   tpmsSlot: [KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot];
   tpmsStateValid: boolean;
@@ -182,6 +202,9 @@ export interface VehicleTelemetry {
   passiveCvtUs: number;
   passiveGearUs: number;
   passiveTpmsUs: number;
+  passiveSkinStatusUs: number;
+  passiveDimmerStatusUs: number;
+  passiveDaynightClusterUs: number;
   usmSocUs: number;
   usmVoltUs: number;
 }
@@ -261,6 +284,14 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     fuelRateLph: emptySigF(),
     odometerKm: { valid: false, value: 0 },
     fuelRawL: emptySigF(),
+    clusterSkinValid: false,
+    clusterSkin: KoleosClusterSkin.NORMAL,
+    dimmerPct: emptySigF(),
+    ambiColorValid: false,
+    ambiColor: 0,
+    ambiIntensityPct: emptySigF(),
+    dayNightValid: false,
+    isNight: false,
     tire: [emptyTire(), emptyTire(), emptyTire(), emptyTire()],
     tpmsSlot: [emptySlot(), emptySlot(), emptySlot(), emptySlot()],
     tpmsStateValid: false,
@@ -293,6 +324,9 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     passiveCvtUs: 0,
     passiveGearUs: 0,
     passiveTpmsUs: 0,
+    passiveSkinStatusUs: 0,
+    passiveDimmerStatusUs: 0,
+    passiveDaynightClusterUs: 0,
     usmSocUs: 0,
     usmVoltUs: 0,
   };
@@ -528,6 +562,13 @@ export function decodePassive(
         return false;
       }
       setF(t.fuelRawL, raw);
+      // Optional CLUSTER_R1 DayNightStatusForBacklights (byte 5, bit 6, 1 bit)
+      const dn = extractBits(data, dlc, 5, 6, 1);
+      if (dn !== null) {
+        t.dayNightValid = true;
+        t.isNight = dn !== 0;
+        t.passiveDaynightClusterUs = now;
+      }
       return true;
     }
     case KOLEOS_ID_TPMS: {
@@ -561,6 +602,53 @@ export function decodePassive(
       if (dlc < 1) return false;
       setF(t.cvtOilC, data[0] - 40.0);
       t.passiveCvtUs = now;
+      return true;
+    }
+    case KOLEOS_ID_CLUSTER_R4: {
+      const skinRaw = extractBits(data, dlc, 0, 0, 2);
+      const dimRaw = extractBits(data, dlc, 1, 0, 6);
+      if (skinRaw === null || dimRaw === null) return false;
+      t.clusterSkinValid = true;
+      t.clusterSkin = (skinRaw & 0x03) as KoleosClusterSkin;
+      t.passiveSkinStatusUs = now;
+      setF(t.dimmerPct, Math.min(100, dimRaw * 5.0));
+      t.passiveDimmerStatusUs = now;
+      return true;
+    }
+    case KOLEOS_ID_BCM_STATUS_R1: {
+      const dn = extractBits(data, dlc, 7, 1, 1);
+      if (dn === null) return false;
+      if (!passiveFresh(t, t.passiveDaynightClusterUs)) {
+        t.dayNightValid = true;
+        t.isNight = dn !== 0;
+      }
+      return true;
+    }
+    case KOLEOS_ID_USER_PREF_R2: {
+      const skinReq = extractBits(data, dlc, 0, 1, 3);
+      const dimReq = extractBits(data, dlc, 5, 2, 6);
+      if (skinReq === null || dimReq === null) return false;
+      if (skinReq >= 1 && skinReq <= 4 && !passiveFresh(t, t.passiveSkinStatusUs)) {
+        t.clusterSkinValid = true;
+        t.clusterSkin = (skinReq - 1) as KoleosClusterSkin;
+      }
+      if (!passiveFresh(t, t.passiveDimmerStatusUs)) {
+        setF(t.dimmerPct, Math.min(100, dimReq * 5.0));
+      }
+      return true;
+    }
+    case KOLEOS_ID_MM_MMI_R1: {
+      const colRaw = extractBits(data, dlc, 3, 1, 4);
+      const intRaw = extractBits(data, dlc, 3, 5, 5);
+      if (colRaw === null || intRaw === null) return false;
+      if (colRaw >= 1 && colRaw <= 15) {
+        t.ambiColorValid = true;
+        t.ambiColor = colRaw;
+      } else {
+        t.ambiColorValid = false;
+        t.ambiColor = 0;
+      }
+      setF(t.ambiIntensityPct, Math.min(100, intRaw * 5.0));
       return true;
     }
     default:

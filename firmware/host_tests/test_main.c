@@ -939,6 +939,110 @@ static void test_axp2101_decode_and_format(void)
     CHECK(strlen(buf) <= 26);
 }
 
+static void test_theme_and_brightness_decoders(void)
+{
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    CHECK(!t.cluster_skin_valid);
+    CHECK(t.cluster_skin == KOLEOS_SKIN_NORMAL);
+    CHECK(!t.ambi_color_valid);
+    CHECK(!t.dimmer_pct.valid);
+    CHECK(!t.day_night_valid);
+
+    rx(&t, 10000);
+
+    /* 0x02BE CLUSTER_R4: skin=3 (DYNAMIC) at d[0] bits 0..1 => 0xC0,
+     * dimmer raw=15 (75%) at d[1] bits 0..5 => 15 << 2 = 0x3C. */
+    uint8_t r4_dyn[] = {0xC0, 0x3C, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, r4_dyn, 3));
+    CHECK(t.cluster_skin_valid);
+    CHECK(t.cluster_skin == KOLEOS_SKIN_DYNAMIC);
+    CHECK(t.dimmer_pct.valid);
+    CHECK_NEAR(t.dimmer_pct.value, 75.0f, 0.01f);
+
+    /* Short frame rejected. */
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, r4_dyn, 1));
+
+    /* Raw dimmer > 20 clamps cleanly to 100%. skin=0 (ECO). */
+    uint8_t r4_clamp[] = {0x00, 0xFC, 0x00}; /* raw 63 -> clamp 100% */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, r4_clamp, 3));
+    CHECK(t.cluster_skin == KOLEOS_SKIN_ECO);
+    CHECK_NEAR(t.dimmer_pct.value, 100.0f, 0.01f);
+
+    /* 0x0503 UserSetPref_R2 while 0x02BE is fresh: status beats request. */
+    uint8_t pref[] = {0x20, 0, 0, 0, 0, 0x08, 0}; /* skinReq=2 (COMFORT), dimReq=8 (40%) */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_USER_PREF_R2, pref, 7));
+    CHECK(t.cluster_skin == KOLEOS_SKIN_ECO);
+    CHECK_NEAR(t.dimmer_pct.value, 100.0f, 0.01f);
+
+    /* After passive hold expires, 0x0503 request takes effect. */
+    rx(&t, 10000 + KOLEOS_PASSIVE_HOLD_US + 1);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_USER_PREF_R2, pref, 7));
+    CHECK(t.cluster_skin == KOLEOS_SKIN_COMFORT);
+    CHECK_NEAR(t.dimmer_pct.value, 40.0f, 0.01f);
+
+    /* skinReq=0 (No request) leaves existing skin untouched; dimReq=30 clamps to 100%. */
+    uint8_t pref_noreq[] = {0x00, 0, 0, 0, 0, 0x1E, 0};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_USER_PREF_R2, pref_noreq, 7));
+    CHECK(t.cluster_skin == KOLEOS_SKIN_COMFORT);
+    CHECK_NEAR(t.dimmer_pct.value, 100.0f, 0.01f);
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_USER_PREF_R2, pref, 5));
+
+    /* 0x0529 MM_MMI_R1: AmbiLightColorStatus (i=3, bo=1, bc=4) + Intensity (i=3, bo=5, bc=5).
+     * color=5 (0b0101 -> bits 1..4 of d[3] => 0x28), intensity=14 (70% -> 0b01110 => d[3]|=0x03, d[4]=0x80). */
+    uint8_t mmi[] = {0, 0, 0, 0x2B, 0x80};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_MM_MMI_R1, mmi, 5));
+    CHECK(t.ambi_color_valid);
+    CHECK(t.ambi_color == 5u);
+    CHECK(t.ambi_intensity_pct.valid);
+    CHECK_NEAR(t.ambi_intensity_pct.value, 70.0f, 0.01f);
+
+    /* color=0 marks ambient color unavailable; intensity raw=25 clamps to 100%. */
+    uint8_t mmi_off[] = {0, 0, 0, 0x06, 0x40}; /* color=0, int=0b11001=25 */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_MM_MMI_R1, mmi_off, 5));
+    CHECK(!t.ambi_color_valid);
+    CHECK(t.ambi_color == 0u);
+    CHECK_NEAR(t.ambi_intensity_pct.value, 100.0f, 0.01f);
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_MM_MMI_R1, mmi, 4));
+
+    /* 0x044E CLUSTER_R1: 5-byte legacy fuel frame keeps day_night untouched. */
+    uint8_t fuel5[] = {0, 0, 0, 0, 42};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL, fuel5, 5));
+    CHECK_NEAR(t.fuel_raw_l.value, 42.0f, 0.01f);
+    CHECK(!t.day_night_valid);
+
+    /* 7-byte 0x044E with DayNightStatusForBacklights=1 (d[5] bit 6 => 0x02). */
+    uint8_t fuel7_night[] = {0, 0, 0, 0, 40, 0x02, 0};
+    uint64_t t_dn = 2000000;
+    rx(&t, t_dn);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL, fuel7_night, 7));
+    CHECK(t.day_night_valid);
+    CHECK(t.is_night);
+    CHECK_NEAR(t.fuel_raw_l.value, 40.0f, 0.01f);
+
+    /* 0x0459 BCM_STATUS_R1 DayNightStatusSynth=0 (Day) ignored while 0x044E is fresh. */
+    uint8_t bcm_day[] = {0, 0, 0, 0, 0, 0, 0, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BCM_STATUS_R1, bcm_day, 8));
+    CHECK(t.is_night);
+
+    /* After hold expires, 0x0459 updates day/night. */
+    rx(&t, t_dn + KOLEOS_PASSIVE_HOLD_US + 1);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BCM_STATUS_R1, bcm_day, 8));
+    CHECK(!t.is_night);
+    uint8_t bcm_night[] = {0, 0, 0, 0, 0, 0, 0, 0x40};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BCM_STATUS_R1, bcm_night, 8));
+    CHECK(t.is_night);
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_BCM_STATUS_R1, bcm_night, 7));
+
+    /* Demo generator emits valid skin/day-night/dimmer values. */
+    vehicle_telemetry_init(&t);
+    koleos_demo_fill(&t, 0);
+    CHECK(t.cluster_skin_valid);
+    CHECK(t.cluster_skin == KOLEOS_SKIN_NORMAL);
+    CHECK(t.day_night_valid);
+    CHECK(t.dimmer_pct.valid);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -955,6 +1059,7 @@ int main(void)
     test_ota_logic();
     test_ota_scan_helpers();
     test_axp2101_decode_and_format();
+    test_theme_and_brightness_decoders();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

@@ -43,6 +43,99 @@ LV_FONT_DECLARE(koleos_font_speed_128)
 #define TPMS_HOT_C       75.0f
 #define FUEL_AMBER_PCT   18.0f
 
+typedef struct {
+    lv_color_t accent;
+    lv_color_t card_bg;
+    lv_color_t track;
+    lv_color_t fuel_bg;
+    lv_color_t spd_low;
+    lv_color_t spd_mid;
+    lv_color_t spd_high;
+    lv_color_t spd_red;
+} koleos_theme_t;
+
+static const uint32_t k_ambi_palette[15] = {
+    0x38BDF8u, /* 1: Ice Blue */
+    0x18D97Au, /* 2: Emerald */
+    0xA855F7u, /* 3: Violet */
+    0xF59E0Bu, /* 4: Amber */
+    0xFF4D6Du, /* 5: Rose Red */
+    0x22D3EEu, /* 6: Cyan */
+    0xF8FAFCu, /* 7: Pure White */
+    0x3B82F6u, /* 8: Cobalt Blue */
+    0x84CC16u, /* 9: Lime */
+    0xEC4899u, /* 10: Magenta */
+    0xFB923Cu, /* 11: Sunset Orange */
+    0x14B8A6u, /* 12: Teal */
+    0x818CF8u, /* 13: Indigo */
+    0xFDE047u, /* 14: Warm Yellow */
+    0xE2E8F0u, /* 15: Silver */
+};
+
+static koleos_theme_t resolve_theme(const vehicle_telemetry_t *t)
+{
+    koleos_cluster_skin_t skin = KOLEOS_SKIN_NORMAL;
+    koleos_theme_t th;
+
+    if (t != NULL && t->cluster_skin_valid) {
+        skin = t->cluster_skin;
+    }
+
+    switch (skin) {
+    case KOLEOS_SKIN_ECO:
+        th.accent   = lv_color_hex(0x18D97Au);
+        th.card_bg  = lv_color_hex(0x07140Eu);
+        th.track    = lv_color_hex(0x13261Eu);
+        th.fuel_bg  = lv_color_hex(0x11241Cu);
+        th.spd_low  = lv_color_hex(0x18D97Au);
+        th.spd_mid  = lv_color_hex(0x14B8A6u);
+        th.spd_high = lv_color_hex(0xEAB308u);
+        th.spd_red  = lv_color_hex(0xFF3B30u);
+        break;
+    case KOLEOS_SKIN_COMFORT:
+        th.accent   = lv_color_hex(0x38BDF8u);
+        th.card_bg  = lv_color_hex(0x08131Eu);
+        th.track    = lv_color_hex(0x162636u);
+        th.fuel_bg  = lv_color_hex(0x162636u);
+        th.spd_low  = lv_color_hex(0x22D3EEu);
+        th.spd_mid  = lv_color_hex(0x3B82F6u);
+        th.spd_high = lv_color_hex(0xF5D000u);
+        th.spd_red  = lv_color_hex(0xFF3B30u);
+        break;
+    case KOLEOS_SKIN_DYNAMIC:
+        th.accent   = lv_color_hex(0xF97316u);
+        th.card_bg  = lv_color_hex(0x170D0Eu);
+        th.track    = lv_color_hex(0x2D1A1Cu);
+        th.fuel_bg  = lv_color_hex(0x2A181Au);
+        th.spd_low  = lv_color_hex(0xF59E0Bu);
+        th.spd_mid  = lv_color_hex(0xF97316u);
+        th.spd_high = lv_color_hex(0xEF4444u);
+        th.spd_red  = lv_color_hex(0xFF3B30u);
+        break;
+    case KOLEOS_SKIN_NORMAL:
+    default:
+        th.accent   = lv_color_hex(0x38BDF8u);
+        th.card_bg  = lv_color_hex(0x0D1117u);
+        th.track    = lv_color_hex(0x1F2937u);
+        th.fuel_bg  = lv_color_hex(0x1E293Bu);
+        th.spd_low  = lv_color_hex(0x18D97Au);
+        th.spd_mid  = lv_color_hex(0x2F6BFFu);
+        th.spd_high = lv_color_hex(0xF5D000u);
+        th.spd_red  = lv_color_hex(0xFF3B30u);
+        break;
+    }
+
+    if (t != NULL && t->ambi_color_valid && t->ambi_color >= 1u && t->ambi_color <= 15u) {
+        th.accent = lv_color_hex(k_ambi_palette[t->ambi_color - 1u]);
+    }
+    return th;
+}
+
+static koleos_theme_t s_theme;
+static uint32_t s_last_theme_key = 0xFFFFFFFFu;
+static float s_disp_bri = -1.0f;
+static int s_last_bri_sent = -1;
+
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
 static lv_obj_t *s_pages[5];
@@ -57,6 +150,7 @@ static lv_obj_t *s_rpm_arc;
 static lv_obj_t *s_fuel_arc;
 static lv_obj_t *s_status;
 static lv_obj_t *s_speed;
+static lv_obj_t *s_gear_box;
 static lv_obj_t *s_gear;
 static lv_obj_t *s_cool_val;
 static lv_obj_t *s_cool_cap;
@@ -72,6 +166,7 @@ static lv_obj_t *s_tire_temp[4];
 static lv_obj_t *s_tpms_status;
 
 static lv_obj_t *s_att_meter;
+static lv_meter_scale_t *s_att_scale;
 static lv_obj_t *s_cross_h;
 static lv_obj_t *s_cross_v;
 static lv_point_t s_cross_h_pts[2];
@@ -80,8 +175,10 @@ static lv_obj_t *s_pitch_lbl;
 static lv_obj_t *s_roll_lbl;
 static lv_obj_t *s_steer_arc;
 static lv_obj_t *s_steer_val;
+static lv_obj_t *s_batt_card;
 static lv_obj_t *s_batt_line;
 static lv_obj_t *s_dev_batt;
+static lv_obj_t *s_cvt_card;
 static lv_obj_t *s_cvt_line;
 
 static lv_obj_t *s_sum_title;
@@ -177,22 +274,22 @@ static lv_color_t rpm_arc_color_for_speed(float kmh)
     float t;
 
     if (!isfinite(kmh) || kmh <= 0.0f) {
-        return COL_SPD_GREEN;
+        return s_theme.spd_low;
     }
     if (kmh >= 160.0f) {
-        return COL_SPD_RED;
+        return s_theme.spd_red;
     }
     if (kmh < 80.0f) {
-        from = COL_SPD_GREEN;
-        to = COL_SPD_BLUE;
+        from = s_theme.spd_low;
+        to = s_theme.spd_mid;
         t = kmh / 80.0f;
     } else if (kmh < 120.0f) {
-        from = COL_SPD_BLUE;
-        to = COL_SPD_YELLOW;
+        from = s_theme.spd_mid;
+        to = s_theme.spd_high;
         t = (kmh - 80.0f) / 40.0f;
     } else {
-        from = COL_SPD_YELLOW;
-        to = COL_SPD_RED;
+        from = s_theme.spd_high;
+        to = s_theme.spd_red;
         t = (kmh - 120.0f) / 40.0f;
     }
     return lv_color_mix(to, from, (uint8_t)(t * 255.0f + 0.5f));
@@ -340,9 +437,96 @@ static void update_page_dots(void)
         if (!s_dots[i]) {
             continue;
         }
-        lv_obj_set_style_bg_color(s_dots[i], i == s_page ? COL_INFO : COL_SEC, 0);
+        lv_obj_set_style_bg_color(s_dots[i], i == s_page ? s_theme.accent : COL_SEC, 0);
         lv_obj_set_style_bg_opa(s_dots[i], i == s_page ? LV_OPA_COVER : LV_OPA_50, 0);
     }
+}
+
+static void apply_theme(const vehicle_telemetry_t *t)
+{
+    uint32_t skin = (t != NULL && t->cluster_skin_valid) ? (uint32_t)t->cluster_skin : (uint32_t)KOLEOS_SKIN_NORMAL;
+    uint32_t ambi = (t != NULL && t->ambi_color_valid && t->ambi_color >= 1u && t->ambi_color <= 15u)
+                        ? (uint32_t)t->ambi_color
+                        : 0u;
+    uint32_t key = (skin << 8) | ambi;
+    if (key == s_last_theme_key) {
+        return;
+    }
+    s_last_theme_key = key;
+    s_theme = resolve_theme(t);
+
+    if (s_rpm_arc) {
+        lv_obj_set_style_arc_color(s_rpm_arc, s_theme.track, LV_PART_MAIN);
+    }
+    if (s_fuel_arc) {
+        lv_obj_set_style_arc_color(s_fuel_arc, s_theme.fuel_bg, LV_PART_MAIN);
+    }
+    if (s_gear_box) {
+        set_bg_color(s_gear_box, s_theme.card_bg);
+        set_border_color(s_gear_box, s_theme.accent);
+    }
+    if (s_steer_arc) {
+        lv_obj_set_style_arc_color(s_steer_arc, s_theme.track, LV_PART_MAIN);
+        set_arc_color(s_steer_arc, s_theme.accent);
+    }
+    if (s_steer_val) {
+        set_text_color(s_steer_val, s_theme.accent);
+    }
+    if (s_att_meter && s_att_scale) {
+        lv_meter_set_scale_major_ticks(s_att_meter, s_att_scale, 20, 2, 9, s_theme.accent, 10);
+        lv_obj_invalidate(s_att_meter);
+    }
+    if (s_cross_v) {
+        lv_obj_set_style_line_color(s_cross_v, s_theme.accent, 0);
+    }
+    if (s_roll_lbl) {
+        set_text_color(s_roll_lbl, s_theme.accent);
+    }
+    if (s_batt_card) {
+        set_bg_color(s_batt_card, s_theme.card_bg);
+    }
+    if (s_cvt_card) {
+        set_bg_color(s_cvt_card, s_theme.card_bg);
+        set_border_color(s_cvt_card, s_theme.accent);
+    }
+    if (s_gm_lat) {
+        set_text_color(s_gm_lat, s_theme.accent);
+    }
+    if (s_gm_lon) {
+        set_text_color(s_gm_lon, s_theme.accent);
+    }
+    if (s_gm_zero) {
+        set_bg_color(s_gm_zero, s_theme.card_bg);
+        set_border_color(s_gm_zero, s_theme.accent);
+    }
+    if (s_ota_badge) {
+        set_bg_color(s_ota_badge, s_theme.card_bg);
+    }
+    if (s_ota_bar) {
+        lv_obj_set_style_bg_color(s_ota_bar, s_theme.track, LV_PART_MAIN);
+        lv_obj_set_style_bg_color(s_ota_bar, s_theme.accent, LV_PART_INDICATOR);
+    }
+    if (s_ota_ap) {
+        set_bg_color(s_ota_ap, s_theme.card_bg);
+        set_border_color(s_ota_ap, s_theme.accent);
+        set_text_color(lv_obj_get_child(s_ota_ap, 0), s_theme.accent);
+    }
+    if (s_ota_url) {
+        set_bg_color(s_ota_url, s_theme.card_bg);
+    }
+    if (s_ota_stop) {
+        set_bg_color(s_ota_stop, s_theme.card_bg);
+    }
+    if (s_sum_cool) {
+        set_text_color(s_sum_cool, s_theme.accent);
+    }
+    if (s_sum_cvt) {
+        set_text_color(s_sum_cvt, s_theme.accent);
+    }
+    if (s_sum_volt) {
+        set_text_color(s_sum_volt, s_theme.accent);
+    }
+    update_page_dots();
 }
 
 static void show_page(int page)
@@ -436,16 +620,16 @@ static void build_p1(lv_obj_t *page)
     lv_label_set_text(unit, "km/h");
     lv_obj_align(unit, LV_ALIGN_CENTER, 0, 20);
 
-    lv_obj_t *gear_box = lv_obj_create(page);
-    lv_obj_set_size(gear_box, 88, 58);
-    lv_obj_align(gear_box, LV_ALIGN_CENTER, 0, 70);
-    lv_obj_set_style_bg_color(gear_box, COL_CARD, 0);
-    lv_obj_set_style_border_color(gear_box, COL_INFO, 0);
-    lv_obj_set_style_border_width(gear_box, 2, 0);
-    lv_obj_set_style_radius(gear_box, 12, 0);
-    lv_obj_set_style_pad_all(gear_box, 0, 0);
-    lv_obj_clear_flag(gear_box, LV_OBJ_FLAG_SCROLLABLE);
-    s_gear = make_label(gear_box, &lv_font_montserrat_32, COL_WHITE);
+    s_gear_box = lv_obj_create(page);
+    lv_obj_set_size(s_gear_box, 88, 58);
+    lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 70);
+    lv_obj_set_style_bg_color(s_gear_box, COL_CARD, 0);
+    lv_obj_set_style_border_color(s_gear_box, COL_INFO, 0);
+    lv_obj_set_style_border_width(s_gear_box, 2, 0);
+    lv_obj_set_style_radius(s_gear_box, 12, 0);
+    lv_obj_set_style_pad_all(s_gear_box, 0, 0);
+    lv_obj_clear_flag(s_gear_box, LV_OBJ_FLAG_SCROLLABLE);
+    s_gear = make_label(s_gear_box, &lv_font_montserrat_32, COL_WHITE);
     lv_label_set_text(s_gear, "-");
     lv_obj_center(s_gear);
 
@@ -592,14 +776,14 @@ static void build_p3(lv_obj_t *page)
     lv_obj_clear_flag(s_att_meter, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_set_style_text_font(s_att_meter, &lv_font_montserrat_14, LV_PART_TICKS);
     lv_obj_set_style_text_color(s_att_meter, COL_SEC, LV_PART_TICKS);
-    lv_meter_scale_t *scale = lv_meter_add_scale(s_att_meter);
-    lv_meter_set_scale_ticks(s_att_meter, scale, 101, 1, 4, COL_SEC);
-    lv_meter_set_scale_major_ticks(s_att_meter, scale, 20, 2, 9, COL_INFO, 10);
-    lv_meter_set_scale_range(s_att_meter, scale, -20, 30, 300, 120);
+    s_att_scale = lv_meter_add_scale(s_att_meter);
+    lv_meter_set_scale_ticks(s_att_meter, s_att_scale, 101, 1, 4, COL_SEC);
+    lv_meter_set_scale_major_ticks(s_att_meter, s_att_scale, 20, 2, 9, COL_INFO, 10);
+    lv_meter_set_scale_range(s_att_meter, s_att_scale, -20, 30, 300, 120);
     lv_obj_add_event_cb(s_att_meter, on_att_tick, LV_EVENT_DRAW_PART_BEGIN, NULL);
     lv_obj_set_style_text_opa(s_att_meter, LV_OPA_TRANSP, LV_PART_TICKS);
     lv_obj_update_layout(page);
-    lv_meter_indicator_t *ring = lv_meter_add_arc(s_att_meter, scale, 3, lv_color_hex(0x1E3A4A), -1);
+    lv_meter_indicator_t *ring = lv_meter_add_arc(s_att_meter, s_att_scale, 3, lv_color_hex(0x1E3A4A), -1);
     lv_meter_set_indicator_start_value(s_att_meter, ring, -20);
     lv_meter_set_indicator_end_value(s_att_meter, ring, 30);
 
@@ -623,22 +807,22 @@ static void build_p3(lv_obj_t *page)
     s_roll_lbl = make_label(page, &lv_font_montserrat_18, COL_INFO);
     lv_obj_align_to(s_roll_lbl, s_att_meter, LV_ALIGN_OUT_BOTTOM_MID, 54, 2);
 
-    lv_obj_t *batt = make_card(page, 58, 300, COL_AMBER);
-    s_batt_line = make_label(batt, &lv_font_montserrat_14, COL_AMBER);
+    s_batt_card = make_card(page, 58, 300, COL_AMBER);
+    s_batt_line = make_label(s_batt_card, &lv_font_montserrat_14, COL_AMBER);
     lv_label_set_text(s_batt_line, "--.-V  SOC --%");
     lv_obj_set_width(s_batt_line, 148);
     lv_label_set_long_mode(s_batt_line, LV_LABEL_LONG_CLIP);
     lv_obj_set_style_text_align(s_batt_line, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(s_batt_line, LV_ALIGN_TOP_MID, 0, 6);
-    s_dev_batt = make_label(batt, &lv_font_montserrat_14, COL_SEC);
+    s_dev_batt = make_label(s_batt_card, &lv_font_montserrat_14, COL_SEC);
     lv_label_set_text(s_dev_batt, "DEV --%");
     lv_obj_set_width(s_dev_batt, 148);
     lv_label_set_long_mode(s_dev_batt, LV_LABEL_LONG_CLIP);
     lv_obj_set_style_text_align(s_dev_batt, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(s_dev_batt, LV_ALIGN_BOTTOM_MID, 0, -6);
 
-    lv_obj_t *pwr = make_card(page, 240, 300, COL_INFO);
-    s_cvt_line = make_label(pwr, &lv_font_montserrat_16, COL_OK);
+    s_cvt_card = make_card(page, 240, 300, COL_INFO);
+    s_cvt_line = make_label(s_cvt_card, &lv_font_montserrat_16, COL_OK);
     lv_label_set_text(s_cvt_line, "CVT --°C");
     lv_obj_center(s_cvt_line);
 }
@@ -654,7 +838,7 @@ static lv_color_t g_ball_color(float total_g)
     if (total_g >= 0.4f) {
         return COL_OK;
     }
-    return COL_INFO;
+    return s_theme.accent;
 }
 
 static void g_to_dial(float lat_g, float lon_g, lv_coord_t radius, lv_coord_t *dx, lv_coord_t *dy)
@@ -917,7 +1101,7 @@ static lv_color_t ota_state_color(koleos_ota_state_t state)
         return COL_AMBER;
     case KOLEOS_OTA_FLASHING:
     case KOLEOS_OTA_REBOOTING:
-        return COL_INFO;
+        return s_theme.accent;
     case KOLEOS_OTA_ERROR:
         return COL_RED;
     case KOLEOS_OTA_IDLE:
@@ -948,7 +1132,7 @@ static void update_p5(const koleos_ota_snapshot_t *ota)
     } else {
         set_label_text(s_ota_info, "Wi-Fi off");
     }
-    set_text_color(s_ota_info, ota->wifi_on ? COL_INFO : COL_SEC);
+    set_text_color(s_ota_info, ota->wifi_on ? s_theme.accent : COL_SEC);
 
     if (lv_bar_get_value(s_ota_bar) != (int32_t)ota->progress) {
         lv_bar_set_value(s_ota_bar, ota->progress, LV_ANIM_OFF);
@@ -1053,13 +1237,64 @@ static void update_p4(const vehicle_telemetry_t *t)
     }
 }
 
-static void apply_day_night(int hour)
+static uint8_t compute_target_brightness(const vehicle_telemetry_t *t, int hour_local)
 {
-    uint8_t bri = 80;
-    if (hour >= 0) {
-        bri = (hour >= 20 || hour < 6) ? 35 : 90;
+    bool night = false;
+    bool night_known = false;
+    if (t != NULL && t->day_night_valid) {
+        night = t->is_night;
+        night_known = true;
+    } else if (hour_local >= 0) {
+        night = (hour_local >= 20 || hour_local < 6);
+        night_known = true;
     }
-    koleos_board_set_brightness(bri);
+
+    if (t != NULL && t->dimmer_pct.valid && isfinite(t->dimmer_pct.value)) {
+        float d = t->dimmer_pct.value;
+        if (d < 0.0f) {
+            d = 0.0f;
+        }
+        if (d > 100.0f) {
+            d = 100.0f;
+        }
+        float target = night ? (15.0f + (d / 100.0f) * 45.0f)
+                             : (45.0f + (d / 100.0f) * 55.0f);
+        if (target < 15.0f) {
+            target = 15.0f;
+        }
+        if (target > 100.0f) {
+            target = 100.0f;
+        }
+        return (uint8_t)lroundf(target);
+    }
+    if (!night_known) {
+        return 80u;
+    }
+    return night ? 35u : 90u;
+}
+
+static void apply_day_night(const vehicle_telemetry_t *t, int hour)
+{
+    float target = (float)compute_target_brightness(t, hour);
+    if (s_disp_bri < 0.0f) {
+        s_disp_bri = target;
+    } else {
+        s_disp_bri += (target - s_disp_bri) * 0.22f;
+        if (fabsf(target - s_disp_bri) < 0.45f) {
+            s_disp_bri = target;
+        }
+    }
+    int bri_i = (int)lroundf(s_disp_bri);
+    if (bri_i < 15) {
+        bri_i = 15;
+    }
+    if (bri_i > 100) {
+        bri_i = 100;
+    }
+    if (bri_i != s_last_bri_sent) {
+        s_last_bri_sent = bri_i;
+        koleos_board_set_brightness((uint8_t)bri_i);
+    }
 }
 
 void koleos_ui_init(void)
@@ -1141,7 +1376,8 @@ void koleos_ui_init(void)
     lv_obj_clear_flag(s_fade, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(s_fade, LV_OBJ_FLAG_HIDDEN);
 
-    apply_day_night(koleos_board_hour_local());
+    apply_theme(NULL);
+    apply_day_night(NULL, koleos_board_hour_local());
 }
 
 static void update_p2(const vehicle_telemetry_t *t)
@@ -1254,8 +1490,9 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         return;
     }
     t = &snap->telem;
+    apply_theme(t);
     if (!(fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP)) {
-        apply_day_night(hour_local);
+        apply_day_night(t, hour_local);
     }
 
     float rpm = t->rpm.valid ? t->rpm.value : 0.0f;
@@ -1305,7 +1542,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         if (t->coolant_c.valid && isfinite(s_disp_cool)) {
             snprintf(buf, sizeof(buf), "%ld°C", (long)lroundf(s_disp_cool));
             set_label_text(s_cool_val, buf);
-            lv_color_t c = COL_INFO;
+            lv_color_t c = s_theme.accent;
             if (s_disp_cool >= COOLANT_CRIT_C) {
                 c = COL_RED;
             } else if (s_disp_cool >= COOLANT_WARN_C) {
@@ -1314,18 +1551,18 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             set_text_color(s_cool_val, c);
         } else {
             set_label_text(s_cool_val, "--°C");
-            set_text_color(s_cool_val, COL_INFO);
+            set_text_color(s_cool_val, s_theme.accent);
         }
 
         if (snap->fuel.show_dashes) {
             set_label_text(s_fuel_val, "-- L");
-            set_text_color(s_fuel_val, COL_INFO);
+            set_text_color(s_fuel_val, s_theme.accent);
             lv_arc_set_value(s_fuel_arc, 0);
-            set_arc_color(s_fuel_arc, COL_INFO);
+            set_arc_color(s_fuel_arc, s_theme.accent);
         } else {
             snprintf(buf, sizeof(buf), "%.0f L", snap->fuel.liters);
             set_label_text(s_fuel_val, buf);
-            lv_color_t fc = COL_INFO;
+            lv_color_t fc = s_theme.accent;
             if (snap->fuel.red) {
                 fc = COL_RED;
             } else if (snap->fuel.percent <= FUEL_AMBER_PCT || snap->fuel.amber) {
@@ -1440,7 +1677,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             set_label_text(s_dev_batt, buf);
             switch (axp2101_display_level(&board_batt)) {
             case AXP2101_LEVEL_CHARGING:
-                dev_color = COL_INFO;
+                dev_color = s_theme.accent;
                 break;
             case AXP2101_LEVEL_HIGH:
                 dev_color = COL_OK;

@@ -26,17 +26,22 @@ import {
 } from '../firmware/ota';
 import {
   gearLabel,
+  KoleosClusterSkin,
   KoleosGear,
   KOLEOS_ID_BATT_VOLT,
+  KOLEOS_ID_BCM_STATUS_R1,
+  KOLEOS_ID_CLUSTER_R4,
   KOLEOS_ID_COOLANT,
   KOLEOS_ID_CVT_OIL,
   KOLEOS_ID_ENGINE,
   KOLEOS_ID_FUEL,
   KOLEOS_ID_GEAR_DISPLAY,
+  KOLEOS_ID_MM_MMI_R1,
   KOLEOS_ID_ODOMETER,
   KOLEOS_ID_SOC,
   KOLEOS_ID_STEERING,
   KOLEOS_ID_TPMS,
+  KOLEOS_ID_USER_PREF_R2,
   KOLEOS_ID_WHEEL_FRONT,
   KOLEOS_UDS_BCM_RSP,
   KOLEOS_UDS_ECM_RSP,
@@ -45,6 +50,14 @@ import {
   KOLEOS_UDS_USM_RSP,
   VehicleTelemetry,
 } from '../firmware/protocol';
+import { AMBI_COLORS, computeTargetBrightness, resolveTheme, SKIN_THEMES } from '../firmware/theme';
+
+export interface ThemeOverrideState {
+  skin: 'auto' | KoleosClusterSkin;
+  ambi: 'auto' | number; // 0 = skin default, 1..15 = preset RGB
+  light: 'auto' | 'day' | 'night';
+  dimmer: 'auto' | number; // 0..100
+}
 
 export type SimMode = 'demo' | 'manual' | 'offline';
 
@@ -83,7 +96,11 @@ const PASSIVE_PRESETS: { id: number; label: string; hex: string }[] = [
   { id: KOLEOS_ID_GEAR_DISPLAY, label: '0x41F Gear Display (D=4)', hex: '20 00 00 00 00 00 00 00' },
   { id: KOLEOS_ID_COOLANT, label: '0x411 Coolant (92°C)', hex: '84 00 00 00 00 00 00 00' },
   { id: KOLEOS_ID_CVT_OIL, label: '0x3A8 CVT Oil (112°C)', hex: '98 00 00 00 00 00 00 00' },
-  { id: KOLEOS_ID_FUEL, label: '0x44E Fuel Level (42 L)', hex: '00 00 00 00 2A 00 00 00' },
+  { id: KOLEOS_ID_FUEL, label: '0x44E Fuel 42L + Night', hex: '00 00 00 00 2A 02 00' },
+  { id: KOLEOS_ID_CLUSTER_R4, label: '0x2BE Skin DYNAMIC + Dim 75%', hex: 'C0 3C 00' },
+  { id: KOLEOS_ID_USER_PREF_R2, label: '0x503 SkinReq COMFORT + Dim 40%', hex: '20 00 00 00 00 08 00' },
+  { id: KOLEOS_ID_MM_MMI_R1, label: '0x529 Ambi #5 Rose + Int 70%', hex: '00 00 00 2B 80' },
+  { id: KOLEOS_ID_BCM_STATUS_R1, label: '0x459 BCM DayNightSynth = NIGHT', hex: '00 00 00 00 00 00 00 40' },
   { id: KOLEOS_ID_TPMS, label: '0x549 TPMS (RL offline)', hex: '01 00 4D 4E FF 50 00 00' },
   { id: KOLEOS_ID_BATT_VOLT, label: '0x450 Battery Volt (14.1V)', hex: '00 87 00 00 00 00 00 00' },
   { id: KOLEOS_ID_SOC, label: '0x224 Battery SOC (84%)', hex: '00 00 1E 00 00 00 00 00' },
@@ -139,6 +156,9 @@ interface BenchPanelProps {
   devBattCharging: boolean;
   devBattPct: number;
   onDevBattChange: (patch: { present?: boolean; charging?: boolean; pct?: number }) => void;
+  themeOverride: ThemeOverrideState;
+  onThemeOverrideChange: (patch: Partial<ThemeOverrideState>) => void;
+  brightnessPct: number;
 }
 
 export function BenchPanel({
@@ -171,6 +191,9 @@ export function BenchPanel({
   devBattCharging,
   devBattPct,
   onDevBattChange,
+  themeOverride,
+  onThemeOverrideChange,
+  brightnessPct,
 }: BenchPanelProps) {
   const [tab, setTab] = useState<'bench' | 'can' | 'ota'>('bench');
   const [canKind, setCanKind] = useState<'passive' | 'uds'>('passive');
@@ -318,23 +341,187 @@ export function BenchPanel({
               </div>
             </div>
 
-            {/* RTC Day/Night Brightness */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="text-[#8E9299]">RTC Hour (Day/Night Dim)</span>
-                <span className={hourLocal >= 20 || hourLocal < 6 ? 'text-[#F59E0B]' : 'text-[#38BDF8]'}>
-                  {String(hourLocal).padStart(2, '0')}:00 · {hourLocal >= 20 || hourLocal < 6 ? 'NIGHT 35%' : 'DAY 90%'}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={23}
-                value={hourLocal}
-                onChange={(e) => onHourChange(Number(e.target.value))}
-                className="gauge-slider w-full"
-              />
-            </div>
+            {/* ClusterSkin + AmbiLightColor + Stepless Light Sensor & Dimmer */}
+            {(() => {
+              const resolved = resolveTheme(telemetry);
+              const briInfo = computeTargetBrightness(telemetry, hourLocal);
+              const dimmerVal =
+                themeOverride.dimmer === 'auto'
+                  ? briInfo.hasDimmer
+                    ? briInfo.dimmerPct
+                    : 80
+                  : themeOverride.dimmer;
+              return (
+                <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                      SKIN · AMBIENT · BRIGHTNESS
+                    </span>
+                    <span
+                      className="font-mono text-[10px] font-bold tabular-nums"
+                      style={{ color: resolved.accent }}
+                    >
+                      {resolved.label} · {briInfo.isNight ? 'NIGHT' : 'DAY'} {Math.round(brightnessPct)}%
+                    </span>
+                  </div>
+
+                  {/* ClusterSkin (0x2BE / 0x503) */}
+                  <div className="grid grid-cols-5 gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onThemeOverrideChange({ skin: 'auto' })}
+                      className={`rounded py-1 font-mono text-[10px] font-semibold cursor-pointer ${
+                        themeOverride.skin === 'auto'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-white/5 text-[#8E9299] hover:text-white'
+                      }`}
+                    >
+                      AUTO
+                    </button>
+                    {([
+                      KoleosClusterSkin.ECO,
+                      KoleosClusterSkin.COMFORT,
+                      KoleosClusterSkin.NORMAL,
+                      KoleosClusterSkin.DYNAMIC,
+                    ] as const).map((sk) => {
+                      const info = SKIN_THEMES[sk];
+                      const active = themeOverride.skin === sk || (themeOverride.skin === 'auto' && resolved.skin === sk);
+                      return (
+                        <button
+                          key={sk}
+                          type="button"
+                          onClick={() => onThemeOverrideChange({ skin: sk })}
+                          className={`rounded py-1 font-mono text-[9px] font-bold transition cursor-pointer ${
+                            active ? 'text-white ring-1' : 'bg-white/5 text-[#8E9299] hover:text-white'
+                          }`}
+                          style={
+                            active
+                              ? { backgroundColor: `${info.accent}28`, borderColor: info.accent, boxShadow: `0 0 0 1px ${info.accent}99` }
+                              : undefined
+                          }
+                        >
+                          {info.label.slice(0, 4)}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* AmbiLightColorStatus (0x529, 1..15) */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between font-mono text-[10px]">
+                      <span className="text-[#8E9299]">AmbiLightColor (0x529)</span>
+                      <span className="text-white/80">
+                        {resolved.ambiIndex === 0
+                          ? 'Skin default'
+                          : `#${resolved.ambiIndex} ${AMBI_COLORS[resolved.ambiIndex - 1].name}`}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => onThemeOverrideChange({ ambi: 'auto' })}
+                        className={`h-5 rounded px-1.5 font-mono text-[9px] font-semibold cursor-pointer ${
+                          themeOverride.ambi === 'auto'
+                            ? 'bg-white/20 text-white'
+                            : 'bg-white/5 text-[#8E9299] hover:text-white'
+                        }`}
+                      >
+                        AUTO
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onThemeOverrideChange({ ambi: 0 })}
+                        className={`h-5 rounded px-1.5 font-mono text-[9px] font-semibold cursor-pointer ${
+                          themeOverride.ambi === 0
+                            ? 'bg-white/20 text-white'
+                            : 'bg-white/5 text-[#8E9299] hover:text-white'
+                        }`}
+                      >
+                        OFF
+                      </button>
+                      {AMBI_COLORS.map((c) => {
+                        const selected =
+                          themeOverride.ambi === c.index ||
+                          (themeOverride.ambi === 'auto' && resolved.ambiIndex === c.index);
+                        return (
+                          <button
+                            key={c.index}
+                            type="button"
+                            onClick={() => onThemeOverrideChange({ ambi: c.index })}
+                            title={`#${c.index} ${c.name} (preset)`}
+                            className={`h-5 w-5 rounded-full transition cursor-pointer ${
+                              selected ? 'scale-110 ring-2 ring-white ring-offset-1 ring-offset-black' : 'opacity-80 hover:opacity-100'
+                            }`}
+                            style={{ backgroundColor: c.hex }}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Light Sensor + Dimmer Dial + RTC fallback */}
+                  <div className="space-y-1.5 pt-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] text-[#8E9299]">Light Sensor (0x44E/0x459)</span>
+                      <div className="flex gap-1">
+                        {(['auto', 'day', 'night'] as const).map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => onThemeOverrideChange({ light: m })}
+                            className={`rounded px-2 py-0.5 font-mono text-[9px] font-bold uppercase cursor-pointer ${
+                              themeOverride.light === m
+                                ? m === 'night'
+                                  ? 'bg-[#F59E0B]/25 text-[#F59E0B]'
+                                  : 'bg-[#38BDF8]/25 text-[#38BDF8]'
+                                : 'bg-white/5 text-[#8E9299] hover:text-white'
+                            }`}
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between font-mono text-[10px]">
+                          <span className="text-[#8E9299]">Dimmer (0x2BE)</span>
+                          <span className="flex items-center gap-1 text-white tabular-nums">
+                            {themeOverride.dimmer === 'auto' ? `AUTO ${dimmerVal}%` : `${dimmerVal}%`}
+                            {themeOverride.dimmer !== 'auto' && (
+                              <button
+                                type="button"
+                                onClick={() => onThemeOverrideChange({ dimmer: 'auto' })}
+                                className="text-[9px] text-[#38BDF8] hover:underline cursor-pointer"
+                              >
+                                auto
+                              </button>
+                            )}
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={0}
+                          max={100}
+                          step={5}
+                          value={dimmerVal}
+                          onChange={(e) => onThemeOverrideChange({ dimmer: Number(e.target.value) })}
+                          className="gauge-slider w-full"
+                        />
+                      </div>
+                      <SliderRow
+                        label="RTC Hour (fallback)"
+                        value={`${String(hourLocal).padStart(2, '0')}:00`}
+                        min={0}
+                        max={23}
+                        valueNum={hourLocal}
+                        onChange={onHourChange}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Onboard AXP2101 Li-Po Battery (PR #15) */}
             <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">

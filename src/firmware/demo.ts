@@ -63,6 +63,25 @@ export function demoFill(t: VehicleTelemetry, imuFilter: ImuFilter, nowMs: numbe
   // Periodically cross the CVT warning threshold so the P1 badge can be tapped.
   t.cvtOilC = { valid: true, value: Math.floor(nowMs / 10000) % 2 === 1 ? 124.0 : 86.0 };
 
+  // Cycle theme, ambient accent, day/night sensor, and dimmer dial every 10 s.
+  // Phase 0 preserves the classic NORMAL Koleos look on startup.
+  const phase = Math.floor(nowMs / 10000) % 4;
+  const demoThemes = [
+    { skin: 2, ambi: 0, night: false, dimmer: 85 }, // NORMAL
+    { skin: 0, ambi: 2, night: false, dimmer: 75 }, // ECO + Emerald
+    { skin: 1, ambi: 3, night: true, dimmer: 65 },  // COMFORT + Violet
+    { skin: 3, ambi: 5, night: true, dimmer: 90 },  // DYNAMIC + Rose Red
+  ];
+  const th = demoThemes[phase];
+  t.clusterSkinValid = true;
+  t.clusterSkin = th.skin;
+  t.ambiColorValid = th.ambi !== 0;
+  t.ambiColor = th.ambi;
+  t.ambiIntensityPct = { valid: true, value: 80 };
+  t.dayNightValid = true;
+  t.isNight = th.night;
+  t.dimmerPct = { valid: true, value: th.dimmer };
+
   const [lat, lon] = imuDemoG(nowMs);
   imuFilterPushVehicle(imuFilter, lat, lon);
   t.latG = imuFilter.latG;

@@ -19,6 +19,7 @@ import {
   KOLEOS_TPMS_OFFLINE_RAW,
   VehicleTelemetry,
 } from '../firmware/protocol';
+import { computeTargetBrightness, resolveTheme, ResolvedTheme } from '../firmware/theme';
 
 const COL = {
   bg: '#000000',
@@ -57,18 +58,18 @@ function mixRgb(
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
-function rpmArcColorForSpeed(kmh: number): string {
-  if (!Number.isFinite(kmh) || kmh <= 0) return COL.ok;
-  if (kmh >= 160) return COL.red;
-  if (kmh < 80) return mixRgb(COL.spdGreen, COL.spdBlue, kmh / 80);
-  if (kmh < 120) return mixRgb(COL.spdBlue, COL.spdYellow, (kmh - 80) / 40);
-  return mixRgb(COL.spdYellow, COL.spdRed, (kmh - 120) / 40);
+function rpmArcColorForSpeed(kmh: number, theme: ResolvedTheme): string {
+  if (!Number.isFinite(kmh) || kmh <= 0) return `rgb(${theme.spdLow[0]}, ${theme.spdLow[1]}, ${theme.spdLow[2]})`;
+  if (kmh >= 160) return `rgb(${theme.spdRed[0]}, ${theme.spdRed[1]}, ${theme.spdRed[2]})`;
+  if (kmh < 80) return mixRgb(theme.spdLow, theme.spdMid, kmh / 80);
+  if (kmh < 120) return mixRgb(theme.spdMid, theme.spdHigh, (kmh - 80) / 40);
+  return mixRgb(theme.spdHigh, theme.spdRed, (kmh - 120) / 40);
 }
 
-function devBatteryColor(batt: Axp2101Battery): string {
+function devBatteryColor(batt: Axp2101Battery, accent: string): string {
   switch (axp2101DisplayLevel(batt)) {
     case Axp2101Level.CHARGING:
-      return COL.info;
+      return accent;
     case Axp2101Level.HIGH:
       return COL.ok;
     case Axp2101Level.MID:
@@ -81,14 +82,14 @@ function devBatteryColor(batt: Axp2101Battery): string {
   }
 }
 
-function gBallColor(totalG: number): string {
+function gBallColor(totalG: number, accent: string): string {
   if (totalG >= 1.0) return COL.red;
   if (totalG >= 0.7) return COL.amber;
   if (totalG >= 0.4) return COL.ok;
-  return COL.info;
+  return accent;
 }
 
-function otaStateColor(state: OtaState): string {
+function otaStateColor(state: OtaState, accent: string): string {
   switch (state) {
     case OtaState.AP_READY:
     case OtaState.DONE:
@@ -99,7 +100,7 @@ function otaStateColor(state: OtaState): string {
       return COL.amber;
     case OtaState.FLASHING:
     case OtaState.REBOOTING:
-      return COL.info;
+      return accent;
     case OtaState.ERROR:
       return COL.red;
     default:
@@ -143,6 +144,7 @@ interface GaugeDisplayProps {
   isDemoMode: boolean;
   canAlive: boolean;
   hourLocal: number;
+  brightnessPct?: number;
   trail: TrailPoint[];
   onGZero: () => void;
   onOtaAp: () => void;
@@ -161,6 +163,7 @@ export function GaugeDisplay({
   isDemoMode,
   canAlive,
   hourLocal,
+  brightnessPct,
   trail,
   onGZero,
   onOtaAp,
@@ -171,8 +174,11 @@ export function GaugeDisplay({
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
 
-  const isNight = hourLocal >= 20 || hourLocal < 6;
-  const nightDimOpacity = isNight ? 0.34 : 0;
+  const theme = resolveTheme(t);
+  const briInfo = computeTargetBrightness(t, hourLocal);
+  const effectiveBri = Math.max(15, Math.min(100, brightnessPct ?? briInfo.targetPct));
+  // Map hardware brightness [15..100%] smoothly to realistic AMOLED web dim overlay [0.68..0]
+  const nightDimOpacity = ((100 - effectiveBri) / 85) * 0.68;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
@@ -224,7 +230,7 @@ export function GaugeDisplay({
   const rpmVal = t.rpm.valid ? Math.max(0, Math.min(6500, t.rpm.value)) : 0;
   const spdVal = t.speedKmh.valid ? t.speedKmh.value : 0;
   const rpmFraction = rpmVal / 6500;
-  const rpmColor = rpmArcColorForSpeed(spdVal);
+  const rpmColor = rpmArcColorForSpeed(spdVal, theme);
   const eco = !t.accelPct.valid || t.accelPct.value < 40.0;
   const statusText = isDemoMode
     ? eco
@@ -242,15 +248,15 @@ export function GaugeDisplay({
       ? COL.red
       : t.coolantC.valid && t.coolantC.value >= COOLANT_WARN_C
         ? COL.amber
-        : COL.info;
+        : theme.accent;
 
   const fuelColor = fuel.showDashes
-    ? COL.info
+    ? theme.accent
     : fuel.red
       ? COL.red
       : fuel.percent <= FUEL_AMBER_PCT || fuel.amber
         ? COL.amber
-        : COL.info;
+        : theme.accent;
   const fuelPct = fuel.showDashes ? 0 : Math.max(0, Math.min(100, fuel.percent));
   const cvtAlert = t.cvtOilC.valid && t.cvtOilC.value >= CVT_ALERT_C;
 
@@ -292,7 +298,7 @@ export function GaugeDisplay({
   const gmRadius = 112;
   const ballX = (cLat / KOLEOS_IMU_DIAL_MAX_G) * gmRadius;
   const ballY = (-cLon / KOLEOS_IMU_DIAL_MAX_G) * gmRadius;
-  const ballColor = gBallColor(t.totalG);
+  const ballColor = gBallColor(t.totalG, theme.accent);
 
   const fadeOverlayOpacity =
     fsm.fadeActive || fsm.state === FsmState.SLEEP ? (100 - fsm.fadePct) / 100 : 0;
@@ -339,7 +345,7 @@ export function GaugeDisplay({
                   <path
                     d={describeArc(233, 233, 208, 135, 270)}
                     fill="none"
-                    stroke={COL.rpmBg}
+                    stroke={theme.track}
                     strokeWidth="22"
                     strokeLinecap="round"
                   />
@@ -357,7 +363,7 @@ export function GaugeDisplay({
                   <path
                     d={describeArc(233, 233, 186, 55, 70)}
                     fill="none"
-                    stroke={COL.fuelBg}
+                    stroke={theme.fuelBg}
                     strokeWidth="12"
                     strokeLinecap="round"
                   />
@@ -394,8 +400,8 @@ export function GaugeDisplay({
 
                 {/* Gear badge (88x58, y=+70 from center) */}
                 <div
-                  className="absolute left-1/2 top-[274px] flex h-[58px] w-[88px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2"
-                  style={{ backgroundColor: COL.card, borderColor: COL.info }}
+                  className="absolute left-1/2 top-[274px] flex h-[58px] w-[88px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 transition-colors duration-300"
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent }}
                 >
                   <span className="font-sans text-[32px] font-bold text-white">
                     {t.gearValid ? gearLabel(t.gear) : '-'}
@@ -530,19 +536,19 @@ export function GaugeDisplay({
                     <path
                       d={describeArc(48, 48, 36, 145, 90)}
                       fill="none"
-                      stroke={COL.rpmBg}
+                      stroke={theme.track}
                       strokeWidth="11"
                       strokeLinecap="round"
                     />
                     <path
                       d={describeArc(48, 48, 36, 145, Math.max(2, (steerPct / 100) * 90))}
                       fill="none"
-                      stroke={COL.info}
+                      stroke={theme.accent}
                       strokeWidth="11"
                       strokeLinecap="round"
                     />
                   </svg>
-                  <div className="-mt-2 font-mono text-[15px] font-semibold tabular-nums" style={{ color: COL.info }}>
+                  <div className="-mt-2 font-mono text-[15px] font-semibold tabular-nums transition-colors duration-300" style={{ color: theme.accent }}>
                     {t.steerDeg.valid ? `STR ${steerDeg >= 0 ? '+' : ''}${steerDeg.toFixed(1)}°` : 'STR --'}
                   </div>
                 </div>
@@ -554,7 +560,7 @@ export function GaugeDisplay({
                     <path
                       d={describeArc(107, 107, 88, 120, 300)}
                       fill="none"
-                      stroke="#1E3A4A"
+                      stroke={theme.attRing}
                       strokeWidth="3"
                     />
                     {/* Tick marks */}
@@ -570,7 +576,7 @@ export function GaugeDisplay({
                           y1={y1}
                           x2={x2}
                           y2={y2}
-                          stroke={major ? COL.info : COL.sec}
+                          stroke={major ? theme.accent : COL.sec}
                           strokeWidth={major ? 2 : 1}
                         />
                       );
@@ -590,7 +596,7 @@ export function GaugeDisplay({
                       y1={107 - 52 + crossDy}
                       x2={107 + crossDx}
                       y2={107 + 52 + crossDy}
-                      stroke={COL.info}
+                      stroke={theme.accent}
                       strokeWidth="3"
                       strokeLinecap="round"
                     />
@@ -607,16 +613,16 @@ export function GaugeDisplay({
                   {t.imuValid ? `PITCH ${pitchDeg >= 0 ? '+' : ''}${pitchDeg.toFixed(1)}°` : 'PITCH --'}
                 </div>
                 <div
-                  className="absolute left-[260px] top-[270px] w-[112px] text-center font-mono text-[15px] font-semibold tabular-nums"
-                  style={{ color: COL.info }}
+                  className="absolute left-[260px] top-[270px] w-[112px] text-center font-mono text-[15px] font-semibold tabular-nums transition-colors duration-300"
+                  style={{ color: theme.accent }}
                 >
                   {t.imuValid ? `ROLL ${rollDeg >= 0 ? '+' : ''}${rollDeg.toFixed(1)}°` : 'ROLL --'}
                 </div>
 
                 {/* Battery card (x=58, y=300, 168x78) */}
                 <div
-                  className="absolute left-[58px] top-[300px] flex h-[78px] w-[168px] flex-col items-center justify-between rounded-[14px] border-2 px-2 py-[12px]"
-                  style={{ backgroundColor: COL.card, borderColor: COL.amber }}
+                  className="absolute left-[58px] top-[300px] flex h-[78px] w-[168px] flex-col items-center justify-between rounded-[14px] border-2 px-2 py-[12px] transition-colors duration-300"
+                  style={{ backgroundColor: theme.cardBg, borderColor: COL.amber }}
                 >
                   <div className="w-[148px] truncate font-mono text-[14px] font-bold tabular-nums text-center leading-tight" style={{ color: COL.amber }}>
                     {t.moduleVoltageV.valid ? `${t.moduleVoltageV.value.toFixed(1)}V` : '--.-V'}
@@ -625,7 +631,7 @@ export function GaugeDisplay({
                   </div>
                   <div
                     className="w-[148px] truncate text-center font-mono text-[14px] font-semibold tabular-nums leading-tight"
-                    style={{ color: devBatteryColor(boardBattery) }}
+                    style={{ color: devBatteryColor(boardBattery, theme.accent) }}
                   >
                     {axp2101FormatP3Dev(boardBattery)}
                   </div>
@@ -633,8 +639,8 @@ export function GaugeDisplay({
 
                 {/* CVT card (x=240, y=300, 168x78 — CVT temp only per koleos_ui.c) */}
                 <div
-                  className="absolute left-[240px] top-[300px] flex h-[78px] w-[168px] flex-col items-center justify-center rounded-[14px] border-2 px-2"
-                  style={{ backgroundColor: COL.card, borderColor: COL.info }}
+                  className="absolute left-[240px] top-[300px] flex h-[78px] w-[168px] flex-col items-center justify-center rounded-[14px] border-2 px-2 transition-colors duration-300"
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent }}
                 >
                   <div
                     className="font-mono text-[16px] font-bold tabular-nums"
@@ -654,7 +660,7 @@ export function GaugeDisplay({
                 </div>
                 <div
                   className="absolute left-0 right-0 top-[48px] text-center font-mono text-[22px] font-bold tabular-nums"
-                  style={{ color: t.imuValid ? ballColor : COL.info }}
+                  style={{ color: t.imuValid ? ballColor : theme.accent }}
                 >
                   {t.imuValid ? `TOTAL ${t.totalG.toFixed(2)}` : 'TOTAL --'}
                 </div>
@@ -686,7 +692,7 @@ export function GaugeDisplay({
                             cx={tx}
                             cy={ty}
                             r="4"
-                            fill={gBallColor(imuTotalG(pt.lat, pt.lon))}
+                            fill={gBallColor(imuTotalG(pt.lat, pt.lon), theme.accent)}
                             fillOpacity={opa}
                           />
                         );
@@ -725,13 +731,13 @@ export function GaugeDisplay({
                 </div>
 
                 {/* LAT / PEAK / LON readouts */}
-                <div className="absolute bottom-[78px] left-[66px] font-mono text-[14px] font-semibold tabular-nums" style={{ color: COL.info }}>
+                <div className="absolute bottom-[78px] left-[66px] font-mono text-[14px] font-semibold tabular-nums transition-colors duration-300" style={{ color: theme.accent }}>
                   {t.imuValid ? `LAT ${t.latG >= 0 ? '+' : ''}${t.latG.toFixed(2)}` : 'LAT --'}
                 </div>
                 <div className="absolute bottom-[78px] left-1/2 -translate-x-1/2 font-mono text-[14px] font-semibold tabular-nums" style={{ color: COL.amber }}>
                   {t.imuValid ? `PEAK ${t.peakTotalG.toFixed(2)}` : 'PEAK --'}
                 </div>
-                <div className="absolute bottom-[78px] right-[66px] font-mono text-[14px] font-semibold tabular-nums" style={{ color: COL.info }}>
+                <div className="absolute bottom-[78px] right-[66px] font-mono text-[14px] font-semibold tabular-nums transition-colors duration-300" style={{ color: theme.accent }}>
                   {t.imuValid ? `LON ${t.lonG >= 0 ? '+' : ''}${t.lonG.toFixed(2)}` : 'LON --'}
                 </div>
 
@@ -743,7 +749,7 @@ export function GaugeDisplay({
                     onGZero();
                   }}
                   className="absolute bottom-[40px] left-1/2 flex h-[28px] w-[88px] -translate-x-1/2 items-center justify-center rounded-full border-2 font-sans text-[13px] font-bold text-white transition active:scale-95 cursor-pointer"
-                  style={{ backgroundColor: COL.card, borderColor: COL.info }}
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent }}
                 >
                   ZERO
                 </button>
@@ -763,11 +769,11 @@ export function GaugeDisplay({
 
                 {/* Status badge (168x30, y=84) */}
                 <div
-                  className="absolute left-1/2 top-[84px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider"
+                  className="absolute left-1/2 top-[84px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
                   style={{
-                    backgroundColor: COL.card,
-                    borderColor: otaStateColor(ota.state),
-                    color: otaStateColor(ota.state),
+                    backgroundColor: theme.cardBg,
+                    borderColor: otaStateColor(ota.state, theme.accent),
+                    color: otaStateColor(ota.state, theme.accent),
                   }}
                 >
                   {otaStateLabel(ota.state)}
@@ -776,7 +782,7 @@ export function GaugeDisplay({
                 {/* Info line (w=280, y=124) */}
                 <div
                   className="absolute left-1/2 top-[124px] w-[280px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
-                  style={{ color: ota.wifiOn ? COL.info : COL.sec }}
+                  style={{ color: ota.wifiOn ? theme.accent : COL.sec }}
                 >
                   {ota.info || 'Wi-Fi off'}
                 </div>
@@ -784,13 +790,16 @@ export function GaugeDisplay({
                 {/* Progress bar (240x20, y=158) */}
                 <div
                   className="absolute left-1/2 top-[158px] h-[20px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[10px]"
-                  style={{ backgroundColor: COL.rpmBg }}
+                  style={{ backgroundColor: theme.track }}
                 >
                   <div
                     className="h-full rounded-[10px] transition-all duration-200"
                     style={{
                       width: `${ota.progress}%`,
-                      backgroundColor: otaStateColor(ota.state) === COL.sec ? COL.info : otaStateColor(ota.state),
+                      backgroundColor:
+                        otaStateColor(ota.state, theme.accent) === COL.sec
+                          ? theme.accent
+                          : otaStateColor(ota.state, theme.accent),
                     }}
                   />
                 </div>
@@ -806,7 +815,7 @@ export function GaugeDisplay({
                     onOtaAp();
                   }}
                   className="absolute left-1/2 top-[220px] flex h-[42px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
-                  style={{ backgroundColor: COL.card, borderColor: COL.info, color: COL.info }}
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent, color: theme.accent }}
                 >
                   AP OTA
                 </button>
@@ -817,7 +826,7 @@ export function GaugeDisplay({
                     onOtaUrl();
                   }}
                   className="absolute left-1/2 top-[220px] flex h-[42px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
-                  style={{ backgroundColor: COL.card, borderColor: COL.amber, color: COL.amber }}
+                  style={{ backgroundColor: theme.cardBg, borderColor: COL.amber, color: COL.amber }}
                 >
                   URL OTA
                 </button>
@@ -830,7 +839,7 @@ export function GaugeDisplay({
                   }}
                   className="absolute left-1/2 top-[276px] flex h-[42px] w-[118px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   style={{
-                    backgroundColor: COL.card,
+                    backgroundColor: theme.cardBg,
                     borderColor: ota.active ? COL.red : COL.sec,
                     color: ota.active ? COL.red : COL.sec,
                   }}
@@ -845,9 +854,9 @@ export function GaugeDisplay({
               {[0, 1, 2, 3, 4].map((i) => (
                 <span
                   key={i}
-                  className="h-[8px] w-[8px] rounded-full transition-colors"
+                  className="h-[8px] w-[8px] rounded-full transition-colors duration-300"
                   style={{
-                    backgroundColor: i === page ? COL.info : COL.sec,
+                    backgroundColor: i === page ? theme.accent : COL.sec,
                     opacity: i === page ? 1 : 0.45,
                   }}
                 />
@@ -861,23 +870,23 @@ export function GaugeDisplay({
                   <div className="font-sans text-[17px] font-bold tracking-wider text-white">
                     SHUTDOWN SUMMARY
                   </div>
-                  <div className="font-mono text-[15px] tabular-nums" style={{ color: COL.info }}>
+                  <div className="font-mono text-[15px] tabular-nums" style={{ color: theme.accent }}>
                     {t.maxCoolantValid ? `MAX COOLANT  ${Math.round(t.maxCoolantC)}°C` : 'MAX COOLANT  --'}
                   </div>
-                  <div className="font-mono text-[15px] tabular-nums" style={{ color: COL.info }}>
+                  <div className="font-mono text-[15px] tabular-nums" style={{ color: theme.accent }}>
                     {t.maxCvtValid ? `MAX CVT  ${Math.round(t.maxCvtC)}°C` : 'MAX CVT  --'}
                   </div>
-                  <div className="font-mono text-[15px] tabular-nums" style={{ color: COL.info }}>
+                  <div className="font-mono text-[15px] tabular-nums" style={{ color: theme.accent }}>
                     {t.tripVoltageValid ? `BATT  ${t.tripVoltageV.toFixed(1)}V` : 'BATT  --'}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Day/Night RTC brightness dim overlay */}
-            {nightDimOpacity > 0 && (
+            {/* Stepless light sensor + dimmer brightness dim overlay */}
+            {nightDimOpacity > 0.005 && (
               <div
-                className="pointer-events-none absolute inset-0 bg-black transition-opacity duration-500"
+                className="pointer-events-none absolute inset-0 bg-black"
                 style={{ opacity: nightDimOpacity }}
               />
             )}
@@ -900,11 +909,21 @@ export function GaugeDisplay({
             key={label}
             type="button"
             onClick={() => onPageChange(i)}
-            className={`rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition cursor-pointer ${
+            className="rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition cursor-pointer ring-1"
+            style={
               page === i
-                ? 'bg-[#38BDF8]/15 text-[#38BDF8] ring-1 ring-[#38BDF8]/50'
-                : 'bg-[#0D1117] text-[#8E9299] hover:text-white ring-1 ring-white/5'
-            }`}
+                ? {
+                    backgroundColor: `${theme.accent}24`,
+                    color: theme.accent,
+                    borderColor: `${theme.accent}80`,
+                    boxShadow: `0 0 0 1px ${theme.accent}80`,
+                  }
+                : {
+                    backgroundColor: '#0D1117',
+                    color: '#8E9299',
+                    borderColor: 'rgba(255,255,255,0.06)',
+                  }
+            }
           >
             {label}
           </button>

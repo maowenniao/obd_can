@@ -82,6 +82,33 @@ void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
     /* Periodically cross the CVT warning threshold so the P1 badge can be tapped. */
     t->cvt_oil_c.value = (((now_ms / 10000u) % 2u) == 1u) ? 124.0f : 86.0f;
 
+    /* Cycle theme, ambient accent, day/night sensor, and dimmer dial every 10 s.
+     * Phase 0 preserves the classic NORMAL Koleos look on startup. */
+    {
+        static const struct {
+            koleos_cluster_skin_t skin;
+            uint8_t ambi;
+            bool night;
+            float dimmer;
+        } k_demo_themes[4] = {
+            {KOLEOS_SKIN_NORMAL,  0u, false, 85.0f},
+            {KOLEOS_SKIN_ECO,     2u, false, 75.0f},
+            {KOLEOS_SKIN_COMFORT, 3u, true,  65.0f},
+            {KOLEOS_SKIN_DYNAMIC, 5u, true,  90.0f},
+        };
+        uint32_t phase = (now_ms / 10000u) % 4u;
+        t->cluster_skin_valid = true;
+        t->cluster_skin = k_demo_themes[phase].skin;
+        t->ambi_color_valid = (k_demo_themes[phase].ambi != 0u);
+        t->ambi_color = k_demo_themes[phase].ambi;
+        t->ambi_intensity_pct.valid = true;
+        t->ambi_intensity_pct.value = 80.0f;
+        t->day_night_valid = true;
+        t->is_night = k_demo_themes[phase].night;
+        t->dimmer_pct.valid = true;
+        t->dimmer_pct.value = k_demo_themes[phase].dimmer;
+    }
+
     if (!s_demo_g_ready) {
         koleos_imu_filter_init(&s_demo_g);
         s_demo_g_ready = true;
