@@ -137,6 +137,7 @@ export function App() {
   const logIdRef = useRef<number>(1);
   const injectedHoldRef = useRef<boolean>(false);
   const otaTimerRef = useRef<number | null>(null);
+  const otaApTimerRef = useRef<number | null>(null);
 
   const simModeRef = useRef(simMode);
   simModeRef.current = simMode;
@@ -308,6 +309,10 @@ export function App() {
       window.clearInterval(otaTimerRef.current);
       otaTimerRef.current = null;
     }
+    if (otaApTimerRef.current !== null) {
+      window.clearTimeout(otaApTimerRef.current);
+      otaApTimerRef.current = null;
+    }
   }, []);
 
   const handleOtaStop = useCallback(() => {
@@ -333,7 +338,8 @@ export function App() {
       wifiOn: true,
       active: true,
     }));
-    window.setTimeout(() => {
+    otaApTimerRef.current = window.setTimeout(() => {
+      otaApTimerRef.current = null;
       setOta((prev) => {
         if (!prev.active) return prev;
         return {

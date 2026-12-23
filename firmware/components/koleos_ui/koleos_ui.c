@@ -296,17 +296,6 @@ static lv_color_t rpm_arc_color_for_speed(float kmh)
     return lv_color_mix(to, from, (uint8_t)(t * 255.0f + 0.5f));
 }
 
-static void set_border_width(lv_obj_t *obj, lv_coord_t width)
-{
-    if (obj == NULL) {
-        return;
-    }
-    if (lv_obj_get_style_border_width(obj, 0) == width) {
-        return;
-    }
-    lv_obj_set_style_border_width(obj, width, 0);
-}
-
 static void set_border_color(lv_obj_t *obj, lv_color_t color)
 {
     if (obj == NULL) {
@@ -453,27 +442,28 @@ static void apply_p1_layout(uint32_t skin)
 
     switch ((koleos_cluster_skin_t)skin) {
     case KOLEOS_SKIN_ECO:
-        /* Style 1 ECO: thin open RPM arc, bold bottom fuel arc, eco pedal bar. */
+        /* Style 1 ECO: thin open RPM arc, bold bottom fuel arc, eco pedal bar.
+         * All lower text/bars stay clear of the fuel arc end-caps. */
         lv_arc_set_bg_angles(s_rpm_arc, 150, 30);
         lv_obj_set_style_arc_width(s_rpm_arc, 10, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_rpm_arc, 10, LV_PART_INDICATOR);
-        lv_arc_set_bg_angles(s_fuel_arc, 40, 140);
-        lv_obj_set_style_arc_width(s_fuel_arc, 18, LV_PART_MAIN);
-        lv_obj_set_style_arc_width(s_fuel_arc, 18, LV_PART_INDICATOR);
+        lv_arc_set_bg_angles(s_fuel_arc, 48, 132);
+        lv_obj_set_style_arc_width(s_fuel_arc, 14, LV_PART_MAIN);
+        lv_obj_set_style_arc_width(s_fuel_arc, 14, LV_PART_INDICATOR);
         set_obj_hidden(s_inner_ring, true);
-        lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -158);
+        lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -160);
         lv_obj_align(s_speed, LV_ALIGN_CENTER, 0, -56);
         if (s_speed_unit) {
-            lv_obj_align(s_speed_unit, LV_ALIGN_CENTER, 0, 12);
+            lv_obj_align(s_speed_unit, LV_ALIGN_CENTER, 0, 2);
         }
-        lv_obj_set_size(s_gear_box, 80, 48);
+        lv_obj_set_size(s_gear_box, 78, 46);
         lv_obj_set_style_radius(s_gear_box, 14, 0);
         lv_obj_set_style_border_width(s_gear_box, 2, 0);
-        lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 55);
+        lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 42);
         if (s_p1_bar) {
             set_obj_hidden(s_p1_bar, false);
-            lv_obj_set_size(s_p1_bar, 124, 8);
-            lv_obj_align(s_p1_bar, LV_ALIGN_CENTER, 0, 95);
+            lv_obj_set_size(s_p1_bar, 120, 8);
+            lv_obj_align(s_p1_bar, LV_ALIGN_CENTER, 0, 79);
         }
         if (s_p1_extra_val && s_p1_extra_cap) {
             set_obj_hidden(s_p1_extra_val, false);
@@ -483,11 +473,11 @@ static void apply_p1_layout(uint32_t skin)
             lv_obj_align(s_p1_extra_val, LV_ALIGN_CENTER, 0, -118);
             lv_obj_align(s_p1_extra_cap, LV_ALIGN_CENTER, 0, -138);
         }
-        lv_obj_align(s_cool_val, LV_ALIGN_BOTTOM_LEFT, 58, -138);
-        lv_obj_align(s_cool_cap, LV_ALIGN_BOTTOM_LEFT, 58, -114);
-        lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -58, -138);
-        lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -58, -114);
-        lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -78);
+        lv_obj_align(s_cool_val, LV_ALIGN_BOTTOM_LEFT, 74, -172);
+        lv_obj_align(s_cool_cap, LV_ALIGN_BOTTOM_LEFT, 70, -152);
+        lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -74, -172);
+        lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -70, -152);
+        lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -112);
         break;
 
     case KOLEOS_SKIN_NORMAL:

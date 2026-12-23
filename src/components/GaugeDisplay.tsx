@@ -353,36 +353,36 @@ export function GaugeDisplay({
                 const rpmSweep = isEco ? 240 : isNormal ? 280 : isDynamic ? 290 : 270;
                 const rpmWidth = isEco ? 10 : isNormal ? 14 : isDynamic ? 30 : 22;
 
-                const fuelStart = isEco ? 40 : isDynamic ? 62 : 55;
-                const fuelSweep = isEco ? 100 : isDynamic ? 56 : 70;
-                const fuelWidth = isEco ? 18 : isNormal ? 10 : isDynamic ? 8 : 12;
+                const fuelStart = isEco ? 48 : isDynamic ? 62 : 55;
+                const fuelSweep = isEco ? 84 : isDynamic ? 56 : 70;
+                const fuelWidth = isEco ? 14 : isNormal ? 10 : isDynamic ? 8 : 12;
 
                 // Positions per Style (verified non-overlapping on 466x466 circle)
-                const statusTop = isEco ? 64 : isNormal ? 66 : isDynamic ? 68 : 78;
-                const speedTop = isEco ? 114 : isNormal ? 124 : isDynamic ? 102 : 116;
-                const unitTop = isEco ? 236 : isNormal ? 248 : isDynamic ? 222 : 242;
+                const statusTop = isEco ? 62 : isNormal ? 66 : isDynamic ? 68 : 78;
+                const speedTop = isEco ? 104 : isNormal ? 124 : isDynamic ? 102 : 116;
+                const unitTop = isEco ? 222 : isNormal ? 248 : isDynamic ? 222 : 242;
                 const gearClass = isEco
-                  ? 'top-[264px] h-[48px] w-[80px] rounded-[14px] border-2'
+                  ? 'top-[252px] h-[46px] w-[78px] rounded-[14px] border-2'
                   : isNormal
                     ? 'top-[280px] h-[50px] w-[96px] rounded-[25px] border-2'
                     : isDynamic
                       ? 'top-[248px] h-[48px] w-[88px] rounded-[8px] border-[3px]'
                       : 'top-[274px] h-[58px] w-[88px] rounded-[12px] border-2';
                 const coolPos = isEco
-                  ? 'bottom-[114px] left-[58px] w-[98px]'
+                  ? 'bottom-[152px] left-[68px] w-[94px]'
                   : isNormal
                     ? 'bottom-[134px] left-[62px] w-[108px]'
                     : isDynamic
                       ? 'bottom-[116px] left-[82px] w-[96px]'
                       : 'bottom-[141px] left-[62px] w-[108px]';
                 const fuelPos = isEco
-                  ? 'bottom-[114px] right-[58px] w-[98px]'
+                  ? 'bottom-[152px] right-[68px] w-[94px]'
                   : isNormal
                     ? 'bottom-[134px] right-[62px] w-[108px]'
                     : isDynamic
                       ? 'bottom-[116px] right-[82px] w-[96px]'
                       : 'bottom-[141px] right-[62px] w-[108px]';
-                const footerBottom = isEco ? 78 : isNormal ? 94 : isDynamic ? 84 : 96;
+                const footerBottom = isEco ? 112 : isNormal ? 94 : isDynamic ? 84 : 96;
 
                 return (
                   <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
@@ -450,7 +450,7 @@ export function GaugeDisplay({
                     {(isEco || isNormal) && (
                       <div
                         className="absolute left-0 right-0 text-center font-mono leading-tight"
-                        style={{ top: isEco ? 90 : 93 }}
+                        style={{ top: isEco ? 88 : 93 }}
                       >
                         <span className="mr-1.5 text-[11px] font-semibold tracking-widest" style={{ color: COL.sec }}>
                           {isEco ? 'PEDAL' : 'RPM'}
@@ -516,7 +516,7 @@ export function GaugeDisplay({
                     {/* Style 1 ECO: horizontal eco throttle bar neatly between COOLANT and FUEL */}
                     {isEco && (
                       <div
-                        className="absolute left-1/2 top-[324px] h-[8px] w-[124px] -translate-x-1/2 overflow-hidden rounded-full"
+                        className="absolute left-1/2 top-[308px] h-[8px] w-[120px] -translate-x-1/2 overflow-hidden rounded-full"
                         style={{ backgroundColor: theme.track }}
                       >
                         <div
