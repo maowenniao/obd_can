@@ -43,3 +43,8 @@ CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
 CONFIG_KOLEOS_DEMO_MODE=y
+# ESP-IDF 5.5+ deprecated the legacy TWAI driver (driver/twai.h) in favour of
+# esp_twai.h. The project still uses the legacy API, and ESP-IDF builds with
+# -Werror, so the deprecation #warning would fail the build. Keep using the
+# legacy driver and silence the warning through the official Kconfig switch.
+CONFIG_TWAI_SUPPRESS_DEPRECATE_WARN=y

@@ -33,7 +33,7 @@ jobs:
   build-firmware:
     needs: host-tests
     runs-on: ubuntu-latest
-    container: espressif/idf:v5.5.1
+    container: espressif/idf:v6.0.2
     defaults:
       run:
         shell: bash
@@ -135,7 +135,7 @@ jobs:
           make_latest: true
           files: release-assets/*
           body: |
-            ESP32-S3 firmware for the Koleos II OBD gauge, built with ESP-IDF 5.5.1.
+            ESP32-S3 firmware for the Koleos II OBD gauge, built with ESP-IDF 6.0.2.
 
             ## Which file to use
 
@@ -157,7 +157,7 @@ jobs:
           make_latest: true
           files: release-assets/*
           body: |
-            Rolling ESP32-S3 firmware from `${{ github.sha }}`, built with ESP-IDF 5.5.1.
+            Rolling ESP32-S3 firmware from `${{ github.sha }}`, built with ESP-IDF 6.0.2.
 
             ## Which file to use
 

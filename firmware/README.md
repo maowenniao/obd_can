@@ -31,7 +31,15 @@ GPIO 17/18 are the expansion-header pins on the standard / `-B` board. On the `-
 
 ## Build and flash
 
-Requires ESP-IDF 5.5 or newer with the ESP32-S3 toolchain. The Waveshare BSP `3.0.1` needs IDF ≥ 5.5.
+Requires ESP-IDF 5.5 or newer with the ESP32-S3 toolchain. The Waveshare BSP `3.0.1` needs IDF ≥ 5.5. This tree is developed and verified against **ESP-IDF 6.0.2**.
+
+> **The repository path contains a space** (`D:\VS PROJECT\obd_can`). ESP-IDF's
+> linker-fragment generation splits a `;`-separated list on the unescaped space,
+> which breaks the build with
+> `ninja: error: 'D:/VS', needed by 'esp-idf/esp_system/ld/sections.ld'`.
+> Use `firmware/tools/build.ps1`, which keeps the CMake binary directory on a
+> space-free path. See [docs/dev-environment.md](docs/dev-environment.md) for the
+> full local setup (tool locations, environment variables, WSL host tests).
 
 ```bash
 . $IDF_PATH/export.sh
@@ -40,7 +48,14 @@ idf.py build
 idf.py -p PORT flash monitor
 ```
 
-Cursor: install the Espressif ESP-IDF extension, open this folder, select the `esp32s3` target, then Build / Flash.
+On Windows:
+
+```powershell
+.\firmware\tools\build.ps1
+.\firmware\tools\build.ps1 -Flash -Port COM3
+```
+
+Cursor / VS Code: install the Espressif ESP-IDF extension, open this folder, select the `esp32s3` target, then Build / Flash.
 
 `CONFIG_KOLEOS_DEMO_MODE` defaults to **on** so the UI can run on the bench without a car. Demo mode also feeds a smooth synthetic G-force trajectory so the P4 ball animates without driving. Turn demo mode off in `idf.py menuconfig` → *Koleos II OBD gauge* before in-vehicle use.
 
@@ -48,7 +63,7 @@ Cursor: install the Espressif ESP-IDF extension, open this folder, select the `e
 
 ## CI / Prebuilt Firmware Releases
 
-GitHub Actions workflow `.github/workflows/build-firmware.yml` runs host unit tests and builds ESP32-S3 firmware with official ESP-IDF 5.5.1. Pull requests upload workflow artifacts. Pushes to `main`, `v*` tags, and manual `workflow_dispatch` publish GitHub Releases.
+GitHub Actions workflow `.github/workflows/build-firmware.yml` runs host unit tests and builds ESP32-S3 firmware with official ESP-IDF 6.0.2. Pull requests upload workflow artifacts. Pushes to `main`, `v*` tags, and manual `workflow_dispatch` publish GitHub Releases.
 
 - `koleos_obd_gauge.bin` — P5 OTA image for `http://192.168.4.1/` or URL OTA. URL OTA defaults to `https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin`.
 - `koleos_obd_gauge_merged.bin` — single USB full-flash image starting at `0x0`:
@@ -71,6 +86,12 @@ or:
 
 ```bash
 make -C host_tests test
+```
+
+On Windows there is no native GCC in this environment, so run them inside WSL:
+
+```powershell
+wsl -d Ubuntu-24.04 -- bash -lc "cd '/mnt/d/VS PROJECT/obd_can/firmware/host_tests' && make CC=gcc test"
 ```
 
 The tests cover every passive decoder, ISO-TP / UDS `0x22` parsing, bit packing, offset and sentinel values, multi-ECU arbitration, the fuel moving average, missing-fuel `--` behaviour, the 10 s CAN-timeout → summary → sleep state machine, QMI8658 raw-to-g scaling, tare/gravity removal, EMA filtering, peak-hold/reset, G-Meter coordinate clamping, the demo G-force trajectory, OTA URL/SSID validation, progress clamping, state transitions, sleep-inhibit logic, SoftAP scan JSON escaping plus SSID dedup/sort, and AXP2101 register decode plus P1/P3 battery formatting.

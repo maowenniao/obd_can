@@ -160,6 +160,8 @@ static const char INDEX_HTML[] =
 
 static void copy_trunc(char *dst, size_t dst_len, const char *src)
 {
+    size_t n = 0;
+
     if (dst == NULL || dst_len == 0) {
         return;
     }
@@ -167,8 +169,15 @@ static void copy_trunc(char *dst, size_t dst_len, const char *src)
         dst[0] = '\0';
         return;
     }
-    strncpy(dst, src, dst_len - 1);
-    dst[dst_len - 1] = '\0';
+    /* Copy by hand instead of strncpy(): GCC's -Wstringop-truncation fires
+     * when the source length is known to be >= dst_len - 1, which is the
+     * normal case for the fixed-size buffers below. The loop keeps the exact
+     * same semantics: at most dst_len - 1 characters plus a NUL terminator. */
+    while (src[n] != '\0' && n + 1 < dst_len) {
+        dst[n] = src[n];
+        n++;
+    }
+    dst[n] = '\0';
 }
 
 static void set_status_locked(koleos_ota_state_t state, const char *status, const char *info)
