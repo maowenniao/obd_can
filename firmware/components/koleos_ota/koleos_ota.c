@@ -66,6 +66,7 @@ static _Atomic bool s_abort;
 static _Atomic bool s_sta_connecting;
 static _Atomic int s_req;
 static _Atomic int s_state;
+static _Atomic int s_ota_source;
 static TaskHandle_t s_worker;
 static httpd_handle_t s_httpd;
 static esp_netif_t *s_ap_netif;
@@ -119,13 +120,22 @@ static const char INDEX_HTML[] =
     "<select id='nets'><option value=''>Nearby networks</option></select>"
     "<p id='scanmsg'></p>"
     "<label>Station password</label><input id='pass' type='password' maxlength='63'>"
-    "<label>OTA URL</label><input id='url' maxlength='256' placeholder='https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin'>"
-    "<button onclick='save()'>SAVE WIFI AND URL</button><p id='msg'></p></div>"
+    "<label>Download Source</label>"
+    "<select id='src'>"
+    "<option value='0'>AUTO (Custom / Mirrors / GitHub fallback)</option>"
+    "<option value='1'>GHFAST Mirror (ghfast.top)</option>"
+    "<option value='2'>GHPROXY Mirror (gh-proxy.com)</option>"
+    "<option value='3'>GitHub Direct</option>"
+    "<option value='4'>Custom URL only</option>"
+    "</select>"
+    "<label>Custom / Default OTA URL</label><input id='url' maxlength='256' placeholder='https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin'>"
+    "<button onclick='save()'>SAVE WIFI AND SOURCE</button><p id='msg'></p></div>"
     "<script>"
     "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
     "document.getElementById('meta').textContent=j.version+' · '+j.slot+' · '+j.state;"
     "document.getElementById('ssid').value=j.sta_ssid||'';"
-    "document.getElementById('url').value=j.url||'';}catch(e){}}"
+    "document.getElementById('url').value=j.url||'';"
+    "if(typeof j.src==='number'){document.getElementById('src').value=String(j.src);}}catch(e){}}"
     "function fillNets(list){const sel=document.getElementById('nets');"
     "sel.innerHTML='';const first=document.createElement('option');first.value='';"
     "first.textContent=list.length?('Select network ('+list.length+')'):'No networks found';"
@@ -153,6 +163,7 @@ static const char INDEX_HTML[] =
     "b.set('ssid',document.getElementById('ssid').value);"
     "b.set('pass',document.getElementById('pass').value);"
     "b.set('url',document.getElementById('url').value);"
+    "b.set('src',document.getElementById('src').value);"
     "const r=await fetch('/config',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
     "document.getElementById('msg').textContent=r.ok?'SAVED':'SAVE FAILED';}"
     "refresh();scanWifi();"
@@ -243,11 +254,27 @@ static bool nvs_init_once(void)
     return true;
 }
 
+static void apply_source_local(koleos_ota_source_t src)
+{
+    if (!koleos_ota_source_valid((int)src)) {
+        src = KOLEOS_OTA_SRC_AUTO;
+    }
+    atomic_store(&s_ota_source, (int)src);
+    if (s_mux != NULL) {
+        xSemaphoreTake(s_mux, portMAX_DELAY);
+        s_snap.source = src;
+        xSemaphoreGive(s_mux);
+    }
+}
+
 static void load_config(void)
 {
+    uint8_t src_val = (uint8_t)KOLEOS_OTA_SRC_AUTO;
+
     copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), CONFIG_KOLEOS_OTA_STA_SSID);
     copy_trunc(s_sta_pass, sizeof(s_sta_pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
     copy_trunc(s_ota_url, sizeof(s_ota_url), CONFIG_KOLEOS_OTA_URL);
+    apply_source_local(KOLEOS_OTA_SRC_AUTO);
 
     nvs_handle_t h;
     if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READONLY, &h) != ESP_OK) {
@@ -265,10 +292,32 @@ static void load_config(void)
     if (nvs_get_str(h, "url", s_ota_url, &len) != ESP_OK || s_ota_url[0] == '\0') {
         copy_trunc(s_ota_url, sizeof(s_ota_url), CONFIG_KOLEOS_OTA_URL);
     }
+    if (nvs_get_u8(h, "src", &src_val) == ESP_OK && koleos_ota_source_valid((int)src_val)) {
+        apply_source_local((koleos_ota_source_t)src_val);
+    }
     nvs_close(h);
 }
 
-static bool save_config(const char *ssid, const char *pass, const char *url)
+static bool save_source_nvs(koleos_ota_source_t src)
+{
+    nvs_handle_t h;
+    if (!koleos_ota_source_valid((int)src)) {
+        return false;
+    }
+    if (!nvs_init_once()) {
+        return false;
+    }
+    if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READWRITE, &h) != ESP_OK) {
+        return false;
+    }
+    bool ok = nvs_set_u8(h, "src", (uint8_t)src) == ESP_OK &&
+              nvs_commit(h) == ESP_OK;
+    nvs_close(h);
+    return ok;
+}
+
+static bool save_config(const char *ssid, const char *pass, const char *url,
+                        bool has_src, koleos_ota_source_t src)
 {
     nvs_handle_t h;
     if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READWRITE, &h) != ESP_OK) {
@@ -276,13 +325,21 @@ static bool save_config(const char *ssid, const char *pass, const char *url)
     }
     bool ok = nvs_set_str(h, "ssid", ssid ? ssid : "") == ESP_OK &&
               nvs_set_str(h, "pass", pass ? pass : "") == ESP_OK &&
-              nvs_set_str(h, "url", url ? url : "") == ESP_OK &&
-              nvs_commit(h) == ESP_OK;
+              nvs_set_str(h, "url", url ? url : "") == ESP_OK;
+    if (ok && has_src && koleos_ota_source_valid((int)src)) {
+        ok = nvs_set_u8(h, "src", (uint8_t)src) == ESP_OK;
+    }
+    if (ok) {
+        ok = nvs_commit(h) == ESP_OK;
+    }
     nvs_close(h);
     if (ok) {
         copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
         copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
         copy_trunc(s_ota_url, sizeof(s_ota_url), url);
+        if (has_src && koleos_ota_source_valid((int)src)) {
+            apply_source_local(src);
+        }
     }
     return ok;
 }
@@ -717,13 +774,14 @@ static esp_err_t root_get(httpd_req_t *req)
 static esp_err_t status_get(httpd_req_t *req)
 {
     koleos_ota_snapshot_t snap;
-    char json[640];
+    char json[768];
     koleos_ota_snapshot(&snap);
     snprintf(json, sizeof(json),
              "{\"state\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"progress\":%u,"
-             "\"sta_ssid\":\"%s\",\"url\":\"%s\"}",
+             "\"sta_ssid\":\"%s\",\"url\":\"%s\",\"src\":%d,\"src_label\":\"%s\"}",
              koleos_ota_state_label(snap.state), snap.version, snap.slot,
-             (unsigned)snap.progress, s_sta_ssid, s_ota_url);
+             (unsigned)snap.progress, s_sta_ssid, s_ota_url,
+             (int)snap.source, koleos_ota_source_label(snap.source));
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
 }
@@ -734,6 +792,9 @@ static esp_err_t config_post(httpd_req_t *req)
     char ssid[KOLEOS_OTA_SSID_MAX + 1];
     char pass[KOLEOS_OTA_PASS_MAX];
     char url[KOLEOS_OTA_URL_MAX + 1];
+    char src_buf[8];
+    bool has_src = false;
+    koleos_ota_source_t src = KOLEOS_OTA_SRC_AUTO;
     int got;
     if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad config");
@@ -745,17 +806,25 @@ static esp_err_t config_post(httpd_req_t *req)
         return ESP_FAIL;
     }
     body[got] = '\0';
-    ssid[0] = pass[0] = url[0] = '\0';
+    ssid[0] = pass[0] = url[0] = src_buf[0] = '\0';
     (void)form_get(body, "ssid", ssid, sizeof(ssid));
     (void)form_get(body, "pass", pass, sizeof(pass));
     (void)form_get(body, "url", url, sizeof(url));
+    if (form_get(body, "src", src_buf, sizeof(src_buf)) && src_buf[0] != '\0') {
+        char *end = NULL;
+        long parsed = strtol(src_buf, &end, 10);
+        if (end != src_buf && *end == '\0' && koleos_ota_source_valid((int)parsed)) {
+            has_src = true;
+            src = (koleos_ota_source_t)parsed;
+        }
+    }
     if ((ssid[0] != '\0' && !koleos_ota_ssid_valid(ssid)) ||
         !koleos_ota_sta_password_valid(pass) ||
         (url[0] != '\0' && !koleos_ota_url_valid(url))) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid config");
         return ESP_FAIL;
     }
-    if (!save_config(ssid, pass, url)) {
+    if (!save_config(ssid, pass, url, has_src, src)) {
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "NVS save failed");
         return ESP_FAIL;
     }
@@ -968,8 +1037,8 @@ static bool start_sta(void)
     EventBits_t bits;
 
     load_config();
-    if (!koleos_ota_config_ready_for_url(s_sta_ssid, s_ota_url)) {
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI & URL IN AP");
+    if (!koleos_ota_ssid_valid(s_sta_ssid)) {
+        set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI IN AP");
         return false;
     }
     if (!koleos_ota_sta_password_valid(s_sta_pass)) {
@@ -1012,17 +1081,19 @@ static bool start_sta(void)
     return true;
 }
 
-static bool run_url_ota(void)
+static bool run_url_ota_single(const char *url, size_t idx, size_t total,
+                               const char *host, char *err_buf, size_t err_len)
 {
     esp_http_client_config_t http_cfg;
     esp_https_ota_config_t ota_cfg;
     esp_https_ota_handle_t handle = NULL;
     esp_err_t err;
     int last_pct = -1;
+    char info[KOLEOS_OTA_INFO_MAX];
 
     memset(&http_cfg, 0, sizeof(http_cfg));
-    http_cfg.url = s_ota_url;
-    http_cfg.timeout_ms = 15000;
+    http_cfg.url = url;
+    http_cfg.timeout_ms = 25000;
     http_cfg.keep_alive_enable = true;
     http_cfg.crt_bundle_attach = esp_crt_bundle_attach;
     /* GitHub Releases uses 2 HTTPS 302 hops; Location can exceed 1 KB. */
@@ -1033,11 +1104,21 @@ static bool run_url_ota(void)
     memset(&ota_cfg, 0, sizeof(ota_cfg));
     ota_cfg.http_config = &http_cfg;
 
-    set_status(KOLEOS_OTA_DOWNLOADING, "DOWNLOADING", s_ota_url);
+    if (total > 1) {
+        snprintf(info, sizeof(info), "[%u/%u] %s", (unsigned)(idx + 1), (unsigned)total, host);
+    } else {
+        snprintf(info, sizeof(info), "%s", host);
+    }
+    set_status(KOLEOS_OTA_DOWNLOADING, "DOWNLOADING", info);
     set_progress(0);
+    ESP_LOGI(TAG, "OTA attempt %u/%u: %s", (unsigned)(idx + 1), (unsigned)total, url);
+
     err = esp_https_ota_begin(&ota_cfg, &handle);
     if (err != ESP_OK || handle == NULL) {
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "OTA connect failed");
+        ESP_LOGW(TAG, "OTA begin failed (%s): %s", host, esp_err_to_name(err));
+        if (err_buf != NULL && err_len > 0) {
+            snprintf(err_buf, err_len, "%s: %s", host, esp_err_to_name(err));
+        }
         return false;
     }
 
@@ -1055,7 +1136,13 @@ static bool run_url_ota(void)
             }
         }
         if (read_len > 0) {
-            set_status(KOLEOS_OTA_FLASHING, "FLASHING", "Writing firmware");
+            if (total > 1) {
+                snprintf(info, sizeof(info), "[%u/%u] Flash %s", (unsigned)(idx + 1),
+                         (unsigned)total, host);
+            } else {
+                snprintf(info, sizeof(info), "Flash %s", host);
+            }
+            set_status(KOLEOS_OTA_FLASHING, "FLASHING", info);
             atomic_store(&s_flashing, true);
         }
         if (err == ESP_ERR_HTTPS_OTA_IN_PROGRESS) {
@@ -1064,32 +1151,86 @@ static bool run_url_ota(void)
         break;
     }
 
-    if (atomic_load(&s_abort) || err != ESP_OK) {
+    if (atomic_load(&s_abort)) {
         (void)esp_https_ota_abort(handle);
         atomic_store(&s_flashing, false);
-        if (atomic_load(&s_abort)) {
-            set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
-        } else {
-            set_status(KOLEOS_OTA_ERROR, "ERROR", "Download failed");
+        set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
+        return false;
+    }
+    if (err != ESP_OK) {
+        (void)esp_https_ota_abort(handle);
+        atomic_store(&s_flashing, false);
+        ESP_LOGW(TAG, "OTA download failed (%s): %s", host, esp_err_to_name(err));
+        if (err_buf != NULL && err_len > 0) {
+            snprintf(err_buf, err_len, "%s: %s", host, esp_err_to_name(err));
         }
         return false;
     }
     if (!esp_https_ota_is_complete_data_received(handle)) {
         (void)esp_https_ota_abort(handle);
         atomic_store(&s_flashing, false);
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "Incomplete image");
+        ESP_LOGW(TAG, "OTA incomplete image (%s)", host);
+        if (err_buf != NULL && err_len > 0) {
+            snprintf(err_buf, err_len, "%s: Incomplete", host);
+        }
         return false;
     }
     err = esp_https_ota_finish(handle);
     atomic_store(&s_flashing, false);
     if (err != ESP_OK) {
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "OTA finish failed");
+        ESP_LOGW(TAG, "OTA finish failed (%s): %s", host, esp_err_to_name(err));
+        if (err_buf != NULL && err_len > 0) {
+            snprintf(err_buf, err_len, "%s: %s", host, esp_err_to_name(err));
+        }
         return false;
     }
     set_progress(100);
     set_status(KOLEOS_OTA_DONE, "DONE", "Rebooting");
     schedule_reboot();
     return true;
+}
+
+static bool run_url_ota(void)
+{
+    const char *candidates[KOLEOS_OTA_CANDIDATES_MAX];
+    koleos_ota_source_t src = (koleos_ota_source_t)atomic_load(&s_ota_source);
+    size_t count = koleos_ota_build_candidates(src, s_ota_url, CONFIG_KOLEOS_OTA_URL, candidates);
+    char last_err[KOLEOS_OTA_INFO_MAX];
+
+    last_err[0] = '\0';
+    if (count == 0) {
+        set_status(KOLEOS_OTA_ERROR, "ERROR", "NO VALID OTA URL");
+        return false;
+    }
+
+    for (size_t i = 0; i < count; ++i) {
+        char host[32];
+        koleos_ota_url_host(candidates[i], host, sizeof(host));
+        if (host[0] == '\0') {
+            copy_trunc(host, sizeof(host), "mirror");
+        }
+        if (run_url_ota_single(candidates[i], i, count, host, last_err, sizeof(last_err))) {
+            return true;
+        }
+        if (atomic_load(&s_abort)) {
+            return false;
+        }
+        if (i + 1 < count) {
+            char next_host[32];
+            char msg[KOLEOS_OTA_INFO_MAX];
+            koleos_ota_url_host(candidates[i + 1], next_host, sizeof(next_host));
+            snprintf(msg, sizeof(msg), "%s fail -> %s", host, next_host);
+            set_status(KOLEOS_OTA_DOWNLOADING, "DOWNLOADING", msg);
+            vTaskDelay(pdMS_TO_TICKS(500));
+            if (atomic_load(&s_abort)) {
+                set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
+                return false;
+            }
+        }
+    }
+
+    set_status(KOLEOS_OTA_ERROR, "ERROR", last_err[0] ? last_err : "Download failed");
+    return false;
 }
 
 static void fill_identity_locked(void)
@@ -1168,7 +1309,11 @@ static void worker_task(void *arg)
                 set_status(KOLEOS_OTA_ERROR, "ERROR", "AP start failed");
             }
         } else if (req == KOLEOS_OTA_REQ_URL) {
-            if (!koleos_ota_config_ready_for_url(s_sta_ssid, s_ota_url)) {
+            const char *cands[KOLEOS_OTA_CANDIDATES_MAX];
+            size_t n_cands = koleos_ota_build_candidates(
+                (koleos_ota_source_t)atomic_load(&s_ota_source),
+                s_ota_url, CONFIG_KOLEOS_OTA_URL, cands);
+            if (!koleos_ota_ssid_valid(s_sta_ssid) || n_cands == 0) {
                 set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI & URL IN AP");
                 continue;
             }
@@ -1251,6 +1396,31 @@ void koleos_ota_snapshot(koleos_ota_snapshot_t *out)
 bool koleos_ota_is_active(void)
 {
     return atomic_load(&s_active);
+}
+
+koleos_ota_source_t koleos_ota_get_source(void)
+{
+    int src = atomic_load(&s_ota_source);
+    return koleos_ota_source_valid(src) ? (koleos_ota_source_t)src : KOLEOS_OTA_SRC_AUTO;
+}
+
+void koleos_ota_set_source(koleos_ota_source_t src)
+{
+    if (!koleos_ota_source_valid((int)src)) {
+        src = KOLEOS_OTA_SRC_AUTO;
+    }
+    apply_source_local(src);
+    if (atomic_load(&s_inited)) {
+        (void)save_source_nvs(src);
+    }
+}
+
+void koleos_ota_cycle_source(void)
+{
+    if (atomic_load(&s_active)) {
+        return;
+    }
+    koleos_ota_set_source(koleos_ota_source_next(koleos_ota_get_source()));
 }
 
 static void post_req(int req)

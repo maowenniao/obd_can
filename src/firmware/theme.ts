@@ -20,87 +20,77 @@ export interface SkinTheme {
 export const SKIN_THEMES: Record<KoleosClusterSkin, SkinTheme> = {
   [KoleosClusterSkin.ECO]: {
     skin: KoleosClusterSkin.ECO,
-    label: 'ECO',
-    accent: '#18D97A',
-    cardBg: '#07140E',
-    track: '#13261E',
-    fuelBg: '#11241C',
-    attRing: '#133827',
-    spdLow: [0x18, 0xd9, 0x7a],
-    spdMid: [0x14, 0xb8, 0xa6],
+    label: 'S1 ECO',
+    accent: '#8FD929',
+    cardBg: '#091408',
+    track: '#192917',
+    fuelBg: '#162814',
+    attRing: '#1B3A18',
+    spdLow: [0x8f, 0xd9, 0x29],
+    spdMid: [0x22, 0xc5, 0x5e],
     spdHigh: [0xea, 0xb3, 0x08],
     spdRed: [0xff, 0x3b, 0x30],
   },
   [KoleosClusterSkin.COMFORT]: {
     skin: KoleosClusterSkin.COMFORT,
-    label: 'COMFORT',
-    accent: '#38BDF8',
-    cardBg: '#08131E',
-    track: '#162636',
-    fuelBg: '#162636',
-    attRing: '#1A3B52',
-    spdLow: [0x22, 0xd3, 0xee],
-    spdMid: [0x3b, 0x82, 0xf6],
-    spdHigh: [0xf5, 0xd0, 0x00],
-    spdRed: [0xff, 0x3b, 0x30],
-  },
-  [KoleosClusterSkin.NORMAL]: {
-    skin: KoleosClusterSkin.NORMAL,
-    label: 'NORMAL',
-    accent: '#38BDF8',
+    label: 'S2 CMF',
+    accent: '#2E9BFF',
     cardBg: '#0D1117',
     track: '#1F2937',
     fuelBg: '#1E293B',
     attRing: '#1E3A4A',
     spdLow: [0x18, 0xd9, 0x7a],
-    spdMid: [0x2f, 0x6b, 0xff],
+    spdMid: [0x2e, 0x9b, 0xff],
+    spdHigh: [0xf5, 0xd0, 0x00],
+    spdRed: [0xff, 0x3b, 0x30],
+  },
+  [KoleosClusterSkin.NORMAL]: {
+    skin: KoleosClusterSkin.NORMAL,
+    label: 'S3 NRM',
+    accent: '#C44DFF',
+    cardBg: '#110D19',
+    track: '#231D30',
+    fuelBg: '#201A2C',
+    attRing: '#31234A',
+    spdLow: [0x38, 0xbd, 0xf8],
+    spdMid: [0x81, 0x8c, 0xf8],
     spdHigh: [0xf5, 0xd0, 0x00],
     spdRed: [0xff, 0x3b, 0x30],
   },
   [KoleosClusterSkin.DYNAMIC]: {
     skin: KoleosClusterSkin.DYNAMIC,
-    label: 'DYNAMIC',
-    accent: '#F97316',
-    cardBg: '#170D0E',
-    track: '#2D1A1C',
-    fuelBg: '#2A181A',
-    attRing: '#442224',
+    label: 'S4 DYN',
+    accent: '#F43F3E',
+    cardBg: '#170C0C',
+    track: '#2E1818',
+    fuelBg: '#2A1616',
+    attRing: '#471F1F',
     spdLow: [0xf5, 0x9e, 0x0b],
     spdMid: [0xf9, 0x73, 0x16],
-    spdHigh: [0xef, 0x44, 0x44],
+    spdHigh: [0xf4, 0x3f, 0x3e],
     spdRed: [0xff, 0x3b, 0x30],
   },
 };
 
-// Preset RGB palette for 0x529 AmbiLightColorStatus values 1..15.
-// DDT4ALL labels these generically as "Color 1..15"; confirm exact mapping on vehicle.
+// Exact 5 selectable colors from the Koleos II R-Link 2 Instrument Panel screen:
+// 1 Green, 2 Red, 3 Blue, 4 Purple, 5 Gold.
 export const AMBI_COLORS: readonly { index: number; name: string; hex: string }[] = [
-  { index: 1, name: 'Ice Blue', hex: '#38BDF8' },
-  { index: 2, name: 'Emerald', hex: '#18D97A' },
-  { index: 3, name: 'Violet', hex: '#A855F7' },
-  { index: 4, name: 'Amber', hex: '#F59E0B' },
-  { index: 5, name: 'Rose Red', hex: '#FF4D6D' },
-  { index: 6, name: 'Cyan', hex: '#22D3EE' },
-  { index: 7, name: 'Pure White', hex: '#F8FAFC' },
-  { index: 8, name: 'Cobalt', hex: '#3B82F6' },
-  { index: 9, name: 'Lime', hex: '#84CC16' },
-  { index: 10, name: 'Magenta', hex: '#EC4899' },
-  { index: 11, name: 'Sunset', hex: '#FB923C' },
-  { index: 12, name: 'Teal', hex: '#14B8A6' },
-  { index: 13, name: 'Indigo', hex: '#818CF8' },
-  { index: 14, name: 'Warm Gold', hex: '#FDE047' },
-  { index: 15, name: 'Silver', hex: '#E2E8F0' },
+  { index: 1, name: 'Green', hex: '#8FD929' },
+  { index: 2, name: 'Red', hex: '#F43F3E' },
+  { index: 3, name: 'Blue', hex: '#2E9BFF' },
+  { index: 4, name: 'Purple', hex: '#C44DFF' },
+  { index: 5, name: 'Gold', hex: '#E2C04F' },
 ];
 
 export interface ResolvedTheme extends SkinTheme {
   accentSource: 'skin' | 'ambient';
-  ambiIndex: number; // 0 if skin default
+  ambiIndex: number; // 0 if style default, 1..5 for R-Link 2 colors
 }
 
 export function resolveTheme(t: VehicleTelemetry): ResolvedTheme {
-  const skin = t.clusterSkinValid ? t.clusterSkin : KoleosClusterSkin.NORMAL;
-  const base = SKIN_THEMES[skin] ?? SKIN_THEMES[KoleosClusterSkin.NORMAL];
-  if (t.ambiColorValid && t.ambiColor >= 1 && t.ambiColor <= 15) {
+  const skin = t.clusterSkinValid ? t.clusterSkin : KoleosClusterSkin.COMFORT;
+  const base = SKIN_THEMES[skin] ?? SKIN_THEMES[KoleosClusterSkin.COMFORT];
+  if (t.ambiColorValid && t.ambiColor >= 1 && t.ambiColor <= AMBI_COLORS.length) {
     const entry = AMBI_COLORS[t.ambiColor - 1];
     return {
       ...base,

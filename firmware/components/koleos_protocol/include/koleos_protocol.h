@@ -105,6 +105,11 @@ typedef enum {
     KOLEOS_SKIN_DYNAMIC = 3
 } koleos_cluster_skin_t;
 
+/* Actual Koleos II R-Link 2 instrument screen provides 5 selectable colors:
+ * 1 Green, 2 Red, 3 Blue, 4 Purple, 5 Gold. Raw 0x529 values 1..15 are kept
+ * intact in telemetry so on-car captures remain unambiguous. */
+#define KOLEOS_AMBI_COLOR_COUNT 5u
+
 typedef struct {
     bool valid;
     float value;

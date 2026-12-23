@@ -91,10 +91,10 @@ void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
             bool night;
             float dimmer;
         } k_demo_themes[4] = {
-            {KOLEOS_SKIN_NORMAL,  0u, false, 85.0f},
-            {KOLEOS_SKIN_ECO,     2u, false, 75.0f},
-            {KOLEOS_SKIN_COMFORT, 3u, true,  65.0f},
-            {KOLEOS_SKIN_DYNAMIC, 5u, true,  90.0f},
+            {KOLEOS_SKIN_ECO,     1u, false, 80.0f}, /* Style 1 ECO + Green */
+            {KOLEOS_SKIN_COMFORT, 3u, false, 85.0f}, /* Style 2 COMFORT + Blue */
+            {KOLEOS_SKIN_NORMAL,  4u, true,  65.0f}, /* Style 3 NORMAL + Purple */
+            {KOLEOS_SKIN_DYNAMIC, 2u, true,  90.0f}, /* Style 4 DYNAMIC + Red */
         };
         uint32_t phase = (now_ms / 10000u) % 4u;
         t->cluster_skin_valid = true;

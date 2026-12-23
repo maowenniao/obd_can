@@ -198,6 +198,127 @@ bool koleos_ota_config_ready_for_url(const char *ssid, const char *url)
     return koleos_ota_ssid_valid(ssid) && koleos_ota_url_valid(url);
 }
 
+bool koleos_ota_source_valid(int src)
+{
+    return src >= 0 && src < (int)KOLEOS_OTA_SRC_COUNT;
+}
+
+koleos_ota_source_t koleos_ota_source_next(koleos_ota_source_t src)
+{
+    int next = (int)src + 1;
+    if (!koleos_ota_source_valid((int)src) || next >= (int)KOLEOS_OTA_SRC_COUNT) {
+        return KOLEOS_OTA_SRC_AUTO;
+    }
+    return (koleos_ota_source_t)next;
+}
+
+const char *koleos_ota_source_label(koleos_ota_source_t src)
+{
+    switch (src) {
+    case KOLEOS_OTA_SRC_AUTO: return "AUTO";
+    case KOLEOS_OTA_SRC_GHFAST: return "GHFAST";
+    case KOLEOS_OTA_SRC_GHPROXY: return "GHPROXY";
+    case KOLEOS_OTA_SRC_GITHUB: return "GITHUB";
+    case KOLEOS_OTA_SRC_CUSTOM: return "CUSTOM";
+    default: return "AUTO";
+    }
+}
+
+void koleos_ota_url_host(const char *url, char *out, size_t out_len)
+{
+    const char *start;
+    size_t n = 0;
+
+    if (out == NULL || out_len == 0) {
+        return;
+    }
+    out[0] = '\0';
+    if (url == NULL) {
+        return;
+    }
+    if (strncmp(url, "https://", 8) == 0) {
+        start = url + 8;
+    } else if (strncmp(url, "http://", 7) == 0) {
+        start = url + 7;
+    } else {
+        start = url;
+    }
+    while (start[n] != '\0' && start[n] != '/' && start[n] != '?' && n + 1 < out_len) {
+        out[n] = start[n];
+        n++;
+    }
+    out[n] = '\0';
+}
+
+static void push_candidate(const char *out[KOLEOS_OTA_CANDIDATES_MAX], size_t *count,
+                           const char *url)
+{
+    if (url == NULL || !koleos_ota_url_valid(url) || *count >= KOLEOS_OTA_CANDIDATES_MAX) {
+        return;
+    }
+    for (size_t i = 0; i < *count; ++i) {
+        if (strcmp(out[i], url) == 0) {
+            return;
+        }
+    }
+    out[*count] = url;
+    (*count)++;
+}
+
+size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_url,
+                                   const char *default_url,
+                                   const char *out[KOLEOS_OTA_CANDIDATES_MAX])
+{
+    size_t n = 0;
+    const char *gh = (default_url != NULL && koleos_ota_url_valid(default_url))
+                         ? default_url
+                         : KOLEOS_OTA_URL_GITHUB;
+
+    if (out == NULL) {
+        return 0;
+    }
+    for (size_t i = 0; i < KOLEOS_OTA_CANDIDATES_MAX; ++i) {
+        out[i] = NULL;
+    }
+    if (!koleos_ota_source_valid((int)src)) {
+        src = KOLEOS_OTA_SRC_AUTO;
+    }
+
+    switch (src) {
+    case KOLEOS_OTA_SRC_GHFAST:
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHFAST);
+        break;
+    case KOLEOS_OTA_SRC_GHPROXY:
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHPROXY);
+        break;
+    case KOLEOS_OTA_SRC_GITHUB:
+        push_candidate(out, &n, gh);
+        break;
+    case KOLEOS_OTA_SRC_CUSTOM:
+        if (custom_url != NULL && koleos_ota_url_valid(custom_url)) {
+            push_candidate(out, &n, custom_url);
+        } else {
+            push_candidate(out, &n, gh);
+        }
+        break;
+    case KOLEOS_OTA_SRC_AUTO:
+    default:
+        /* Put a distinct user-saved custom URL first (e.g. self-hosted or LAN). */
+        if (custom_url != NULL && koleos_ota_url_valid(custom_url) &&
+            strcmp(custom_url, gh) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_GITHUB) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_GHFAST) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_GHPROXY) != 0) {
+            push_candidate(out, &n, custom_url);
+        }
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHFAST);
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHPROXY);
+        push_candidate(out, &n, gh);
+        break;
+    }
+    return n;
+}
+
 bool koleos_ota_json_escape(const char *in, char *out, size_t out_len)
 {
     size_t w = 0;

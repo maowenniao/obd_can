@@ -19,12 +19,16 @@ import { FsmState, KoleosFsm } from '../firmware/fsm';
 import { FuelView, KOLEOS_TANK_CAPACITY_L } from '../firmware/fuel';
 import {
   DEFAULT_OTA_URL,
+  OTA_SOURCE_ORDER,
   OtaScanAp,
-  otaConfigReadyForUrl,
+  OtaSource,
+  otaBuildCandidates,
   otaScanJson,
+  otaSourceDisplay,
   otaSsidValid,
   otaStaPasswordValid,
   otaStateInhibitsSleep,
+  otaUrlHost,
   otaUrlIsHttps,
   otaUrlValid,
   OtaSnapshot,
@@ -59,7 +63,7 @@ import { AMBI_COLORS, computeTargetBrightness, resolveTheme, SKIN_THEMES } from 
 
 export interface ThemeOverrideState {
   skin: 'auto' | KoleosClusterSkin;
-  ambi: 'auto' | number; // 0 = skin default, 1..15 = preset RGB
+  ambi: 'auto' | number; // 0 = style default, 1..5 = R-Link 2 colors
   light: 'auto' | 'day' | 'night';
   dimmer: 'auto' | number; // 0..100
 }
@@ -104,7 +108,7 @@ const PASSIVE_PRESETS: { id: number; label: string; hex: string }[] = [
   { id: KOLEOS_ID_FUEL, label: '0x44E Fuel 42L + Night', hex: '00 00 00 00 2A 02 00' },
   { id: KOLEOS_ID_CLUSTER_R4, label: '0x2BE Skin DYNAMIC + Dim 75%', hex: 'C0 3C 00' },
   { id: KOLEOS_ID_USER_PREF_R2, label: '0x503 SkinReq COMFORT + Dim 40%', hex: '20 00 00 00 00 08 00' },
-  { id: KOLEOS_ID_MM_MMI_R1, label: '0x529 Ambi #5 Rose + Int 70%', hex: '00 00 00 2B 80' },
+  { id: KOLEOS_ID_MM_MMI_R1, label: '0x529 Ambi #5 Gold + Int 70%', hex: '00 00 00 2B 80' },
   { id: KOLEOS_ID_BCM_STATUS_R1, label: '0x459 BCM DayNightSynth = NIGHT', hex: '00 00 00 00 00 00 00 40' },
   { id: KOLEOS_ID_TPMS, label: '0x549 TPMS (RL offline)', hex: '01 00 4D 4E FF 50 00 00' },
   { id: KOLEOS_ID_BATT_VOLT, label: '0x450 Battery Volt (14.1V)', hex: '00 87 00 00 00 00 00 00' },
@@ -152,7 +156,11 @@ interface BenchPanelProps {
   otaSsid: string;
   otaPass: string;
   otaUrl: string;
+  otaSource: OtaSource;
+  otaSimFailFirst: boolean;
   onOtaConfigChange: (ssid: string, pass: string, url: string) => void;
+  onOtaSourceChange: (src: OtaSource) => void;
+  onOtaSimFailFirstChange: (val: boolean) => void;
   onOtaAp: () => void;
   onOtaUrl: () => void;
   onOtaStop: () => void;
@@ -188,7 +196,11 @@ export function BenchPanel({
   otaSsid,
   otaPass,
   otaUrl,
+  otaSource,
+  otaSimFailFirst,
   onOtaConfigChange,
+  onOtaSourceChange,
+  onOtaSimFailFirstChange,
   onOtaAp,
   onOtaUrl,
   onOtaStop,
@@ -213,7 +225,8 @@ export function BenchPanel({
   const passOk = otaStaPasswordValid(otaPass);
   const urlOk = otaUrlValid(otaUrl);
   const httpsOk = otaUrlIsHttps(otaUrl);
-  const urlReady = otaConfigReadyForUrl(otaSsid, otaUrl);
+  const otaCandidates = otaBuildCandidates(otaSource, otaUrl, DEFAULT_OTA_URL);
+  const urlReady = ssidOk && otaCandidates.length > 0;
   const sleepInhibited = otaStateInhibitsSleep(ota.state);
 
   return (
@@ -403,31 +416,31 @@ export function BenchPanel({
                           }`}
                           style={
                             active
-                              ? { backgroundColor: `${info.accent}28`, borderColor: info.accent, boxShadow: `0 0 0 1px ${info.accent}99` }
+                              ? { backgroundColor: `${resolved.accent}28`, borderColor: resolved.accent, boxShadow: `0 0 0 1px ${resolved.accent}99` }
                               : undefined
                           }
                         >
-                          {info.label.slice(0, 4)}
+                          {info.label}
                         </button>
                       );
                     })}
                   </div>
 
-                  {/* AmbiLightColorStatus (0x529, 1..15) */}
+                  {/* AmbiLightColorStatus (0x529, 5 Koleos II R-Link 2 colors) */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between font-mono text-[10px]">
-                      <span className="text-[#8E9299]">AmbiLightColor (0x529)</span>
+                      <span className="text-[#8E9299]">Color (0x529 · 5 presets)</span>
                       <span className="text-white/80">
                         {resolved.ambiIndex === 0
-                          ? 'Skin default'
+                          ? 'Style default'
                           : `#${resolved.ambiIndex} ${AMBI_COLORS[resolved.ambiIndex - 1].name}`}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1">
+                    <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => onThemeOverrideChange({ ambi: 'auto' })}
-                        className={`h-5 rounded px-1.5 font-mono text-[9px] font-semibold cursor-pointer ${
+                        className={`h-6 rounded px-2 font-mono text-[9px] font-semibold cursor-pointer ${
                           themeOverride.ambi === 'auto'
                             ? 'bg-white/20 text-white'
                             : 'bg-white/5 text-[#8E9299] hover:text-white'
@@ -438,13 +451,13 @@ export function BenchPanel({
                       <button
                         type="button"
                         onClick={() => onThemeOverrideChange({ ambi: 0 })}
-                        className={`h-5 rounded px-1.5 font-mono text-[9px] font-semibold cursor-pointer ${
+                        className={`h-6 rounded px-2 font-mono text-[9px] font-semibold cursor-pointer ${
                           themeOverride.ambi === 0
                             ? 'bg-white/20 text-white'
                             : 'bg-white/5 text-[#8E9299] hover:text-white'
                         }`}
                       >
-                        OFF
+                        DEF
                       </button>
                       {AMBI_COLORS.map((c) => {
                         const selected =
@@ -455,9 +468,9 @@ export function BenchPanel({
                             key={c.index}
                             type="button"
                             onClick={() => onThemeOverrideChange({ ambi: c.index })}
-                            title={`#${c.index} ${c.name} (preset)`}
-                            className={`h-5 w-5 rounded-full transition cursor-pointer ${
-                              selected ? 'scale-110 ring-2 ring-white ring-offset-1 ring-offset-black' : 'opacity-80 hover:opacity-100'
+                            title={`#${c.index} ${c.name}`}
+                            className={`h-6 flex-1 rounded-md transition cursor-pointer ${
+                              selected ? 'ring-2 ring-white ring-offset-1 ring-offset-black' : 'opacity-75 hover:opacity-100'
                             }`}
                             style={{ backgroundColor: c.hex }}
                           />
@@ -926,8 +939,44 @@ export function BenchPanel({
                 valid={passOk}
                 hint={otaPass.length === 0 ? 'Open network allowed' : passOk ? 'Valid WPA2 key' : 'Must be 0 or 8-63 chars'}
               />
+              <div className="space-y-1">
+                <label className="block font-mono text-[10px] tracking-wider text-[#8E9299]">
+                  Download Source / Mirror
+                </label>
+                <select
+                  value={otaSource}
+                  disabled={ota.active}
+                  onChange={(e) => onOtaSourceChange(Number(e.target.value) as OtaSource)}
+                  className="w-full rounded-lg border border-white/15 bg-black/60 px-2.5 py-2 font-mono text-[11px] text-white outline-none focus:border-[#38BDF8] disabled:opacity-50"
+                >
+                  {OTA_SOURCE_ORDER.map((src) => (
+                    <option key={src} value={src}>
+                      {otaSourceDisplay(src)}
+                    </option>
+                  ))}
+                </select>
+                <div className="space-y-1 rounded-lg border border-white/10 bg-black/40 p-2 font-mono text-[10px]">
+                  <div className="flex items-center justify-between text-[#8E9299]">
+                    <span>ACTIVE URL ORDER ({otaCandidates.length})</span>
+                    <label className="flex items-center gap-1.5 text-[#F59E0B] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={otaSimFailFirst}
+                        onChange={(e) => onOtaSimFailFirstChange(e.target.checked)}
+                        className="accent-[#F59E0B]"
+                      />
+                      Sim 1st fail
+                    </label>
+                  </div>
+                  {otaCandidates.map((u, idx) => (
+                    <div key={u} className="truncate text-white/75" title={u}>
+                      <span className="text-[#38BDF8]">{idx + 1}.</span> {otaUrlHost(u)}
+                    </div>
+                  ))}
+                </div>
+              </div>
               <ValidatedInput
-                label="Firmware URL"
+                label="Custom / Default Firmware URL"
                 value={otaUrl}
                 onChange={(v) => onOtaConfigChange(otaSsid, otaPass, v)}
                 valid={urlOk}
@@ -935,7 +984,7 @@ export function BenchPanel({
                   !urlOk
                     ? 'Invalid http(s):// URL'
                     : httpsOk
-                      ? 'Valid HTTPS OTA URL'
+                      ? 'Valid HTTPS OTA URL (used first in AUTO if custom)'
                       : 'Valid HTTP (non-TLS) URL'
                 }
                 placeholder={DEFAULT_OTA_URL}
