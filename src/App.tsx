@@ -20,8 +20,12 @@ import {
 } from './firmware/imu';
 import {
   DEFAULT_OTA_URL,
-  otaConfigReadyForUrl,
+  OtaSource,
+  otaBuildCandidates,
+  otaSourceNext,
+  otaSsidValid,
   otaStateInhibitsSleep,
+  otaUrlHost,
   OtaSnapshot,
   OtaState,
 } from './firmware/ota';
@@ -106,8 +110,11 @@ export function App() {
   const [otaSsid, setOtaSsid] = useState('');
   const [otaPass, setOtaPass] = useState('');
   const [otaUrl, setOtaUrl] = useState(DEFAULT_OTA_URL);
+  const [otaSource, setOtaSource] = useState<OtaSource>(OtaSource.AUTO);
+  const [otaSimFailFirst, setOtaSimFailFirst] = useState(false);
   const [ota, setOta] = useState<OtaSnapshot>({
     state: OtaState.IDLE,
+    source: OtaSource.AUTO,
     version: '1.0',
     slot: 'ota_0',
     info: 'Wi-Fi off',
@@ -248,7 +255,7 @@ export function App() {
         t.clusterSkin = ov.skin;
       }
       if (ov.ambi !== 'auto') {
-        t.ambiColorValid = ov.ambi >= 1 && ov.ambi <= 15;
+        t.ambiColorValid = ov.ambi >= 1 && ov.ambi <= 5;
         t.ambiColor = ov.ambi;
       }
       if (ov.light !== 'auto') {
@@ -341,10 +348,24 @@ export function App() {
     }, 550);
   }, [clearOtaTimer]);
 
+  const handleOtaSourceChange = useCallback((src: OtaSource) => {
+    setOtaSource(src);
+    setOta((prev) => ({ ...prev, source: src }));
+  }, []);
+
+  const handleOtaCycleSource = useCallback(() => {
+    setOtaSource((prevSrc) => {
+      const next = otaSourceNext(prevSrc);
+      setOta((prev) => ({ ...prev, source: next }));
+      return next;
+    });
+  }, []);
+
   const handleOtaUrl = useCallback(() => {
     clearOtaTimer();
     setPage(4);
-    if (!otaConfigReadyForUrl(otaSsid, otaUrl)) {
+    const candidates = otaBuildCandidates(otaSource, otaUrl, DEFAULT_OTA_URL);
+    if (!otaSsidValid(otaSsid) || candidates.length === 0) {
       setOta((prev) => ({
         ...prev,
         state: OtaState.ERROR,
@@ -364,14 +385,51 @@ export function App() {
       active: true,
     }));
     let pct = 4;
+    let candIdx = 0;
+    let failedOnce = false;
     otaTimerRef.current = window.setInterval(() => {
-      pct = Math.min(100, pct + 8);
-      if (pct < 24) {
+      const host = otaUrlHost(candidates[candIdx]) || 'mirror';
+      if (pct < 20) {
+        pct += 8;
         setOta((p) => ({ ...p, state: OtaState.CONNECTING, info: `Joining ${otaSsid}...`, progress: pct }));
-      } else if (pct < 76) {
-        setOta((p) => ({ ...p, state: OtaState.DOWNLOADING, info: 'Downloading image...', progress: pct }));
+        return;
+      }
+      if (otaSimFailFirst && !failedOnce) {
+        failedOnce = true;
+        if (candIdx + 1 < candidates.length) {
+          const nextHost = otaUrlHost(candidates[candIdx + 1]) || 'mirror';
+          candIdx += 1;
+          pct = 24;
+          setOta((p) => ({
+            ...p,
+            state: OtaState.DOWNLOADING,
+            info: `${host} fail -> ${nextHost}`,
+            progress: pct,
+          }));
+          return;
+        }
+        clearOtaTimer();
+        setOta((p) => ({
+          ...p,
+          state: OtaState.ERROR,
+          info: `${host}: ESP_ERR_HTTP_CONNECT`,
+          progress: 0,
+          wifiOn: false,
+          active: false,
+        }));
+        return;
+      }
+      pct = Math.min(100, pct + 8);
+      if (pct < 76) {
+        const prefix = candidates.length > 1 ? `[${candIdx + 1}/${candidates.length}] ` : '';
+        setOta((p) => ({
+          ...p,
+          state: OtaState.DOWNLOADING,
+          info: `${prefix}${host}`,
+          progress: pct,
+        }));
       } else if (pct < 96) {
-        setOta((p) => ({ ...p, state: OtaState.FLASHING, info: 'Writing ota_1 slot...', progress: pct }));
+        setOta((p) => ({ ...p, state: OtaState.FLASHING, info: `Flash ${host}`, progress: pct }));
       } else if (pct < 100) {
         setOta((p) => ({ ...p, state: OtaState.REBOOTING, info: 'Marking slot valid...', progress: 98 }));
       } else {
@@ -381,14 +439,14 @@ export function App() {
           state: OtaState.DONE,
           slot: p.slot === 'ota_0' ? 'ota_1' : 'ota_0',
           version: p.version === '1.0' ? '1.1' : '1.0',
-          info: 'Update simulated OK',
+          info: `OK via ${host}`,
           progress: 100,
           wifiOn: false,
           active: false,
         }));
       }
     }, 260);
-  }, [clearOtaTimer, otaSsid, otaUrl]);
+  }, [clearOtaTimer, otaSimFailFirst, otaSource, otaSsid, otaUrl]);
 
   useEffect(() => () => clearOtaTimer(), [clearOtaTimer]);
 
@@ -576,6 +634,7 @@ export function App() {
             onOtaAp={handleOtaAp}
             onOtaUrl={handleOtaUrl}
             onOtaStop={handleOtaStop}
+            onOtaCycleSource={handleOtaCycleSource}
           />
         </div>
 
@@ -601,11 +660,15 @@ export function App() {
           otaSsid={otaSsid}
           otaPass={otaPass}
           otaUrl={otaUrl}
+          otaSource={otaSource}
+          otaSimFailFirst={otaSimFailFirst}
           onOtaConfigChange={(ssid, pass, url) => {
             setOtaSsid(ssid);
             setOtaPass(pass);
             setOtaUrl(url);
           }}
+          onOtaSourceChange={handleOtaSourceChange}
+          onOtaSimFailFirstChange={setOtaSimFailFirst}
           onOtaAp={handleOtaAp}
           onOtaUrl={handleOtaUrl}
           onOtaStop={handleOtaStop}

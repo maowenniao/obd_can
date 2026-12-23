@@ -775,6 +775,76 @@ static void test_ota_logic(void)
     CHECK(koleos_ota_config_ready_for_url(
         "shop",
         "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"));
+
+    /* Built-in mirrors & source selection */
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_GHFAST));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_GHPROXY));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_GITHUB));
+    CHECK(koleos_ota_source_valid(KOLEOS_OTA_SRC_AUTO));
+    CHECK(koleos_ota_source_valid(KOLEOS_OTA_SRC_CUSTOM));
+    CHECK(!koleos_ota_source_valid(-1));
+    CHECK(!koleos_ota_source_valid(KOLEOS_OTA_SRC_COUNT));
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_AUTO) == KOLEOS_OTA_SRC_GHFAST);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_GHFAST) == KOLEOS_OTA_SRC_GHPROXY);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_GHPROXY) == KOLEOS_OTA_SRC_GITHUB);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_GITHUB) == KOLEOS_OTA_SRC_CUSTOM);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_CUSTOM) == KOLEOS_OTA_SRC_AUTO);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_AUTO), "AUTO") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_GHFAST), "GHFAST") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_GHPROXY), "GHPROXY") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_GITHUB), "GITHUB") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_CUSTOM), "CUSTOM") == 0);
+
+    {
+        char host[32];
+        const char *cands[KOLEOS_OTA_CANDIDATES_MAX];
+        size_t n;
+
+        koleos_ota_url_host(KOLEOS_OTA_URL_GHFAST, host, sizeof(host));
+        CHECK(strcmp(host, "ghfast.top") == 0);
+        koleos_ota_url_host(KOLEOS_OTA_URL_GHPROXY, host, sizeof(host));
+        CHECK(strcmp(host, "gh-proxy.com") == 0);
+        koleos_ota_url_host("http://192.168.1.50:8000/fw.bin", host, sizeof(host));
+        CHECK(strcmp(host, "192.168.1.50:8000") == 0);
+
+        /* AUTO with default URL: mirrors first, then GitHub direct (3 unique) */
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, KOLEOS_OTA_URL_GITHUB,
+                                        KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 3);
+        CHECK(strcmp(cands[0], KOLEOS_OTA_URL_GHFAST) == 0);
+        CHECK(strcmp(cands[1], KOLEOS_OTA_URL_GHPROXY) == 0);
+        CHECK(strcmp(cands[2], KOLEOS_OTA_URL_GITHUB) == 0);
+
+        /* AUTO with distinct custom URL: custom first, then mirrors, then GitHub (4 unique) */
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, "http://192.168.1.50:8000/fw.bin",
+                                        KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 4);
+        CHECK(strcmp(cands[0], "http://192.168.1.50:8000/fw.bin") == 0);
+        CHECK(strcmp(cands[1], KOLEOS_OTA_URL_GHFAST) == 0);
+        CHECK(strcmp(cands[2], KOLEOS_OTA_URL_GHPROXY) == 0);
+        CHECK(strcmp(cands[3], KOLEOS_OTA_URL_GITHUB) == 0);
+
+        /* AUTO deduplicates when custom URL matches one of the built-in mirrors */
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, KOLEOS_OTA_URL_GHFAST,
+                                        KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 3);
+        CHECK(strcmp(cands[0], KOLEOS_OTA_URL_GHFAST) == 0);
+
+        /* Manual single-source modes return exactly 1 URL */
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_GHFAST, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_GHFAST) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_GHPROXY, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_GHPROXY) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_GITHUB, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_GITHUB) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_CUSTOM, "http://192.168.1.50:8000/fw.bin",
+                                        KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], "http://192.168.1.50:8000/fw.bin") == 0);
+        /* Invalid custom falls back to GitHub */
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_CUSTOM, "bad", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_GITHUB) == 0);
+        CHECK(koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, "", "", NULL) == 0);
+    }
 }
 
 static void test_ota_scan_helpers(void)
@@ -1075,11 +1145,14 @@ static void test_theme_and_brightness_decoders(void)
     CHECK(t.is_night);
     CHECK(!koleos_decode_passive(&t, KOLEOS_ID_BCM_STATUS_R1, bcm_night, 7));
 
-    /* Demo generator emits valid skin/day-night/dimmer values. */
+    /* Demo generator emits valid Style 1..4 / 5-color / day-night / dimmer values. */
+    CHECK(KOLEOS_AMBI_COLOR_COUNT == 5u);
     vehicle_telemetry_init(&t);
     koleos_demo_fill(&t, 0);
     CHECK(t.cluster_skin_valid);
-    CHECK(t.cluster_skin == KOLEOS_SKIN_NORMAL);
+    CHECK(t.cluster_skin == KOLEOS_SKIN_ECO);
+    CHECK(t.ambi_color_valid);
+    CHECK(t.ambi_color == 1u);
     CHECK(t.day_night_valid);
     CHECK(t.dimmer_pct.valid);
 }

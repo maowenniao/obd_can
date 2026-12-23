@@ -19,6 +19,14 @@ extern "C" {
 #define KOLEOS_OTA_SCAN_READ_MAX 24
 #define KOLEOS_OTA_SCAN_KEEP_MAX 20
 #define KOLEOS_OTA_JSON_ESC_MAX  (KOLEOS_OTA_SSID_MAX * 6)
+#define KOLEOS_OTA_CANDIDATES_MAX 4
+
+#define KOLEOS_OTA_URL_GHFAST \
+    "https://ghfast.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_GHPROXY \
+    "https://gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_GITHUB \
+    "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"
 
 typedef enum {
     KOLEOS_OTA_IDLE = 0,
@@ -32,6 +40,15 @@ typedef enum {
     KOLEOS_OTA_ERROR
 } koleos_ota_state_t;
 
+typedef enum {
+    KOLEOS_OTA_SRC_AUTO = 0,
+    KOLEOS_OTA_SRC_GHFAST,
+    KOLEOS_OTA_SRC_GHPROXY,
+    KOLEOS_OTA_SRC_GITHUB,
+    KOLEOS_OTA_SRC_CUSTOM,
+    KOLEOS_OTA_SRC_COUNT
+} koleos_ota_source_t;
+
 bool koleos_ota_ssid_valid(const char *ssid);
 bool koleos_ota_sta_password_valid(const char *password);
 bool koleos_ota_ap_password_wpa2(const char *password);
@@ -43,6 +60,13 @@ bool koleos_ota_state_inhibits_sleep(koleos_ota_state_t state);
 bool koleos_ota_transition_ok(koleos_ota_state_t from, koleos_ota_state_t to);
 const char *koleos_ota_state_label(koleos_ota_state_t state);
 bool koleos_ota_config_ready_for_url(const char *ssid, const char *url);
+bool koleos_ota_source_valid(int src);
+koleos_ota_source_t koleos_ota_source_next(koleos_ota_source_t src);
+const char *koleos_ota_source_label(koleos_ota_source_t src);
+void koleos_ota_url_host(const char *url, char *out, size_t out_len);
+size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_url,
+                                   const char *default_url,
+                                   const char *out[KOLEOS_OTA_CANDIDATES_MAX]);
 
 typedef struct {
     char ssid[KOLEOS_OTA_SSID_MAX + 1];

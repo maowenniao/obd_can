@@ -6,6 +6,11 @@ export const KOLEOS_OTA_URL_MAX = 256;
 export const KOLEOS_OTA_SCAN_KEEP_MAX = 20;
 export const DEFAULT_OTA_URL =
   'https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin';
+export const OTA_URL_GHFAST =
+  'https://ghfast.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_GHPROXY =
+  'https://gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_GITHUB = DEFAULT_OTA_URL;
 
 export enum OtaState {
   IDLE = 'IDLE',
@@ -19,8 +24,25 @@ export enum OtaState {
   ERROR = 'ERROR',
 }
 
+export enum OtaSource {
+  AUTO = 0,
+  GHFAST = 1,
+  GHPROXY = 2,
+  GITHUB = 3,
+  CUSTOM = 4,
+}
+
+export const OTA_SOURCE_ORDER: OtaSource[] = [
+  OtaSource.AUTO,
+  OtaSource.GHFAST,
+  OtaSource.GHPROXY,
+  OtaSource.GITHUB,
+  OtaSource.CUSTOM,
+];
+
 export interface OtaSnapshot {
   state: OtaState;
+  source: OtaSource;
   version: string;
   slot: 'ota_0' | 'ota_1';
   info: string;
@@ -139,6 +161,78 @@ export function otaStateLabel(state: OtaState): string {
 
 export function otaConfigReadyForUrl(ssid: string, url: string): boolean {
   return otaSsidValid(ssid) && otaUrlValid(url);
+}
+
+export function otaSourceNext(src: OtaSource): OtaSource {
+  const idx = OTA_SOURCE_ORDER.indexOf(src);
+  if (idx < 0 || idx + 1 >= OTA_SOURCE_ORDER.length) return OtaSource.AUTO;
+  return OTA_SOURCE_ORDER[idx + 1];
+}
+
+export function otaSourceLabel(src: OtaSource): string {
+  switch (src) {
+    case OtaSource.AUTO: return 'AUTO';
+    case OtaSource.GHFAST: return 'GHFAST';
+    case OtaSource.GHPROXY: return 'GHPROXY';
+    case OtaSource.GITHUB: return 'GITHUB';
+    case OtaSource.CUSTOM: return 'CUSTOM';
+  }
+}
+
+export function otaSourceDisplay(src: OtaSource): string {
+  return src === OtaSource.AUTO ? 'AUTO (FALLBACK)' : otaSourceLabel(src);
+}
+
+export function otaUrlHost(url: string): string {
+  let s = url;
+  if (s.startsWith('https://')) s = s.slice(8);
+  else if (s.startsWith('http://')) s = s.slice(7);
+  const end = s.search(/[/?]/);
+  return end >= 0 ? s.slice(0, end) : s;
+}
+
+export function otaBuildCandidates(
+  src: OtaSource,
+  customUrl: string,
+  defaultUrl: string = OTA_URL_GITHUB,
+): string[] {
+  const gh = otaUrlValid(defaultUrl) ? defaultUrl : OTA_URL_GITHUB;
+  const out: string[] = [];
+  const push = (u: string) => {
+    if (!otaUrlValid(u) || out.length >= 4 || out.includes(u)) return;
+    out.push(u);
+  };
+
+  switch (src) {
+    case OtaSource.GHFAST:
+      push(OTA_URL_GHFAST);
+      break;
+    case OtaSource.GHPROXY:
+      push(OTA_URL_GHPROXY);
+      break;
+    case OtaSource.GITHUB:
+      push(gh);
+      break;
+    case OtaSource.CUSTOM:
+      push(otaUrlValid(customUrl) ? customUrl : gh);
+      break;
+    case OtaSource.AUTO:
+    default:
+      if (
+        otaUrlValid(customUrl) &&
+        customUrl !== gh &&
+        customUrl !== OTA_URL_GITHUB &&
+        customUrl !== OTA_URL_GHFAST &&
+        customUrl !== OTA_URL_GHPROXY
+      ) {
+        push(customUrl);
+      }
+      push(OTA_URL_GHFAST);
+      push(OTA_URL_GHPROXY);
+      push(gh);
+      break;
+  }
+  return out;
 }
 
 export function otaScanNormalize(aps: OtaScanAp[], keepMax = KOLEOS_OTA_SCAN_KEEP_MAX): OtaScanAp[] {

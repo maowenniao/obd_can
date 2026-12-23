@@ -10,6 +10,7 @@ extern "C" {
 
 typedef struct {
     koleos_ota_state_t state;
+    koleos_ota_source_t source;
     uint8_t progress;
     bool active;
     bool wifi_on;
@@ -24,6 +25,9 @@ typedef struct {
 bool koleos_ota_init(void);
 void koleos_ota_snapshot(koleos_ota_snapshot_t *out);
 bool koleos_ota_is_active(void);
+koleos_ota_source_t koleos_ota_get_source(void);
+void koleos_ota_set_source(koleos_ota_source_t src);
+void koleos_ota_cycle_source(void);
 void koleos_ota_request_start_ap(void);
 void koleos_ota_request_start_url(void);
 void koleos_ota_request_stop(void);

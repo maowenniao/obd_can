@@ -9,7 +9,7 @@ import {
 import { KoleosFsm, FsmState } from '../firmware/fsm';
 import { FuelView } from '../firmware/fuel';
 import { imuClampG, imuTotalG, KOLEOS_IMU_DIAL_MAX_G } from '../firmware/imu';
-import { OtaSnapshot, OtaState, otaStateLabel } from '../firmware/ota';
+import { OtaSnapshot, otaSourceDisplay, OtaState, otaStateLabel } from '../firmware/ota';
 import {
   gearLabel,
   KOLEOS_TIRE_FL,
@@ -150,6 +150,7 @@ interface GaugeDisplayProps {
   onOtaAp: () => void;
   onOtaUrl: () => void;
   onOtaStop: () => void;
+  onOtaCycleSource: () => void;
 }
 
 export function GaugeDisplay({
@@ -169,6 +170,7 @@ export function GaugeDisplay({
   onOtaAp,
   onOtaUrl,
   onOtaStop,
+  onOtaCycleSource,
 }: GaugeDisplayProps) {
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastTapRef = useRef<number>(0);
@@ -337,116 +339,250 @@ export function GaugeDisplay({
               className="flex h-[466px] w-[2330px] transition-transform duration-300 ease-out"
               style={{ transform: `translateX(-${page * 466}px)` }}
             >
-              {/* ================= P1: MAIN ================= */}
-              <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
-                {/* Outer RPM arc (size 438, start 135°, end 45° => 270° clockwise) + Inner fuel arc (size 384, bottom 55° to 125° => 70°) */}
-                <svg className="pointer-events-none absolute inset-0" width="466" height="466" viewBox="0 0 466 466">
-                  {/* RPM track & indicator */}
-                  <path
-                    d={describeArc(233, 233, 208, 135, 270)}
-                    fill="none"
-                    stroke={theme.track}
-                    strokeWidth="22"
-                    strokeLinecap="round"
-                  />
-                  {rpmFraction > 0.005 && (
-                    <path
-                      d={describeArc(233, 233, 208, 135, rpmFraction * 270)}
-                      fill="none"
-                      stroke={rpmColor}
-                      strokeWidth="22"
-                      strokeLinecap="round"
-                      style={{ filter: `drop-shadow(0 0 6px ${rpmColor}55)` }}
-                    />
-                  )}
-                  {/* Fuel track & indicator (size 384, width 12 => radius 186, bottom 55° to 125°) */}
-                  <path
-                    d={describeArc(233, 233, 186, 55, 70)}
-                    fill="none"
-                    stroke={theme.fuelBg}
-                    strokeWidth="12"
-                    strokeLinecap="round"
-                  />
-                  {fuelPct > 0.5 && (
-                    <path
-                      d={describeArc(233, 233, 186, 55, (fuelPct / 100) * 70)}
-                      fill="none"
-                      stroke={fuelColor}
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                  )}
-                </svg>
+              {/* ================= P1: MAIN (4 distinct Styles x 5 independent colors) ================= */}
+              {(() => {
+                const skin = theme.skin;
+                const isEco = skin === 0;
+                const isNormal = skin === 2;
+                const isDynamic = skin === 3;
+                const pedalPct = t.accelPct.valid ? Math.max(0, Math.min(100, t.accelPct.value)) : 0;
+                const torqueLabel = t.torqueNm.valid ? `${Math.round(t.torqueNm.value)}Nm` : '--Nm';
 
-                {/* Status line (montserrat_24, y=-140 from center) */}
-                <div
-                  className="absolute left-0 right-0 top-[78px] text-center font-sans text-[24px] font-bold tracking-wider"
-                  style={{ color: statusColor }}
-                >
-                  {statusText}
-                </div>
+                // Arc geometry per Style (replaces fixed single layout)
+                const rpmStart = isEco ? 150 : isNormal ? 130 : isDynamic ? 125 : 135;
+                const rpmSweep = isEco ? 240 : isNormal ? 280 : isDynamic ? 290 : 270;
+                const rpmWidth = isEco ? 10 : isNormal ? 14 : isDynamic ? 30 : 22;
 
-                {/* Speed 128px (koleos_font_speed_128, y=-50 from center) */}
-                <div className="absolute left-0 right-0 top-[116px] text-center font-sans text-[128px] font-bold leading-none tracking-tight text-white tabular-nums">
-                  {t.speedKmh.valid ? Math.round(t.speedKmh.value) : '--'}
-                </div>
+                const fuelStart = isEco ? 40 : isDynamic ? 62 : 55;
+                const fuelSweep = isEco ? 100 : isDynamic ? 56 : 70;
+                const fuelWidth = isEco ? 18 : isNormal ? 10 : isDynamic ? 8 : 12;
 
-                <div
-                  className="absolute left-0 right-0 top-[242px] text-center font-sans text-[20px] font-medium"
-                  style={{ color: COL.sec }}
-                >
-                  km/h
-                </div>
+                // Positions per Style (verified non-overlapping on 466x466 circle)
+                const statusTop = isEco ? 64 : isNormal ? 66 : isDynamic ? 68 : 78;
+                const speedTop = isEco ? 114 : isNormal ? 124 : isDynamic ? 102 : 116;
+                const unitTop = isEco ? 236 : isNormal ? 248 : isDynamic ? 222 : 242;
+                const gearClass = isEco
+                  ? 'top-[264px] h-[48px] w-[80px] rounded-[14px] border-2'
+                  : isNormal
+                    ? 'top-[280px] h-[50px] w-[96px] rounded-[25px] border-2'
+                    : isDynamic
+                      ? 'top-[248px] h-[48px] w-[88px] rounded-[8px] border-[3px]'
+                      : 'top-[274px] h-[58px] w-[88px] rounded-[12px] border-2';
+                const coolPos = isEco
+                  ? 'bottom-[114px] left-[58px] w-[98px]'
+                  : isNormal
+                    ? 'bottom-[134px] left-[62px] w-[108px]'
+                    : isDynamic
+                      ? 'bottom-[116px] left-[82px] w-[96px]'
+                      : 'bottom-[141px] left-[62px] w-[108px]';
+                const fuelPos = isEco
+                  ? 'bottom-[114px] right-[58px] w-[98px]'
+                  : isNormal
+                    ? 'bottom-[134px] right-[62px] w-[108px]'
+                    : isDynamic
+                      ? 'bottom-[116px] right-[82px] w-[96px]'
+                      : 'bottom-[141px] right-[62px] w-[108px]';
+                const footerBottom = isEco ? 78 : isNormal ? 94 : isDynamic ? 84 : 96;
 
-                {/* Gear badge (88x58, y=+70 from center) */}
-                <div
-                  className="absolute left-1/2 top-[274px] flex h-[58px] w-[88px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 transition-colors duration-300"
-                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent }}
-                >
-                  <span className="font-sans text-[32px] font-bold text-white">
-                    {t.gearValid ? gearLabel(t.gear) : '-'}
-                  </span>
-                </div>
+                return (
+                  <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
+                    <svg className="pointer-events-none absolute inset-0" width="466" height="466" viewBox="0 0 466 466">
+                      {/* Style 3 NORMAL: inner decorative accent ring */}
+                      {isNormal && (
+                        <circle
+                          cx="233"
+                          cy="233"
+                          r="186"
+                          fill="none"
+                          stroke={theme.accent}
+                          strokeWidth="3"
+                          strokeOpacity="0.4"
+                        />
+                      )}
 
-                {/* Coolant readout */}
-                <div className="absolute bottom-[141px] left-[62px] w-[108px] text-center">
-                  <div
-                    className="font-sans text-[28px] font-bold leading-tight tabular-nums"
-                    style={{ color: coolantColor }}
-                  >
-                    {t.coolantC.valid ? `${Math.round(t.coolantC.value)}°C` : '--°C'}
-                  </div>
-                  <div className="font-sans text-[16px] font-medium tracking-wider" style={{ color: COL.sec }}>
-                    COOLANT
-                  </div>
-                </div>
+                      {/* RPM track & indicator */}
+                      <path
+                        d={describeArc(233, 233, 208, rpmStart, rpmSweep)}
+                        fill="none"
+                        stroke={theme.track}
+                        strokeWidth={rpmWidth}
+                        strokeLinecap="round"
+                      />
+                      {rpmFraction > 0.005 && (
+                        <path
+                          d={describeArc(233, 233, 208, rpmStart, rpmFraction * rpmSweep)}
+                          fill="none"
+                          stroke={rpmColor}
+                          strokeWidth={rpmWidth}
+                          strokeLinecap="round"
+                          style={{ filter: `drop-shadow(0 0 6px ${rpmColor}55)` }}
+                        />
+                      )}
 
-                {/* Fuel readout */}
-                <div className="absolute bottom-[141px] right-[62px] w-[108px] text-center">
-                  <div
-                    className="font-sans text-[28px] font-bold leading-tight tabular-nums"
-                    style={{ color: fuelColor }}
-                  >
-                    {fuel.showDashes ? '-- L' : `${Math.round(fuel.liters)} L`}
-                  </div>
-                  <div className="font-sans text-[16px] font-medium tracking-wider" style={{ color: COL.sec }}>
-                    FUEL
-                  </div>
-                </div>
+                      {/* Fuel track & indicator */}
+                      <path
+                        d={describeArc(233, 233, 186, fuelStart, fuelSweep)}
+                        fill="none"
+                        stroke={theme.fuelBg}
+                        strokeWidth={fuelWidth}
+                        strokeLinecap="round"
+                      />
+                      {fuelPct > 0.5 && (
+                        <path
+                          d={describeArc(233, 233, 186, fuelStart, (fuelPct / 100) * fuelSweep)}
+                          fill="none"
+                          stroke={fuelColor}
+                          strokeWidth={fuelWidth}
+                          strokeLinecap="round"
+                        />
+                      )}
+                    </svg>
 
-                {/* Footer voltage | odometer | onboard AXP2101 battery % */}
-                <div
-                  className="absolute bottom-[96px] left-0 right-0 text-center font-mono text-[16px] font-medium tabular-nums"
-                  style={{ color: COL.sec }}
-                >
-                  {axp2101FormatP1Footer(
-                    t.moduleVoltageV.valid,
-                    t.moduleVoltageV.value,
-                    t.odometerKm.valid,
-                    t.odometerKm.value,
-                    boardBattery,
-                  )}
-                </div>
+                    {/* Status line */}
+                    <div
+                      className="absolute left-0 right-0 text-center font-sans text-[22px] font-bold tracking-wider transition-all duration-200"
+                      style={{ top: statusTop, color: statusColor }}
+                    >
+                      {statusText}
+                    </div>
+
+                    {/* Style-specific extra top readout: ECO=Pedal%, NORMAL=RPM */}
+                    {(isEco || isNormal) && (
+                      <div
+                        className="absolute left-0 right-0 text-center font-mono leading-tight"
+                        style={{ top: isEco ? 90 : 93 }}
+                      >
+                        <span className="mr-1.5 text-[11px] font-semibold tracking-widest" style={{ color: COL.sec }}>
+                          {isEco ? 'PEDAL' : 'RPM'}
+                        </span>
+                        <span
+                          className="text-[18px] font-bold tabular-nums"
+                          style={{
+                            color: isEco && pedalPct >= 45 ? COL.amber : theme.accent,
+                          }}
+                        >
+                          {isEco
+                            ? t.accelPct.valid
+                              ? `${Math.round(pedalPct)}%`
+                              : '--%'
+                            : t.rpm.valid
+                              ? Math.round(rpmVal)
+                              : '--'}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Style 4 DYNAMIC: top throttle / boost bar */}
+                    {isDynamic && (
+                      <div
+                        className="absolute left-1/2 top-[96px] h-[8px] w-[150px] -translate-x-1/2 overflow-hidden rounded-full"
+                        style={{ backgroundColor: theme.track }}
+                      >
+                        <div
+                          className="h-full rounded-full transition-all duration-100"
+                          style={{
+                            width: `${pedalPct}%`,
+                            backgroundColor: pedalPct >= 80 ? COL.red : theme.accent,
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    {/* Speed 128px */}
+                    <div
+                      className="absolute left-0 right-0 text-center font-sans text-[128px] font-bold leading-none tracking-tight text-white tabular-nums transition-all duration-200"
+                      style={{ top: speedTop }}
+                    >
+                      {t.speedKmh.valid ? Math.round(t.speedKmh.value) : '--'}
+                    </div>
+
+                    <div
+                      className="absolute left-0 right-0 text-center font-sans text-[20px] font-medium transition-all duration-200"
+                      style={{ top: unitTop, color: COL.sec }}
+                    >
+                      km/h
+                    </div>
+
+                    {/* Gear badge */}
+                    <div
+                      className={`absolute left-1/2 flex -translate-x-1/2 items-center justify-center transition-all duration-200 ${gearClass}`}
+                      style={{ backgroundColor: theme.cardBg, borderColor: theme.accent }}
+                    >
+                      <span className="font-sans text-[28px] font-bold text-white">
+                        {t.gearValid ? gearLabel(t.gear) : '-'}
+                      </span>
+                    </div>
+
+                    {/* Style 1 ECO: horizontal eco throttle bar neatly between COOLANT and FUEL */}
+                    {isEco && (
+                      <div
+                        className="absolute left-1/2 top-[324px] h-[8px] w-[124px] -translate-x-1/2 overflow-hidden rounded-full"
+                        style={{ backgroundColor: theme.track }}
+                      >
+                        <div
+                          className="h-full rounded-full transition-all duration-100"
+                          style={{
+                            width: `${pedalPct}%`,
+                            backgroundColor: pedalPct >= 45 ? COL.amber : theme.accent,
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    {/* Coolant readout */}
+                    <div className={`absolute text-center transition-all duration-200 ${coolPos}`}>
+                      <div
+                        className={`${isDynamic ? 'text-[22px]' : 'text-[26px]'} font-sans font-bold leading-tight tabular-nums`}
+                        style={{ color: coolantColor }}
+                      >
+                        {t.coolantC.valid ? `${Math.round(t.coolantC.value)}°C` : '--°C'}
+                      </div>
+                      <div className="font-sans text-[13px] font-medium tracking-wider" style={{ color: COL.sec }}>
+                        COOLANT
+                      </div>
+                    </div>
+
+                    {/* Style 4 DYNAMIC: center Torque readout cleanly below gear box */}
+                    {isDynamic && (
+                      <div className="absolute bottom-[116px] left-1/2 w-[108px] -translate-x-1/2 text-center">
+                        <div
+                          className="font-sans text-[22px] font-bold leading-tight tabular-nums"
+                          style={{ color: theme.accent }}
+                        >
+                          {torqueLabel}
+                        </div>
+                        <div className="font-sans text-[13px] font-medium tracking-wider" style={{ color: COL.sec }}>
+                          TORQUE
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Fuel readout */}
+                    <div className={`absolute text-center transition-all duration-200 ${fuelPos}`}>
+                      <div
+                        className={`${isDynamic ? 'text-[22px]' : 'text-[26px]'} font-sans font-bold leading-tight tabular-nums`}
+                        style={{ color: fuelColor }}
+                      >
+                        {fuel.showDashes ? '-- L' : `${Math.round(fuel.liters)} L`}
+                      </div>
+                      <div className="font-sans text-[13px] font-medium tracking-wider" style={{ color: COL.sec }}>
+                        FUEL
+                      </div>
+                    </div>
+
+                    {/* Footer voltage | odometer | onboard AXP2101 battery % */}
+                    <div
+                      className="absolute left-0 right-0 text-center font-mono text-[16px] font-medium tabular-nums transition-all duration-200"
+                      style={{ bottom: footerBottom, color: COL.sec }}
+                    >
+                      {axp2101FormatP1Footer(
+                        t.moduleVoltageV.valid,
+                        t.moduleVoltageV.value,
+                        t.odometerKm.valid,
+                        t.odometerKm.value,
+                        boardBattery,
+                      )}
+                    </div>
 
                 {/* Tappable CVT warning badge */}
                 {cvtAlert && (
@@ -463,7 +599,9 @@ export function GaugeDisplay({
                     CVT
                   </button>
                 )}
-              </div>
+                  </div>
+                );
+              })()}
 
               {/* ================= P2: TPMS ================= */}
               <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
@@ -757,19 +895,19 @@ export function GaugeDisplay({
 
               {/* ================= P5: OTA UPDATE ================= */}
               <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
-                <div className="absolute left-0 right-0 top-[32px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
+                <div className="absolute left-0 right-0 top-[28px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
                   OTA UPDATE
                 </div>
                 <div
-                  className="absolute left-0 right-0 top-[56px] text-center font-mono text-[14px]"
+                  className="absolute left-0 right-0 top-[52px] text-center font-mono text-[14px]"
                   style={{ color: COL.sec }}
                 >
                   v{ota.version} · {ota.slot}
                 </div>
 
-                {/* Status badge (168x30, y=84) */}
+                {/* Status badge (168x30, y=78) */}
                 <div
-                  className="absolute left-1/2 top-[84px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
+                  className="absolute left-1/2 top-[78px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: otaStateColor(ota.state, theme.accent),
@@ -779,21 +917,21 @@ export function GaugeDisplay({
                   {otaStateLabel(ota.state)}
                 </div>
 
-                {/* Info line (w=280, y=124) */}
+                {/* Info line (w=296, y=118) */}
                 <div
-                  className="absolute left-1/2 top-[124px] w-[280px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
+                  className="absolute left-1/2 top-[118px] w-[296px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
                   style={{ color: ota.wifiOn ? theme.accent : COL.sec }}
                 >
                   {ota.info || 'Wi-Fi off'}
                 </div>
 
-                {/* Progress bar (240x20, y=158) */}
+                {/* Progress bar (240x18, y=148) */}
                 <div
-                  className="absolute left-1/2 top-[158px] h-[20px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[10px]"
+                  className="absolute left-1/2 top-[148px] h-[18px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[9px]"
                   style={{ backgroundColor: theme.track }}
                 >
                   <div
-                    className="h-full rounded-[10px] transition-all duration-200"
+                    className="h-full rounded-[9px] transition-all duration-200"
                     style={{
                       width: `${ota.progress}%`,
                       backgroundColor:
@@ -803,18 +941,37 @@ export function GaugeDisplay({
                     }}
                   />
                 </div>
-                <div className="absolute left-0 right-0 top-[186px] text-center font-mono text-[16px] font-semibold text-white tabular-nums">
+                <div className="absolute left-0 right-0 top-[172px] text-center font-mono text-[16px] font-semibold text-white tabular-nums">
                   {ota.progress}%
                 </div>
 
-                {/* AP OTA / URL OTA / STOP buttons (118x42, y=220 & y=276) */}
+                {/* Source selector (256x36, y=204) */}
+                <button
+                  type="button"
+                  disabled={ota.active}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOtaCycleSource();
+                  }}
+                  title="Tap to switch OTA download mirror or AUTO fallback"
+                  className="absolute left-1/2 top-[204px] flex h-[36px] w-[256px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold tracking-wide transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: ota.active ? COL.sec : theme.accent,
+                    color: ota.active ? COL.sec : theme.accent,
+                  }}
+                >
+                  SRC: {otaSourceDisplay(ota.source)}
+                </button>
+
+                {/* AP OTA / URL OTA / STOP buttons (118x40, y=252 & y=304) */}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onOtaAp();
                   }}
-                  className="absolute left-1/2 top-[220px] flex h-[42px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
+                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
                   style={{ backgroundColor: theme.cardBg, borderColor: theme.accent, color: theme.accent }}
                 >
                   AP OTA
@@ -825,7 +982,7 @@ export function GaugeDisplay({
                     e.stopPropagation();
                     onOtaUrl();
                   }}
-                  className="absolute left-1/2 top-[220px] flex h-[42px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
+                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
                   style={{ backgroundColor: theme.cardBg, borderColor: COL.amber, color: COL.amber }}
                 >
                   URL OTA
@@ -837,7 +994,7 @@ export function GaugeDisplay({
                     e.stopPropagation();
                     onOtaStop();
                   }}
-                  className="absolute left-1/2 top-[276px] flex h-[42px] w-[118px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: ota.active ? COL.red : COL.sec,

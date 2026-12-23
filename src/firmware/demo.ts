@@ -67,10 +67,10 @@ export function demoFill(t: VehicleTelemetry, imuFilter: ImuFilter, nowMs: numbe
   // Phase 0 preserves the classic NORMAL Koleos look on startup.
   const phase = Math.floor(nowMs / 10000) % 4;
   const demoThemes = [
-    { skin: 2, ambi: 0, night: false, dimmer: 85 }, // NORMAL
-    { skin: 0, ambi: 2, night: false, dimmer: 75 }, // ECO + Emerald
-    { skin: 1, ambi: 3, night: true, dimmer: 65 },  // COMFORT + Violet
-    { skin: 3, ambi: 5, night: true, dimmer: 90 },  // DYNAMIC + Rose Red
+    { skin: 0, ambi: 1, night: false, dimmer: 80 }, // Style 1 ECO + Green
+    { skin: 1, ambi: 3, night: false, dimmer: 85 }, // Style 2 COMFORT + Blue
+    { skin: 2, ambi: 4, night: true, dimmer: 65 },  // Style 3 NORMAL + Purple
+    { skin: 3, ambi: 2, night: true, dimmer: 90 },  // Style 4 DYNAMIC + Red
   ];
   const th = demoThemes[phase];
   t.clusterSkinValid = true;
