@@ -59,6 +59,40 @@ axp2101_level_t axp2101_display_level(const axp2101_battery_t *batt)
     return AXP2101_LEVEL_HIGH;
 }
 
+axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt, bool engine_off)
+{
+    if (!engine_off) {
+        return AXP2101_PWR_ALLOW_CHARGE;
+    }
+    if (batt == NULL || !batt->valid || !batt->bat_present) {
+        return AXP2101_PWR_FALLBACK_NO_BAT;
+    }
+    if (batt->percent < AXP2101_PREFER_BAT_MIN_PCT) {
+        return AXP2101_PWR_FALLBACK_LOW_BAT;
+    }
+    return AXP2101_PWR_PREFER_BATTERY;
+}
+
+bool axp2101_policy_allows_charging(axp2101_power_policy_t policy)
+{
+    return policy != AXP2101_PWR_PREFER_BATTERY;
+}
+
+const char *axp2101_power_policy_label(axp2101_power_policy_t policy)
+{
+    switch (policy) {
+    case AXP2101_PWR_PREFER_BATTERY:
+        return "BAT-FIRST (CHG PAUSED)";
+    case AXP2101_PWR_FALLBACK_NO_BAT:
+        return "FALLBACK: NO BATTERY";
+    case AXP2101_PWR_FALLBACK_LOW_BAT:
+        return "FALLBACK: LOW BATTERY (<20%)";
+    case AXP2101_PWR_ALLOW_CHARGE:
+    default:
+        return "OBD CHG ALLOWED";
+    }
+}
+
 void axp2101_format_footer_pct(const axp2101_battery_t *batt, char *buf, size_t buf_len)
 {
     if (buf == NULL || buf_len == 0) {

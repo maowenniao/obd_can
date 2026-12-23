@@ -24,6 +24,7 @@ static bool s_rtc_ready;
 static axp2101_t s_pmu;
 static SemaphoreHandle_t s_pmu_mux;
 static axp2101_battery_t s_batt;
+static axp2101_power_policy_t s_power_policy = AXP2101_PWR_ALLOW_CHARGE;
 static esp_codec_dev_handle_t s_spk;
 static SemaphoreHandle_t s_chime_sem;
 static SemaphoreHandle_t s_spk_mux;
@@ -219,6 +220,31 @@ void koleos_board_copy_battery(axp2101_battery_t *out)
     *out = s_batt;
 }
 
+axp2101_power_policy_t koleos_board_apply_power_policy(bool engine_off)
+{
+    axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, engine_off);
+    bool allow_chg = axp2101_policy_allows_charging(policy);
+    if (policy != s_power_policy) {
+        ESP_LOGI(TAG, "Power policy: %s (bat_present=%d valid=%d pct=%u%%)",
+                 axp2101_power_policy_label(policy),
+                 s_batt.bat_present ? 1 : 0,
+                 s_batt.valid ? 1 : 0,
+                 (unsigned)s_batt.percent);
+    }
+    if (s_pmu_mux != NULL && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
+        if (axp2101_set_charging_enabled(&s_pmu, allow_chg) == ESP_OK) {
+            s_power_policy = policy;
+        }
+        xSemaphoreGive(s_pmu_mux);
+    }
+    return s_power_policy;
+}
+
+axp2101_power_policy_t koleos_board_power_policy(void)
+{
+    return s_power_policy;
+}
+
 void koleos_board_pmu_prepare_sleep(void)
 {
     atomic_store(&s_sleep_requested, true);
@@ -239,6 +265,18 @@ void koleos_board_pmu_prepare_sleep(void)
         s_codec_open = false;
     }
     if (s_pmu_mux && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
+        /* Refresh battery reading once before deep sleep so we never pause
+         * charging on a stale or missing battery. Deep sleep still proceeds
+         * as the double safeguard. */
+        axp2101_battery_t fresh;
+        if (axp2101_read_battery(&s_pmu, &fresh) == ESP_OK) {
+            s_batt = fresh;
+        }
+        axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, true);
+        if (axp2101_set_charging_enabled(&s_pmu, axp2101_policy_allows_charging(policy)) == ESP_OK) {
+            s_power_policy = policy;
+        }
+        ESP_LOGI(TAG, "Sleep power policy: %s", axp2101_power_policy_label(policy));
         (void)axp2101_prepare_sleep(&s_pmu);
         xSemaphoreGive(s_pmu_mux);
     } else {
@@ -269,6 +307,7 @@ bool koleos_board_init(void)
 
     atomic_store(&s_sleep_requested, false);
     axp2101_battery_clear(&s_batt);
+    s_power_policy = AXP2101_PWR_ALLOW_CHARGE;
     if (s_pmu_mux == NULL) {
         s_pmu_mux = xSemaphoreCreateMutex();
     }

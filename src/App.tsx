@@ -5,7 +5,9 @@ import {
   AXP2101_CHG_CHARGING,
   AXP2101_STATUS1_BAT_PRESENT,
   AXP2101_STATUS1_VBUS_GOOD,
+  axp2101ChoosePowerPolicy,
   axp2101DecodeBattery,
+  axp2101PolicyAllowsCharging,
 } from './firmware/axp2101';
 import { demoFill } from './firmware/demo';
 import { createFsm, fsmOnCan, fsmTick, FsmState } from './firmware/fsm';
@@ -515,8 +517,16 @@ export function App() {
   const status1 =
     (devBattPresent ? AXP2101_STATUS1_BAT_PRESENT : 0) |
     (devBattCharging ? AXP2101_STATUS1_VBUS_GOOD : 0);
-  const status2 = devBattCharging ? AXP2101_CHG_CHARGING << 5 : 0;
-  const boardBattery = axp2101DecodeBattery(status1, status2, devBattPct, true);
+  const rawStatus2 = devBattCharging ? AXP2101_CHG_CHARGING << 5 : 0;
+  const rawBattery = axp2101DecodeBattery(status1, rawStatus2, devBattPct, true);
+  const engineOff =
+    fsmRef.current.state === FsmState.SUMMARY ||
+    fsmRef.current.state === FsmState.FADE ||
+    fsmRef.current.state === FsmState.SLEEP;
+  const powerPolicy = axp2101ChoosePowerPolicy(rawBattery, engineOff);
+  const chgAllowed = axp2101PolicyAllowsCharging(powerPolicy);
+  const effectiveStatus2 = chgAllowed ? rawStatus2 : 0;
+  const boardBattery = axp2101DecodeBattery(status1, effectiveStatus2, devBattPct, true);
   const currentBrightnessPct =
     dispBriRef.current < 0
       ? computeTargetBrightness(telemRef.current, hourLocal).targetPct
@@ -603,6 +613,7 @@ export function App() {
           devBattPresent={devBattPresent}
           devBattCharging={devBattCharging}
           devBattPct={devBattPct}
+          powerPolicy={powerPolicy}
           onDevBattChange={(patch) => {
             if (patch.present !== undefined) setDevBattPresent(patch.present);
             if (patch.charging !== undefined) setDevBattCharging(patch.charging);

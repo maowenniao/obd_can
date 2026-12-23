@@ -20,10 +20,21 @@ extern "C" {
 #define AXP2101_REG_STATUS1     0x00u
 #define AXP2101_REG_STATUS2     0x01u
 #define AXP2101_REG_GAUGE_CTRL  0x18u
-#define AXP2101_GAUGE_ENABLE    0x08u
+#define AXP2101_CELL_BAT_CHG_EN 0x02u /* REG 0x18 bit 1: main cell charger enable */
+#define AXP2101_GAUGE_ENABLE    0x08u /* REG 0x18 bit 3: fuel gauge enable */
 #define AXP2101_REG_BAT_DET     0x68u
 #define AXP2101_BAT_DET_ENABLE  0x01u
 #define AXP2101_REG_BATT_PERCENT 0xA4u
+
+/* Minimum onboard battery % required to pause OBD charging when engine is off. */
+#define AXP2101_PREFER_BAT_MIN_PCT 20u
+
+typedef enum {
+    AXP2101_PWR_ALLOW_CHARGE = 0,  /* Engine on / driving: charging allowed */
+    AXP2101_PWR_PREFER_BATTERY,    /* Engine off, battery >= 20%: pause charging */
+    AXP2101_PWR_FALLBACK_NO_BAT,   /* Engine off, no valid battery: keep charging */
+    AXP2101_PWR_FALLBACK_LOW_BAT   /* Engine off, battery < 20%: keep charging */
+} axp2101_power_policy_t;
 
 typedef enum {
     AXP2101_LEVEL_UNKNOWN = 0,
@@ -50,6 +61,13 @@ void axp2101_decode_battery(uint8_t status1, uint8_t status2, uint8_t batt_perce
 
 bool axp2101_is_charging(const axp2101_battery_t *batt);
 axp2101_level_t axp2101_display_level(const axp2101_battery_t *batt);
+
+/* Choose whether main cell charging should remain enabled. On engine-off,
+ * prefer onboard battery (pause charging) only when a valid battery is
+ * present with at least AXP2101_PREFER_BAT_MIN_PCT remaining. */
+axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt, bool engine_off);
+bool axp2101_policy_allows_charging(axp2101_power_policy_t policy);
+const char *axp2101_power_policy_label(axp2101_power_policy_t policy);
 
 /* Footer token: "85%", "85%+", or "--%". */
 void axp2101_format_footer_pct(const axp2101_battery_t *batt, char *buf, size_t buf_len);

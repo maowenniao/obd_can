@@ -939,6 +939,47 @@ static void test_axp2101_decode_and_format(void)
     CHECK(strlen(buf) <= 26);
 }
 
+static void test_axp2101_power_policy(void)
+{
+    axp2101_battery_t b;
+
+    /* Engine running: always allow charging regardless of battery presence or level. */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 100, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, false) == AXP2101_PWR_ALLOW_CHARGE);
+    CHECK(axp2101_policy_allows_charging(AXP2101_PWR_ALLOW_CHARGE));
+    CHECK(axp2101_choose_power_policy(NULL, false) == AXP2101_PWR_ALLOW_CHARGE);
+
+    /* Engine off with healthy battery (>= 20%): prefer battery (pause charging). */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 85, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_PREFER_BATTERY);
+    CHECK(!axp2101_policy_allows_charging(AXP2101_PWR_PREFER_BATTERY));
+    CHECK(strcmp(axp2101_power_policy_label(AXP2101_PWR_PREFER_BATTERY),
+                 "BAT-FIRST (CHG PAUSED)") == 0);
+
+    /* Boundary check: 20% prefers battery, 19% falls back to OBD charging. */
+    axp2101_decode_battery(0x08 | 0x20, 0, 20, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_PREFER_BATTERY);
+    axp2101_decode_battery(0x08 | 0x20, 0, 19, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_LOW_BAT);
+    CHECK(axp2101_policy_allows_charging(AXP2101_PWR_FALLBACK_LOW_BAT));
+
+    /* Engine off with missing battery, invalid percent, I2C failure, or NULL: fallback. */
+    axp2101_decode_battery(0x20, 0, 90, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+    CHECK(axp2101_policy_allows_charging(AXP2101_PWR_FALLBACK_NO_BAT));
+    axp2101_decode_battery(0x08 | 0x20, 0, 101, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+    axp2101_decode_battery(0x08 | 0x20, 0, 80, false, &b);
+    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+    CHECK(axp2101_choose_power_policy(NULL, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+
+    /* Ensure register bit definitions match datasheet (0x18 bit 1 = charge en, bit 3 = gauge). */
+    CHECK(AXP2101_CELL_BAT_CHG_EN == 0x02u);
+    CHECK(AXP2101_GAUGE_ENABLE == 0x08u);
+    CHECK((AXP2101_CELL_BAT_CHG_EN & AXP2101_GAUGE_ENABLE) == 0u);
+    CHECK(AXP2101_PREFER_BAT_MIN_PCT == 20u);
+}
+
 static void test_theme_and_brightness_decoders(void)
 {
     vehicle_telemetry_t t;
@@ -1059,6 +1100,7 @@ int main(void)
     test_ota_logic();
     test_ota_scan_helpers();
     test_axp2101_decode_and_format();
+    test_axp2101_power_policy();
     test_theme_and_brightness_decoders();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;

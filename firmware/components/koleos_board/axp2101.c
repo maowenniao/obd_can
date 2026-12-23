@@ -35,6 +35,19 @@ static esp_err_t set_reg_bits(axp2101_t *pmu, uint8_t reg, uint8_t bits)
     return write_reg(pmu, reg, (uint8_t)(val | bits));
 }
 
+static esp_err_t clear_reg_bits(axp2101_t *pmu, uint8_t reg, uint8_t bits)
+{
+    uint8_t val = 0;
+    esp_err_t err = read_reg(pmu, reg, &val);
+    if (err != ESP_OK) {
+        return err;
+    }
+    if ((val & bits) == 0) {
+        return ESP_OK;
+    }
+    return write_reg(pmu, reg, (uint8_t)(val & (uint8_t)(~bits)));
+}
+
 esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
 {
     if (pmu == NULL || bus == NULL) {
@@ -42,6 +55,8 @@ esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
     }
     pmu->bus = bus;
     pmu->ready = false;
+    pmu->chg_enabled = true;
+    pmu->chg_state_known = false;
 
     i2c_device_config_t cfg = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
@@ -94,6 +109,17 @@ esp_err_t axp2101_init(axp2101_t *pmu, i2c_master_bus_handle_t bus)
     err = set_reg_bits(pmu, AXP2101_REG_BAT_DET, AXP2101_BAT_DET_ENABLE);
     if (err != ESP_OK) {
         ESP_LOGW(TAG, "AXP2101 battery detect enable failed");
+    }
+
+    /* AXP2101 preserves register state across ESP32 deep sleep. Always restore
+     * main cell charging on boot so a prior battery-first shutdown cannot leave
+     * charging stuck disabled while driving. */
+    err = set_reg_bits(pmu, AXP2101_REG_GAUGE_CTRL, AXP2101_CELL_BAT_CHG_EN);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "AXP2101 cell charger re-enable failed");
+    } else {
+        pmu->chg_enabled = true;
+        pmu->chg_state_known = true;
     }
 
     pmu->ready = true;
@@ -160,6 +186,28 @@ esp_err_t axp2101_read_battery(axp2101_t *pmu, axp2101_battery_t *out)
     return ESP_OK;
 }
 
+esp_err_t axp2101_set_charging_enabled(axp2101_t *pmu, bool enable)
+{
+    if (pmu == NULL || !pmu->ready) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    if (pmu->chg_state_known && pmu->chg_enabled == enable) {
+        return ESP_OK;
+    }
+    /* Read-modify-write only bit 1 (CELL_BAT_CHG_EN); keep GAUGE_ENABLE (bit 3)
+     * and backup/button battery charge (bit 2) untouched. */
+    esp_err_t err = enable ? set_reg_bits(pmu, AXP2101_REG_GAUGE_CTRL, AXP2101_CELL_BAT_CHG_EN)
+                           : clear_reg_bits(pmu, AXP2101_REG_GAUGE_CTRL, AXP2101_CELL_BAT_CHG_EN);
+    if (err == ESP_OK) {
+        pmu->chg_enabled = enable;
+        pmu->chg_state_known = true;
+        ESP_LOGI(TAG, "AXP2101 main cell charging %s", enable ? "ENABLED" : "PAUSED (battery-first)");
+    } else {
+        ESP_LOGW(TAG, "AXP2101 set charging=%d failed (%s)", enable ? 1 : 0, esp_err_to_name(err));
+    }
+    return err;
+}
+
 esp_err_t axp2101_prepare_sleep(axp2101_t *pmu)
 {
     if (pmu == NULL || !pmu->ready) {
@@ -167,7 +215,10 @@ esp_err_t axp2101_prepare_sleep(axp2101_t *pmu)
     }
     /* Keep the existing power rails; the gauge wakes from TWAI, not PMU IRQ. */
     uint8_t status = 0;
+    uint8_t gctrl = 0;
     (void)read_reg(pmu, AXP2101_REG_STATUS1, &status);
-    ESP_LOGI(TAG, "AXP2101 sleep prepare, status1=0x%02X", status);
+    (void)read_reg(pmu, AXP2101_REG_GAUGE_CTRL, &gctrl);
+    ESP_LOGI(TAG, "AXP2101 sleep prepare, status1=0x%02X reg18=0x%02X chg_en=%d",
+             status, gctrl, (gctrl & AXP2101_CELL_BAT_CHG_EN) ? 1 : 0);
     return ESP_OK;
 }

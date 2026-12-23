@@ -91,6 +91,16 @@ static void ui_task(void *arg)
         koleos_fsm_set_sleep_hold(&s_fsm, koleos_ota_is_active());
         koleos_fsm_tick(&s_fsm, t);
 
+        /* Double safeguard: pause OBD battery charging as soon as the vehicle
+         * shuts off (SUMMARY/FADE/SLEEP) if a healthy onboard Li-Po (>=20%) is
+         * detected; deep sleep still triggers after the fade finishes. */
+        if (!s_input_busy) {
+            bool engine_off = (s_fsm.state == KOLEOS_FSM_SUMMARY ||
+                               s_fsm.state == KOLEOS_FSM_FADE ||
+                               s_fsm.state == KOLEOS_FSM_SLEEP);
+            (void)koleos_board_apply_power_policy(engine_off);
+        }
+
 #if !CONFIG_KOLEOS_DEMO_MODE
         {
             vehicle_telemetry_t imu_telem = {0};

@@ -10,6 +10,11 @@ import {
   VolumeX,
   Wifi,
 } from 'lucide-react';
+import {
+  axp2101PolicyAllowsCharging,
+  Axp2101PowerPolicy,
+  axp2101PowerPolicyLabel,
+} from '../firmware/axp2101';
 import { FsmState, KoleosFsm } from '../firmware/fsm';
 import { FuelView, KOLEOS_TANK_CAPACITY_L } from '../firmware/fuel';
 import {
@@ -155,6 +160,7 @@ interface BenchPanelProps {
   devBattPresent: boolean;
   devBattCharging: boolean;
   devBattPct: number;
+  powerPolicy: Axp2101PowerPolicy;
   onDevBattChange: (patch: { present?: boolean; charging?: boolean; pct?: number }) => void;
   themeOverride: ThemeOverrideState;
   onThemeOverrideChange: (patch: Partial<ThemeOverrideState>) => void;
@@ -190,6 +196,7 @@ export function BenchPanel({
   devBattPresent,
   devBattCharging,
   devBattPct,
+  powerPolicy,
   onDevBattChange,
   themeOverride,
   onThemeOverrideChange,
@@ -560,15 +567,34 @@ export function BenchPanel({
                 value={
                   !devBattPresent
                     ? '--%'
-                    : devBattCharging
+                    : devBattCharging && axp2101PolicyAllowsCharging(powerPolicy)
                       ? `${devBattPct}%+ (CHG)`
-                      : `${devBattPct}%`
+                      : devBattCharging
+                        ? `${devBattPct}% (CHG PAUSED)`
+                        : `${devBattPct}%`
                 }
                 min={0}
                 max={100}
                 valueNum={devBattPct}
                 onChange={(v) => onDevBattChange({ pct: v, present: true })}
               />
+              <div className="flex items-center justify-between gap-2 border-t border-white/5 pt-2 font-mono text-[10px]">
+                <span className="text-[#8E9299]">Off-Engine Policy</span>
+                <span
+                  className={
+                    powerPolicy === Axp2101PowerPolicy.PREFER_BATTERY
+                      ? 'font-bold text-[#18D97A]'
+                      : powerPolicy === Axp2101PowerPolicy.ALLOW_CHARGE
+                        ? 'text-[#38BDF8]'
+                        : 'font-semibold text-[#F59E0B]'
+                  }
+                >
+                  {axp2101PowerPolicyLabel(powerPolicy)}
+                </span>
+              </div>
+              <p className="text-[10px] leading-snug text-[#8E9299]">
+                Engine-off pauses <span className="font-mono text-white/80">REG 0x18[1]</span> charging when Li-Po ≥ 20% and keeps 10 s deep sleep as double safeguard.
+              </p>
             </div>
 
             {simMode !== 'manual' ? (
