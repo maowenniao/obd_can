@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Axp2101Battery,
   axp2101DisplayLevel,
@@ -6,6 +6,7 @@ import {
   axp2101FormatP3Dev,
   Axp2101Level,
 } from '../firmware/axp2101';
+import { BootAnimState, CompanionState, FunMode, moodLabel } from '../firmware/companion';
 import { KoleosFsm, FsmState } from '../firmware/fsm';
 import { FuelView } from '../firmware/fuel';
 import { imuClampG, imuTotalG, KOLEOS_IMU_DIAL_MAX_G } from '../firmware/imu';
@@ -151,6 +152,10 @@ interface GaugeDisplayProps {
   onOtaUrl: () => void;
   onOtaStop: () => void;
   onOtaCycleSource: () => void;
+  companion: CompanionState;
+  onOrbInteract: (mode: FunMode) => void;
+  bootAnim: BootAnimState;
+  onBootSkip: () => void;
 }
 
 export function GaugeDisplay({
@@ -171,7 +176,12 @@ export function GaugeDisplay({
   onOtaUrl,
   onOtaStop,
   onOtaCycleSource,
+  companion,
+  onOrbInteract,
+  bootAnim,
+  onBootSkip,
 }: GaugeDisplayProps) {
+  const [funMode, setFunMode] = useState<FunMode>('buddy');
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
@@ -194,7 +204,7 @@ export function GaugeDisplay({
     const dy = e.clientY - start.y;
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       if (dx < 0) {
-        onPageChange(Math.min(4, page + 1));
+        onPageChange(Math.min(5, page + 1));
       } else {
         onPageChange(Math.max(0, page - 1));
       }
@@ -334,9 +344,9 @@ export function GaugeDisplay({
             className="gauge-scale-layer absolute left-1/2 top-1/2 h-[466px] w-[466px] origin-center touch-pan-y cursor-grab active:cursor-grabbing bg-black"
           >
 
-            {/* Sliding 5-page tileview */}
+            {/* Sliding 6-page tileview */}
             <div
-              className="flex h-[466px] w-[2330px] transition-transform duration-300 ease-out"
+              className="flex h-[466px] w-[2796px] transition-transform duration-300 ease-out"
               style={{ transform: `translateX(-${page * 466}px)` }}
             >
               {/* ================= P1: MAIN (4 distinct Styles x 5 independent colors) ================= */}
@@ -1004,11 +1014,522 @@ export function GaugeDisplay({
                   STOP
                 </button>
               </div>
+
+              {/* ================= P6: CAPYBARA / HYDRO WATER BALL ================= */}
+              {(() => {
+                const moodColor =
+                  companion.mood === 'brake'
+                    ? COL.red
+                    : companion.mood === 'happy'
+                      ? '#FB7185'
+                      : companion.mood === 'sport'
+                        ? COL.amber
+                        : companion.mood === 'sleepy'
+                          ? COL.sec
+                          : theme.accent;
+                const petWiggle = companion.petSec > 0 ? Math.sin(companion.petSec * 20) * 6.5 : 0;
+                const bx = companion.x * 26 + petWiggle * 0.45;
+                const bobY =
+                  companion.mood === 'sport'
+                    ? Math.sin(companion.wavePhase * 1.4) * 3.5
+                    : Math.sin(companion.wavePhase * 0.7) * 1.8;
+                const by = companion.y * 14 + companion.hopY * 22 + bobY;
+                const baseScale =
+                  companion.mood === 'sport' ? 1.04 : companion.mood === 'brake' ? 0.96 : 1.0;
+                const sx = (baseScale * (1 + companion.hopY * 0.08)).toFixed(3);
+                const sy = (baseScale * (1 - companion.hopY * 0.10)).toFixed(3);
+                const tilt = (companion.tiltDeg * 0.65 + petWiggle).toFixed(1);
+                const gazeX = companion.lookX * 2.5;
+                const gazeY = companion.lookY * 1.8;
+                const pantY = Math.abs(Math.sin(companion.wavePhase * 2.0)) * 4.2;
+                const petLift = (1.55 - companion.petSec) * 18;
+                const heartOpa = companion.petSec > 0.35 ? 1 : Math.max(0, companion.petSec / 0.35);
+
+                const earLift =
+                  companion.mood === 'brake'
+                    ? -6
+                    : companion.mood === 'happy'
+                      ? Math.sin(companion.wavePhase * 3.5) * 3.5 - 2
+                      : companion.mood === 'sleepy'
+                        ? 4
+                        : 0;
+                const pawHop =
+                  companion.mood === 'happy' ? Math.sin(companion.petSec * 20) * 3 : 0;
+                const yuzuJump =
+                  companion.mood === 'brake'
+                    ? 12
+                    : companion.mood === 'happy'
+                      ? Math.abs(companion.hopY) * 10
+                      : 0;
+                const yuzuTilt = companion.tiltDeg * 0.45;
+                const sleepBubbleR = 5.5 + (Math.sin(companion.wavePhase * 0.9) + 1) * 3.2;
+
+                const slope = Math.tan((companion.sloshDeg * Math.PI) / 180);
+                const baseY = 124 + companion.y * 28;
+                const wavePts: string[] = [];
+                for (let i = 0; i <= 18; i++) {
+                  const u = i / 18;
+                  const px = u * 248;
+                  const dx = px - 124;
+                  const wave =
+                    Math.sin(u * Math.PI * 2 + companion.wavePhase) *
+                    (5 + Math.abs(companion.sloshVel) * 0.25);
+                  const py = Math.max(20, Math.min(228, baseY + dx * slope * 0.72 + wave));
+                  wavePts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+                }
+                const waveLine = wavePts.join(' ');
+                const liquidFill = `${waveLine} L 248 248 L 0 248 Z`;
+                const toggleFunMode = (e: React.MouseEvent) => {
+                  e.stopPropagation();
+                  setFunMode((m) => (m === 'buddy' ? 'hydro' : 'buddy'));
+                };
+
+                return (
+                  <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
+                    <button
+                      type="button"
+                      onClick={toggleFunMode}
+                      title="Tap to switch between Capybara and Hydro Ball"
+                      className="absolute left-1/2 top-[30px] -translate-x-1/2 rounded-full px-3 py-1 font-sans text-[16px] font-bold tracking-wider text-white transition hover:text-white/80 cursor-pointer"
+                    >
+                      {funMode === 'buddy' ? 'CAPYBARA' : 'HYDRO BALL'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOrbInteract(funMode);
+                      }}
+                      title={funMode === 'buddy' ? 'Tap to pet the Capybara!' : 'Tap to splash the liquid!'}
+                      className="absolute left-1/2 top-[103px] h-[248px] w-[248px] -translate-x-1/2 overflow-hidden rounded-full border-[3px] transition-colors duration-200 active:scale-[0.98] cursor-pointer"
+                      style={{
+                        backgroundColor: theme.cardBg,
+                        borderColor: moodColor,
+                        boxShadow: `0 0 28px ${moodColor}33 inset`,
+                      }}
+                    >
+                      <svg viewBox="0 0 248 248" className="h-full w-full">
+                        <defs>
+                          <clipPath id="funOrbClip">
+                            <circle cx="124" cy="124" r="122" />
+                          </clipPath>
+                          <radialGradient id="capyAura" cx="50%" cy="56%" r="52%">
+                            <stop offset="0%" stopColor={moodColor} stopOpacity={companion.mood === 'happy' ? '0.45' : '0.30'} />
+                            <stop offset="100%" stopColor={moodColor} stopOpacity="0" />
+                          </radialGradient>
+                          <linearGradient id="hydroGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor={moodColor} stopOpacity="0.65" />
+                            <stop offset="100%" stopColor={moodColor} stopOpacity="0.22" />
+                          </linearGradient>
+                        </defs>
+
+                        {funMode === 'buddy' ? (
+                          <g clipPath="url(#funOrbClip)">
+                            {/* Soft mood-reactive aura behind the Capybara */}
+                            <circle cx="124" cy="136" r="118" fill="url(#capyAura)" />
+                            {companion.petSec > 1.05 && (
+                              <circle
+                                cx="124"
+                                cy="134"
+                                r={66 + (1.55 - companion.petSec) * 110}
+                                fill="none"
+                                stroke="#FB7185"
+                                strokeWidth="2.5"
+                                strokeOpacity={Math.max(0, (companion.petSec - 1.05) * 1.4)}
+                              />
+                            )}
+
+                            {/* Procedural Open-Source Capybara Mascot */}
+                            <g
+                              transform={`translate(${(124 + bx).toFixed(1)} ${(150 + by).toFixed(1)}) rotate(${tilt}) scale(${sx} ${sy})`}
+                              style={{ opacity: companion.mood === 'sleepy' ? 0.84 : 1 }}
+                            >
+                              {/* Chubby loaf body + cream tummy */}
+                              <ellipse cx="0" cy="60" rx="50" ry="34" fill="#B07D52" stroke="#5C3A21" strokeWidth="3.2" />
+                              <ellipse cx="0" cy="64" rx="28" ry="22" fill="#D2A679" />
+
+                              {/* Rounded Capybara ears */}
+                              <g transform={`translate(-35 ${(-34 + earLift).toFixed(1)})`}>
+                                <circle cx="0" cy="0" r="11.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="3" />
+                                <circle cx="1" cy="1" r="4.8" fill="#F4A29E" />
+                              </g>
+                              <g transform={`translate(35 ${(-34 + earLift).toFixed(1)})`}>
+                                <circle cx="0" cy="0" r="11.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="3" />
+                                <circle cx="-1" cy="1" r="4.8" fill="#F4A29E" />
+                              </g>
+
+                              {/* Chubby rounded rectangular Capybara head */}
+                              <rect
+                                x="-48"
+                                y="-40"
+                                width="96"
+                                height="78"
+                                rx="36"
+                                fill="#B07D52"
+                                stroke="#5C3A21"
+                                strokeWidth="3.2"
+                              />
+
+                              {/* Broad darker-brown Capybara snout patch */}
+                              <rect
+                                x={-26 + gazeX * 0.45}
+                                y={-4 + gazeY * 0.45}
+                                width="52"
+                                height="34"
+                                rx="17"
+                                fill="#8A5B37"
+                              />
+
+                              {/* Wide-set Capybara nostrils */}
+                              <g transform={`translate(${gazeX.toFixed(1)} ${gazeY.toFixed(1)})`}>
+                                <ellipse cx="-9" cy="5" rx="3.2" ry="2.6" transform="rotate(-18 -9 5)" fill="#3A2110" />
+                                <ellipse cx="9" cy="5" rx="3.2" ry="2.6" transform="rotate(18 9 5)" fill="#3A2110" />
+                              </g>
+
+                              {/* Stubby front paws resting on lower rim */}
+                              <g transform={`translate(-23 ${(64 + pawHop).toFixed(1)})`}>
+                                <ellipse cx="0" cy="0" rx="11" ry="8.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="2.5" />
+                                <line x1="-3" y1="3" x2="-3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
+                                <line x1="3" y1="3" x2="3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
+                              </g>
+                              <g transform={`translate(23 ${(64 - pawHop).toFixed(1)})`}>
+                                <ellipse cx="0" cy="0" rx="11" ry="8.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="2.5" />
+                                <line x1="-3" y1="3" x2="-3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
+                                <line x1="3" y1="3" x2="3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
+                              </g>
+
+                              {/* Signature Yuzu / Tangerine Orange balancing on top of head! */}
+                              <g transform={`translate(${(yuzuTilt * 0.45).toFixed(1)} ${(-50 - yuzuJump).toFixed(1)}) rotate(${(yuzuTilt * 0.3).toFixed(1)})`}>
+                                <ellipse cx="0" cy="0" rx="13" ry="11.5" fill="#FB923C" stroke="#5C3A21" strokeWidth="2.6" />
+                                <circle cx="-4.5" cy="-4.5" r="2.6" fill="#FED7AA" />
+                                <path
+                                  d="M 0 -11 C 3 -18 11 -18 12 -12 C 8 -9 3 -9 0 -11 Z"
+                                  fill="#22C55E"
+                                  stroke="#5C3A21"
+                                  strokeWidth="2"
+                                  strokeLinejoin="round"
+                                />
+                              </g>
+
+                              {/* Rosy blush cheeks */}
+                              {companion.mood !== 'sleepy' && (
+                                <g
+                                  opacity={
+                                    companion.mood === 'happy'
+                                      ? 0.78
+                                      : companion.mood === 'sport'
+                                        ? 0.45
+                                        : 0.28
+                                  }
+                                >
+                                  <ellipse cx="-34" cy="3" rx="8.5" ry="4.5" fill="#F9A8D4" />
+                                  <ellipse cx="34" cy="3" rx="8.5" ry="4.5" fill="#F9A8D4" />
+                                </g>
+                              )}
+
+                              {/* 6 Rich Capybara Mood Expressions */}
+                              {companion.mood === 'sleepy' ? (
+                                <g>
+                                  <line x1="-31" y1="-18" x2="-17" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
+                                  <line x1="17" y1="-18" x2="31" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
+                                  <path
+                                    d="M -9 19 Q -4.5 24 0 18 Q 4.5 24 9 19"
+                                    fill="none"
+                                    stroke="#3A2110"
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                  {/* Inflating zen sleep bubble */}
+                                  <circle
+                                    cx={11 + gazeX + sleepBubbleR}
+                                    cy={7 + gazeY + sleepBubbleR * 0.7}
+                                    r={sleepBubbleR}
+                                    fill="#BAE6FD"
+                                    fillOpacity="0.65"
+                                    stroke="#38BDF8"
+                                    strokeWidth="1.8"
+                                  />
+                                  <circle
+                                    cx={11 + gazeX + sleepBubbleR * 0.7}
+                                    cy={7 + gazeY + sleepBubbleR * 0.4}
+                                    r={sleepBubbleR * 0.28}
+                                    fill="#FFFFFF"
+                                    fillOpacity="0.85"
+                                  />
+                                </g>
+                              ) : companion.mood === 'happy' ? (
+                                <g>
+                                  <path
+                                    d="M -31 -15 Q -24 -24 -17 -15 M 17 -15 Q 24 -24 31 -15"
+                                    fill="none"
+                                    stroke="#3A2110"
+                                    strokeWidth="3.2"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M -12 16 Q 0 18 12 16 C 12 29 -12 29 -12 16 Z"
+                                    fill="#7F1D1D"
+                                    stroke="#5C3A21"
+                                    strokeWidth="2.2"
+                                    strokeLinejoin="round"
+                                  />
+                                  <rect
+                                    x="-5.5"
+                                    y="19"
+                                    width="11"
+                                    height={10 + pantY}
+                                    rx="5.5"
+                                    fill="#FB7185"
+                                    stroke="#BE123C"
+                                    strokeWidth="1.3"
+                                  />
+                                  <line
+                                    x1="0"
+                                    y1="20"
+                                    x2="0"
+                                    y2={25 + pantY * 0.7}
+                                    stroke="#E11D48"
+                                    strokeWidth="1.2"
+                                    strokeLinecap="round"
+                                  />
+                                </g>
+                              ) : companion.mood === 'brake' ? (
+                                <g>
+                                  {/* Rare shocked Capybara O_O eyes + raised brows + 'o' mouth + ! */}
+                                  <circle cx="-24" cy="-18" r="8.5" fill="#FFFFFF" stroke="#5C3A21" strokeWidth="2.6" />
+                                  <circle cx="24" cy="-18" r="8.5" fill="#FFFFFF" stroke="#5C3A21" strokeWidth="2.6" />
+                                  <circle cx={-24 + gazeX} cy={-18 + gazeY} r="3.2" fill="#2B180C" />
+                                  <circle cx={24 + gazeX} cy={-18 + gazeY} r="3.2" fill="#2B180C" />
+                                  <circle cx={-23 + gazeX} cy={-19.5 + gazeY} r="1.2" fill="#FFFFFF" />
+                                  <circle cx={25 + gazeX} cy={-19.5 + gazeY} r="1.2" fill="#FFFFFF" />
+                                  <path
+                                    d="M -30 -30 Q -24 -35 -18 -32 M 18 -32 Q 24 -35 30 -30"
+                                    fill="none"
+                                    stroke="#5C3A21"
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                  />
+                                  <circle cx="0" cy="21" r="4.8" fill="#7F1D1D" stroke="#5C3A21" strokeWidth="2.2" />
+                                  <g transform="translate(56 -52)">
+                                    <rect x="-2.8" y="-12" width="5.6" height="16" rx="2.8" fill={COL.red} />
+                                    <circle cx="0" cy="9" r="3" fill={COL.red} />
+                                  </g>
+                                </g>
+                              ) : companion.mood === 'cruise' ? (
+                                <g>
+                                  {/* Unbothered Cool Capybara sunglasses + w-smile */}
+                                  <path d="M -46 -22 L -36 -20 M 36 -20 L 46 -22" stroke="#3A2110" strokeWidth="2.6" strokeLinecap="round" />
+                                  <rect x="-37" y="-25" width="25" height="16" rx="6" fill="#111827" stroke="#3A2110" strokeWidth="2.2" />
+                                  <rect x="12" y="-25" width="25" height="16" rx="6" fill="#111827" stroke="#3A2110" strokeWidth="2.2" />
+                                  <path d="M -12 -20 Q 0 -24 12 -20" fill="none" stroke="#3A2110" strokeWidth="2.6" strokeLinecap="round" />
+                                  <line
+                                    x1={-30 + gazeX * 0.6}
+                                    y1="-13"
+                                    x2={-23 + gazeX * 0.6}
+                                    y2="-22"
+                                    stroke="#FFFFFF"
+                                    strokeOpacity="0.65"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                  />
+                                  <line
+                                    x1={19 + gazeX * 0.6}
+                                    y1="-13"
+                                    x2={26 + gazeX * 0.6}
+                                    y2="-22"
+                                    stroke="#FFFFFF"
+                                    strokeOpacity="0.65"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                  />
+                                  <path
+                                    d="M -10 18 Q -5 24 0 17 Q 5 24 11 17"
+                                    fill="none"
+                                    stroke="#3A2110"
+                                    strokeWidth="2.6"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </g>
+                              ) : (
+                                <g>
+                                  {/* CALM (signature half-lidded chill eyes + blink) & SPORT! (focused brows + panting) */}
+                                  {companion.blinking && companion.mood === 'calm' ? (
+                                    <g>
+                                      <line x1="-30" y1="-18" x2="-17" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
+                                      <line x1="17" y1="-18" x2="30" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
+                                    </g>
+                                  ) : (
+                                    <g>
+                                      <ellipse
+                                        cx="-24"
+                                        cy="-18"
+                                        rx="5.5"
+                                        ry={companion.mood === 'sport' ? 5.6 : 4.2}
+                                        fill="#2B180C"
+                                      />
+                                      <ellipse
+                                        cx="24"
+                                        cy="-18"
+                                        rx="5.5"
+                                        ry={companion.mood === 'sport' ? 5.6 : 4.2}
+                                        fill="#2B180C"
+                                      />
+                                      {/* Signature flat calm top eyelids in CALM */}
+                                      {companion.mood === 'calm' && (
+                                        <g>
+                                          <line x1="-32" y1="-21" x2="-16" y2="-21" stroke="#5C3A21" strokeWidth="3.0" strokeLinecap="round" />
+                                          <line x1="16" y1="-21" x2="32" y2="-21" stroke="#5C3A21" strokeWidth="3.0" strokeLinecap="round" />
+                                        </g>
+                                      )}
+                                      <circle cx={-24 + gazeX + 0.8} cy={-18 + gazeY - 0.8} r="1.9" fill="#FFFFFF" />
+                                      <circle cx={24 + gazeX + 0.8} cy={-18 + gazeY - 0.8} r="1.9" fill="#FFFFFF" />
+                                    </g>
+                                  )}
+
+                                  {companion.mood === 'sport' ? (
+                                    <g>
+                                      <path
+                                        d="M -31 -29 L -18 -25 M 18 -25 L 31 -29"
+                                        fill="none"
+                                        stroke="#3A2110"
+                                        strokeWidth="2.8"
+                                        strokeLinecap="round"
+                                      />
+                                      <path
+                                        d="M -10 16 Q 0 18 10 16 C 10 27 -10 27 -10 16 Z"
+                                        fill="#7F1D1D"
+                                        stroke="#5C3A21"
+                                        strokeWidth="2.2"
+                                      />
+                                      <rect
+                                        x="-5"
+                                        y="19"
+                                        width="10"
+                                        height={9 + pantY}
+                                        rx="5"
+                                        fill="#FB7185"
+                                        stroke="#BE123C"
+                                        strokeWidth="1.2"
+                                      />
+                                      <line x1="-62" y1="-14" x2="-50" y2="-14" stroke={COL.amber} strokeWidth="2" strokeLinecap="round" opacity="0.75" />
+                                      <line x1="50" y1="-14" x2="62" y2="-14" stroke={COL.amber} strokeWidth="2" strokeLinecap="round" opacity="0.75" />
+                                    </g>
+                                  ) : (
+                                    <path
+                                      d="M -10 18 Q -5 24 0 17 Q 5 24 10 18"
+                                      fill="none"
+                                      stroke="#3A2110"
+                                      strokeWidth="2.5"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  )}
+                                </g>
+                              )}
+                            </g>
+
+                            {/* Floating hearts & sparkles when petted / HAPPY */}
+                            {companion.mood === 'happy' && (
+                              <g opacity={heartOpa}>
+                                <path
+                                  d="M0 4.5 C0 1.8 -3.5 0 -5.5 2 C-7.5 4 -5.5 7.5 0 11 C5.5 7.5 7.5 4 5.5 2 C3.5 0 0 1.8 0 4.5 Z"
+                                  fill="#FB7185"
+                                  transform={`translate(${(60 + bx * 0.4).toFixed(1)} ${(82 - petLift).toFixed(1)}) scale(1.15)`}
+                                />
+                                <path
+                                  d="M0 4.5 C0 1.8 -3.5 0 -5.5 2 C-7.5 4 -5.5 7.5 0 11 C5.5 7.5 7.5 4 5.5 2 C3.5 0 0 1.8 0 4.5 Z"
+                                  fill="#F472B6"
+                                  transform={`translate(${(186 + bx * 0.35).toFixed(1)} ${(68 - petLift * 0.75).toFixed(1)}) scale(0.95) rotate(12)`}
+                                />
+                                <path
+                                  d="M 0 -5 L 1.4 -1.4 L 5 0 L 1.4 1.4 L 0 5 L -1.4 1.4 L -5 0 L -1.4 -1.4 Z"
+                                  fill="#FBBF24"
+                                  transform={`translate(${(164 + bx * 0.25).toFixed(1)} ${(48 - petLift * 0.55).toFixed(1)})`}
+                                />
+                              </g>
+                            )}
+
+                            {/* Floating zZ when sleepy */}
+                            {companion.mood === 'sleepy' && (
+                              <text
+                                x={124 + bx + 62}
+                                y={124 + by - 64 + Math.sin(companion.wavePhase) * 5}
+                                fill={COL.amber}
+                                fontSize="16"
+                                fontWeight="700"
+                                fontFamily="monospace"
+                              >
+                                zZ
+                              </text>
+                            )}
+                          </g>
+                        ) : (
+                          <g clipPath="url(#funOrbClip)">
+                            {/* Sloshing liquid fill */}
+                            <path d={liquidFill} fill="url(#hydroGrad)" />
+                            {/* Glowing meniscus surface */}
+                            <path
+                              d={waveLine}
+                              fill="none"
+                              stroke={moodColor}
+                              strokeWidth="4"
+                              strokeLinecap="round"
+                            />
+                            {/* Floating translucent bubbles */}
+                            {[0, 1, 2].map((i) => {
+                              const ph = companion.wavePhase + i * 2.1;
+                              const cx = 124 + companion.x * (24 + i * 10) + (i - 1) * 34;
+                              const cy = 162 + i * 14 + Math.sin(ph) * 9 + companion.y * 18;
+                              return (
+                                <circle
+                                  key={i}
+                                  cx={cx}
+                                  cy={cy}
+                                  r={8 - i * 2}
+                                  fill={COL.white}
+                                  fillOpacity="0.34"
+                                />
+                              );
+                            })}
+                          </g>
+                        )}
+
+                        {/* Glass dome specular highlight */}
+                        <path
+                          d="M 52 80 A 92 92 0 0 1 132 30"
+                          fill="none"
+                          stroke={COL.white}
+                          strokeOpacity="0.18"
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </button>
+
+                    {/* Mood badge (tappable mode switch) */}
+                    <button
+                      type="button"
+                      onClick={toggleFunMode}
+                      title="Tap to switch between Capybara and Hydro Ball"
+                      className="absolute bottom-[68px] left-1/2 flex h-[32px] w-[140px] -translate-x-1/2 items-center justify-center rounded-full border-2 font-mono text-[13px] font-bold tracking-wider transition-colors duration-300 cursor-pointer"
+                      style={{ backgroundColor: theme.cardBg, borderColor: moodColor, color: moodColor }}
+                    >
+                      {moodLabel(companion.mood)}
+                    </button>
+                    <div className="pointer-events-none absolute bottom-[42px] left-0 right-0 text-center font-mono text-[11px] tracking-widest" style={{ color: COL.sec }}>
+                      {funMode === 'buddy' ? 'TAP PET · BADGE MODE' : 'TAP SPLASH · BADGE MODE'}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
 
-            {/* Bottom page indicator dots */}
-            <div className="pointer-events-none absolute bottom-[14px] left-1/2 flex -translate-x-1/2 gap-[8px]">
-              {[0, 1, 2, 3, 4].map((i) => (
+            {/* Bottom page indicator dots (6 pages) */}
+            <div className="pointer-events-none absolute bottom-[14px] left-1/2 flex -translate-x-1/2 gap-[6px]">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
                 <span
                   key={i}
                   className="h-[8px] w-[8px] rounded-full transition-colors duration-300"
@@ -1055,18 +1576,106 @@ export function GaugeDisplay({
                 style={{ opacity: fadeOverlayOpacity }}
               />
             )}
+
+            {/* 3.0s Renault Nouvel'R Boot Welcome Animation overlay (tap to skip) */}
+            {bootAnim.active && (() => {
+              const nouvelRPath =
+                'M17.463 11.99l-4.097-7.692-.924 1.707 3.213 5.985-5.483 10.283L4.69 11.99 11.096 0H9.27L2.882 11.99 9.269 24h1.807zm3.655 0L14.711 0h-1.807L6.517 11.99l4.117 7.712.904-1.707-3.193-6.005 5.463-10.263L19.29 11.99 12.904 24h1.807Z';
+              const logoScale = 5.4 * (bootAnim.scalePct / 100);
+              const glintX = 12 + bootAnim.glintPos * 12;
+              return (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onBootSkip();
+                  }}
+                  aria-label="Skip boot animation"
+                  className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black cursor-pointer"
+                  style={{ opacity: bootAnim.overlayOpa }}
+                >
+                  <svg viewBox="0 0 466 466" className="h-full w-full">
+                    <defs>
+                      <clipPath id="nouvelRClip">
+                        <path d={nouvelRPath} />
+                      </clipPath>
+                      <linearGradient id="nouvelRSheen" x1="0" y1="0" x2="1" y2="0.35">
+                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                        <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    {/* Outer charging ring */}
+                    <circle
+                      cx="233"
+                      cy="233"
+                      r="159"
+                      fill="none"
+                      stroke={theme.track}
+                      strokeWidth="8"
+                    />
+                    <path
+                      d={describeArc(233, 233, 159, -90, Math.max(1, (bootAnim.ringPct / 100) * 359.9))}
+                      fill="none"
+                      stroke={theme.accent}
+                      strokeWidth="8"
+                      strokeLinecap="round"
+                    />
+                    {/* Official 2021 Renault Nouvel'R flat interlocking diamond emblem */}
+                    <g transform={`translate(233 209) scale(${logoScale.toFixed(3)}) translate(-12 -12)`}>
+                      <path d={nouvelRPath} fill="#D8DFEA" />
+                      {bootAnim.glintPos > -0.95 && bootAnim.glintPos < 0.95 && (
+                        <g clipPath="url(#nouvelRClip)">
+                          <polygon
+                            points={`${glintX - 4.5},26 ${glintX + 1.5},-2 ${glintX + 7.5},-2 ${glintX + 1.5},26`}
+                            fill="url(#nouvelRSheen)"
+                          />
+                        </g>
+                      )}
+                    </g>
+                    {/* Wordmark */}
+                    <text
+                      x="233"
+                      y="324"
+                      textAnchor="middle"
+                      fill={COL.white}
+                      fillOpacity={bootAnim.textOpa}
+                      fontSize="28"
+                      fontWeight="800"
+                      letterSpacing="4"
+                      fontFamily="sans-serif"
+                    >
+                      KOLEOS II
+                    </text>
+                    <text
+                      x="233"
+                      y="350"
+                      textAnchor="middle"
+                      fill={theme.accent}
+                      fillOpacity={bootAnim.textOpa}
+                      fontSize="14"
+                      fontWeight="600"
+                      letterSpacing="3"
+                      fontFamily="monospace"
+                    >
+                      CMF1 · 2.0L
+                    </text>
+                  </svg>
+                </button>
+              );
+            })()}
           </div>
         </div>
       </div>
 
       {/* Subtle page switcher underneath bezel */}
-      <div className="mt-2.5 flex items-center gap-1.5 lg:mt-5">
-        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 OTA'].map((label, i) => (
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 lg:mt-5">
+        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 OTA', 'P6 FUN'].map((label, i) => (
           <button
             key={label}
             type="button"
             onClick={() => onPageChange(i)}
-            className="rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition cursor-pointer ring-1"
+            className="rounded-lg px-2 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition cursor-pointer ring-1"
             style={
               page === i
                 ? {

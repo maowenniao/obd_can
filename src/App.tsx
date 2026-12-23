@@ -9,6 +9,15 @@ import {
   axp2101DecodeBattery,
   axp2101PolicyAllowsCharging,
 } from './firmware/axp2101';
+import {
+  createCompanion,
+  evalBootAnim,
+  FunMode,
+  KOLEOS_BOOT_DURATION_MS,
+  petCompanion,
+  splashCompanion,
+  stepCompanion,
+} from './firmware/companion';
 import { demoFill } from './firmware/demo';
 import { createFsm, fsmOnCan, fsmTick, FsmState } from './firmware/fsm';
 import { createFuelFilter, fuelPush, fuelTick, fuelView } from './firmware/fuel';
@@ -91,6 +100,31 @@ function playChime880() {
   }
 }
 
+function playPetChirp() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    const t0 = ctx.currentTime;
+    osc.frequency.setValueAtTime(620, t0);
+    osc.frequency.exponentialRampToValueAtTime(980, t0 + 0.08);
+    osc.frequency.setValueAtTime(760, t0 + 0.11);
+    osc.frequency.exponentialRampToValueAtTime(1180, t0 + 0.19);
+    gain.gain.setValueAtTime(0.06, t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.22);
+    osc.onended = () => ctx.close();
+  } catch {
+    // Ignore audio lock before gesture
+  }
+}
+
 export function App() {
   const [page, setPage] = useState(0);
   const [simMode, setSimMode] = useState<SimMode>('demo');
@@ -138,6 +172,9 @@ export function App() {
   const injectedHoldRef = useRef<boolean>(false);
   const otaTimerRef = useRef<number | null>(null);
   const otaApTimerRef = useRef<number | null>(null);
+  const companionRef = useRef(createCompanion());
+  const bootStartRef = useRef<number>(performance.now());
+  const bootSkippedRef = useRef<boolean>(false);
 
   const simModeRef = useRef(simMode);
   simModeRef.current = simMode;
@@ -155,15 +192,15 @@ export function App() {
 
   const [, setTick] = useState(0);
 
-  // Keyboard arrow navigation between P1–P5
+  // Keyboard arrow navigation between P1–P6
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'SELECT') {
         return;
       }
-      if (e.key === 'ArrowRight') setPage((p) => Math.min(4, p + 1));
+      if (e.key === 'ArrowRight') setPage((p) => Math.min(5, p + 1));
       else if (e.key === 'ArrowLeft') setPage((p) => Math.max(0, p - 1));
-      else if (e.key >= '1' && e.key <= '5') setPage(Number(e.key) - 1);
+      else if (e.key >= '1' && e.key <= '6') setPage(Number(e.key) - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -279,6 +316,16 @@ export function App() {
       }
 
       fsmTick(fsm, nowMs);
+
+      // Update P6 buddy / hydro water ball spring physics at 20 Hz
+      stepCompanion(
+        companionRef.current,
+        0.05,
+        t.latG,
+        t.lonG,
+        t.speedKmh.valid ? t.speedKmh.value : 0,
+        t.imuValid,
+      );
 
       // Update G-meter 7-point fading trail ~every 80ms
       if (t.imuValid && nowMs - lastSampleRef.current >= 80) {
@@ -595,6 +642,32 @@ export function App() {
     dispBriRef.current < 0
       ? computeTargetBrightness(telemRef.current, hourLocal).targetPct
       : dispBriRef.current;
+  const bootElapsed = bootSkippedRef.current
+    ? KOLEOS_BOOT_DURATION_MS
+    : Math.max(0, performance.now() - bootStartRef.current);
+  const bootAnim = evalBootAnim(bootElapsed);
+
+  const handleBootSkip = () => {
+    bootSkippedRef.current = true;
+    setTick((n) => (n + 1) % 1000000);
+  };
+
+  const handleReplayBoot = () => {
+    bootSkippedRef.current = false;
+    bootStartRef.current = performance.now();
+    setPage(0);
+    setTick((n) => (n + 1) % 1000000);
+  };
+
+  const handleOrbInteract = (mode: FunMode) => {
+    if (mode === 'buddy') {
+      petCompanion(companionRef.current);
+      if (soundRef.current) playPetChirp();
+    } else {
+      splashCompanion(companionRef.current);
+    }
+    setTick((n) => (n + 1) % 1000000);
+  };
 
   return (
     <div className="min-h-screen w-full bg-[#05070A] text-white flex flex-col lg:h-dvh lg:overflow-hidden">
@@ -641,6 +714,10 @@ export function App() {
             onOtaUrl={handleOtaUrl}
             onOtaStop={handleOtaStop}
             onOtaCycleSource={handleOtaCycleSource}
+            companion={companionRef.current}
+            onOrbInteract={handleOrbInteract}
+            bootAnim={bootAnim}
+            onBootSkip={handleBootSkip}
           />
         </div>
 
@@ -691,6 +768,7 @@ export function App() {
           themeOverride={themeOverride}
           onThemeOverrideChange={(patch) => setThemeOverride((prev) => ({ ...prev, ...patch }))}
           brightnessPct={currentBrightnessPct}
+          onReplayBoot={handleReplayBoot}
         />
         </div>
       </main>

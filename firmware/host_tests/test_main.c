@@ -1,4 +1,5 @@
 #include "axp2101_decode.h"
+#include "koleos_companion.h"
 #include "koleos_demo.h"
 #include "koleos_fsm.h"
 #include "koleos_fuel.h"
@@ -1157,6 +1158,86 @@ static void test_theme_and_brightness_decoders(void)
     CHECK(t.dimmer_pct.valid);
 }
 
+static void test_companion_and_boot(void)
+{
+    koleos_boot_state_t bs;
+    koleos_boot_eval(0, &bs);
+    CHECK(bs.active);
+    CHECK(bs.ring_pct == 0u);
+    CHECK(bs.scale_pct == 68u);
+    CHECK(bs.text_opa == 0u);
+    CHECK(bs.overlay_opa == 255u);
+
+    koleos_boot_eval(1000, &bs);
+    CHECK(bs.active);
+    CHECK(bs.ring_pct == 100u);
+    CHECK(bs.scale_pct == 100u);
+    CHECK(bs.text_opa > 120u);
+    CHECK(bs.overlay_opa == 255u);
+
+    koleos_boot_eval(2650, &bs);
+    CHECK(bs.active);
+    CHECK(bs.overlay_opa > 0u && bs.overlay_opa < 255u);
+
+    koleos_boot_eval(KOLEOS_BOOT_DURATION_MS, &bs);
+    CHECK(!bs.active);
+    CHECK(bs.overlay_opa == 0u);
+
+    /* KBA1 SD card boot animation header validation */
+    uint8_t kba_ok[12] = {'K', 'B', 'A', '1', 200, 0, 200, 0, 20, 0, 30, 0};
+    koleos_kba_header_t hdr;
+    CHECK(koleos_kba_validate_header(kba_ok, sizeof(kba_ok), KOLEOS_BOOT_PSRAM_MAX, &hdr));
+    CHECK(hdr.width == 200u && hdr.height == 200u && hdr.fps == 20u && hdr.frame_count == 30u);
+    CHECK(hdr.frame_bytes == 80000u && hdr.total_bytes == 2400000u);
+
+    uint8_t kba_bad_magic[12] = {'B', 'A', 'D', '1', 200, 0, 200, 0, 20, 0, 10, 0};
+    CHECK(!koleos_kba_validate_header(kba_bad_magic, sizeof(kba_bad_magic), KOLEOS_BOOT_PSRAM_MAX, &hdr));
+
+    uint8_t kba_too_big[12] = {'K', 'B', 'A', '1', 210, 1, 210, 1, 20, 0, 30, 0}; /* 466x466x2x30 > 3.5MB */
+    CHECK(!koleos_kba_validate_header(kba_too_big, sizeof(kba_too_big), KOLEOS_BOOT_PSRAM_MAX, &hdr));
+    CHECK(!koleos_kba_validate_header(kba_ok, 8, KOLEOS_BOOT_PSRAM_MAX, &hdr));
+
+    /* Companion damped-spring physics & mood state machine */
+    koleos_companion_t c;
+    koleos_companion_init(&c);
+    CHECK(c.mood == KOLEOS_MOOD_CALM);
+
+    /* Stationary for > 3 s becomes SLEEPY */
+    for (int i = 0; i < 80; ++i) {
+        koleos_companion_step(&c, 0.05f, 0.0f, 0.0f, 0.0f, true);
+    }
+    CHECK(c.mood == KOLEOS_MOOD_SLEEPY);
+    CHECK(strcmp(koleos_mood_label(c.mood), "SLEEPY") == 0);
+
+    /* Hard braking pitches buddy downward and triggers BRAKE mood */
+    koleos_companion_step(&c, 0.05f, 0.0f, -0.7f, 40.0f, true);
+    CHECK(c.mood == KOLEOS_MOOD_BRAKE);
+    CHECK(c.y > 0.0f);
+
+    /* Strong lateral cornering pushes buddy opposite to turn & sloshes liquid */
+    for (int i = 0; i < 15; ++i) {
+        koleos_companion_step(&c, 0.04f, 0.9f, 0.1f, 60.0f, true);
+    }
+    CHECK(c.mood == KOLEOS_MOOD_SPORT);
+    CHECK(c.x < -0.1f);
+    CHECK(c.slosh_deg < -5.0f);
+
+    /* Clamping keeps position bounded under extreme NaN/Inf inputs */
+    koleos_companion_step(&c, 0.05f, 99.0f, -99.0f, NAN, true);
+    CHECK(isfinite(c.x) && isfinite(c.y) && sqrtf(c.x * c.x + c.y * c.y) <= 0.87f);
+
+    /* Petting Capybara triggers HAPPY mood, bounce hop, and settles back to CALM */
+    koleos_companion_pet(&c);
+    CHECK(c.pet_count == 1u && c.mood == KOLEOS_MOOD_HAPPY && c.hop_vel < -1.0f);
+    koleos_companion_step(&c, 0.05f, 0.0f, 0.0f, 0.0f, true);
+    CHECK(c.mood == KOLEOS_MOOD_HAPPY && c.hop_y < -0.05f);
+    CHECK(strcmp(koleos_mood_label(c.mood), "HAPPY!") == 0);
+
+    /* Tapping hydro ball triggers splash impulse */
+    koleos_companion_splash(&c);
+    CHECK(fabsf(c.slosh_vel) > 50.0f);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -1175,6 +1256,7 @@ int main(void)
     test_axp2101_decode_and_format();
     test_axp2101_power_policy();
     test_theme_and_brightness_decoders();
+    test_companion_and_boot();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

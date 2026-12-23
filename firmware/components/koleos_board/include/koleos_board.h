@@ -1,6 +1,7 @@
 #pragma once
 
 #include "axp2101_decode.h"
+#include "koleos_companion.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -65,6 +66,13 @@ void koleos_board_copy_battery(axp2101_battery_t *out);
 axp2101_power_policy_t koleos_board_apply_power_policy(bool engine_off);
 axp2101_power_policy_t koleos_board_power_policy(void);
 int koleos_board_hour_local(void); /* 0-23, or -1 if RTC unavailable */
+typedef struct {
+    koleos_kba_header_t header;
+    uint8_t *frames; /* PSRAM-allocated RGB565 frames; NULL if absent */
+} koleos_boot_anim_t;
+
+bool koleos_board_load_boot_anim(koleos_boot_anim_t *out);
+void koleos_board_free_boot_anim(koleos_boot_anim_t *anim);
 bool koleos_board_lock(void);
 void koleos_board_unlock(void);
 

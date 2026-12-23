@@ -4,6 +4,7 @@
 #include "bsp/esp-bsp.h"
 #include "lvgl.h"
 #include "esp_codec_dev.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
@@ -13,6 +14,8 @@
 
 #include <math.h>
 #include <stdatomic.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static const char *TAG = "koleos_board";
@@ -125,6 +128,101 @@ static void chime_task(void *arg)
         s_codec_open = false;
         xSemaphoreGive(s_spk_mux);
     }
+}
+
+bool koleos_board_load_boot_anim(koleos_boot_anim_t *out)
+{
+    uint8_t hdr_buf[KOLEOS_KBA_HEADER_BYTES];
+    char path[64];
+    FILE *f = NULL;
+    uint8_t *frames = NULL;
+    bool ok = false;
+
+    if (out == NULL) {
+        return false;
+    }
+    memset(out, 0, sizeof(*out));
+
+#ifdef BSP_SD_MOUNT_POINT
+    if (bsp_sdcard_mount() != ESP_OK) {
+        ESP_LOGI(TAG, "No SD card mounted; using built-in boot animation");
+        return false;
+    }
+    snprintf(path, sizeof(path), "%.48s/boot.kba", BSP_SD_MOUNT_POINT);
+    f = fopen(path, "rb");
+    if (f == NULL) {
+        ESP_LOGI(TAG, "SD card ready; %s not found, using built-in boot animation", path);
+        goto cleanup;
+    }
+    if (fread(hdr_buf, 1, sizeof(hdr_buf), f) != sizeof(hdr_buf)) {
+        ESP_LOGW(TAG, "Boot animation header truncated");
+        goto cleanup;
+    }
+    if (!koleos_kba_validate_header(hdr_buf, sizeof(hdr_buf), KOLEOS_BOOT_PSRAM_MAX, &out->header)) {
+        ESP_LOGW(TAG, "Boot animation header invalid or exceeds PSRAM budget");
+        goto cleanup;
+    }
+    frames = (uint8_t *)heap_caps_malloc(out->header.total_bytes,
+                                         MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (frames == NULL) {
+        ESP_LOGW(TAG, "PSRAM alloc failed for %lu-byte boot animation",
+                 (unsigned long)out->header.total_bytes);
+        goto cleanup;
+    }
+    {
+        size_t offset = 0;
+        while (offset < out->header.total_bytes) {
+            size_t want = out->header.total_bytes - offset;
+            if (want > 16384u) {
+                want = 16384u;
+            }
+            size_t got = fread(frames + offset, 1, want, f);
+            if (got == 0) {
+                ESP_LOGW(TAG, "Boot animation read short at %u/%lu bytes",
+                         (unsigned)offset, (unsigned long)out->header.total_bytes);
+                goto cleanup;
+            }
+            offset += got;
+        }
+    }
+    out->frames = frames;
+    frames = NULL;
+    ok = true;
+    ESP_LOGI(TAG, "Loaded SD boot animation %ux%u %u frames @%u fps (%lu B PSRAM)",
+             (unsigned)out->header.width, (unsigned)out->header.height,
+             (unsigned)out->header.frame_count, (unsigned)out->header.fps,
+             (unsigned long)out->header.total_bytes);
+
+cleanup:
+    if (f != NULL) {
+        fclose(f);
+    }
+    if (frames != NULL) {
+        free(frames);
+    }
+    /* Unmount immediately after boot read to reclaim ~20 KB internal SRAM for Wi-Fi OTA / audio. */
+    (void)bsp_sdcard_unmount();
+    if (!ok) {
+        memset(out, 0, sizeof(*out));
+    }
+#else
+    (void)hdr_buf;
+    (void)path;
+    (void)f;
+    (void)frames;
+#endif
+    return ok;
+}
+
+void koleos_board_free_boot_anim(koleos_boot_anim_t *anim)
+{
+    if (anim == NULL) {
+        return;
+    }
+    if (anim->frames != NULL) {
+        free(anim->frames);
+    }
+    memset(anim, 0, sizeof(*anim));
 }
 
 bool koleos_board_lock(void)

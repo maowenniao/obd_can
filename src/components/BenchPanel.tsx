@@ -5,6 +5,7 @@ import {
   Radio,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Terminal,
   Volume2,
   VolumeX,
@@ -173,6 +174,7 @@ interface BenchPanelProps {
   themeOverride: ThemeOverrideState;
   onThemeOverrideChange: (patch: Partial<ThemeOverrideState>) => void;
   brightnessPct: number;
+  onReplayBoot: () => void;
 }
 
 export function BenchPanel({
@@ -213,6 +215,7 @@ export function BenchPanel({
   themeOverride,
   onThemeOverrideChange,
   brightnessPct,
+  onReplayBoot,
 }: BenchPanelProps) {
   const [tab, setTab] = useState<'bench' | 'can' | 'ota'>('bench');
   const [canKind, setCanKind] = useState<'passive' | 'uds'>('passive');
@@ -241,6 +244,14 @@ export function BenchPanel({
             </span>
           </div>
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onReplayBoot}
+              title="Replay 3.0s Renault Nouvel'R boot animation"
+              className="rounded-md bg-white/5 p-1.5 text-[#8E9299] hover:text-white transition cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+            </button>
             <button
               type="button"
               onClick={onToggleSound}
