@@ -78,6 +78,40 @@ bool koleos_ota_json_escape(const char *in, char *out, size_t out_len);
 size_t koleos_ota_scan_normalize(koleos_ota_scan_ap_t *aps, size_t count, size_t keep_max);
 bool koleos_ota_scan_json(const koleos_ota_scan_ap_t *aps, size_t count, char *out, size_t out_len);
 
+typedef struct {
+    int year;
+    int month;
+    int day;
+    int hour;
+    int min;
+    int sec;
+    int dotw;
+} koleos_ota_datetime_t;
+
+bool koleos_ota_datetime_valid(const koleos_ota_datetime_t *dt);
+bool koleos_ota_parse_time_fields(const char *year_s, const char *month_s, const char *day_s,
+                                  const char *hour_s, const char *min_s, const char *sec_s,
+                                  const char *dotw_s, koleos_ota_datetime_t *out);
+
+typedef enum {
+    KOLEOS_TIME_SRC_NONE = 0,
+    KOLEOS_TIME_SRC_NTP,
+    KOLEOS_TIME_SRC_AP,
+} koleos_time_sync_src_t;
+
+typedef enum {
+    KOLEOS_TIME_NOT_SYNCED = 0,
+    KOLEOS_TIME_SYNCING,
+    KOLEOS_TIME_SYNCED_RTC,
+    KOLEOS_TIME_SYNCED_NTP,
+    KOLEOS_TIME_SYNCED_AP,
+} koleos_time_sync_state_t;
+
+koleos_time_sync_state_t koleos_ota_resolve_time_sync(bool rtc_valid, bool time_syncing,
+                                                      koleos_time_sync_src_t src);
+const char *koleos_ota_time_sync_label(koleos_time_sync_state_t st);
+bool koleos_ota_time_is_synced(koleos_time_sync_state_t st);
+
 #ifdef __cplusplus
 }
 #endif

@@ -3,6 +3,7 @@
 #include "koleos_fsm.h"
 #include "koleos_imu.h"
 #include "koleos_ota.h"
+#include "koleos_stats.h"
 #include "koleos_ui.h"
 
 #include "driver/gpio.h"
@@ -12,12 +13,14 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "nvs.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
 
 static const char *TAG = "koleos";
 
 static koleos_fsm_t s_fsm;
+static koleos_stats_t s_stats;
 static bool s_input_busy;
 
 static uint32_t now_ms(void)
@@ -25,9 +28,45 @@ static uint32_t now_ms(void)
     return (uint32_t)(esp_timer_get_time() / 1000);
 }
 
+static void load_stats_nvs(void)
+{
+    koleos_stats_init(&s_stats);
+    nvs_handle_t h = 0;
+    if (nvs_open("koleos", NVS_READONLY, &h) != ESP_OK) {
+        return;
+    }
+    koleos_stats_blob_t blob;
+    size_t len = sizeof(blob);
+    if (nvs_get_blob(h, "stats", &blob, &len) == ESP_OK && len == sizeof(blob)) {
+        if (!koleos_stats_import_blob(&s_stats, &blob)) {
+            koleos_stats_init(&s_stats);
+        }
+    }
+    nvs_close(h);
+}
+
+static void save_stats_nvs(bool force)
+{
+    if (!force && !s_stats.dirty) {
+        return;
+    }
+    nvs_handle_t h = 0;
+    if (nvs_open("koleos", NVS_READWRITE, &h) != ESP_OK) {
+        return;
+    }
+    koleos_stats_blob_t blob;
+    koleos_stats_export_blob(&s_stats, &blob);
+    if (nvs_set_blob(h, "stats", &blob, sizeof(blob)) == ESP_OK &&
+        nvs_commit(h) == ESP_OK) {
+        s_stats.dirty = false;
+    }
+    nvs_close(h);
+}
+
 static void enter_deep_sleep(void)
 {
     ESP_LOGI(TAG, "Preparing deep sleep, wake on GPIO %d CAN RX", KOLEOS_PIN_TWAI_RX);
+    save_stats_nvs(false);
     koleos_can_stop();
     koleos_board_pmu_prepare_sleep();
     gpio_reset_pin((gpio_num_t)KOLEOS_PIN_TWAI_RX);
@@ -51,10 +90,17 @@ static void ui_task(void *arg)
     uint32_t last_can_seen_ms = 0;
     uint64_t last_rx = 0;
     int hour = -1;
+    uint32_t date_ymd = 0;
     uint32_t last_hour_ms = 0;
+    uint32_t last_rtc_seq = 0;
+    uint32_t last_rtc_str_ms = 0;
+    bool rtc_str_init = false;
+    char rtc_str[32] = {0};
     bool hour_valid = false;
     uint32_t last_batt_ms = 0;
     bool batt_sampled = false;
+    uint32_t last_stats_save_ms = 0;
+    bool was_engine_off = false;
 
     while (1) {
         uint32_t t = now_ms();
@@ -94,10 +140,10 @@ static void ui_task(void *arg)
         /* Double safeguard: pause OBD battery charging as soon as the vehicle
          * shuts off (SUMMARY/FADE/SLEEP) if a healthy onboard Li-Po (>=20%) is
          * detected; deep sleep still triggers after the fade finishes. */
+        bool engine_off = (s_fsm.state == KOLEOS_FSM_SUMMARY ||
+                           s_fsm.state == KOLEOS_FSM_FADE ||
+                           s_fsm.state == KOLEOS_FSM_SLEEP);
         if (!s_input_busy) {
-            bool engine_off = (s_fsm.state == KOLEOS_FSM_SUMMARY ||
-                               s_fsm.state == KOLEOS_FSM_FADE ||
-                               s_fsm.state == KOLEOS_FSM_SLEEP);
             (void)koleos_board_apply_power_policy(engine_off);
         }
 
@@ -116,11 +162,40 @@ static void ui_task(void *arg)
             imu_ok = koleos_board_read_attitude(&att);
         }
 
-        if (!s_input_busy && (!hour_valid || (t - last_hour_ms) >= 45000u)) {
+        uint32_t rtc_seq = koleos_board_rtc_sync_seq();
+        if (!s_input_busy &&
+            (!hour_valid || rtc_seq != last_rtc_seq || (t - last_hour_ms) >= 45000u)) {
             hour = koleos_board_hour_local();
+            date_ymd = koleos_board_date_ymd();
             last_hour_ms = t;
             hour_valid = true;
         }
+        if (!s_input_busy &&
+            (!rtc_str_init || rtc_seq != last_rtc_seq || (t - last_rtc_str_ms) >= 500u)) {
+            if (!koleos_board_get_time_str(rtc_str, sizeof(rtc_str))) {
+                rtc_str[0] = '\0';
+            }
+            last_rtc_str_ms = t;
+            rtc_str_init = true;
+        }
+        if (!s_input_busy) {
+            last_rtc_seq = rtc_seq;
+        }
+
+        koleos_stats_tick(&s_stats, t, date_ymd,
+                          snap.telem.speed_kmh.valid, snap.telem.speed_kmh.value,
+                          snap.telem.rpm.valid, snap.telem.rpm.value);
+
+        if (koleos_ui_take_stats_reset()) {
+            koleos_stats_reset_today(&s_stats, date_ymd);
+            save_stats_nvs(true);
+            last_stats_save_ms = t;
+        } else if ((engine_off && !was_engine_off) ||
+                   (s_stats.dirty && (t - last_stats_save_ms) >= 30000u)) {
+            save_stats_nvs(false);
+            last_stats_save_ms = t;
+        }
+        was_engine_off = engine_off;
 
         koleos_ota_snapshot_t ota;
         koleos_ota_snapshot(&ota);
@@ -128,7 +203,8 @@ static void ui_task(void *arg)
         if (!s_input_busy && koleos_board_lock()) {
             s_input_busy = koleos_ui_input_busy();
             if (!s_input_busy) {
-                koleos_ui_tick(&snap, &s_fsm, &ota, att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour);
+                koleos_ui_tick(&snap, &s_fsm, &ota, &s_stats,
+                               att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour, rtc_str);
             }
             koleos_board_unlock();
         }
@@ -152,6 +228,7 @@ void app_main(void)
         nvs = nvs_flash_init();
     }
     ESP_ERROR_CHECK(nvs);
+    load_stats_nvs();
 
     ESP_LOGI(TAG, "Koleos II OBD gauge starting");
     koleos_fsm_init(&s_fsm);
@@ -167,6 +244,8 @@ void app_main(void)
     (void)esp_ota_mark_app_valid_cancel_rollback();
     if (!koleos_ota_init()) {
         ESP_LOGW(TAG, "OTA init failed; Wi-Fi remains off");
+    } else if (koleos_board_date_ymd() == 0u) {
+        koleos_ota_request_time_sync();
     }
     if (!koleos_imu_init()) {
         ESP_LOGW(TAG, "QMI8658 init failed");

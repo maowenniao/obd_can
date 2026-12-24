@@ -40,6 +40,20 @@ export const OTA_SOURCE_ORDER: OtaSource[] = [
   OtaSource.CUSTOM,
 ];
 
+export enum TimeSyncSrc {
+  NONE = 0,
+  NTP = 1,
+  AP = 2,
+}
+
+export enum TimeSyncState {
+  NOT_SYNCED = 0,
+  SYNCING = 1,
+  SYNCED_RTC = 2,
+  SYNCED_NTP = 3,
+  SYNCED_AP = 4,
+}
+
 export interface OtaSnapshot {
   state: OtaState;
   source: OtaSource;
@@ -49,6 +63,9 @@ export interface OtaSnapshot {
   progress: number;
   wifiOn: boolean;
   active: boolean;
+  timeSynced?: boolean;
+  timeSyncing?: boolean;
+  timeSyncSrc?: TimeSyncSrc;
 }
 
 export interface OtaScanAp {
@@ -251,4 +268,40 @@ export function otaScanNormalize(aps: OtaScanAp[], keepMax = KOLEOS_OTA_SCAN_KEE
 
 export function otaScanJson(aps: OtaScanAp[]): string {
   return JSON.stringify(otaScanNormalize(aps));
+}
+
+export function otaResolveTimeSync(
+  rtcValid: boolean,
+  timeSyncing = false,
+  src: TimeSyncSrc = TimeSyncSrc.NONE,
+): TimeSyncState {
+  if (timeSyncing) return TimeSyncState.SYNCING;
+  if (!rtcValid) return TimeSyncState.NOT_SYNCED;
+  if (src === TimeSyncSrc.NTP) return TimeSyncState.SYNCED_NTP;
+  if (src === TimeSyncSrc.AP) return TimeSyncState.SYNCED_AP;
+  return TimeSyncState.SYNCED_RTC;
+}
+
+export function otaTimeSyncLabel(st: TimeSyncState): string {
+  switch (st) {
+    case TimeSyncState.SYNCING:
+      return 'SYNCING TIME...';
+    case TimeSyncState.SYNCED_NTP:
+      return 'TIME SYNCED · NTP';
+    case TimeSyncState.SYNCED_AP:
+      return 'TIME SYNCED · AP';
+    case TimeSyncState.SYNCED_RTC:
+      return 'TIME SYNCED · RTC';
+    case TimeSyncState.NOT_SYNCED:
+    default:
+      return 'TIME NOT SYNCED';
+  }
+}
+
+export function otaTimeIsSynced(st: TimeSyncState): boolean {
+  return (
+    st === TimeSyncState.SYNCED_RTC ||
+    st === TimeSyncState.SYNCED_NTP ||
+    st === TimeSyncState.SYNCED_AP
+  );
 }

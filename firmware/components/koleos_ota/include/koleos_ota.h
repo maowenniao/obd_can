@@ -14,6 +14,8 @@ typedef struct {
     uint8_t progress;
     bool active;
     bool wifi_on;
+    bool time_syncing;
+    koleos_time_sync_src_t time_sync_src;
     char version[KOLEOS_OTA_VERSION_MAX];
     char slot[KOLEOS_OTA_SLOT_MAX];
     char status[KOLEOS_OTA_STATUS_MAX];
@@ -30,6 +32,7 @@ void koleos_ota_set_source(koleos_ota_source_t src);
 void koleos_ota_cycle_source(void);
 void koleos_ota_request_start_ap(void);
 void koleos_ota_request_start_url(void);
+void koleos_ota_request_time_sync(void);
 void koleos_ota_request_stop(void);
 void koleos_ota_stop(void);
 

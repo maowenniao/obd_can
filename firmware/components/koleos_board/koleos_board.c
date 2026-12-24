@@ -24,6 +24,8 @@ static bool s_display_ready;
 static uint8_t s_brightness = 0xFF;
 static pcf85063a_dev_t s_rtc;
 static bool s_rtc_ready;
+static SemaphoreHandle_t s_rtc_mux;
+static _Atomic uint32_t s_rtc_sync_seq;
 static axp2101_t s_pmu;
 static SemaphoreHandle_t s_pmu_mux;
 static axp2101_battery_t s_batt;
@@ -384,17 +386,137 @@ void koleos_board_pmu_prepare_sleep(void)
 
 int koleos_board_hour_local(void)
 {
-    if (!s_rtc_ready) {
+    if (!s_rtc_ready || s_rtc_mux == NULL) {
         return -1;
     }
     pcf85063a_datetime_t now = {0};
-    if (pcf85063a_get_time_date(&s_rtc, &now) != ESP_OK) {
+    if (xSemaphoreTake(s_rtc_mux, pdMS_TO_TICKS(20)) != pdTRUE) {
         return -1;
     }
-    if (now.hour > 23) {
+    esp_err_t err = pcf85063a_get_time_date(&s_rtc, &now);
+    xSemaphoreGive(s_rtc_mux);
+    if (err != ESP_OK || now.hour > 23) {
         return -1;
     }
     return (int)now.hour;
+}
+
+uint32_t koleos_board_date_ymd(void)
+{
+    if (!s_rtc_ready || s_rtc_mux == NULL) {
+        return 0u;
+    }
+    pcf85063a_datetime_t now = {0};
+    if (xSemaphoreTake(s_rtc_mux, pdMS_TO_TICKS(20)) != pdTRUE) {
+        return 0u;
+    }
+    esp_err_t err = pcf85063a_get_time_date(&s_rtc, &now);
+    xSemaphoreGive(s_rtc_mux);
+    if (err != ESP_OK) {
+        return 0u;
+    }
+    if (now.year < 2024u || now.month < 1u || now.month > 12u || now.day < 1u || now.day > 31u) {
+        return 0u;
+    }
+    return ((uint32_t)now.year * 10000u) + ((uint32_t)now.month * 100u) + (uint32_t)now.day;
+}
+
+bool koleos_board_set_datetime(int year, int month, int day, int hour, int min, int sec, int dotw)
+{
+    if (!s_rtc_ready || s_rtc_mux == NULL) {
+        return false;
+    }
+    if (year < 2024 || year > 2099 ||
+        month < 1 || month > 12 ||
+        day < 1 || day > 31 ||
+        hour < 0 || hour > 23 ||
+        min < 0 || min > 59 ||
+        sec < 0 || sec > 59) {
+        return false;
+    }
+    if (dotw < 0 || dotw > 6) {
+        dotw = 0;
+    }
+    pcf85063a_datetime_t dt = {
+        .year = (uint16_t)year,
+        .month = (uint8_t)month,
+        .day = (uint8_t)day,
+        .dotw = (uint8_t)dotw,
+        .hour = (uint8_t)hour,
+        .min = (uint8_t)min,
+        .sec = (uint8_t)sec,
+    };
+    if (xSemaphoreTake(s_rtc_mux, pdMS_TO_TICKS(50)) != pdTRUE) {
+        return false;
+    }
+    esp_err_t err = pcf85063a_set_time_date(&s_rtc, dt);
+    xSemaphoreGive(s_rtc_mux);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "PCF85063 set time failed: %s", esp_err_to_name(err));
+        return false;
+    }
+    atomic_fetch_add(&s_rtc_sync_seq, 1u);
+    ESP_LOGI(TAG, "PCF85063 synced: %04d-%02d-%02d %02d:%02d:%02d",
+             year, month, day, hour, min, sec);
+    return true;
+}
+
+bool koleos_board_get_datetime_str(char *buf, size_t buf_len)
+{
+    if (buf == NULL || buf_len == 0) {
+        return false;
+    }
+    buf[0] = '\0';
+    if (!s_rtc_ready || s_rtc_mux == NULL) {
+        return false;
+    }
+    pcf85063a_datetime_t now = {0};
+    if (xSemaphoreTake(s_rtc_mux, pdMS_TO_TICKS(20)) != pdTRUE) {
+        return false;
+    }
+    esp_err_t err = pcf85063a_get_time_date(&s_rtc, &now);
+    xSemaphoreGive(s_rtc_mux);
+    if (err != ESP_OK ||
+        now.year < 2024u || now.month < 1u || now.month > 12u ||
+        now.day < 1u || now.day > 31u || now.hour > 23u || now.min > 59u) {
+        return false;
+    }
+    snprintf(buf, buf_len, "%04u-%02u-%02u %02u:%02u",
+             (unsigned)now.year, (unsigned)now.month, (unsigned)now.day,
+             (unsigned)now.hour, (unsigned)now.min);
+    return true;
+}
+
+bool koleos_board_get_time_str(char *buf, size_t buf_len)
+{
+    if (buf == NULL || buf_len == 0) {
+        return false;
+    }
+    buf[0] = '\0';
+    if (!s_rtc_ready || s_rtc_mux == NULL) {
+        return false;
+    }
+    pcf85063a_datetime_t now = {0};
+    if (xSemaphoreTake(s_rtc_mux, pdMS_TO_TICKS(20)) != pdTRUE) {
+        return false;
+    }
+    esp_err_t err = pcf85063a_get_time_date(&s_rtc, &now);
+    xSemaphoreGive(s_rtc_mux);
+    if (err != ESP_OK ||
+        now.year < 2024u || now.month < 1u || now.month > 12u ||
+        now.day < 1u || now.day > 31u ||
+        now.hour > 23u || now.min > 59u || now.sec > 59u) {
+        return false;
+    }
+    snprintf(buf, buf_len, "%04u-%02u-%02u %02u:%02u:%02u",
+             (unsigned)now.year, (unsigned)now.month, (unsigned)now.day,
+             (unsigned)now.hour, (unsigned)now.min, (unsigned)now.sec);
+    return true;
+}
+
+uint32_t koleos_board_rtc_sync_seq(void)
+{
+    return atomic_load(&s_rtc_sync_seq);
 }
 
 bool koleos_board_init(void)
@@ -408,6 +530,9 @@ bool koleos_board_init(void)
     s_power_policy = AXP2101_PWR_ALLOW_CHARGE;
     if (s_pmu_mux == NULL) {
         s_pmu_mux = xSemaphoreCreateMutex();
+    }
+    if (s_rtc_mux == NULL) {
+        s_rtc_mux = xSemaphoreCreateMutex();
     }
 
     if (bsp_i2c_init() != ESP_OK) {

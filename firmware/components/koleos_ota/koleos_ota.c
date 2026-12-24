@@ -7,6 +7,7 @@
 #include "esp_https_ota.h"
 #include "esp_log.h"
 #include "esp_netif.h"
+#include "esp_netif_sntp.h"
 #include "esp_ota_ops.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -15,6 +16,7 @@
 #include "freertos/event_groups.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "koleos_board.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
@@ -23,6 +25,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/time.h>
+#include <time.h>
 
 static const char *TAG = "koleos_ota";
 
@@ -52,6 +56,7 @@ static const char *TAG = "koleos_ota";
 #define KOLEOS_OTA_REQ_AP          1
 #define KOLEOS_OTA_REQ_URL         2
 #define KOLEOS_OTA_REQ_STOP        3
+#define KOLEOS_OTA_REQ_TIME        4
 #define WIFI_GOT_IP_BIT            BIT0
 #define WIFI_FAIL_BIT              BIT1
 
@@ -64,6 +69,7 @@ static _Atomic bool s_active;
 static _Atomic bool s_flashing;
 static _Atomic bool s_abort;
 static _Atomic bool s_sta_connecting;
+static _Atomic bool s_sntp_synced;
 static _Atomic int s_req;
 static _Atomic int s_state;
 static _Atomic int s_ota_source;
@@ -110,6 +116,8 @@ static const char INDEX_HTML[] =
     "</style></head><body><main>"
     "<h1>KOLEOS OTA</h1>"
     "<p id='meta'>Loading...</p>"
+    "<div class='row'><p id='rtc' style='flex:1;margin:0'>RTC: --</p>"
+    "<button type='button' onclick='syncTime(false)' style='margin:0'>SYNC PHONE TIME</button></div>"
     "<div class='card'><label>Firmware .bin</label>"
     "<input id='fw' type='file' accept='.bin'>"
     "<button onclick='upload()'>UPLOAD AND FLASH</button>"
@@ -133,9 +141,20 @@ static const char INDEX_HTML[] =
     "<script>"
     "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
     "document.getElementById('meta').textContent=j.version+' · '+j.slot+' · '+j.state;"
+    "document.getElementById('rtc').textContent='RTC: '+(j.rtc||'NOT SET');"
     "document.getElementById('ssid').value=j.sta_ssid||'';"
     "document.getElementById('url').value=j.url||'';"
     "if(typeof j.src==='number'){document.getElementById('src').value=String(j.src);}}catch(e){}}"
+    "async function syncTime(autoMode){const d=new Date();if(d.getFullYear()<2024)return;"
+    "const b=new URLSearchParams();b.set('year',String(d.getFullYear()));"
+    "b.set('month',String(d.getMonth()+1));b.set('day',String(d.getDate()));"
+    "b.set('hour',String(d.getHours()));b.set('min',String(d.getMinutes()));"
+    "b.set('sec',String(d.getSeconds()));b.set('dotw',String(d.getDay()));"
+    "try{const r=await fetch('/time',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
+    "const t=await r.text();"
+    "if(r.ok){document.getElementById('rtc').textContent='RTC: '+t.replace('SYNCED ','')+' (SYNCED)';}"
+    "else if(!autoMode){document.getElementById('rtc').textContent='RTC: SYNC FAILED';}}"
+    "catch(e){if(!autoMode)document.getElementById('rtc').textContent='RTC: SYNC FAILED';}}"
     "function fillNets(list){const sel=document.getElementById('nets');"
     "sel.innerHTML='';const first=document.createElement('option');first.value='';"
     "first.textContent=list.length?('Select network ('+list.length+')'):'No networks found';"
@@ -166,7 +185,7 @@ static const char INDEX_HTML[] =
     "b.set('src',document.getElementById('src').value);"
     "const r=await fetch('/config',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
     "document.getElementById('msg').textContent=r.ok?'SAVED':'SAVE FAILED';}"
-    "refresh();scanWifi();"
+    "refresh();syncTime(true);scanWifi();"
     "</script></main></body></html>";
 
 static void copy_trunc(char *dst, size_t dst_len, const char *src)
@@ -215,6 +234,19 @@ static void set_status(koleos_ota_state_t state, const char *status, const char 
     }
     xSemaphoreTake(s_mux, portMAX_DELAY);
     set_status_locked(state, status, info);
+    xSemaphoreGive(s_mux);
+}
+
+static void set_time_sync_state(bool syncing, int src_update)
+{
+    if (s_mux == NULL) {
+        return;
+    }
+    xSemaphoreTake(s_mux, portMAX_DELAY);
+    s_snap.time_syncing = syncing;
+    if (src_update >= 0) {
+        s_snap.time_sync_src = (koleos_time_sync_src_t)src_update;
+    }
     xSemaphoreGive(s_mux);
 }
 
@@ -783,16 +815,62 @@ static esp_err_t root_get(httpd_req_t *req)
 static esp_err_t status_get(httpd_req_t *req)
 {
     koleos_ota_snapshot_t snap;
-    char json[768];
+    char rtc[24];
+    char json[832];
     koleos_ota_snapshot(&snap);
+    if (!koleos_board_get_datetime_str(rtc, sizeof(rtc))) {
+        rtc[0] = '\0';
+    }
     snprintf(json, sizeof(json),
              "{\"state\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"progress\":%u,"
-             "\"sta_ssid\":\"%s\",\"url\":\"%s\",\"src\":%d,\"src_label\":\"%s\"}",
+             "\"sta_ssid\":\"%s\",\"url\":\"%s\",\"src\":%d,\"src_label\":\"%s\",\"rtc\":\"%s\"}",
              koleos_ota_state_label(snap.state), snap.version, snap.slot,
              (unsigned)snap.progress, s_sta_ssid, s_ota_url,
-             (int)snap.source, koleos_ota_source_label(snap.source));
+             (int)snap.source, koleos_ota_source_label(snap.source), rtc);
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
+}
+
+static esp_err_t time_post(httpd_req_t *req)
+{
+    char body[256];
+    char year_s[16], month_s[8], day_s[8], hour_s[8], min_s[8], sec_s[8], dotw_s[8];
+    koleos_ota_datetime_t dt;
+    char resp[80];
+    int got;
+
+    if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad time body");
+        return ESP_FAIL;
+    }
+    got = httpd_req_recv(req, body, req->content_len);
+    if (got <= 0) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Recv failed");
+        return ESP_FAIL;
+    }
+    body[got] = '\0';
+    year_s[0] = month_s[0] = day_s[0] = hour_s[0] = min_s[0] = sec_s[0] = dotw_s[0] = '\0';
+    (void)form_get(body, "year", year_s, sizeof(year_s));
+    (void)form_get(body, "month", month_s, sizeof(month_s));
+    (void)form_get(body, "day", day_s, sizeof(day_s));
+    (void)form_get(body, "hour", hour_s, sizeof(hour_s));
+    (void)form_get(body, "min", min_s, sizeof(min_s));
+    (void)form_get(body, "sec", sec_s, sizeof(sec_s));
+    (void)form_get(body, "dotw", dotw_s, sizeof(dotw_s));
+
+    if (!koleos_ota_parse_time_fields(year_s, month_s, day_s, hour_s, min_s, sec_s, dotw_s, &dt)) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid datetime");
+        return ESP_FAIL;
+    }
+    if (!koleos_board_set_datetime(dt.year, dt.month, dt.day, dt.hour, dt.min, dt.sec, dt.dotw)) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "RTC unavailable");
+        return ESP_FAIL;
+    }
+    set_time_sync_state(false, (int)KOLEOS_TIME_SRC_AP);
+    snprintf(resp, sizeof(resp), "SYNCED %04d-%02d-%02d %02d:%02d",
+             dt.year, dt.month, dt.day, dt.hour, dt.min);
+    httpd_resp_set_type(req, "text/plain");
+    return httpd_resp_send(req, resp, HTTPD_RESP_USE_STRLEN);
 }
 
 static esp_err_t config_post(httpd_req_t *req)
@@ -973,6 +1051,7 @@ static bool http_start(void)
     httpd_uri_t scan = {.uri = "/scan", .method = HTTP_GET, .handler = scan_get};
     httpd_uri_t ota = {.uri = "/ota", .method = HTTP_POST, .handler = ota_post};
     httpd_uri_t config = {.uri = "/config", .method = HTTP_POST, .handler = config_post};
+    httpd_uri_t time_uri = {.uri = "/time", .method = HTTP_POST, .handler = time_post};
 
     cfg.server_port = 80;
     cfg.stack_size = 10240;
@@ -993,7 +1072,8 @@ static bool http_start(void)
         httpd_register_uri_handler(s_httpd, &status) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &scan) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &ota) != ESP_OK ||
-        httpd_register_uri_handler(s_httpd, &config) != ESP_OK) {
+        httpd_register_uri_handler(s_httpd, &config) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &time_uri) != ESP_OK) {
         http_stop();
         return false;
     }
@@ -1046,18 +1126,90 @@ static bool start_softap(void)
     return http_start();
 }
 
-static bool start_sta(void)
+static void sntp_sync_cb(struct timeval *tv)
+{
+    (void)tv;
+    atomic_store(&s_sntp_synced, true);
+}
+
+static bool sntp_sync_single(const char *server, uint32_t timeout_ms)
+{
+    esp_sntp_config_t cfg = ESP_NETIF_SNTP_DEFAULT_CONFIG(server);
+    cfg.sync_cb = sntp_sync_cb;
+    atomic_store(&s_sntp_synced, false);
+    if (esp_netif_sntp_init(&cfg) != ESP_OK) {
+        return false;
+    }
+    uint32_t elapsed = 0;
+    bool ok = false;
+    while (elapsed < timeout_ms && !atomic_load(&s_abort)) {
+        uint32_t step = timeout_ms - elapsed;
+        if (step > 250u) {
+            step = 250u;
+        }
+        if (esp_netif_sntp_sync_wait(pdMS_TO_TICKS(step)) == ESP_OK ||
+            atomic_load(&s_sntp_synced)) {
+            ok = true;
+            break;
+        }
+        elapsed += step;
+    }
+    esp_netif_sntp_deinit();
+    return ok;
+}
+
+static bool sntp_sync_to_rtc(uint32_t timeout_ms)
+{
+    time_t now = 0;
+    struct tm tm_info = {0};
+
+    setenv("TZ", "CST-8", 1);
+    tzset();
+
+    uint32_t half = timeout_ms / 2u;
+    if (half < 1000u) {
+        half = timeout_ms;
+    }
+    bool synced = sntp_sync_single("ntp.aliyun.com", half);
+    if (!synced && !atomic_load(&s_abort)) {
+        uint32_t rem = (timeout_ms > half) ? (timeout_ms - half) : timeout_ms;
+        synced = sntp_sync_single("pool.ntp.org", rem);
+    }
+    if (!synced) {
+        return false;
+    }
+    time(&now);
+    localtime_r(&now, &tm_info);
+    if (!koleos_board_set_datetime(
+            tm_info.tm_year + 1900,
+            tm_info.tm_mon + 1,
+            tm_info.tm_mday,
+            tm_info.tm_hour,
+            tm_info.tm_min,
+            tm_info.tm_sec,
+            tm_info.tm_wday)) {
+        return false;
+    }
+    set_time_sync_state(false, (int)KOLEOS_TIME_SRC_NTP);
+    return true;
+}
+
+static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
 {
     wifi_config_t cfg;
     EventBits_t bits;
 
     load_config();
     if (!koleos_ota_ssid_valid(s_sta_ssid)) {
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI IN AP");
+        if (set_err_status) {
+            set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI IN AP");
+        }
         return false;
     }
     if (!koleos_ota_sta_password_valid(s_sta_pass)) {
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "Bad station password");
+        if (set_err_status) {
+            set_status(KOLEOS_OTA_ERROR, "ERROR", "Bad station password");
+        }
         return false;
     }
     if (!net_stack_init()) {
@@ -1093,19 +1245,30 @@ static bool start_sta(void)
         set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
         return false;
     }
-    set_status(KOLEOS_OTA_CONNECTING, "CONNECTING", s_sta_ssid);
+    if (set_err_status) {
+        set_status(KOLEOS_OTA_CONNECTING, "CONNECTING", s_sta_ssid);
+    } else {
+        set_status(KOLEOS_OTA_CONNECTING, "CONNECTING", "Syncing RTC...");
+    }
 
     bits = xEventGroupWaitBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT, pdTRUE, pdFALSE,
-                               pdMS_TO_TICKS(KOLEOS_OTA_STA_TIMEOUT_MS));
+                               pdMS_TO_TICKS(timeout_ms));
     if (atomic_load(&s_abort)) {
         set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
         return false;
     }
     if ((bits & WIFI_GOT_IP_BIT) == 0) {
-        set_status(KOLEOS_OTA_ERROR, "ERROR", "Wi-Fi connect timeout");
+        if (set_err_status) {
+            set_status(KOLEOS_OTA_ERROR, "ERROR", "Wi-Fi connect timeout");
+        }
         return false;
     }
     return true;
+}
+
+static bool start_sta(void)
+{
+    return start_sta_ex(KOLEOS_OTA_STA_TIMEOUT_MS, true);
 }
 
 static bool run_url_ota_single(const char *url, size_t idx, size_t total,
@@ -1369,6 +1532,9 @@ static void worker_task(void *arg)
                 continue;
             }
             if (start_sta()) {
+                set_time_sync_state(true, -1);
+                (void)sntp_sync_to_rtc(2500u);
+                set_time_sync_state(false, -1);
                 if (!run_url_ota()) {
                     int st = atomic_load(&s_state);
                     if (st != (int)KOLEOS_OTA_DONE && st != (int)KOLEOS_OTA_REBOOTING) {
@@ -1384,6 +1550,22 @@ static void worker_task(void *arg)
             } else {
                 wifi_shutdown();
             }
+        } else if (req == KOLEOS_OTA_REQ_TIME) {
+            if (!koleos_ota_ssid_valid(s_sta_ssid) ||
+                !koleos_ota_sta_password_valid(s_sta_pass) ||
+                atomic_load(&s_abort)) {
+                set_time_sync_state(false, -1);
+                set_status(KOLEOS_OTA_IDLE, "IDLE", "Wi-Fi off");
+                continue;
+            }
+            set_time_sync_state(true, -1);
+            if (start_sta_ex(7000u, false) && !atomic_load(&s_abort)) {
+                (void)sntp_sync_to_rtc(3500u);
+            }
+            set_time_sync_state(false, -1);
+            wifi_shutdown();
+            set_progress(0);
+            set_status(KOLEOS_OTA_IDLE, "IDLE", "Wi-Fi off");
         }
     }
 }
@@ -1499,6 +1681,17 @@ void koleos_ota_request_start_ap(void)
 void koleos_ota_request_start_url(void)
 {
     post_req(KOLEOS_OTA_REQ_URL);
+}
+
+void koleos_ota_request_time_sync(void)
+{
+    if (!atomic_load(&s_inited) || atomic_load(&s_active)) {
+        return;
+    }
+    if (!koleos_ota_ssid_valid(s_sta_ssid)) {
+        return;
+    }
+    post_req(KOLEOS_OTA_REQ_TIME);
 }
 
 void koleos_ota_request_stop(void)

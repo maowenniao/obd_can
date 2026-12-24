@@ -6,6 +6,7 @@
 #include "koleos_imu_math.h"
 #include "koleos_ota_logic.h"
 #include "koleos_protocol.h"
+#include "koleos_stats.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -1238,6 +1239,102 @@ static void test_companion_and_boot(void)
     CHECK(fabsf(c.slosh_vel) > 50.0f);
 }
 
+static void test_daily_driving_stats(void)
+{
+    koleos_stats_t s;
+    koleos_stats_init(&s);
+    CHECK(s.count == 0u);
+
+    /* 72 km/h = 20 m/s for 10 seconds -> 200 m, 10 s, 1 trip, max 72.0 km/h */
+    uint32_t t = 1000u;
+    koleos_stats_tick(&s, t, 20261223u, true, 72.0f, true, 2000.0f);
+    for (int i = 0; i < 10; ++i) {
+        t += 1000u;
+        koleos_stats_tick(&s, t, 20261223u, true, 72.0f, true, 2000.0f);
+    }
+    const koleos_day_stat_t *today = koleos_stats_today(&s);
+    CHECK(today != NULL);
+    CHECK(today->ymd == 20261223u);
+    CHECK(today->drive_sec == 10u);
+    CHECK(today->distance_m >= 199u && today->distance_m <= 201u);
+    CHECK(today->max_speed_x10 == 720u);
+    CHECK(today->trips == 1u);
+    CHECK(fabsf(koleos_stats_avg_kmh(today) - 72.0f) < 1.0f);
+
+    /* Roll over across 8 days -> retains latest 7 days */
+    for (uint32_t d = 1u; d <= 8u; ++d) {
+        t += 1000u;
+        koleos_stats_tick(&s, t, 20261223u + d, true, 36.0f, true, 1500.0f);
+    }
+    CHECK(s.count == KOLEOS_STATS_DAYS);
+    CHECK(s.days[0].ymd == 20261225u);
+    CHECK(s.days[6].ymd == 20261231u);
+
+    /* Blob export / import round-trip */
+    koleos_stats_blob_t blob;
+    koleos_stats_export_blob(&s, &blob);
+    koleos_stats_t s2;
+    CHECK(koleos_stats_import_blob(&s2, &blob));
+    CHECK(s2.count == KOLEOS_STATS_DAYS);
+    CHECK(s2.days[6].distance_m == s.days[6].distance_m);
+
+    blob.magic = 0x12345678u;
+    CHECK(!koleos_stats_import_blob(&s2, &blob));
+
+    /* Reset today clears only latest day */
+    koleos_stats_reset_today(&s, 20261231u);
+    CHECK(koleos_stats_today(&s)->distance_m == 0u);
+    CHECK(koleos_stats_today(&s)->drive_sec == 0u);
+}
+
+static void test_ota_time_sync_helpers(void)
+{
+    koleos_ota_datetime_t dt;
+
+    /* Valid leap day 2024-02-29 & normal dates */
+    CHECK(koleos_ota_parse_time_fields("2024", "2", "29", "23", "59", "59", "4", &dt));
+    CHECK(dt.year == 2024 && dt.month == 2 && dt.day == 29);
+    CHECK(dt.hour == 23 && dt.min == 59 && dt.sec == 59 && dt.dotw == 4);
+
+    /* Non-leap year 2025-02-29 and April 31 rejected */
+    CHECK(!koleos_ota_parse_time_fields("2025", "2", "29", "12", "0", "0", "0", &dt));
+    CHECK(!koleos_ota_parse_time_fields("2026", "4", "31", "12", "0", "0", "0", &dt));
+
+    /* Optional dotw defaults cleanly to 0; out-of-range dotw rejected */
+    CHECK(koleos_ota_parse_time_fields("2026", "12", "23", "0", "5", "9", NULL, &dt));
+    CHECK(dt.dotw == 0);
+    CHECK(!koleos_ota_parse_time_fields("2026", "12", "23", "0", "5", "9", "7", &dt));
+
+    /* Reject bad year, hour, non-numeric, empty */
+    CHECK(!koleos_ota_parse_time_fields("2023", "12", "23", "10", "0", "0", "0", &dt));
+    CHECK(!koleos_ota_parse_time_fields("2026", "12", "23", "24", "0", "0", "0", &dt));
+    CHECK(!koleos_ota_parse_time_fields("2026", "12a", "23", "10", "0", "0", "0", &dt));
+    CHECK(!koleos_ota_parse_time_fields("", "12", "23", "10", "0", "0", "0", &dt));
+    CHECK(!koleos_ota_datetime_valid(NULL));
+
+    /* Time sync status resolution and display labels */
+    CHECK(koleos_ota_resolve_time_sync(false, true, KOLEOS_TIME_SRC_NONE) == KOLEOS_TIME_SYNCING);
+    CHECK(koleos_ota_resolve_time_sync(true, true, KOLEOS_TIME_SRC_AP) == KOLEOS_TIME_SYNCING);
+    CHECK(!koleos_ota_time_is_synced(KOLEOS_TIME_SYNCING));
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCING), "SYNCING TIME...") == 0);
+
+    CHECK(koleos_ota_resolve_time_sync(false, false, KOLEOS_TIME_SRC_NONE) == KOLEOS_TIME_NOT_SYNCED);
+    CHECK(!koleos_ota_time_is_synced(KOLEOS_TIME_NOT_SYNCED));
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_NOT_SYNCED), "TIME NOT SYNCED") == 0);
+
+    CHECK(koleos_ota_resolve_time_sync(true, false, KOLEOS_TIME_SRC_NONE) == KOLEOS_TIME_SYNCED_RTC);
+    CHECK(koleos_ota_time_is_synced(KOLEOS_TIME_SYNCED_RTC));
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_RTC), "TIME SYNCED · RTC") == 0);
+
+    CHECK(koleos_ota_resolve_time_sync(true, false, KOLEOS_TIME_SRC_NTP) == KOLEOS_TIME_SYNCED_NTP);
+    CHECK(koleos_ota_time_is_synced(KOLEOS_TIME_SYNCED_NTP));
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_NTP), "TIME SYNCED · NTP") == 0);
+
+    CHECK(koleos_ota_resolve_time_sync(true, false, KOLEOS_TIME_SRC_AP) == KOLEOS_TIME_SYNCED_AP);
+    CHECK(koleos_ota_time_is_synced(KOLEOS_TIME_SYNCED_AP));
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_AP), "TIME SYNCED · AP") == 0);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -1257,6 +1354,8 @@ int main(void)
     test_axp2101_power_policy();
     test_theme_and_brightness_decoders();
     test_companion_and_boot();
+    test_daily_driving_stats();
+    test_ota_time_sync_helpers();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

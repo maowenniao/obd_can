@@ -4,6 +4,7 @@
 #include "koleos_companion.h"
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -66,6 +67,11 @@ void koleos_board_copy_battery(axp2101_battery_t *out);
 axp2101_power_policy_t koleos_board_apply_power_policy(bool engine_off);
 axp2101_power_policy_t koleos_board_power_policy(void);
 int koleos_board_hour_local(void); /* 0-23, or -1 if RTC unavailable */
+uint32_t koleos_board_date_ymd(void); /* YYYYMMDD, or 0 if RTC date unavailable */
+bool koleos_board_set_datetime(int year, int month, int day, int hour, int min, int sec, int dotw);
+bool koleos_board_get_datetime_str(char *buf, size_t buf_len);
+bool koleos_board_get_time_str(char *buf, size_t buf_len);
+uint32_t koleos_board_rtc_sync_seq(void);
 typedef struct {
     koleos_kba_header_t header;
     uint8_t *frames; /* PSRAM-allocated RGB565 frames; NULL if absent */

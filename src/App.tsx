@@ -37,6 +37,7 @@ import {
   otaUrlHost,
   OtaSnapshot,
   OtaState,
+  TimeSyncSrc,
 } from './firmware/ota';
 import {
   createVehicleTelemetry,
@@ -58,6 +59,14 @@ import {
   updateTripMax,
   VehicleTelemetry,
 } from './firmware/protocol';
+import {
+  createDrivingStats,
+  DrivingStatsState,
+  localYmd,
+  resetTodayDrivingStats,
+  saveDrivingStats,
+  stepDrivingStats,
+} from './firmware/stats';
 import { computeTargetBrightness } from './firmware/theme';
 
 const INITIAL_MANUAL: ManualState = {
@@ -155,6 +164,9 @@ export function App() {
     progress: 0,
     wifiOn: false,
     active: false,
+    timeSynced: true,
+    timeSyncing: false,
+    timeSyncSrc: TimeSyncSrc.NONE,
   });
 
   const [frameLog, setFrameLog] = useState<FrameLogEntry[]>([]);
@@ -175,6 +187,8 @@ export function App() {
   const companionRef = useRef(createCompanion());
   const bootStartRef = useRef<number>(performance.now());
   const bootSkippedRef = useRef<boolean>(false);
+  const statsRef = useRef<DrivingStatsState>(createDrivingStats(true));
+  const lastStatsSaveRef = useRef<number>(0);
 
   const simModeRef = useRef(simMode);
   simModeRef.current = simMode;
@@ -192,15 +206,15 @@ export function App() {
 
   const [, setTick] = useState(0);
 
-  // Keyboard arrow navigation between P1–P6
+  // Keyboard arrow navigation between P1–P7
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'SELECT') {
         return;
       }
-      if (e.key === 'ArrowRight') setPage((p) => Math.min(5, p + 1));
-      else if (e.key === 'ArrowLeft') setPage((p) => Math.max(0, p - 1));
-      else if (e.key >= '1' && e.key <= '6') setPage(Number(e.key) - 1);
+      if (e.key === 'ArrowRight') setPage((p) => (p + 1) % 7);
+      else if (e.key === 'ArrowLeft') setPage((p) => (p + 6) % 7);
+      else if (e.key >= '1' && e.key <= '7') setPage(Number(e.key) - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -327,6 +341,21 @@ export function App() {
         t.imuValid,
       );
 
+      // Accumulate daily driving duration & mileage (mirrors koleos_stats.c)
+      const statsChanged = stepDrivingStats(
+        statsRef.current,
+        nowMs,
+        localYmd(),
+        mode !== 'offline' && t.speedKmh.valid,
+        t.speedKmh.value,
+        mode !== 'offline' && t.rpm.valid,
+        t.rpm.value,
+      );
+      if (statsChanged && nowMs - lastStatsSaveRef.current >= 5000) {
+        saveDrivingStats(statsRef.current);
+        lastStatsSaveRef.current = nowMs;
+      }
+
       // Update G-meter 7-point fading trail ~every 80ms
       if (t.imuValid && nowMs - lastSampleRef.current >= 80) {
         lastSampleRef.current = nowMs;
@@ -376,7 +405,7 @@ export function App() {
 
   const handleOtaAp = useCallback(() => {
     clearOtaTimer();
-    setPage(4);
+    setPage(6);
     setOta((prev) => ({
       ...prev,
       state: OtaState.STARTING,
@@ -396,6 +425,9 @@ export function App() {
           progress: 0,
           wifiOn: true,
           active: true,
+          timeSynced: true,
+          timeSyncing: false,
+          timeSyncSrc: TimeSyncSrc.AP,
         };
       });
     }, 550);
@@ -416,7 +448,7 @@ export function App() {
 
   const handleOtaUrl = useCallback(() => {
     clearOtaTimer();
-    setPage(4);
+    setPage(6);
     const candidates = otaBuildCandidates(otaSource, otaUrl, DEFAULT_OTA_URL);
     if (!otaSsidValid(otaSsid) || candidates.length === 0) {
       setOta((prev) => ({
@@ -444,7 +476,13 @@ export function App() {
       const host = otaUrlHost(candidates[candIdx]) || 'mirror';
       if (pct < 20) {
         pct += 8;
-        setOta((p) => ({ ...p, state: OtaState.CONNECTING, info: `Joining ${otaSsid}...`, progress: pct }));
+        setOta((p) => ({
+          ...p,
+          state: OtaState.CONNECTING,
+          info: `Joining ${otaSsid}...`,
+          progress: pct,
+          timeSyncing: pct >= 12,
+        }));
         return;
       }
       if (otaSimFailFirst && !failedOnce) {
@@ -458,6 +496,9 @@ export function App() {
             state: OtaState.DOWNLOADING,
             info: `${host} fail -> ${nextHost}`,
             progress: pct,
+            timeSynced: true,
+            timeSyncing: false,
+            timeSyncSrc: TimeSyncSrc.NTP,
           }));
           return;
         }
@@ -469,6 +510,7 @@ export function App() {
           progress: 0,
           wifiOn: false,
           active: false,
+          timeSyncing: false,
         }));
         return;
       }
@@ -480,6 +522,9 @@ export function App() {
           state: OtaState.DOWNLOADING,
           info: `${prefix}${host}`,
           progress: pct,
+          timeSynced: true,
+          timeSyncing: false,
+          timeSyncSrc: TimeSyncSrc.NTP,
         }));
       } else if (pct < 96) {
         setOta((p) => ({ ...p, state: OtaState.FLASHING, info: `Flash ${host}`, progress: pct }));
@@ -669,6 +714,11 @@ export function App() {
     setTick((n) => (n + 1) % 1000000);
   };
 
+  const handleResetTodayStats = () => {
+    resetTodayDrivingStats(statsRef.current, localYmd());
+    setTick((n) => (n + 1) % 1000000);
+  };
+
   return (
     <div className="min-h-screen w-full bg-[#05070A] text-white flex flex-col lg:h-dvh lg:overflow-hidden">
       {/* Compact top header */}
@@ -718,6 +768,8 @@ export function App() {
             onOrbInteract={handleOrbInteract}
             bootAnim={bootAnim}
             onBootSkip={handleBootSkip}
+            drivingStats={statsRef.current}
+            onResetTodayStats={handleResetTodayStats}
           />
         </div>
 

@@ -132,10 +132,12 @@ static uint32_t s_last_skin = 0xFFFFFFFFu;
 static float s_disp_bri = -1.0f;
 static int s_last_bri_sent = -1;
 
+#define KOLEOS_PAGE_COUNT 7
+
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
-static lv_obj_t *s_pages[6];
-static lv_obj_t *s_dots[6];
+static lv_obj_t *s_pages[KOLEOS_PAGE_COUNT];
+static lv_obj_t *s_dots[KOLEOS_PAGE_COUNT];
 static lv_obj_t *s_summary;
 static lv_obj_t *s_summary_bg;
 static lv_obj_t *s_fade;
@@ -205,6 +207,8 @@ static lv_obj_t *s_ota_src;
 static lv_obj_t *s_ota_ap;
 static lv_obj_t *s_ota_url;
 static lv_obj_t *s_ota_stop;
+static lv_obj_t *s_ota_rtc_lbl;
+static lv_obj_t *s_ota_rtc_val;
 static float s_trail_lat[7];
 static float s_trail_lon[7];
 static int s_trail_n;
@@ -245,6 +249,28 @@ static lv_obj_t *s_fun_bubble[3];
 static lv_obj_t *s_fun_badge;
 static lv_obj_t *s_fun_mood;
 static lv_obj_t *s_fun_hint;
+
+/* P7: Daily Driving Duration & Mileage Statistics (7-day rolling view) */
+static lv_obj_t *s_st_date;
+static lv_obj_t *s_st_dist;
+static lv_obj_t *s_st_time;
+static lv_obj_t *s_st_avg;
+static lv_obj_t *s_st_max;
+static lv_obj_t *s_st_week;
+static lv_obj_t *s_st_bar_btn[KOLEOS_STATS_DAYS];
+static lv_obj_t *s_st_bar_fill[KOLEOS_STATS_DAYS];
+static lv_obj_t *s_st_bar_lbl[KOLEOS_STATS_DAYS];
+static lv_obj_t *s_st_mode_btn;
+static lv_obj_t *s_st_reset_btn;
+static int s_st_sel_idx = -1; /* -1 = always follow latest/today */
+static bool s_st_metric_time; /* false = distance km, true = duration min */
+static bool s_st_reset_req;
+static bool s_st_reset_armed;
+static uint32_t s_st_reset_arm_ms;
+
+static bool s_edge_drag_active;
+static int s_edge_drag_page;
+static lv_point_t s_edge_drag_pt;
 
 /* Feature #5: 3.0 s Renault Nouvel'R boot welcome animation (procedural vector or SD boot.kba) */
 static lv_obj_t *s_boot_bg;
@@ -456,7 +482,7 @@ static lv_obj_t *make_arc(lv_obj_t *parent, lv_coord_t size, uint16_t start, uin
 
 static void update_page_dots(void)
 {
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         if (!s_dots[i]) {
             continue;
         }
@@ -753,9 +779,9 @@ static void apply_theme(const vehicle_telemetry_t *t)
 static void show_page(int page)
 {
     if (page < 0) {
-        page = 5;
+        page = KOLEOS_PAGE_COUNT - 1;
     }
-    if (page > 5) {
+    if (page >= KOLEOS_PAGE_COUNT) {
         page = 0;
     }
     s_page = page;
@@ -776,7 +802,7 @@ static void on_tile_changed(lv_event_t *e)
 {
     (void)e;
     lv_obj_t *tile = lv_tileview_get_tile_act(s_tv);
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         if (tile == s_pages[i]) {
             s_page = i;
             break;
@@ -787,7 +813,42 @@ static void on_tile_changed(lv_event_t *e)
 
 static void on_root_event(lv_event_t *e)
 {
-    if (lv_event_get_code(e) != LV_EVENT_CLICKED) {
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code == LV_EVENT_PRESSED) {
+        lv_indev_t *indev = lv_indev_get_act();
+        if (indev != NULL) {
+            lv_indev_get_point(indev, &s_edge_drag_pt);
+            s_edge_drag_page = s_page;
+            s_edge_drag_active = true;
+        }
+        return;
+    }
+    if (code == LV_EVENT_RELEASED) {
+        if (s_edge_drag_active) {
+            s_edge_drag_active = false;
+            lv_indev_t *indev = lv_indev_get_act();
+            if (indev != NULL && s_page == s_edge_drag_page) {
+                lv_point_t end_pt;
+                lv_indev_get_point(indev, &end_pt);
+                lv_coord_t dx = (lv_coord_t)(end_pt.x - s_edge_drag_pt.x);
+                lv_coord_t dy = (lv_coord_t)(end_pt.y - s_edge_drag_pt.y);
+                lv_coord_t adx = (dx < 0) ? (lv_coord_t)(-dx) : dx;
+                lv_coord_t ady = (dy < 0) ? (lv_coord_t)(-dy) : dy;
+                if (adx > 42 && adx > ady) {
+                    if (s_page == 0 && dx > 0) {
+                        show_page(KOLEOS_PAGE_COUNT - 1);
+                        return;
+                    }
+                    if (s_page == (KOLEOS_PAGE_COUNT - 1) && dx < 0) {
+                        show_page(0);
+                        return;
+                    }
+                }
+            }
+        }
+        return;
+    }
+    if (code != LV_EVENT_CLICKED) {
         return;
     }
     uint32_t now = lv_tick_get();
@@ -1342,6 +1403,14 @@ static void build_p5(lv_obj_t *page)
     lv_obj_set_size(s_ota_url, 118, 40);
     s_ota_stop = make_ota_btn(page, "STOP", COL_SEC, 0, 304, on_ota_stop);
     lv_obj_set_size(s_ota_stop, 118, 40);
+
+    s_ota_rtc_lbl = make_label(page, &lv_font_montserrat_12, COL_AMBER);
+    lv_label_set_text(s_ota_rtc_lbl, "TIME NOT SYNCED");
+    lv_obj_align(s_ota_rtc_lbl, LV_ALIGN_TOP_MID, 0, 362);
+
+    s_ota_rtc_val = make_label(page, &lv_font_montserrat_16, COL_AMBER);
+    lv_label_set_text(s_ota_rtc_val, "----/--/-- --:--:--");
+    lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 380);
 }
 
 static void on_fun_toggle(lv_event_t *e)
@@ -2209,7 +2278,7 @@ static lv_color_t ota_state_color(koleos_ota_state_t state)
     }
 }
 
-static void update_p5(const koleos_ota_snapshot_t *ota)
+static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str)
 {
     char buf[48];
     lv_color_t color;
@@ -2272,6 +2341,25 @@ static void update_p5(const koleos_ota_snapshot_t *ota)
         set_text_color(lv_obj_get_child(s_ota_stop, 0), COL_SEC);
         if (!lv_obj_has_state(s_ota_stop, LV_STATE_DISABLED)) {
             lv_obj_add_state(s_ota_stop, LV_STATE_DISABLED);
+        }
+    }
+
+    {
+        bool rtc_ok = (rtc_time_str != NULL && rtc_time_str[0] != '\0');
+        koleos_time_sync_state_t t_st =
+            koleos_ota_resolve_time_sync(rtc_ok, ota->time_syncing, ota->time_sync_src);
+        if (s_ota_rtc_lbl) {
+            set_label_text(s_ota_rtc_lbl, koleos_ota_time_sync_label(t_st));
+            set_text_color(s_ota_rtc_lbl, koleos_ota_time_is_synced(t_st) ? COL_OK : COL_AMBER);
+        }
+        if (s_ota_rtc_val) {
+            if (rtc_ok) {
+                set_label_text(s_ota_rtc_val, rtc_time_str);
+                set_text_color(s_ota_rtc_val, COL_WHITE);
+            } else {
+                set_label_text(s_ota_rtc_val, "----/--/-- --:--:--");
+                set_text_color(s_ota_rtc_val, COL_AMBER);
+            }
         }
     }
 }
@@ -2440,19 +2528,23 @@ void koleos_ui_init(void)
     s_pages[2] = lv_tileview_add_tile(s_tv, 2, 0, LV_DIR_HOR);
     s_pages[3] = lv_tileview_add_tile(s_tv, 3, 0, LV_DIR_HOR);
     s_pages[4] = lv_tileview_add_tile(s_tv, 4, 0, LV_DIR_HOR);
-    s_pages[5] = lv_tileview_add_tile(s_tv, 5, 0, LV_DIR_LEFT);
-    for (int i = 0; i < 6; ++i) {
+    s_pages[5] = lv_tileview_add_tile(s_tv, 5, 0, LV_DIR_HOR);
+    s_pages[6] = lv_tileview_add_tile(s_tv, 6, 0, LV_DIR_LEFT);
+    for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         style_plain(s_pages[i]);
         lv_obj_add_flag(s_pages[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(s_pages[i], on_root_event, LV_EVENT_CLICKED, NULL);
+        lv_obj_add_event_cb(s_pages[i], on_root_event, LV_EVENT_PRESSED, NULL);
+        lv_obj_add_event_cb(s_pages[i], on_root_event, LV_EVENT_RELEASED, NULL);
     }
     build_p1(s_pages[0]);
     build_p2(s_pages[1]);
     build_p3(s_pages[2]);
     build_p4(s_pages[3]);
-    build_p5(s_pages[4]);
-    build_p6(s_pages[5]);
-    for (int i = 0; i < 6; ++i) {
+    build_p6(s_pages[4]); /* P5: Capybara / Hydro Ball */
+    build_p7(s_pages[5]); /* P6: Daily Trip Stats */
+    build_p5(s_pages[6]); /* P7: OTA Update (Last) */
+    for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
         lv_obj_set_size(s_dots[i], 8, 8);
         lv_obj_set_style_radius(s_dots[i], LV_RADIUS_CIRCLE, 0);
@@ -2460,7 +2552,7 @@ void koleos_ui_init(void)
         lv_obj_set_style_bg_color(s_dots[i], COL_SEC, 0);
         lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID, (lv_coord_t)(i * 14 - 35), -16);
+        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID, (lv_coord_t)(i * 14 - 42), -16);
     }
     show_page(0);
 
@@ -2601,9 +2693,304 @@ static void update_crosshair(float pitch, float roll)
     lv_line_set_points(s_cross_v, s_cross_v_pts, 2);
 }
 
+static void on_st_bar_click(lv_event_t *e)
+{
+    int idx = (int)(intptr_t)lv_event_get_user_data(e);
+    if (idx >= 0 && idx < (int)KOLEOS_STATS_DAYS) {
+        s_st_sel_idx = idx;
+    }
+}
+
+static void on_st_mode_click(lv_event_t *e)
+{
+    (void)e;
+    s_st_metric_time = !s_st_metric_time;
+    if (s_st_mode_btn) {
+        set_label_text(lv_obj_get_child(s_st_mode_btn, 0),
+                       s_st_metric_time ? "VIEW: TIME" : "VIEW: KM");
+    }
+}
+
+static void on_st_reset_click(lv_event_t *e)
+{
+    (void)e;
+    uint32_t now = lv_tick_get();
+    if (!s_st_reset_armed || (now - s_st_reset_arm_ms) > 3000u) {
+        s_st_reset_armed = true;
+        s_st_reset_arm_ms = now;
+        if (s_st_reset_btn) {
+            set_border_color(s_st_reset_btn, COL_RED);
+            set_text_color(lv_obj_get_child(s_st_reset_btn, 0), COL_RED);
+            set_label_text(lv_obj_get_child(s_st_reset_btn, 0), "CONFIRM?");
+        }
+        return;
+    }
+    s_st_reset_armed = false;
+    s_st_reset_req = true;
+    s_st_sel_idx = -1;
+    if (s_st_reset_btn) {
+        set_border_color(s_st_reset_btn, COL_SEC);
+        set_text_color(lv_obj_get_child(s_st_reset_btn, 0), COL_SEC);
+        set_label_text(lv_obj_get_child(s_st_reset_btn, 0), "RESET DAY");
+    }
+}
+
+bool koleos_ui_take_stats_reset(void)
+{
+    bool r = s_st_reset_req;
+    s_st_reset_req = false;
+    return r;
+}
+
+static void build_p7(lv_obj_t *page)
+{
+    lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
+    lv_label_set_text(title, "TRIP STATS");
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
+
+    s_st_date = make_label(page, &lv_font_montserrat_14, s_theme.accent);
+    lv_label_set_text(s_st_date, "TODAY");
+    lv_obj_align(s_st_date, LV_ALIGN_TOP_MID, 0, 52);
+
+    /* Hero dual KPI row: Distance (left) | Drive Time (right) */
+    lv_obj_t *dist_cap = make_label(page, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(dist_cap, "DISTANCE");
+    lv_obj_set_pos(dist_cap, 92, 84);
+
+    s_st_dist = make_label(page, &lv_font_montserrat_28, COL_WHITE);
+    lv_label_set_text(s_st_dist, "0.0 km");
+    lv_obj_set_pos(s_st_dist, 92, 102);
+
+    lv_obj_t *sep = lv_obj_create(page);
+    lv_obj_set_size(sep, 1, 52);
+    lv_obj_set_style_bg_color(sep, lv_color_hex(0x1E293B), 0);
+    lv_obj_set_style_bg_opa(sep, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(sep, 0, 0);
+    lv_obj_clear_flag(sep, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_pos(sep, 233, 86);
+
+    lv_obj_t *time_cap = make_label(page, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(time_cap, "DRIVE TIME");
+    lv_obj_set_pos(time_cap, 250, 84);
+
+    s_st_time = make_label(page, &lv_font_montserrat_28, s_theme.accent);
+    lv_label_set_text(s_st_time, "0m");
+    lv_obj_set_pos(s_st_time, 250, 102);
+
+    /* 3-column secondary strip: AVG | MAX | 7D */
+    s_st_avg = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_st_avg, "AVG --");
+    lv_obj_set_pos(s_st_avg, 78, 154);
+
+    s_st_max = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_st_max, "MAX --");
+    lv_obj_set_pos(s_st_max, 184, 154);
+
+    s_st_week = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_st_week, "7D 0 km");
+    lv_obj_set_pos(s_st_week, 286, 154);
+
+    /* Mainstream 7-day vertical histogram bars */
+    lv_coord_t chart_x0 = 94;
+    lv_coord_t chart_y0 = 188;
+    lv_coord_t bar_w = 26;
+    lv_coord_t bar_h = 116;
+    lv_coord_t gap = 16;
+
+    for (int i = 0; i < (int)KOLEOS_STATS_DAYS; ++i) {
+        lv_coord_t bx = (lv_coord_t)(chart_x0 + i * (bar_w + gap));
+        lv_obj_t *track = lv_obj_create(page);
+        lv_obj_set_size(track, bar_w, bar_h);
+        lv_obj_set_pos(track, bx, chart_y0);
+        lv_obj_set_style_bg_color(track, lv_color_hex(0x131B29), 0);
+        lv_obj_set_style_bg_opa(track, LV_OPA_COVER, 0);
+        lv_obj_set_style_radius(track, 6, 0);
+        lv_obj_set_style_border_width(track, 0, 0);
+        lv_obj_set_style_pad_all(track, 0, 0);
+        lv_obj_clear_flag(track, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_add_flag(track, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(track, on_st_bar_click, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        s_st_bar_btn[i] = track;
+
+        lv_obj_t *fill = lv_obj_create(track);
+        lv_obj_set_size(fill, bar_w, 6);
+        lv_obj_align(fill, LV_ALIGN_BOTTOM_MID, 0, 0);
+        lv_obj_set_style_bg_color(fill, s_theme.accent, 0);
+        lv_obj_set_style_bg_opa(fill, LV_OPA_COVER, 0);
+        lv_obj_set_style_radius(fill, 6, 0);
+        lv_obj_set_style_border_width(fill, 0, 0);
+        lv_obj_clear_flag(fill, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_clear_flag(fill, LV_OBJ_FLAG_SCROLLABLE);
+        s_st_bar_fill[i] = fill;
+
+        lv_obj_t *lbl = make_label(page, &lv_font_montserrat_12, COL_SEC);
+        lv_label_set_text(lbl, "--");
+        lv_obj_set_width(lbl, 36);
+        lv_obj_set_style_text_align(lbl, LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_set_pos(lbl, (lv_coord_t)(bx - 5), (lv_coord_t)(chart_y0 + bar_h + 6));
+        s_st_bar_lbl[i] = lbl;
+    }
+
+    /* Bottom mode & reset actions */
+    s_st_mode_btn = lv_obj_create(page);
+    lv_obj_set_size(s_st_mode_btn, 118, 34);
+    lv_obj_set_pos(s_st_mode_btn, 108, 358);
+    lv_obj_set_style_bg_color(s_st_mode_btn, lv_color_hex(0x0D1117), 0);
+    lv_obj_set_style_bg_opa(s_st_mode_btn, LV_OPA_COVER, 0);
+    lv_obj_set_style_radius(s_st_mode_btn, 10, 0);
+    lv_obj_set_style_border_width(s_st_mode_btn, 1, 0);
+    lv_obj_set_style_border_color(s_st_mode_btn, s_theme.accent, 0);
+    lv_obj_clear_flag(s_st_mode_btn, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_st_mode_btn, on_st_mode_click, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *mlbl = make_label(s_st_mode_btn, &lv_font_montserrat_12, s_theme.accent);
+    lv_label_set_text(mlbl, "VIEW: KM");
+    lv_obj_center(mlbl);
+
+    s_st_reset_btn = lv_obj_create(page);
+    lv_obj_set_size(s_st_reset_btn, 118, 34);
+    lv_obj_set_pos(s_st_reset_btn, 240, 358);
+    lv_obj_set_style_bg_color(s_st_reset_btn, lv_color_hex(0x0D1117), 0);
+    lv_obj_set_style_bg_opa(s_st_reset_btn, LV_OPA_COVER, 0);
+    lv_obj_set_style_radius(s_st_reset_btn, 10, 0);
+    lv_obj_set_style_border_width(s_st_reset_btn, 1, 0);
+    lv_obj_set_style_border_color(s_st_reset_btn, COL_SEC, 0);
+    lv_obj_clear_flag(s_st_reset_btn, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_st_reset_btn, on_st_reset_click, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *rlbl = make_label(s_st_reset_btn, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(rlbl, "RESET DAY");
+    lv_obj_center(rlbl);
+}
+
+static void format_dur_short(uint32_t sec, char *out, size_t cap)
+{
+    uint32_t h = sec / 3600u;
+    uint32_t m = (sec % 3600u) / 60u;
+    if (h > 0u) {
+        snprintf(out, cap, "%luh %02lum", (unsigned long)h, (unsigned long)m);
+    } else {
+        snprintf(out, cap, "%lum", (unsigned long)m);
+    }
+}
+
+static void update_p7(const koleos_stats_t *st)
+{
+    if (st == NULL || st->count == 0u) {
+        return;
+    }
+
+    if (s_st_reset_armed && (lv_tick_get() - s_st_reset_arm_ms) > 3000u) {
+        s_st_reset_armed = false;
+        if (s_st_reset_btn) {
+            set_border_color(s_st_reset_btn, COL_SEC);
+            set_text_color(lv_obj_get_child(s_st_reset_btn, 0), COL_SEC);
+            set_label_text(lv_obj_get_child(s_st_reset_btn, 0), "RESET DAY");
+        }
+    }
+
+    int latest = (int)st->count - 1;
+    int active = (s_st_sel_idx >= 0 && s_st_sel_idx <= latest) ? s_st_sel_idx : latest;
+    const koleos_day_stat_t *d = &st->days[active];
+
+    char buf[48];
+    if (active == latest) {
+        if (d->ymd != 0u) {
+            unsigned mo = (unsigned)((d->ymd / 100u) % 100u);
+            unsigned dy = (unsigned)(d->ymd % 100u);
+            snprintf(buf, sizeof(buf), "TODAY  %02u/%02u  (%u TRIPS)", mo, dy, (unsigned)d->trips);
+        } else {
+            snprintf(buf, sizeof(buf), "TODAY  (%u TRIPS)", (unsigned)d->trips);
+        }
+    } else if (d->ymd != 0u) {
+        unsigned yr = (unsigned)(d->ymd / 10000u);
+        unsigned mo = (unsigned)((d->ymd / 100u) % 100u);
+        unsigned dy = (unsigned)(d->ymd % 100u);
+        snprintf(buf, sizeof(buf), "%04u-%02u-%02u  (%u TRIPS)", yr, mo, dy, (unsigned)d->trips);
+    } else {
+        snprintf(buf, sizeof(buf), "DAY %d  (%u TRIPS)", active + 1, (unsigned)d->trips);
+    }
+    set_label_text(s_st_date, buf);
+    set_text_color(s_st_date, s_theme.accent);
+
+    float dist_km = (float)d->distance_m / 1000.0f;
+    snprintf(buf, sizeof(buf), "%.1f km", dist_km);
+    set_label_text(s_st_dist, buf);
+
+    format_dur_short(d->drive_sec, buf, sizeof(buf));
+    set_label_text(s_st_time, buf);
+    set_text_color(s_st_time, s_theme.accent);
+
+    float avg = koleos_stats_avg_kmh(d);
+    if (avg > 0.1f) {
+        snprintf(buf, sizeof(buf), "AVG %u", (unsigned)lroundf(avg));
+    } else {
+        snprintf(buf, sizeof(buf), "AVG --");
+    }
+    set_label_text(s_st_avg, buf);
+
+    if (d->max_speed_x10 > 0u) {
+        snprintf(buf, sizeof(buf), "MAX %u", (unsigned)((d->max_speed_x10 + 5u) / 10u));
+    } else {
+        snprintf(buf, sizeof(buf), "MAX --");
+    }
+    set_label_text(s_st_max, buf);
+
+    uint32_t wk_dist = 0u, wk_sec = 0u;
+    koleos_stats_week_totals(st, &wk_dist, &wk_sec, NULL);
+    (void)wk_sec;
+    snprintf(buf, sizeof(buf), "7D %lu km", (unsigned long)((wk_dist + 500u) / 1000u));
+    set_label_text(s_st_week, buf);
+
+    uint32_t max_val = 1u;
+    for (int i = 0; i < (int)st->count && i < (int)KOLEOS_STATS_DAYS; ++i) {
+        uint32_t v = s_st_metric_time ? st->days[i].drive_sec : st->days[i].distance_m;
+        if (v > max_val) {
+            max_val = v;
+        }
+    }
+
+    int offset = (int)KOLEOS_STATS_DAYS - (int)st->count;
+    for (int slot = 0; slot < (int)KOLEOS_STATS_DAYS; ++slot) {
+        int di = slot - offset;
+        if (di < 0 || di >= (int)st->count) {
+            lv_obj_set_height(s_st_bar_fill[slot], 4);
+            lv_obj_align(s_st_bar_fill[slot], LV_ALIGN_BOTTOM_MID, 0, 0);
+            set_bg_color(s_st_bar_fill[slot], lv_color_hex(0x1E293B));
+            set_label_text(s_st_bar_lbl[slot], "--");
+            set_text_color(s_st_bar_lbl[slot], COL_SEC);
+            continue;
+        }
+        const koleos_day_stat_t *ds = &st->days[di];
+        uint32_t val = s_st_metric_time ? ds->drive_sec : ds->distance_m;
+        lv_coord_t h = (val == 0u) ? 4 : (lv_coord_t)(10 + ((uint64_t)val * 102u) / max_val);
+        if (h > 112) {
+            h = 112;
+        }
+        bool is_sel = (di == active);
+        lv_obj_set_height(s_st_bar_fill[slot], h);
+        lv_obj_align(s_st_bar_fill[slot], LV_ALIGN_BOTTOM_MID, 0, 0);
+        set_bg_color(s_st_bar_fill[slot], is_sel ? s_theme.accent : lv_color_hex(0x475569));
+
+        if (di == latest) {
+            snprintf(buf, sizeof(buf), "NOW");
+        } else if (ds->ymd != 0u) {
+            snprintf(buf, sizeof(buf), "%02u", (unsigned)(ds->ymd % 100u));
+        } else {
+            snprintf(buf, sizeof(buf), "D%d", di + 1);
+        }
+        set_label_text(s_st_bar_lbl[slot], buf);
+        set_text_color(s_st_bar_lbl[slot], is_sel ? s_theme.accent : COL_SEC);
+    }
+
+    if (s_st_mode_btn) {
+        set_border_color(s_st_mode_btn, s_theme.accent);
+        set_text_color(lv_obj_get_child(s_st_mode_btn, 0), s_theme.accent);
+    }
+}
+
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
-                    const koleos_ota_snapshot_t *ota, float roll_deg, float pitch_deg,
-                    bool imu_valid, int hour_local)
+                    const koleos_ota_snapshot_t *ota, const koleos_stats_t *stats,
+                    float roll_deg, float pitch_deg,
+                    bool imu_valid, int hour_local, const char *rtc_time_str)
 {
     const vehicle_telemetry_t *t;
     char buf[64];
@@ -2777,10 +3164,13 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         update_p4(t);
     }
     if (s_page == 4) {
-        update_p5(ota);
+        update_p6(t);
     }
     if (s_page == 5) {
-        update_p6(t);
+        update_p7(stats);
+    }
+    if (s_page == 6) {
+        update_p5(ota, rtc_time_str);
     }
 
     if (imu_valid) {

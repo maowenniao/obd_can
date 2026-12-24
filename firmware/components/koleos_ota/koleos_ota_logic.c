@@ -1,6 +1,7 @@
 #include "koleos_ota_logic.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static bool is_printable_ascii(unsigned char c)
@@ -446,4 +447,126 @@ bool koleos_ota_scan_json(const koleos_ota_scan_ap_t *aps, size_t count, char *o
     out[used++] = ']';
     out[used] = '\0';
     return true;
+}
+
+static int max_days_in_month(int year, int month)
+{
+    static const int days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int d;
+    if (month < 1 || month > 12) {
+        return 0;
+    }
+    d = days[month - 1];
+    if (month == 2 && ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))) {
+        d = 29;
+    }
+    return d;
+}
+
+bool koleos_ota_datetime_valid(const koleos_ota_datetime_t *dt)
+{
+    int max_d;
+    if (dt == NULL) {
+        return false;
+    }
+    if (dt->year < 2024 || dt->year > 2099 ||
+        dt->month < 1 || dt->month > 12 ||
+        dt->hour < 0 || dt->hour > 23 ||
+        dt->min < 0 || dt->min > 59 ||
+        dt->sec < 0 || dt->sec > 59 ||
+        dt->dotw < 0 || dt->dotw > 6) {
+        return false;
+    }
+    max_d = max_days_in_month(dt->year, dt->month);
+    return dt->day >= 1 && dt->day <= max_d;
+}
+
+static bool parse_strict_int(const char *s, int *out)
+{
+    char *end = NULL;
+    long val;
+    if (s == NULL || s[0] == '\0' || out == NULL) {
+        return false;
+    }
+    val = strtol(s, &end, 10);
+    if (end == s || *end != '\0' || val < -100000L || val > 100000L) {
+        return false;
+    }
+    *out = (int)val;
+    return true;
+}
+
+bool koleos_ota_parse_time_fields(const char *year_s, const char *month_s, const char *day_s,
+                                  const char *hour_s, const char *min_s, const char *sec_s,
+                                  const char *dotw_s, koleos_ota_datetime_t *out)
+{
+    koleos_ota_datetime_t dt = {0};
+    if (out == NULL) {
+        return false;
+    }
+    memset(out, 0, sizeof(*out));
+    if (!parse_strict_int(year_s, &dt.year) ||
+        !parse_strict_int(month_s, &dt.month) ||
+        !parse_strict_int(day_s, &dt.day) ||
+        !parse_strict_int(hour_s, &dt.hour) ||
+        !parse_strict_int(min_s, &dt.min) ||
+        !parse_strict_int(sec_s, &dt.sec)) {
+        return false;
+    }
+    if (dotw_s != NULL && dotw_s[0] != '\0') {
+        if (!parse_strict_int(dotw_s, &dt.dotw)) {
+            return false;
+        }
+    } else {
+        dt.dotw = 0;
+    }
+    if (!koleos_ota_datetime_valid(&dt)) {
+        return false;
+    }
+    *out = dt;
+    return true;
+}
+
+koleos_time_sync_state_t koleos_ota_resolve_time_sync(bool rtc_valid, bool time_syncing,
+                                                      koleos_time_sync_src_t src)
+{
+    if (time_syncing) {
+        return KOLEOS_TIME_SYNCING;
+    }
+    if (!rtc_valid) {
+        return KOLEOS_TIME_NOT_SYNCED;
+    }
+    switch (src) {
+    case KOLEOS_TIME_SRC_NTP:
+        return KOLEOS_TIME_SYNCED_NTP;
+    case KOLEOS_TIME_SRC_AP:
+        return KOLEOS_TIME_SYNCED_AP;
+    case KOLEOS_TIME_SRC_NONE:
+    default:
+        return KOLEOS_TIME_SYNCED_RTC;
+    }
+}
+
+const char *koleos_ota_time_sync_label(koleos_time_sync_state_t st)
+{
+    switch (st) {
+    case KOLEOS_TIME_SYNCING:
+        return "SYNCING TIME...";
+    case KOLEOS_TIME_SYNCED_NTP:
+        return "TIME SYNCED · NTP";
+    case KOLEOS_TIME_SYNCED_AP:
+        return "TIME SYNCED · AP";
+    case KOLEOS_TIME_SYNCED_RTC:
+        return "TIME SYNCED · RTC";
+    case KOLEOS_TIME_NOT_SYNCED:
+    default:
+        return "TIME NOT SYNCED";
+    }
+}
+
+bool koleos_ota_time_is_synced(koleos_time_sync_state_t st)
+{
+    return st == KOLEOS_TIME_SYNCED_RTC ||
+           st == KOLEOS_TIME_SYNCED_NTP ||
+           st == KOLEOS_TIME_SYNCED_AP;
 }

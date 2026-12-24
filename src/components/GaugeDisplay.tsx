@@ -10,7 +10,16 @@ import { BootAnimState, CompanionState, FunMode, moodLabel } from '../firmware/c
 import { KoleosFsm, FsmState } from '../firmware/fsm';
 import { FuelView } from '../firmware/fuel';
 import { imuClampG, imuTotalG, KOLEOS_IMU_DIAL_MAX_G } from '../firmware/imu';
-import { OtaSnapshot, otaSourceDisplay, OtaState, otaStateLabel } from '../firmware/ota';
+import {
+  otaResolveTimeSync,
+  OtaSnapshot,
+  otaSourceDisplay,
+  OtaState,
+  otaStateLabel,
+  otaTimeIsSynced,
+  otaTimeSyncLabel,
+  TimeSyncSrc,
+} from '../firmware/ota';
 import {
   gearLabel,
   KOLEOS_TIRE_FL,
@@ -20,6 +29,13 @@ import {
   KOLEOS_TPMS_OFFLINE_RAW,
   VehicleTelemetry,
 } from '../firmware/protocol';
+import {
+  dayAvgKmh,
+  DrivingStatsState,
+  formatDurationCompact,
+  formatYmdShort,
+  statsWeekTotals,
+} from '../firmware/stats';
 import { computeTargetBrightness, resolveTheme, ResolvedTheme } from '../firmware/theme';
 
 const COL = {
@@ -156,6 +172,8 @@ interface GaugeDisplayProps {
   onOrbInteract: (mode: FunMode) => void;
   bootAnim: BootAnimState;
   onBootSkip: () => void;
+  drivingStats: DrivingStatsState;
+  onResetTodayStats: () => void;
 }
 
 export function GaugeDisplay({
@@ -180,11 +198,17 @@ export function GaugeDisplay({
   onOrbInteract,
   bootAnim,
   onBootSkip,
+  drivingStats,
+  onResetTodayStats,
 }: GaugeDisplayProps) {
   const [funMode, setFunMode] = useState<FunMode>('buddy');
+  const [statsSelIdx, setStatsSelIdx] = useState<number>(-1);
+  const [statsViewTime, setStatsViewTime] = useState<boolean>(false);
+  const [statsResetArmed, setStatsResetArmed] = useState<boolean>(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
+  const statsResetTimerRef = useRef<number | null>(null);
 
   const theme = resolveTheme(t);
   const briInfo = computeTargetBrightness(t, hourLocal);
@@ -204,9 +228,9 @@ export function GaugeDisplay({
     const dy = e.clientY - start.y;
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       if (dx < 0) {
-        onPageChange(Math.min(5, page + 1));
+        onPageChange((page + 1) % 7);
       } else {
-        onPageChange(Math.max(0, page - 1));
+        onPageChange((page + 6) % 7);
       }
       return;
     }
@@ -344,9 +368,9 @@ export function GaugeDisplay({
             className="gauge-scale-layer absolute left-1/2 top-1/2 h-[466px] w-[466px] origin-center touch-pan-y cursor-grab active:cursor-grabbing bg-black"
           >
 
-            {/* Sliding 6-page tileview */}
+            {/* Sliding 7-page tileview */}
             <div
-              className="flex h-[466px] w-[2796px] transition-transform duration-300 ease-out"
+              className="flex h-[466px] w-[3262px] transition-transform duration-300 ease-out"
               style={{ transform: `translateX(-${page * 466}px)` }}
             >
               {/* ================= P1: MAIN (4 distinct Styles x 5 independent colors) ================= */}
@@ -903,119 +927,7 @@ export function GaugeDisplay({
                 </button>
               </div>
 
-              {/* ================= P5: OTA UPDATE ================= */}
-              <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
-                <div className="absolute left-0 right-0 top-[28px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
-                  OTA UPDATE
-                </div>
-                <div
-                  className="absolute left-0 right-0 top-[52px] text-center font-mono text-[14px]"
-                  style={{ color: COL.sec }}
-                >
-                  v{ota.version} · {ota.slot}
-                </div>
-
-                {/* Status badge (168x30, y=78) */}
-                <div
-                  className="absolute left-1/2 top-[78px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
-                  style={{
-                    backgroundColor: theme.cardBg,
-                    borderColor: otaStateColor(ota.state, theme.accent),
-                    color: otaStateColor(ota.state, theme.accent),
-                  }}
-                >
-                  {otaStateLabel(ota.state)}
-                </div>
-
-                {/* Info line (w=296, y=118) */}
-                <div
-                  className="absolute left-1/2 top-[118px] w-[296px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
-                  style={{ color: ota.wifiOn ? theme.accent : COL.sec }}
-                >
-                  {ota.info || 'Wi-Fi off'}
-                </div>
-
-                {/* Progress bar (240x18, y=148) */}
-                <div
-                  className="absolute left-1/2 top-[148px] h-[18px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[9px]"
-                  style={{ backgroundColor: theme.track }}
-                >
-                  <div
-                    className="h-full rounded-[9px] transition-all duration-200"
-                    style={{
-                      width: `${ota.progress}%`,
-                      backgroundColor:
-                        otaStateColor(ota.state, theme.accent) === COL.sec
-                          ? theme.accent
-                          : otaStateColor(ota.state, theme.accent),
-                    }}
-                  />
-                </div>
-                <div className="absolute left-0 right-0 top-[172px] text-center font-mono text-[16px] font-semibold text-white tabular-nums">
-                  {ota.progress}%
-                </div>
-
-                {/* Source selector (256x36, y=204) */}
-                <button
-                  type="button"
-                  disabled={ota.active}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOtaCycleSource();
-                  }}
-                  title="Tap to switch OTA download mirror or AUTO fallback"
-                  className="absolute left-1/2 top-[204px] flex h-[36px] w-[256px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold tracking-wide transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
-                  style={{
-                    backgroundColor: theme.cardBg,
-                    borderColor: ota.active ? COL.sec : theme.accent,
-                    color: ota.active ? COL.sec : theme.accent,
-                  }}
-                >
-                  SRC: {otaSourceDisplay(ota.source)}
-                </button>
-
-                {/* AP OTA / URL OTA / STOP buttons (118x40, y=252 & y=304) */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOtaAp();
-                  }}
-                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
-                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent, color: theme.accent }}
-                >
-                  AP OTA
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOtaUrl();
-                  }}
-                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
-                  style={{ backgroundColor: theme.cardBg, borderColor: COL.amber, color: COL.amber }}
-                >
-                  URL OTA
-                </button>
-                <button
-                  type="button"
-                  disabled={!ota.active}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOtaStop();
-                  }}
-                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
-                  style={{
-                    backgroundColor: theme.cardBg,
-                    borderColor: ota.active ? COL.red : COL.sec,
-                    color: ota.active ? COL.red : COL.sec,
-                  }}
-                >
-                  STOP
-                </button>
-              </div>
-
-              {/* ================= P6: CAPYBARA / HYDRO WATER BALL ================= */}
+              {/* ================= P5: CAPYBARA / HYDRO WATER BALL ================= */}
               {(() => {
                 const moodColor =
                   companion.mood === 'brake'
@@ -1525,11 +1437,347 @@ export function GaugeDisplay({
                   </div>
                 );
               })()}
+
+              {/* ================= P6: DAILY DRIVING STATS ================= */}
+              {(() => {
+                const days = drivingStats.days;
+                const latestIdx = Math.max(0, days.length - 1);
+                const activeIdx = statsSelIdx >= 0 && statsSelIdx <= latestIdx ? statsSelIdx : latestIdx;
+                const activeDay = days[activeIdx] ?? {
+                  ymd: 0,
+                  distanceM: 0,
+                  driveSec: 0,
+                  maxSpeedX10: 0,
+                  trips: 0,
+                };
+                const week = statsWeekTotals(drivingStats);
+                const avgKmh = dayAvgKmh(activeDay);
+                const distKm = activeDay.distanceM / 1000;
+                const weekKm = Math.round(week.distanceM / 1000);
+                const maxVal = Math.max(
+                  1,
+                  ...days.map((d) => (statsViewTime ? d.driveSec : d.distanceM)),
+                );
+                const paddedDays = [
+                  ...Array.from({ length: Math.max(0, 7 - days.length) }, () => null),
+                  ...days,
+                ];
+                const offset = 7 - days.length;
+
+                const handleResetClick = () => {
+                  if (!statsResetArmed) {
+                    setStatsResetArmed(true);
+                    if (statsResetTimerRef.current) window.clearTimeout(statsResetTimerRef.current);
+                    statsResetTimerRef.current = window.setTimeout(() => {
+                      setStatsResetArmed(false);
+                      statsResetTimerRef.current = null;
+                    }, 3000);
+                    return;
+                  }
+                  setStatsResetArmed(false);
+                  if (statsResetTimerRef.current) {
+                    window.clearTimeout(statsResetTimerRef.current);
+                    statsResetTimerRef.current = null;
+                  }
+                  setStatsSelIdx(-1);
+                  onResetTodayStats();
+                };
+
+                return (
+                  <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
+                    <div className="pt-[26px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
+                      TRIP STATS
+                    </div>
+                    <div
+                      className="mt-[2px] text-center font-mono text-[12px] font-semibold tracking-wider tabular-nums"
+                      style={{ color: theme.accent }}
+                    >
+                      {activeIdx === latestIdx
+                        ? `TODAY · ${formatYmdShort(activeDay.ymd)} · ${activeDay.trips} TRIPS`
+                        : `${formatYmdShort(activeDay.ymd)} · ${activeDay.trips} TRIPS`}
+                    </div>
+
+                    {/* Hero Dual KPI Split */}
+                    <div className="mx-auto mt-[14px] flex w-[312px] items-center justify-between px-2">
+                      <div className="flex-1 text-left">
+                        <div className="font-mono text-[11px] tracking-widest" style={{ color: COL.sec }}>
+                          DISTANCE
+                        </div>
+                        <div className="mt-0.5 font-sans text-[28px] font-extrabold leading-none tracking-tight text-white tabular-nums">
+                          {distKm.toFixed(1)}
+                          <span className="ml-1 font-mono text-[14px] font-semibold text-[#8E9299]">km</span>
+                        </div>
+                      </div>
+                      <div className="mx-3 h-[44px] w-px bg-white/10" aria-hidden="true" />
+                      <div className="flex-1 pl-2 text-left">
+                        <div className="font-mono text-[11px] tracking-widest" style={{ color: COL.sec }}>
+                          DRIVE TIME
+                        </div>
+                        <div
+                          className="mt-0.5 font-sans text-[28px] font-extrabold leading-none tracking-tight tabular-nums"
+                          style={{ color: theme.accent }}
+                        >
+                          {formatDurationCompact(activeDay.driveSec)}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Secondary 3-column summary strip */}
+                    <div className="mx-auto mt-[10px] flex w-[320px] items-center justify-between border-y border-white/10 py-1.5 px-2 font-mono text-[12px] tabular-nums text-[#8E9299]">
+                      <span>
+                        AVG <strong className="text-white font-semibold">{avgKmh > 0.1 ? Math.round(avgKmh) : '--'}</strong>
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        MAX{' '}
+                        <strong className="text-white font-semibold">
+                          {activeDay.maxSpeedX10 > 0 ? Math.round(activeDay.maxSpeedX10 / 10) : '--'}
+                        </strong>
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        7D <strong className="text-white font-semibold">{weekKm} km</strong>
+                      </span>
+                    </div>
+
+                    {/* 7-Day Activity Histogram */}
+                    <div className="mx-auto mt-[12px] flex w-[294px] items-end justify-between px-1">
+                      {paddedDays.map((ds, slot) => {
+                        const di = slot - offset;
+                        if (!ds || di < 0) {
+                          return (
+                            <div key={slot} className="flex flex-col items-center gap-1.5">
+                              <div className="flex h-[106px] w-[26px] items-end rounded-md bg-[#131B29]">
+                                <div className="h-[4px] w-full rounded-md bg-[#1E293B]" />
+                              </div>
+                              <span className="font-mono text-[11px] text-[#8E9299]">--</span>
+                            </div>
+                          );
+                        }
+                        const val = statsViewTime ? ds.driveSec : ds.distanceM;
+                        const fillPx = val <= 0 ? 4 : Math.max(10, Math.round((val / maxVal) * 102));
+                        const isSel = di === activeIdx;
+                        const dayText =
+                          di === latestIdx
+                            ? 'NOW'
+                            : ds.ymd > 0
+                              ? String(ds.ymd % 100).padStart(2, '0')
+                              : `D${di + 1}`;
+                        const topLabel = statsViewTime
+                          ? `${Math.round(ds.driveSec / 60)}m`
+                          : (ds.distanceM / 1000).toFixed(1);
+
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setStatsSelIdx(di)}
+                            title={`${formatYmdShort(ds.ymd)}: ${(ds.distanceM / 1000).toFixed(1)} km · ${formatDurationCompact(ds.driveSec)}`}
+                            className="group flex flex-col items-center gap-1 cursor-pointer focus:outline-none"
+                          >
+                            <span
+                              className="h-[14px] font-mono text-[10px] font-semibold tabular-nums transition-opacity"
+                              style={{
+                                color: isSel ? theme.accent : '#8E9299',
+                                opacity: isSel ? 1 : 0,
+                              }}
+                            >
+                              {topLabel}
+                            </span>
+                            <div className="flex h-[102px] w-[26px] items-end rounded-md bg-[#131B29] overflow-hidden ring-1 ring-white/5 group-hover:ring-white/20 transition">
+                              <div
+                                className="w-full rounded-md transition-all duration-300"
+                                style={{
+                                  height: `${fillPx}px`,
+                                  backgroundColor: isSel ? theme.accent : '#475569',
+                                }}
+                              />
+                            </div>
+                            <span
+                              className="font-mono text-[11px] font-semibold tabular-nums"
+                              style={{ color: isSel ? theme.accent : COL.sec }}
+                            >
+                              {dayText}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Bottom Controls */}
+                    <div className="mx-auto mt-[14px] flex w-[252px] items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setStatsViewTime((v) => !v)}
+                        className="h-[34px] w-[118px] rounded-[10px] border bg-[#0D1117] font-mono text-[11px] font-semibold tracking-wider transition hover:brightness-125 cursor-pointer"
+                        style={{ borderColor: theme.accent, color: theme.accent }}
+                      >
+                        {statsViewTime ? 'VIEW: TIME' : 'VIEW: KM'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleResetClick}
+                        className="h-[34px] w-[118px] rounded-[10px] border bg-[#0D1117] font-mono text-[11px] font-semibold tracking-wider transition hover:brightness-125 cursor-pointer"
+                        style={{
+                          borderColor: statsResetArmed ? COL.red : COL.sec,
+                          color: statsResetArmed ? COL.red : COL.sec,
+                        }}
+                      >
+                        {statsResetArmed ? 'CONFIRM?' : 'RESET DAY'}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* ================= P7: OTA UPDATE ================= */}
+              <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
+                <div className="absolute left-0 right-0 top-[28px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
+                  OTA UPDATE
+                </div>
+                <div
+                  className="absolute left-0 right-0 top-[52px] text-center font-mono text-[14px]"
+                  style={{ color: COL.sec }}
+                >
+                  v{ota.version} · {ota.slot}
+                </div>
+
+                {/* Status badge (168x30, y=78) */}
+                <div
+                  className="absolute left-1/2 top-[78px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: otaStateColor(ota.state, theme.accent),
+                    color: otaStateColor(ota.state, theme.accent),
+                  }}
+                >
+                  {otaStateLabel(ota.state)}
+                </div>
+
+                {/* Info line (w=296, y=118) */}
+                <div
+                  className="absolute left-1/2 top-[118px] w-[296px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
+                  style={{ color: ota.wifiOn ? theme.accent : COL.sec }}
+                >
+                  {ota.info || 'Wi-Fi off'}
+                </div>
+
+                {/* Progress bar (240x18, y=148) */}
+                <div
+                  className="absolute left-1/2 top-[148px] h-[18px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[9px]"
+                  style={{ backgroundColor: theme.track }}
+                >
+                  <div
+                    className="h-full rounded-[9px] transition-all duration-200"
+                    style={{
+                      width: `${ota.progress}%`,
+                      backgroundColor:
+                        otaStateColor(ota.state, theme.accent) === COL.sec
+                          ? theme.accent
+                          : otaStateColor(ota.state, theme.accent),
+                    }}
+                  />
+                </div>
+                <div className="absolute left-0 right-0 top-[172px] text-center font-mono text-[16px] font-semibold text-white tabular-nums">
+                  {ota.progress}%
+                </div>
+
+                {/* Source selector (256x36, y=204) */}
+                <button
+                  type="button"
+                  disabled={ota.active}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOtaCycleSource();
+                  }}
+                  title="Tap to switch OTA download mirror or AUTO fallback"
+                  className="absolute left-1/2 top-[204px] flex h-[36px] w-[256px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold tracking-wide transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: ota.active ? COL.sec : theme.accent,
+                    color: ota.active ? COL.sec : theme.accent,
+                  }}
+                >
+                  SRC: {otaSourceDisplay(ota.source)}
+                </button>
+
+                {/* AP OTA / URL OTA / STOP buttons (118x40, y=252 & y=304) */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOtaAp();
+                  }}
+                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.accent, color: theme.accent }}
+                >
+                  AP OTA
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOtaUrl();
+                  }}
+                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
+                  style={{ backgroundColor: theme.cardBg, borderColor: COL.amber, color: COL.amber }}
+                >
+                  URL OTA
+                </button>
+                <button
+                  type="button"
+                  disabled={!ota.active}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOtaStop();
+                  }}
+                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: ota.active ? COL.red : COL.sec,
+                    color: ota.active ? COL.red : COL.sec,
+                  }}
+                >
+                  STOP
+                </button>
+
+                {/* Bottom RTC sync status + live clock (y=362 & y=380, clear above page dots) */}
+                {(() => {
+                  const rtcOk = ota.timeSynced !== false;
+                  const tState = otaResolveTimeSync(
+                    rtcOk,
+                    Boolean(ota.timeSyncing),
+                    ota.timeSyncSrc ?? TimeSyncSrc.NONE,
+                  );
+                  const synced = otaTimeIsSynced(tState);
+                  const d = new Date();
+                  const p = (n: number) => String(n).padStart(2, '0');
+                  const timeStr = rtcOk
+                    ? `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
+                    : '----/--/-- --:--:--';
+                  return (
+                    <>
+                      <div
+                        className="absolute left-0 right-0 top-[362px] text-center font-sans text-[12px] font-bold tracking-wider"
+                        style={{ color: synced ? COL.ok : COL.amber }}
+                      >
+                        {otaTimeSyncLabel(tState)}
+                      </div>
+                      <div
+                        className="absolute left-0 right-0 top-[380px] text-center font-mono text-[16px] font-semibold tracking-wide tabular-nums"
+                        style={{ color: rtcOk ? COL.white : COL.amber }}
+                      >
+                        {timeStr}
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
             </div>
 
-            {/* Bottom page indicator dots (6 pages) */}
+            {/* Bottom page indicator dots (7 pages) */}
             <div className="pointer-events-none absolute bottom-[14px] left-1/2 flex -translate-x-1/2 gap-[6px]">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
+              {[0, 1, 2, 3, 4, 5, 6].map((i) => (
                 <span
                   key={i}
                   className="h-[8px] w-[8px] rounded-full transition-colors duration-300"
@@ -1670,7 +1918,7 @@ export function GaugeDisplay({
 
       {/* Subtle page switcher underneath bezel */}
       <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 lg:mt-5">
-        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 OTA', 'P6 FUN'].map((label, i) => (
+        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 FUN', 'P6 TRIP', 'P7 OTA'].map((label, i) => (
           <button
             key={label}
             type="button"
