@@ -272,6 +272,14 @@ static bool s_edge_drag_active;
 static int s_edge_drag_page;
 static lv_point_t s_edge_drag_pt;
 
+static void build_p1(lv_obj_t *page);
+static void build_p2(lv_obj_t *page);
+static void build_p3(lv_obj_t *page);
+static void build_p4(lv_obj_t *page);
+static void build_p5(lv_obj_t *page);
+static void build_p6(lv_obj_t *page);
+static void build_p7(lv_obj_t *page);
+
 /* Feature #5: 3.0 s Renault Nouvel'R boot welcome animation (procedural vector or SD boot.kba) */
 static lv_obj_t *s_boot_bg;
 static lv_obj_t *s_boot_ring;
