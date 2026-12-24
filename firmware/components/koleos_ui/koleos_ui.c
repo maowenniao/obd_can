@@ -1355,7 +1355,7 @@ static void build_p5(lv_obj_t *page)
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
 
     s_ota_ver = make_label(page, &lv_font_montserrat_14, COL_SEC);
-    lv_label_set_text(s_ota_ver, "v1.0 · ota_0");
+    lv_label_set_text(s_ota_ver, "v1.0 - ota_0");
     lv_obj_align(s_ota_ver, LV_ALIGN_TOP_MID, 0, 52);
 
     s_ota_badge = lv_obj_create(page);
@@ -2285,7 +2285,7 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
     if (ota == NULL) {
         return;
     }
-    snprintf(buf, sizeof(buf), "v%s · %s",
+    snprintf(buf, sizeof(buf), "v%s - %s",
              ota->version[0] ? ota->version : "1.0",
              ota->slot[0] ? ota->slot : "ota_0");
     set_label_text(s_ota_ver, buf);
@@ -2542,7 +2542,7 @@ void koleos_ui_init(void)
     build_p3(s_pages[2]);
     build_p4(s_pages[3]);
     build_p6(s_pages[4]); /* P5: Capybara / Hydro Ball */
-    build_p6(s_pages[5]); /* P6: Daily Trip Stats */
+    build_p7(s_pages[5]); /* P6: Daily Trip Stats */
     build_p5(s_pages[6]); /* P7: OTA Update (Last) */
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
@@ -2742,7 +2742,7 @@ bool koleos_ui_take_stats_reset(void)
     return r;
 }
 
-static void build_p6(lv_obj_t *page)
+static void build_p7(lv_obj_t *page)
 {
     lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
     lv_label_set_text(title, "TRIP STATS");
