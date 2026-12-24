@@ -1,4 +1,5 @@
 #include "koleos_ui.h"
+#include "koleos_ponyo_img.h"
 #include "koleos_suv_img.h"
 
 #include "axp2101_decode.h"
@@ -243,13 +244,14 @@ static uint32_t s_last_wifi_stop_seq;
 static bool s_last_ota_active;
 static int s_last_ota_state = -1;
 
-/* Feature #1: P6 G-force Capybara companion & liquid water ball state */
+/* Feature #1: P5 G-force Ponyo companion & liquid water ball state */
 static koleos_companion_t s_comp;
 static koleos_fun_mode_t s_fun_mode = KOLEOS_FUN_BUDDY;
 static uint32_t s_fun_last_ms;
 static lv_obj_t *s_fun_title;
 static lv_obj_t *s_fun_orb;
 static lv_obj_t *s_fun_buddy_grp;
+static lv_obj_t *s_fun_sea_bubble[3];
 static lv_obj_t *s_fun_head;
 static lv_obj_t *s_fun_zz;
 static lv_obj_t *s_fun_hydro_grp;
@@ -1488,7 +1490,7 @@ static void on_fun_toggle(lv_event_t *e)
         set_obj_hidden(s_fun_hydro_grp, s_fun_mode != KOLEOS_FUN_HYDRO);
     }
     if (s_fun_title) {
-        set_label_text(s_fun_title, s_fun_mode == KOLEOS_FUN_BUDDY ? "CAPYBARA" : "HYDRO BALL");
+        set_label_text(s_fun_title, s_fun_mode == KOLEOS_FUN_BUDDY ? "PONYO" : "HYDRO BALL");
     }
     if (s_fun_hint) {
         set_label_text(s_fun_hint,
@@ -1509,8 +1511,8 @@ static void on_orb_tap(lv_event_t *e)
     }
 }
 
-static void draw_capy_heart(lv_draw_ctx_t *draw_ctx, lv_coord_t cx, lv_coord_t cy,
-                            lv_coord_t r, lv_color_t col, lv_opa_t opa)
+static void draw_ponyo_heart(lv_draw_ctx_t *draw_ctx, lv_coord_t cx, lv_coord_t cy,
+                             lv_coord_t r, lv_color_t col, lv_opa_t opa)
 {
     lv_draw_rect_dsc_t dsc;
     lv_draw_rect_dsc_init(&dsc);
@@ -1535,28 +1537,7 @@ static void draw_capy_heart(lv_draw_ctx_t *draw_ctx, lv_coord_t cx, lv_coord_t c
     lv_draw_polygon(draw_ctx, &dsc, tri, 3);
 }
 
-static void draw_capy_ear(lv_draw_ctx_t *draw_ctx, lv_coord_t cx, lv_coord_t cy,
-                          lv_color_t ink, lv_color_t fur, lv_opa_t opa)
-{
-    lv_draw_rect_dsc_t dsc;
-    lv_draw_rect_dsc_init(&dsc);
-    dsc.bg_color = fur;
-    dsc.bg_opa = opa;
-    dsc.border_color = ink;
-    dsc.border_width = 3;
-    dsc.radius = LV_RADIUS_CIRCLE;
-    lv_area_t outer = {(lv_coord_t)(cx - 12), (lv_coord_t)(cy - 12),
-                       (lv_coord_t)(cx + 12), (lv_coord_t)(cy + 12)};
-    lv_draw_rect(draw_ctx, &dsc, &outer);
-
-    dsc.bg_color = lv_color_hex(0xF4A29E);
-    dsc.border_width = 0;
-    lv_area_t inner = {(lv_coord_t)(cx - 5), (lv_coord_t)(cy - 5),
-                       (lv_coord_t)(cx + 5), (lv_coord_t)(cy + 5)};
-    lv_draw_rect(draw_ctx, &dsc, &inner);
-}
-
-static void on_capybara_draw(lv_event_t *e)
+static void on_ponyo_fx_draw(lv_event_t *e)
 {
     lv_obj_t *obj = lv_event_get_target(e);
     lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
@@ -1564,176 +1545,72 @@ static void on_capybara_draw(lv_event_t *e)
         return;
     }
 
-    lv_coord_t cx = (lv_coord_t)((obj->coords.x1 + obj->coords.x2) / 2);
-    lv_coord_t cy = (lv_coord_t)((obj->coords.y1 + obj->coords.y2) / 2 + 4);
-    lv_opa_t opa = (s_comp.mood == KOLEOS_MOOD_SLEEPY) ? LV_OPA_80 : LV_OPA_COVER;
-    lv_color_t ink = lv_color_hex(0x5C3A21);
-    lv_color_t fur = lv_color_hex(0xB07D52);
-    lv_color_t muzzle = lv_color_hex(0x8A5B37);
-    lv_color_t belly = lv_color_hex(0xD2A679);
+    /*
+     * obj->coords maps the 176x176 Miyazaki Ponyo sprite (scaled from 400x400, factor = 0.44).
+     * Exact eye centers: L=(75, 58), R=(101, 57); mouth center: (88, 73).
+     */
+    lv_coord_t x0 = obj->coords.x1;
+    lv_coord_t y0 = obj->coords.y1;
+    lv_coord_t lx = (lv_coord_t)(x0 + 75);
+    lv_coord_t rx = (lv_coord_t)(x0 + 101);
+    lv_coord_t ey = (lv_coord_t)(y0 + 58);
+    lv_coord_t mx = (lv_coord_t)(x0 + 88);
+    lv_coord_t my = (lv_coord_t)(y0 + 73);
 
-    /* 1. Chubby caramel Capybara loaf torso + cream belly + stubby front paws */
-    lv_draw_rect_dsc_t rd;
-    lv_draw_rect_dsc_init(&rd);
-    rd.bg_color = fur;
-    rd.bg_opa = opa;
-    rd.radius = LV_RADIUS_CIRCLE;
-    rd.border_color = ink;
-    rd.border_width = 3;
-    lv_area_t torso = {(lv_coord_t)(cx - 50), (lv_coord_t)(cy + 26),
-                       (lv_coord_t)(cx + 50), (lv_coord_t)(cy + 92)};
-    lv_draw_rect(draw_ctx, &rd, &torso);
-
-    rd.bg_color = belly;
-    rd.border_width = 0;
-    lv_area_t tummy = {(lv_coord_t)(cx - 28), (lv_coord_t)(cy + 40),
-                       (lv_coord_t)(cx + 28), (lv_coord_t)(cy + 86)};
-    lv_draw_rect(draw_ctx, &rd, &tummy);
-
-    /* Tiny rounded ears perched behind head */
-    lv_coord_t ear_lift = (s_comp.mood == KOLEOS_MOOD_BRAKE) ? -6
-                        : (s_comp.mood == KOLEOS_MOOD_HAPPY) ? (lv_coord_t)lroundf(sinf(s_comp.wave_phase * 3.5f) * 3.5f - 2.0f)
-                        : (s_comp.mood == KOLEOS_MOOD_SLEEPY) ? 4
-                        : 0;
-    lv_coord_t ear_sway = (lv_coord_t)lroundf(s_comp.tilt_deg * 0.25f);
-    draw_capy_ear(draw_ctx, (lv_coord_t)(cx - 35 + ear_sway), (lv_coord_t)(cy - 34 + ear_lift), ink, fur, opa);
-    draw_capy_ear(draw_ctx, (lv_coord_t)(cx + 35 + ear_sway), (lv_coord_t)(cy - 34 + ear_lift), ink, fur, opa);
-
-    /* 2. Seamless chubby Capybara head silhouette (ink backing -> caramel fur fill) */
-    lv_draw_rect_dsc_t hd;
-    lv_draw_rect_dsc_init(&hd);
-    hd.bg_color = ink;
-    hd.bg_opa = opa;
-    hd.radius = 40;
-    hd.border_width = 0;
-    lv_area_t bk_head = {(lv_coord_t)(cx - 50), (lv_coord_t)(cy - 42),
-                         (lv_coord_t)(cx + 50), (lv_coord_t)(cy + 40)};
-    lv_draw_rect(draw_ctx, &hd, &bk_head);
-
-    hd.bg_color = fur;
-    hd.radius = 37;
-    lv_area_t wh_head = {(lv_coord_t)(cx - 47), (lv_coord_t)(cy - 39),
-                         (lv_coord_t)(cx + 47), (lv_coord_t)(cy + 37)};
-    lv_draw_rect(draw_ctx, &hd, &wh_head);
-
-    /* Broad darker-brown Capybara snout dome */
-    lv_coord_t gx = (lv_coord_t)lroundf(s_comp.look_x * 2.5f);
-    lv_coord_t gy = (lv_coord_t)lroundf(s_comp.look_y * 1.8f);
-    hd.bg_color = muzzle;
-    hd.radius = 22;
-    lv_area_t snout = {(lv_coord_t)(cx - 27 + gx / 2), (lv_coord_t)(cy - 4 + gy / 2),
-                       (lv_coord_t)(cx + 27 + gx / 2), (lv_coord_t)(cy + 30 + gy / 2)};
-    lv_draw_rect(draw_ctx, &hd, &snout);
-
-    /* Wide-set Capybara nostrils */
-    hd.bg_color = lv_color_hex(0x3A2110);
-    hd.radius = LV_RADIUS_CIRCLE;
-    lv_area_t nl = {(lv_coord_t)(cx - 12 + gx), (lv_coord_t)(cy + 2 + gy),
-                    (lv_coord_t)(cx - 6 + gx), (lv_coord_t)(cy + 8 + gy)};
-    lv_area_t nr = {(lv_coord_t)(cx + 6 + gx), (lv_coord_t)(cy + 2 + gy),
-                    (lv_coord_t)(cx + 12 + gx), (lv_coord_t)(cy + 8 + gy)};
-    lv_draw_rect(draw_ctx, &hd, &nl);
-    lv_draw_rect(draw_ctx, &hd, &nr);
-
-    /* Stubby front paws resting on lower rim */
-    lv_draw_rect_dsc_t pw;
-    lv_draw_rect_dsc_init(&pw);
-    pw.bg_color = fur;
-    pw.bg_opa = opa;
-    pw.radius = LV_RADIUS_CIRCLE;
-    pw.border_color = ink;
-    pw.border_width = 2;
-    lv_coord_t paw_hop = (s_comp.mood == KOLEOS_MOOD_HAPPY) ? (lv_coord_t)lroundf(sinf(s_comp.pet_sec * 20.0f) * 3.0f) : 0;
-    lv_area_t pl = {(lv_coord_t)(cx - 34), (lv_coord_t)(cy + 56 + paw_hop),
-                    (lv_coord_t)(cx - 12), (lv_coord_t)(cy + 74 + paw_hop)};
-    lv_area_t pr = {(lv_coord_t)(cx + 12), (lv_coord_t)(cy + 56 - paw_hop),
-                    (lv_coord_t)(cx + 34), (lv_coord_t)(cy + 74 - paw_hop)};
-    lv_draw_rect(draw_ctx, &pw, &pl);
-    lv_draw_rect(draw_ctx, &pw, &pr);
-
-    /* 3. Iconic Yuzu / Tangerine Orange balancing on top of head! */
-    lv_coord_t yz_jump = (s_comp.mood == KOLEOS_MOOD_BRAKE) ? 11
-                       : (s_comp.mood == KOLEOS_MOOD_HAPPY) ? (lv_coord_t)lroundf(fabsf(s_comp.hop_y) * 9.0f)
-                       : 0;
-    lv_coord_t yz_x = (lv_coord_t)(cx + lroundf(s_comp.tilt_deg * 0.45f));
-    lv_coord_t yz_y = (lv_coord_t)(cy - 50 - yz_jump);
-
-    lv_draw_rect_dsc_t yz;
-    lv_draw_rect_dsc_init(&yz);
-    yz.bg_color = lv_color_hex(0xFB923C);
-    yz.bg_opa = opa;
-    yz.border_color = ink;
-    yz.border_width = 2;
-    yz.radius = LV_RADIUS_CIRCLE;
-    lv_area_t yz_a = {(lv_coord_t)(yz_x - 13), (lv_coord_t)(yz_y - 12),
-                      (lv_coord_t)(yz_x + 13), (lv_coord_t)(yz_y + 12)};
-    lv_draw_rect(draw_ctx, &yz, &yz_a);
-
-    yz.border_width = 0;
-    yz.bg_color = lv_color_hex(0xFED7AA);
-    lv_area_t yz_hl = {(lv_coord_t)(yz_x - 7), (lv_coord_t)(yz_y - 8),
-                       (lv_coord_t)(yz_x - 2), (lv_coord_t)(yz_y - 3)};
-    lv_draw_rect(draw_ctx, &yz, &yz_hl);
-
-    /* Cute green tangerine leaf on top */
-    yz.bg_color = lv_color_hex(0x22C55E);
-    yz.border_color = ink;
-    yz.border_width = 2;
-    lv_area_t lf_a = {(lv_coord_t)(yz_x - 1), (lv_coord_t)(yz_y - 19),
-                      (lv_coord_t)(yz_x + 11), (lv_coord_t)(yz_y - 10)};
-    lv_draw_rect(draw_ctx, &yz, &lf_a);
-
-    /* 4. Rosy cheeks (warm pink blush) */
-    if (s_comp.mood != KOLEOS_MOOD_SLEEPY) {
-        lv_draw_rect_dsc_t bl;
-        lv_draw_rect_dsc_init(&bl);
-        bl.bg_color = lv_color_hex(0xF9A8D4);
-        bl.bg_opa = (s_comp.mood == KOLEOS_MOOD_HAPPY) ? LV_OPA_80
-                  : (s_comp.mood == KOLEOS_MOOD_SPORT) ? LV_OPA_50
-                  : LV_OPA_30;
-        bl.radius = LV_RADIUS_CIRCLE;
-        bl.border_width = 0;
-        lv_area_t bl_l = {(lv_coord_t)(cx - 42), (lv_coord_t)(cy - 2),
-                          (lv_coord_t)(cx - 26), (lv_coord_t)(cy + 8)};
-        lv_area_t bl_r = {(lv_coord_t)(cx + 26), (lv_coord_t)(cy - 2),
-                          (lv_coord_t)(cx + 42), (lv_coord_t)(cy + 8)};
-        lv_draw_rect(draw_ctx, &bl, &bl_l);
-        lv_draw_rect(draw_ctx, &bl, &bl_r);
-    }
-
-    /* 5. 6 Distinct Expressions (Eyes + Brows + Mouth + Effects) */
-    lv_coord_t lx = (lv_coord_t)(cx - 24);
-    lv_coord_t rx = (lv_coord_t)(cx + 24);
-    lv_coord_t ey = (lv_coord_t)(cy - 18);
+    lv_color_t ink = lv_color_hex(0x432012);
+    lv_color_t skin = lv_color_hex(0xF2CAA6);
 
     lv_draw_line_dsc_t ln;
     lv_draw_line_dsc_init(&ln);
-    ln.color = lv_color_hex(0x3A2110);
-    ln.width = 3;
-    ln.opa = opa;
+    ln.color = ink;
+    ln.width = 2;
+    ln.opa = LV_OPA_COVER;
     ln.round_start = 1;
     ln.round_end = 1;
 
     if (s_comp.mood == KOLEOS_MOOD_SLEEPY) {
-        /* Zen hot-spring closed eyes + calm w-mouth + inflating sleep bubble */
-        lv_point_t lp0 = {(lv_coord_t)(lx - 7), ey};
-        lv_point_t lp1 = {(lv_coord_t)(lx + 7), ey};
-        lv_point_t rp0 = {(lv_coord_t)(rx - 7), ey};
-        lv_point_t rp1 = {(lv_coord_t)(rx + 7), ey};
-        lv_draw_line(draw_ctx, &ln, &lp0, &lp1);
-        lv_draw_line(draw_ctx, &ln, &rp0, &rp1);
+        /* Cover eyes with smooth skin patches and draw peaceful closed lashes */
+        lv_draw_rect_dsc_t sk;
+        lv_draw_rect_dsc_init(&sk);
+        sk.bg_color = skin;
+        sk.bg_opa = LV_OPA_COVER;
+        sk.border_width = 0;
+        sk.radius = LV_RADIUS_CIRCLE;
+        lv_area_t el = {(lv_coord_t)(lx - 6), (lv_coord_t)(ey - 6),
+                        (lv_coord_t)(lx + 6), (lv_coord_t)(ey + 6)};
+        lv_area_t er = {(lv_coord_t)(rx - 6), (lv_coord_t)(ey - 6),
+                        (lv_coord_t)(rx + 6), (lv_coord_t)(ey + 6)};
+        lv_draw_rect(draw_ctx, &sk, &el);
+        lv_draw_rect(draw_ctx, &sk, &er);
 
-        lv_point_t w0 = {(lv_coord_t)(cx - 9), (lv_coord_t)(cy + 20)};
-        lv_point_t w1 = {(lv_coord_t)(cx - 4), (lv_coord_t)(cy + 23)};
-        lv_point_t w2 = {cx, (lv_coord_t)(cy + 18)};
-        lv_point_t w3 = {(lv_coord_t)(cx + 4), (lv_coord_t)(cy + 23)};
-        lv_point_t w4 = {(lv_coord_t)(cx + 9), (lv_coord_t)(cy + 20)};
-        lv_draw_line(draw_ctx, &ln, &w0, &w1);
-        lv_draw_line(draw_ctx, &ln, &w1, &w2);
-        lv_draw_line(draw_ctx, &ln, &w2, &w3);
-        lv_draw_line(draw_ctx, &ln, &w3, &w4);
+        lv_point_t lp[3] = {{(lv_coord_t)(lx - 5), (lv_coord_t)(ey - 1)},
+                            {lx, (lv_coord_t)(ey + 2)},
+                            {(lv_coord_t)(lx + 5), (lv_coord_t)(ey - 1)}};
+        lv_point_t rp[3] = {{(lv_coord_t)(rx - 5), (lv_coord_t)(ey - 1)},
+                            {rx, (lv_coord_t)(ey + 2)},
+                            {(lv_coord_t)(rx + 5), (lv_coord_t)(ey - 1)}};
+        lv_draw_line(draw_ctx, &ln, &lp[0], &lp[1]);
+        lv_draw_line(draw_ctx, &ln, &lp[1], &lp[2]);
+        lv_draw_line(draw_ctx, &ln, &rp[0], &rp[1]);
+        lv_draw_line(draw_ctx, &ln, &rp[1], &rp[2]);
 
-        lv_coord_t br = (lv_coord_t)(5 + lroundf((sinf(s_comp.wave_phase * 0.9f) + 1.0f) * 3.0f));
+        /* Replace wide smile with tiny sleepy 'o' mouth and inflating cyan sleep bubble */
+        lv_area_t ma = {(lv_coord_t)(mx - 17), (lv_coord_t)(my - 4),
+                        (lv_coord_t)(mx + 17), (lv_coord_t)(my + 6)};
+        lv_draw_rect(draw_ctx, &sk, &ma);
+
+        lv_draw_rect_dsc_t sm;
+        lv_draw_rect_dsc_init(&sm);
+        sm.bg_color = lv_color_hex(0xFB7185);
+        sm.bg_opa = LV_OPA_COVER;
+        sm.border_color = ink;
+        sm.border_width = 2;
+        sm.radius = LV_RADIUS_CIRCLE;
+        lv_area_t sma = {(lv_coord_t)(mx - 3), (lv_coord_t)(my - 2),
+                         (lv_coord_t)(mx + 3), (lv_coord_t)(my + 4)};
+        lv_draw_rect(draw_ctx, &sm, &sma);
+
+        lv_coord_t br = (lv_coord_t)(4 + lroundf((sinf(s_comp.wave_phase * 0.9f) + 1.0f) * 2.8f));
         lv_draw_rect_dsc_t sb;
         lv_draw_rect_dsc_init(&sb);
         sb.bg_color = lv_color_hex(0xBAE6FD);
@@ -1741,119 +1618,76 @@ static void on_capybara_draw(lv_event_t *e)
         sb.border_color = lv_color_hex(0x38BDF8);
         sb.border_width = 2;
         sb.radius = LV_RADIUS_CIRCLE;
-        lv_area_t sba = {(lv_coord_t)(cx + 12 + gx), (lv_coord_t)(cy + 6 + gy),
-                         (lv_coord_t)(cx + 12 + gx + br * 2), (lv_coord_t)(cy + 6 + gy + br * 2)};
+        lv_area_t sba = {(lv_coord_t)(mx + 3), (lv_coord_t)(my - 2),
+                         (lv_coord_t)(mx + 3 + br * 2), (lv_coord_t)(my - 2 + br * 2)};
         lv_draw_rect(draw_ctx, &sb, &sba);
     } else if (s_comp.mood == KOLEOS_MOOD_HAPPY) {
-        /* Joyful ^ ^ squinting eyes + big laughing mouth + tongue + floating hearts */
-        lv_point_t lp[3] = {{(lv_coord_t)(lx - 7), (lv_coord_t)(ey + 3)},
-                            {lx, (lv_coord_t)(ey - 5)},
-                            {(lv_coord_t)(lx + 7), (lv_coord_t)(ey + 3)}};
-        lv_point_t rp[3] = {{(lv_coord_t)(rx - 7), (lv_coord_t)(ey + 3)},
-                            {rx, (lv_coord_t)(ey - 5)},
-                            {(lv_coord_t)(rx + 7), (lv_coord_t)(ey + 3)}};
-        lv_draw_line(draw_ctx, &ln, &lp[0], &lp[1]);
-        lv_draw_line(draw_ctx, &ln, &lp[1], &lp[2]);
-        lv_draw_line(draw_ctx, &ln, &rp[0], &rp[1]);
-        lv_draw_line(draw_ctx, &ln, &rp[1], &rp[2]);
-
-        lv_draw_rect_dsc_t md;
-        lv_draw_rect_dsc_init(&md);
-        md.bg_color = lv_color_hex(0x7F1D1D);
-        md.bg_opa = LV_OPA_COVER;
-        md.border_color = ink;
-        md.border_width = 2;
-        md.radius = LV_RADIUS_CIRCLE;
-        lv_area_t ma = {(lv_coord_t)(cx - 12), (lv_coord_t)(cy + 16),
-                        (lv_coord_t)(cx + 12), (lv_coord_t)(cy + 29)};
-        lv_draw_rect(draw_ctx, &md, &ma);
-
-        lv_coord_t pant = (lv_coord_t)lroundf(fabsf(sinf(s_comp.wave_phase * 2.0f)) * 4.0f);
-        md.bg_color = lv_color_hex(0xFB7185);
-        md.border_color = lv_color_hex(0xBE123C);
-        md.border_width = 1;
-        lv_area_t ta = {(lv_coord_t)(cx - 6), (lv_coord_t)(cy + 19),
-                        (lv_coord_t)(cx + 6), (lv_coord_t)(cy + 31 + pant)};
-        lv_draw_rect(draw_ctx, &md, &ta);
-
+        /* Floating hearts around joyful Miyazaki Ponyo */
         float lift = (1.55f - s_comp.pet_sec) * 16.0f;
         lv_opa_t hopa = (s_comp.pet_sec > 0.35f) ? LV_OPA_COVER : LV_OPA_60;
-        draw_capy_heart(draw_ctx, (lv_coord_t)(cx - 60), (lv_coord_t)(cy - 46 - (lv_coord_t)lift),
-                        5, lv_color_hex(0xFB7185), hopa);
-        draw_capy_heart(draw_ctx, (lv_coord_t)(cx + 62), (lv_coord_t)(cy - 54 - (lv_coord_t)(lift * 0.7f)),
-                        4, lv_color_hex(0xF472B6), hopa);
+        draw_ponyo_heart(draw_ctx, (lv_coord_t)(x0 + 20), (lv_coord_t)(y0 + 34 - (lv_coord_t)lift),
+                         5, lv_color_hex(0xFB7185), hopa);
+        draw_ponyo_heart(draw_ctx, (lv_coord_t)(x0 + 156), (lv_coord_t)(y0 + 28 - (lv_coord_t)(lift * 0.7f)),
+                         4, lv_color_hex(0xF472B6), hopa);
     } else if (s_comp.mood == KOLEOS_MOOD_BRAKE) {
-        /* Rare Capybara shock! Wide white O_O eyes + tiny 'o' mouth + ! */
-        lv_draw_rect_dsc_t we;
-        lv_draw_rect_dsc_init(&we);
-        we.bg_color = COL_WHITE;
-        we.bg_opa = LV_OPA_COVER;
-        we.border_color = ink;
-        we.border_width = 3;
-        we.radius = LV_RADIUS_CIRCLE;
-        lv_area_t el = {(lv_coord_t)(lx - 9), (lv_coord_t)(ey - 9),
-                        (lv_coord_t)(lx + 9), (lv_coord_t)(ey + 9)};
-        lv_area_t er = {(lv_coord_t)(rx - 9), (lv_coord_t)(ey - 9),
-                        (lv_coord_t)(rx + 9), (lv_coord_t)(ey + 9)};
-        lv_draw_rect(draw_ctx, &we, &el);
-        lv_draw_rect(draw_ctx, &we, &er);
-
-        we.bg_color = lv_color_hex(0x2B180C);
-        we.border_width = 0;
-        lv_area_t pl_a = {(lv_coord_t)(lx + gx - 3), (lv_coord_t)(ey + gy - 3),
-                          (lv_coord_t)(lx + gx + 3), (lv_coord_t)(ey + gy + 3)};
-        lv_area_t pr_a = {(lv_coord_t)(rx + gx - 3), (lv_coord_t)(ey + gy - 3),
-                          (lv_coord_t)(rx + gx + 3), (lv_coord_t)(ey + gy + 3)};
-        lv_draw_rect(draw_ctx, &we, &pl_a);
-        lv_draw_rect(draw_ctx, &we, &pr_a);
-
-        lv_point_t bl0 = {(lv_coord_t)(lx - 6), (lv_coord_t)(ey - 13)};
-        lv_point_t bl1 = {(lv_coord_t)(lx + 4), (lv_coord_t)(ey - 16)};
-        lv_point_t br0 = {(lv_coord_t)(rx - 4), (lv_coord_t)(ey - 16)};
-        lv_point_t br1 = {(lv_coord_t)(rx + 6), (lv_coord_t)(ey - 13)};
-        lv_draw_line(draw_ctx, &ln, &bl0, &bl1);
-        lv_draw_line(draw_ctx, &ln, &br0, &br1);
+        /* Surprised 'o' mouth, worried brows, and red alert exclamation mark */
+        lv_draw_rect_dsc_t sk;
+        lv_draw_rect_dsc_init(&sk);
+        sk.bg_color = skin;
+        sk.bg_opa = LV_OPA_COVER;
+        sk.border_width = 0;
+        sk.radius = LV_RADIUS_CIRCLE;
+        lv_area_t ma = {(lv_coord_t)(mx - 17), (lv_coord_t)(my - 4),
+                        (lv_coord_t)(mx + 17), (lv_coord_t)(my + 6)};
+        lv_draw_rect(draw_ctx, &sk, &ma);
 
         lv_draw_rect_dsc_t om;
         lv_draw_rect_dsc_init(&om);
-        om.bg_color = lv_color_hex(0x7F1D1D);
+        om.bg_color = lv_color_hex(0x991B1B);
         om.bg_opa = LV_OPA_COVER;
         om.border_color = ink;
         om.border_width = 2;
         om.radius = LV_RADIUS_CIRCLE;
-        lv_area_t oma = {(lv_coord_t)(cx - 5), (lv_coord_t)(cy + 17),
-                         (lv_coord_t)(cx + 5), (lv_coord_t)(cy + 27)};
+        lv_area_t oma = {(lv_coord_t)(mx - 3), (lv_coord_t)(my - 2),
+                         (lv_coord_t)(mx + 4), (lv_coord_t)(my + 5)};
         lv_draw_rect(draw_ctx, &om, &oma);
+
+        lv_point_t bl0 = {(lv_coord_t)(lx - 5), (lv_coord_t)(ey - 10)};
+        lv_point_t bl1 = {(lv_coord_t)(lx + 4), (lv_coord_t)(ey - 12)};
+        lv_point_t br0 = {(lv_coord_t)(rx - 4), (lv_coord_t)(ey - 12)};
+        lv_point_t br1 = {(lv_coord_t)(rx + 5), (lv_coord_t)(ey - 10)};
+        lv_draw_line(draw_ctx, &ln, &bl0, &bl1);
+        lv_draw_line(draw_ctx, &ln, &br0, &br1);
 
         lv_draw_rect_dsc_t ex;
         lv_draw_rect_dsc_init(&ex);
         ex.bg_color = COL_RED;
         ex.bg_opa = LV_OPA_COVER;
         ex.radius = 2;
-        lv_area_t bar = {(lv_coord_t)(cx + 54), (lv_coord_t)(cy - 62),
-                         (lv_coord_t)(cx + 60), (lv_coord_t)(cy - 45)};
-        lv_area_t dot = {(lv_coord_t)(cx + 54), (lv_coord_t)(cy - 41),
-                         (lv_coord_t)(cx + 60), (lv_coord_t)(cy - 35)};
+        lv_area_t bar = {(lv_coord_t)(x0 + 150), (lv_coord_t)(y0 + 16),
+                         (lv_coord_t)(x0 + 156), (lv_coord_t)(y0 + 32)};
+        lv_area_t dot = {(lv_coord_t)(x0 + 150), (lv_coord_t)(y0 + 36),
+                         (lv_coord_t)(x0 + 156), (lv_coord_t)(y0 + 42)};
         lv_draw_rect(draw_ctx, &ex, &bar);
         lv_draw_rect(draw_ctx, &ex, &dot);
     } else if (s_comp.mood == KOLEOS_MOOD_CRUISE) {
-        /* Unbothered Boss Capybara with sleek sunglasses + zen w-mouth */
+        /* Cool dark rounded sunglasses + glare shifting subtly with G-force gaze */
         lv_draw_rect_dsc_t sh;
         lv_draw_rect_dsc_init(&sh);
-        sh.bg_color = lv_color_hex(0x111827);
+        sh.bg_color = lv_color_hex(0x0F172A);
         sh.bg_opa = LV_OPA_COVER;
         sh.border_color = ink;
         sh.border_width = 2;
-        sh.radius = 6;
-        lv_area_t l_lens = {(lv_coord_t)(lx - 13), (lv_coord_t)(ey - 6),
-                            (lv_coord_t)(lx + 11), (lv_coord_t)(ey + 9)};
-        lv_area_t r_lens = {(lv_coord_t)(rx - 11), (lv_coord_t)(ey - 6),
-                            (lv_coord_t)(rx + 13), (lv_coord_t)(ey + 9)};
+        sh.radius = 5;
+        lv_area_t l_lens = {(lv_coord_t)(lx - 10), (lv_coord_t)(ey - 6),
+                            (lv_coord_t)(lx + 9), (lv_coord_t)(ey + 6)};
+        lv_area_t r_lens = {(lv_coord_t)(rx - 9), (lv_coord_t)(ey - 6),
+                            (lv_coord_t)(rx + 10), (lv_coord_t)(ey + 6)};
         lv_draw_rect(draw_ctx, &sh, &l_lens);
         lv_draw_rect(draw_ctx, &sh, &r_lens);
 
-        lv_point_t br_l = {(lv_coord_t)(lx + 11), (lv_coord_t)(ey - 2)};
-        lv_point_t br_r = {(lv_coord_t)(rx - 11), (lv_coord_t)(ey - 2)};
+        lv_point_t br_l = {(lv_coord_t)(lx + 9), (lv_coord_t)(ey - 2)};
+        lv_point_t br_r = {(lv_coord_t)(rx - 9), (lv_coord_t)(ey - 2)};
         lv_draw_line(draw_ctx, &ln, &br_l, &br_r);
 
         lv_draw_line_dsc_t gln;
@@ -1863,104 +1697,60 @@ static void on_capybara_draw(lv_event_t *e)
         gln.opa = LV_OPA_70;
         gln.round_start = 1;
         gln.round_end = 1;
-        lv_coord_t sg = (lv_coord_t)(gx / 2);
-        lv_point_t gl0 = {(lv_coord_t)(lx - 6 + sg), (lv_coord_t)(ey + 4)};
+        lv_coord_t sg = (lv_coord_t)lroundf(s_comp.look_x * 1.2f);
+        lv_point_t gl0 = {(lv_coord_t)(lx - 4 + sg), (lv_coord_t)(ey + 2)};
         lv_point_t gl1 = {(lv_coord_t)(lx + sg), (lv_coord_t)(ey - 3)};
-        lv_point_t gr0 = {(lv_coord_t)(rx - 5 + sg), (lv_coord_t)(ey + 4)};
-        lv_point_t gr1 = {(lv_coord_t)(rx + 1 + sg), (lv_coord_t)(ey - 3)};
+        lv_point_t gr0 = {(lv_coord_t)(rx - 4 + sg), (lv_coord_t)(ey + 2)};
+        lv_point_t gr1 = {(lv_coord_t)(rx + sg), (lv_coord_t)(ey - 3)};
         lv_draw_line(draw_ctx, &gln, &gl0, &gl1);
         lv_draw_line(draw_ctx, &gln, &gr0, &gr1);
+    } else if (s_comp.mood == KOLEOS_MOOD_SPORT) {
+        /* Determined angled anime brows and glowing amber speed lines */
+        lv_point_t bl0 = {(lv_coord_t)(lx - 6), (lv_coord_t)(ey - 11)};
+        lv_point_t bl1 = {(lv_coord_t)(lx + 5), (lv_coord_t)(ey - 8)};
+        lv_point_t br0 = {(lv_coord_t)(rx - 5), (lv_coord_t)(ey - 8)};
+        lv_point_t br1 = {(lv_coord_t)(rx + 6), (lv_coord_t)(ey - 11)};
+        lv_draw_line(draw_ctx, &ln, &bl0, &bl1);
+        lv_draw_line(draw_ctx, &ln, &br0, &br1);
 
-        lv_point_t w0 = {(lv_coord_t)(cx - 10), (lv_coord_t)(cy + 19)};
-        lv_point_t w1 = {(lv_coord_t)(cx - 4), (lv_coord_t)(cy + 23)};
-        lv_point_t w2 = {cx, (lv_coord_t)(cy + 17)};
-        lv_point_t w3 = {(lv_coord_t)(cx + 4), (lv_coord_t)(cy + 23)};
-        lv_point_t w4 = {(lv_coord_t)(cx + 11), (lv_coord_t)(cy + 18)};
-        lv_draw_line(draw_ctx, &ln, &w0, &w1);
-        lv_draw_line(draw_ctx, &ln, &w1, &w2);
-        lv_draw_line(draw_ctx, &ln, &w2, &w3);
-        lv_draw_line(draw_ctx, &ln, &w3, &w4);
-    } else {
-        /* CALM (signature chill half-lidded eyes + blink) & SPORT! (focused brows + panting) */
-        if (s_comp.blinking && s_comp.mood == KOLEOS_MOOD_CALM) {
-            lv_point_t lp0 = {(lv_coord_t)(lx - 7), ey};
-            lv_point_t lp1 = {(lv_coord_t)(lx + 7), ey};
-            lv_point_t rp0 = {(lv_coord_t)(rx - 7), ey};
-            lv_point_t rp1 = {(lv_coord_t)(rx + 7), ey};
-            lv_draw_line(draw_ctx, &ln, &lp0, &lp1);
-            lv_draw_line(draw_ctx, &ln, &rp0, &rp1);
-        } else {
-            lv_draw_rect_dsc_t ed;
-            lv_draw_rect_dsc_init(&ed);
-            ed.bg_color = lv_color_hex(0x2B180C);
-            ed.bg_opa = opa;
-            ed.radius = LV_RADIUS_CIRCLE;
-            ed.border_width = 0;
-            lv_coord_t eh = (s_comp.mood == KOLEOS_MOOD_SPORT) ? 6 : 4;
-            lv_area_t el = {(lv_coord_t)(lx - 6), (lv_coord_t)(ey - eh),
-                            (lv_coord_t)(lx + 6), (lv_coord_t)(ey + eh)};
-            lv_area_t er = {(lv_coord_t)(rx - 6), (lv_coord_t)(ey - eh),
-                            (lv_coord_t)(rx + 6), (lv_coord_t)(ey + eh)};
-            lv_draw_rect(draw_ctx, &ed, &el);
-            lv_draw_rect(draw_ctx, &ed, &er);
+        lv_draw_line_dsc_t sp;
+        lv_draw_line_dsc_init(&sp);
+        sp.color = COL_AMBER;
+        sp.width = 2;
+        sp.opa = LV_OPA_80;
+        sp.round_start = 1;
+        sp.round_end = 1;
+        lv_point_t s0 = {(lv_coord_t)(x0 + 4), (lv_coord_t)(ey - 6)};
+        lv_point_t s1 = {(lv_coord_t)(x0 + 18), (lv_coord_t)(ey - 6)};
+        lv_point_t s2 = {(lv_coord_t)(x0 + 158), (lv_coord_t)(ey - 6)};
+        lv_point_t s3 = {(lv_coord_t)(x0 + 172), (lv_coord_t)(ey - 6)};
+        lv_draw_line(draw_ctx, &sp, &s0, &s1);
+        lv_draw_line(draw_ctx, &sp, &s2, &s3);
+    } else if (s_comp.blinking) {
+        /* Natural skin-matched eye blink in CALM mood */
+        lv_draw_rect_dsc_t sk;
+        lv_draw_rect_dsc_init(&sk);
+        sk.bg_color = skin;
+        sk.bg_opa = LV_OPA_COVER;
+        sk.border_width = 0;
+        sk.radius = LV_RADIUS_CIRCLE;
+        lv_area_t el = {(lv_coord_t)(lx - 6), (lv_coord_t)(ey - 6),
+                        (lv_coord_t)(lx + 6), (lv_coord_t)(ey + 6)};
+        lv_area_t er = {(lv_coord_t)(rx - 6), (lv_coord_t)(ey - 6),
+                        (lv_coord_t)(rx + 6), (lv_coord_t)(ey + 6)};
+        lv_draw_rect(draw_ctx, &sk, &el);
+        lv_draw_rect(draw_ctx, &sk, &er);
 
-            /* Signature flat chill top eyelid in CALM mode */
-            if (s_comp.mood == KOLEOS_MOOD_CALM) {
-                lv_point_t lid_l0 = {(lv_coord_t)(lx - 8), (lv_coord_t)(ey - 3)};
-                lv_point_t lid_l1 = {(lv_coord_t)(lx + 8), (lv_coord_t)(ey - 3)};
-                lv_point_t lid_r0 = {(lv_coord_t)(rx - 8), (lv_coord_t)(ey - 3)};
-                lv_point_t lid_r1 = {(lv_coord_t)(rx + 8), (lv_coord_t)(ey - 3)};
-                lv_draw_line(draw_ctx, &ln, &lid_l0, &lid_l1);
-                lv_draw_line(draw_ctx, &ln, &lid_r0, &lid_r1);
-            }
-
-            ed.bg_color = COL_WHITE;
-            lv_area_t gl = {(lv_coord_t)(lx + gx - 1), (lv_coord_t)(ey + gy - 2),
-                            (lv_coord_t)(lx + gx + 3), (lv_coord_t)(ey + gy + 2)};
-            lv_area_t gr = {(lv_coord_t)(rx + gx - 1), (lv_coord_t)(ey + gy - 2),
-                            (lv_coord_t)(rx + gx + 3), (lv_coord_t)(ey + gy + 2)};
-            lv_draw_rect(draw_ctx, &ed, &gl);
-            lv_draw_rect(draw_ctx, &ed, &gr);
-        }
-
-        if (s_comp.mood == KOLEOS_MOOD_SPORT) {
-            lv_point_t bl0 = {(lv_coord_t)(lx - 7), (lv_coord_t)(ey - 12)};
-            lv_point_t bl1 = {(lv_coord_t)(lx + 5), (lv_coord_t)(ey - 8)};
-            lv_point_t br0 = {(lv_coord_t)(rx - 5), (lv_coord_t)(ey - 8)};
-            lv_point_t br1 = {(lv_coord_t)(rx + 7), (lv_coord_t)(ey - 12)};
-            lv_draw_line(draw_ctx, &ln, &bl0, &bl1);
-            lv_draw_line(draw_ctx, &ln, &br0, &br1);
-
-            lv_draw_rect_dsc_t md;
-            lv_draw_rect_dsc_init(&md);
-            md.bg_color = lv_color_hex(0x7F1D1D);
-            md.bg_opa = LV_OPA_COVER;
-            md.border_color = ink;
-            md.border_width = 2;
-            md.radius = LV_RADIUS_CIRCLE;
-            lv_area_t ma = {(lv_coord_t)(cx - 10), (lv_coord_t)(cy + 16),
-                            (lv_coord_t)(cx + 10), (lv_coord_t)(cy + 27)};
-            lv_draw_rect(draw_ctx, &md, &ma);
-
-            lv_coord_t pant = (lv_coord_t)lroundf(fabsf(sinf(s_comp.wave_phase * 2.4f)) * 4.0f);
-            md.bg_color = lv_color_hex(0xFB7185);
-            md.border_color = lv_color_hex(0xBE123C);
-            md.border_width = 1;
-            lv_area_t ta = {(lv_coord_t)(cx - 5), (lv_coord_t)(cy + 19),
-                            (lv_coord_t)(cx + 5), (lv_coord_t)(cy + 29 + pant)};
-            lv_draw_rect(draw_ctx, &md, &ta);
-        } else {
-            /* Signature chill Capybara w-smile */
-            lv_point_t w0 = {(lv_coord_t)(cx - 10), (lv_coord_t)(cy + 19)};
-            lv_point_t w1 = {(lv_coord_t)(cx - 4), (lv_coord_t)(cy + 23)};
-            lv_point_t w2 = {cx, (lv_coord_t)(cy + 17)};
-            lv_point_t w3 = {(lv_coord_t)(cx + 4), (lv_coord_t)(cy + 23)};
-            lv_point_t w4 = {(lv_coord_t)(cx + 10), (lv_coord_t)(cy + 19)};
-            lv_draw_line(draw_ctx, &ln, &w0, &w1);
-            lv_draw_line(draw_ctx, &ln, &w1, &w2);
-            lv_draw_line(draw_ctx, &ln, &w2, &w3);
-            lv_draw_line(draw_ctx, &ln, &w3, &w4);
-        }
+        lv_point_t lp[3] = {{(lv_coord_t)(lx - 5), (lv_coord_t)(ey - 1)},
+                            {lx, (lv_coord_t)(ey + 2)},
+                            {(lv_coord_t)(lx + 5), (lv_coord_t)(ey - 1)}};
+        lv_point_t rp[3] = {{(lv_coord_t)(rx - 5), (lv_coord_t)(ey - 1)},
+                            {rx, (lv_coord_t)(ey + 2)},
+                            {(lv_coord_t)(rx + 5), (lv_coord_t)(ey - 1)}};
+        lv_draw_line(draw_ctx, &ln, &lp[0], &lp[1]);
+        lv_draw_line(draw_ctx, &ln, &lp[1], &lp[2]);
+        lv_draw_line(draw_ctx, &ln, &rp[0], &rp[1]);
+        lv_draw_line(draw_ctx, &ln, &rp[1], &rp[2]);
     }
 }
 
@@ -1969,7 +1759,7 @@ static void build_p6(lv_obj_t *page)
     koleos_companion_init(&s_comp);
 
     s_fun_title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
-    lv_label_set_text(s_fun_title, "CAPYBARA");
+    lv_label_set_text(s_fun_title, "PONYO");
     lv_obj_align(s_fun_title, LV_ALIGN_TOP_MID, 0, 34);
     lv_obj_add_flag(s_fun_title, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(s_fun_title, on_fun_toggle, LV_EVENT_CLICKED, NULL);
@@ -1988,7 +1778,7 @@ static void build_p6(lv_obj_t *page)
     lv_obj_add_flag(s_fun_orb, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(s_fun_orb, on_orb_tap, LV_EVENT_CLICKED, NULL);
 
-    /* CAPYBARA open-source procedural vector mascot group */
+    /* PONYO cartoon sprite mascot group */
     s_fun_buddy_grp = lv_obj_create(s_fun_orb);
     lv_obj_set_size(s_fun_buddy_grp, 248, 248);
     lv_obj_center(s_fun_buddy_grp);
@@ -1997,18 +1787,31 @@ static void build_p6(lv_obj_t *page)
     lv_obj_clear_flag(s_fun_buddy_grp, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(s_fun_buddy_grp, LV_OBJ_FLAG_SCROLLABLE);
 
-    s_fun_head = lv_obj_create(s_fun_buddy_grp);
-    lv_obj_set_size(s_fun_head, 200, 200);
-    style_plain(s_fun_head);
-    lv_obj_set_style_bg_opa(s_fun_head, LV_OPA_TRANSP, 0);
+    for (int i = 0; i < 3; ++i) {
+        static const lv_coord_t sbsz[3] = {12, 9, 6};
+        static const lv_coord_t sbx[3] = {-78, 80, 66};
+        static const lv_coord_t sby[3] = {-44, -30, -68};
+        s_fun_sea_bubble[i] = lv_obj_create(s_fun_buddy_grp);
+        lv_obj_set_size(s_fun_sea_bubble[i], sbsz[i], sbsz[i]);
+        lv_obj_set_style_radius(s_fun_sea_bubble[i], LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_color(s_fun_sea_bubble[i], lv_color_hex(0x7DD3FC), 0);
+        lv_obj_set_style_bg_opa(s_fun_sea_bubble[i], LV_OPA_30, 0);
+        lv_obj_set_style_border_color(s_fun_sea_bubble[i], lv_color_hex(0xBAE6FD), 0);
+        lv_obj_set_style_border_width(s_fun_sea_bubble[i], 1, 0);
+        lv_obj_clear_flag(s_fun_sea_bubble[i], LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_clear_flag(s_fun_sea_bubble[i], LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_align(s_fun_sea_bubble[i], LV_ALIGN_CENTER, sbx[i], sby[i]);
+    }
+
+    s_fun_head = lv_img_create(s_fun_buddy_grp);
+    lv_img_set_src(s_fun_head, &koleos_ponyo_img);
     lv_obj_clear_flag(s_fun_head, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_clear_flag(s_fun_head, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_align(s_fun_head, LV_ALIGN_BOTTOM_MID, 0, 4);
-    lv_obj_add_event_cb(s_fun_head, on_capybara_draw, LV_EVENT_DRAW_MAIN, NULL);
+    lv_obj_align(s_fun_head, LV_ALIGN_CENTER, 0, 2);
+    lv_obj_add_event_cb(s_fun_head, on_ponyo_fx_draw, LV_EVENT_DRAW_POST, NULL);
 
     s_fun_zz = make_label(s_fun_buddy_grp, &lv_font_montserrat_16, COL_AMBER);
     lv_label_set_text(s_fun_zz, "zZ");
-    lv_obj_align(s_fun_zz, LV_ALIGN_CENTER, 62, -64);
+    lv_obj_align(s_fun_zz, LV_ALIGN_CENTER, 66, -68);
     set_obj_hidden(s_fun_zz, true);
 
     /* HYDRO liquid water ball group (toggled on orb tap) */
@@ -2089,15 +1892,27 @@ static void update_p6(const vehicle_telemetry_t *t)
         float breath = sinf(s_comp.wave_phase * (s_comp.mood == KOLEOS_MOOD_SPORT ? 1.4f : 0.8f)) *
                        (s_comp.mood == KOLEOS_MOOD_SPORT ? 3.5f : 2.0f);
         float wig = (s_comp.pet_sec > 0.0f) ? (sinf(s_comp.pet_sec * 20.0f) * 5.0f) : 0.0f;
-        lv_coord_t bx = (lv_coord_t)lroundf(s_comp.x * 26.0f + wig);
+        lv_coord_t bx = (lv_coord_t)lroundf(s_comp.x * 24.0f + wig);
         lv_coord_t by = (lv_coord_t)lroundf(s_comp.y * 14.0f + s_comp.hop_y * 22.0f + breath);
-        lv_obj_align(s_fun_head, LV_ALIGN_BOTTOM_MID, bx, (lv_coord_t)(4 + by));
+        lv_obj_align(s_fun_head, LV_ALIGN_CENTER, bx, (lv_coord_t)(2 + by));
+        lv_obj_set_style_img_opa(s_fun_head,
+                                 (s_comp.mood == KOLEOS_MOOD_SLEEPY) ? LV_OPA_80 : LV_OPA_COVER, 0);
         lv_obj_invalidate(s_fun_head);
         set_border_color(s_fun_orb, mc);
+        {
+            static const lv_coord_t sbx[3] = {-78, 80, 66};
+            static const lv_coord_t sby[3] = {-44, -30, -68};
+            for (int i = 0; i < 3; ++i) {
+                if (s_fun_sea_bubble[i]) {
+                    lv_coord_t sy = (lv_coord_t)(sby[i] + lroundf(sinf(s_comp.wave_phase * (0.8f + i * 0.2f)) * 5.0f));
+                    lv_obj_align(s_fun_sea_bubble[i], LV_ALIGN_CENTER, (lv_coord_t)(sbx[i] + bx / 4), sy);
+                }
+            }
+        }
         if (s_fun_zz) {
             set_obj_hidden(s_fun_zz, s_comp.mood != KOLEOS_MOOD_SLEEPY);
-            lv_obj_align(s_fun_zz, LV_ALIGN_CENTER, (lv_coord_t)(bx + 62),
-                         (lv_coord_t)(by - 64 + (lv_coord_t)(sinf(s_comp.wave_phase) * 5.0f)));
+            lv_obj_align(s_fun_zz, LV_ALIGN_CENTER, (lv_coord_t)(bx + 66),
+                         (lv_coord_t)(by - 68 + (lv_coord_t)(sinf(s_comp.wave_phase) * 5.0f)));
         }
     } else {
         float slope = tanf(s_comp.slosh_deg * (float)(3.14159265 / 180.0));
@@ -2666,7 +2481,7 @@ void koleos_ui_init(void)
     build_p2(s_pages[1]);
     build_p3(s_pages[2]);
     build_p4(s_pages[3]);
-    build_p6(s_pages[4]); /* P5: Capybara / Hydro Ball */
+    build_p6(s_pages[4]); /* P5: Ponyo / Hydro Ball */
     build_p7(s_pages[5]); /* P6: Daily Trip Stats */
     build_p5(s_pages[6]); /* P7: OTA Update (Last) */
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {

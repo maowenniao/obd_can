@@ -1272,7 +1272,7 @@ static void test_companion_and_boot(void)
     koleos_companion_step(&c, 0.05f, 99.0f, -99.0f, NAN, true);
     CHECK(isfinite(c.x) && isfinite(c.y) && sqrtf(c.x * c.x + c.y * c.y) <= 0.87f);
 
-    /* Petting Capybara triggers HAPPY mood, bounce hop, and settles back to CALM */
+    /* Petting Ponyo triggers HAPPY mood, bounce hop, and settles back to CALM */
     koleos_companion_pet(&c);
     CHECK(c.pet_count == 1u && c.mood == KOLEOS_MOOD_HAPPY && c.hop_vel < -1.0f);
     koleos_companion_step(&c, 0.05f, 0.0f, 0.0f, 0.0f, true);

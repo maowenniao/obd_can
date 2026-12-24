@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ponyoImg from '../assets/images/ponyo_cartoon.png';
 import {
   Axp2101Battery,
   axp2101DisplayLevel,
@@ -998,7 +999,7 @@ export function GaugeDisplay({
                 </button>
               </div>
 
-              {/* ================= P5: CAPYBARA / HYDRO WATER BALL ================= */}
+              {/* ================= P5: PONYO / HYDRO WATER BALL ================= */}
               {(() => {
                 const moodColor =
                   companion.mood === 'brake'
@@ -1024,27 +1025,8 @@ export function GaugeDisplay({
                 const tilt = (companion.tiltDeg * 0.65 + petWiggle).toFixed(1);
                 const gazeX = companion.lookX * 2.5;
                 const gazeY = companion.lookY * 1.8;
-                const pantY = Math.abs(Math.sin(companion.wavePhase * 2.0)) * 4.2;
                 const petLift = (1.55 - companion.petSec) * 18;
                 const heartOpa = companion.petSec > 0.35 ? 1 : Math.max(0, companion.petSec / 0.35);
-
-                const earLift =
-                  companion.mood === 'brake'
-                    ? -6
-                    : companion.mood === 'happy'
-                      ? Math.sin(companion.wavePhase * 3.5) * 3.5 - 2
-                      : companion.mood === 'sleepy'
-                        ? 4
-                        : 0;
-                const pawHop =
-                  companion.mood === 'happy' ? Math.sin(companion.petSec * 20) * 3 : 0;
-                const yuzuJump =
-                  companion.mood === 'brake'
-                    ? 12
-                    : companion.mood === 'happy'
-                      ? Math.abs(companion.hopY) * 10
-                      : 0;
-                const yuzuTilt = companion.tiltDeg * 0.45;
                 const sleepBubbleR = 5.5 + (Math.sin(companion.wavePhase * 0.9) + 1) * 3.2;
 
                 const slope = Math.tan((companion.sloshDeg * Math.PI) / 180);
@@ -1072,10 +1054,10 @@ export function GaugeDisplay({
                     <button
                       type="button"
                       onClick={toggleFunMode}
-                      title="Tap to switch between Capybara and Hydro Ball"
+                      title="Tap to switch between Ponyo and Hydro Ball"
                       className="absolute left-1/2 top-[30px] -translate-x-1/2 rounded-full px-3 py-1 font-sans text-[16px] font-bold tracking-wider text-white transition hover:text-white/80 cursor-pointer"
                     >
-                      {funMode === 'buddy' ? 'CAPYBARA' : 'HYDRO BALL'}
+                      {funMode === 'buddy' ? 'PONYO' : 'HYDRO BALL'}
                     </button>
 
                     <button
@@ -1084,7 +1066,7 @@ export function GaugeDisplay({
                         e.stopPropagation();
                         onOrbInteract(funMode);
                       }}
-                      title={funMode === 'buddy' ? 'Tap to pet the Capybara!' : 'Tap to splash the liquid!'}
+                      title={funMode === 'buddy' ? 'Tap to pet Ponyo!' : 'Tap to splash the liquid!'}
                       className="absolute left-1/2 top-[103px] h-[248px] w-[248px] -translate-x-1/2 overflow-hidden rounded-full border-[3px] transition-colors duration-200 active:scale-[0.98] cursor-pointer"
                       style={{
                         backgroundColor: theme.cardBg,
@@ -1097,10 +1079,18 @@ export function GaugeDisplay({
                           <clipPath id="funOrbClip">
                             <circle cx="124" cy="124" r="122" />
                           </clipPath>
-                          <radialGradient id="capyAura" cx="50%" cy="56%" r="52%">
+                          <radialGradient id="ponyoAura" cx="50%" cy="56%" r="52%">
                             <stop offset="0%" stopColor={moodColor} stopOpacity={companion.mood === 'happy' ? '0.45' : '0.30'} />
                             <stop offset="100%" stopColor={moodColor} stopOpacity="0" />
                           </radialGradient>
+                          <linearGradient id="ponyoSkinLid" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#F2CAA6" />
+                            <stop offset="100%" stopColor="#F5CAA7" />
+                          </linearGradient>
+                          <linearGradient id="ponyoSkinMouth" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#F2CAA6" />
+                            <stop offset="100%" stopColor="#F5C9A7" />
+                          </linearGradient>
                           <linearGradient id="hydroGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stopColor={moodColor} stopOpacity="0.65" />
                             <stop offset="100%" stopColor={moodColor} stopOpacity="0.22" />
@@ -1109,12 +1099,39 @@ export function GaugeDisplay({
 
                         {funMode === 'buddy' ? (
                           <g clipPath="url(#funOrbClip)">
-                            {/* Soft mood-reactive aura behind the Capybara */}
-                            <circle cx="124" cy="136" r="118" fill="url(#capyAura)" />
+                            {/* Soft mood-reactive ocean aura & drifting sea bubbles */}
+                            <circle cx="124" cy="136" r="118" fill="url(#ponyoAura)" />
+                            <circle
+                              cx={42 + bx * 0.25}
+                              cy={78 + Math.sin(companion.wavePhase * 0.9) * 6}
+                              r="5.5"
+                              fill="#7DD3FC"
+                              fillOpacity="0.28"
+                              stroke="#BAE6FD"
+                              strokeOpacity="0.45"
+                              strokeWidth="1.2"
+                            />
+                            <circle
+                              cx={204 + bx * 0.25}
+                              cy={92 + Math.cos(companion.wavePhase * 1.1) * 5}
+                              r="4"
+                              fill="#7DD3FC"
+                              fillOpacity="0.25"
+                              stroke="#BAE6FD"
+                              strokeOpacity="0.42"
+                              strokeWidth="1"
+                            />
+                            <circle
+                              cx={190 + bx * 0.18}
+                              cy={52 + Math.sin(companion.wavePhase * 0.7) * 4}
+                              r="2.8"
+                              fill="#BAE6FD"
+                              fillOpacity="0.4"
+                            />
                             {companion.petSec > 1.05 && (
                               <circle
                                 cx="124"
-                                cy="134"
+                                cy="130"
                                 r={66 + (1.55 - companion.petSec) * 110}
                                 fill="none"
                                 stroke="#FB7185"
@@ -1123,295 +1140,103 @@ export function GaugeDisplay({
                               />
                             )}
 
-                            {/* Procedural Open-Source Capybara Mascot */}
+                            {/* Authentic Miyazaki Ponyo + Exact-Aligned Dynamic Mood Overlays */}
                             <g
-                              transform={`translate(${(124 + bx).toFixed(1)} ${(150 + by).toFixed(1)}) rotate(${tilt}) scale(${sx} ${sy})`}
-                              style={{ opacity: companion.mood === 'sleepy' ? 0.84 : 1 }}
+                              transform={`translate(${(124 + bx).toFixed(1)} ${(126 + by).toFixed(1)}) rotate(${tilt}) scale(${sx} ${sy})`}
+                              style={{ opacity: companion.mood === 'sleepy' ? 0.88 : 1 }}
                             >
-                              {/* Chubby loaf body + cream tummy */}
-                              <ellipse cx="0" cy="60" rx="50" ry="34" fill="#B07D52" stroke="#5C3A21" strokeWidth="3.2" />
-                              <ellipse cx="0" cy="64" rx="28" ry="22" fill="#D2A679" />
+                              <image href={ponyoImg} x="-98" y="-98" width="196" height="196" />
 
-                              {/* Rounded Capybara ears */}
-                              <g transform={`translate(-35 ${(-34 + earLift).toFixed(1)})`}>
-                                <circle cx="0" cy="0" r="11.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="3" />
-                                <circle cx="1" cy="1" r="4.8" fill="#F4A29E" />
-                              </g>
-                              <g transform={`translate(35 ${(-34 + earLift).toFixed(1)})`}>
-                                <circle cx="0" cy="0" r="11.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="3" />
-                                <circle cx="-1" cy="1" r="4.8" fill="#F4A29E" />
-                              </g>
-
-                              {/* Chubby rounded rectangular Capybara head */}
-                              <rect
-                                x="-48"
-                                y="-40"
-                                width="96"
-                                height="78"
-                                rx="36"
-                                fill="#B07D52"
-                                stroke="#5C3A21"
-                                strokeWidth="3.2"
-                              />
-
-                              {/* Broad darker-brown Capybara snout patch */}
-                              <rect
-                                x={-26 + gazeX * 0.45}
-                                y={-4 + gazeY * 0.45}
-                                width="52"
-                                height="34"
-                                rx="17"
-                                fill="#8A5B37"
-                              />
-
-                              {/* Wide-set Capybara nostrils */}
-                              <g transform={`translate(${gazeX.toFixed(1)} ${gazeY.toFixed(1)})`}>
-                                <ellipse cx="-9" cy="5" rx="3.2" ry="2.6" transform="rotate(-18 -9 5)" fill="#3A2110" />
-                                <ellipse cx="9" cy="5" rx="3.2" ry="2.6" transform="rotate(18 9 5)" fill="#3A2110" />
-                              </g>
-
-                              {/* Stubby front paws resting on lower rim */}
-                              <g transform={`translate(-23 ${(64 + pawHop).toFixed(1)})`}>
-                                <ellipse cx="0" cy="0" rx="11" ry="8.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="2.5" />
-                                <line x1="-3" y1="3" x2="-3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
-                                <line x1="3" y1="3" x2="3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
-                              </g>
-                              <g transform={`translate(23 ${(64 - pawHop).toFixed(1)})`}>
-                                <ellipse cx="0" cy="0" rx="11" ry="8.5" fill="#B07D52" stroke="#5C3A21" strokeWidth="2.5" />
-                                <line x1="-3" y1="3" x2="-3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
-                                <line x1="3" y1="3" x2="3" y2="7" stroke="#5C3A21" strokeWidth="1.6" strokeLinecap="round" />
-                              </g>
-
-                              {/* Signature Yuzu / Tangerine Orange balancing on top of head! */}
-                              <g transform={`translate(${(yuzuTilt * 0.45).toFixed(1)} ${(-50 - yuzuJump).toFixed(1)}) rotate(${(yuzuTilt * 0.3).toFixed(1)})`}>
-                                <ellipse cx="0" cy="0" rx="13" ry="11.5" fill="#FB923C" stroke="#5C3A21" strokeWidth="2.6" />
-                                <circle cx="-4.5" cy="-4.5" r="2.6" fill="#FED7AA" />
-                                <path
-                                  d="M 0 -11 C 3 -18 11 -18 12 -12 C 8 -9 3 -9 0 -11 Z"
-                                  fill="#22C55E"
-                                  stroke="#5C3A21"
-                                  strokeWidth="2"
-                                  strokeLinejoin="round"
-                                />
-                              </g>
-
-                              {/* Rosy blush cheeks */}
-                              {companion.mood !== 'sleepy' && (
-                                <g
-                                  opacity={
-                                    companion.mood === 'happy'
-                                      ? 0.78
-                                      : companion.mood === 'sport'
-                                        ? 0.45
-                                        : 0.28
-                                  }
-                                >
-                                  <ellipse cx="-34" cy="3" rx="8.5" ry="4.5" fill="#F9A8D4" />
-                                  <ellipse cx="34" cy="3" rx="8.5" ry="4.5" fill="#F9A8D4" />
-                                </g>
-                              )}
-
-                              {/* 6 Rich Capybara Mood Expressions */}
                               {companion.mood === 'sleepy' ? (
                                 <g>
-                                  <line x1="-31" y1="-18" x2="-17" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
-                                  <line x1="17" y1="-18" x2="31" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
-                                  <path
-                                    d="M -9 19 Q -4.5 24 0 18 Q 4.5 24 9 19"
-                                    fill="none"
-                                    stroke="#3A2110"
-                                    strokeWidth="2.4"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                  />
-                                  {/* Inflating zen sleep bubble */}
+                                  <ellipse cx="-14.5" cy="-33.8" rx="7.2" ry="6.8" fill="url(#ponyoSkinLid)" />
+                                  <ellipse cx="14.5" cy="-34.3" rx="7.2" ry="6.8" fill="url(#ponyoSkinLid)" />
+                                  <path d="M -20 -34.5 Q -14.5 -30.5 -9 -34.5" fill="none" stroke="#432012" strokeWidth="2.2" strokeLinecap="round" />
+                                  <path d="M 9 -35 Q 14.5 -31 20 -35" fill="none" stroke="#432012" strokeWidth="2.2" strokeLinecap="round" />
+                                  <ellipse cx="0" cy="-16.2" rx="19" ry="7.2" fill="url(#ponyoSkinMouth)" />
+                                  <circle cx="0" cy="-16" r="3.2" fill="#FB7185" stroke="#432012" strokeWidth="1.7" />
                                   <circle
-                                    cx={11 + gazeX + sleepBubbleR}
-                                    cy={7 + gazeY + sleepBubbleR * 0.7}
+                                    cx={4 + gazeX + sleepBubbleR}
+                                    cy={-16 + gazeY + sleepBubbleR * 0.55}
                                     r={sleepBubbleR}
                                     fill="#BAE6FD"
-                                    fillOpacity="0.65"
+                                    fillOpacity="0.68"
                                     stroke="#38BDF8"
                                     strokeWidth="1.8"
                                   />
                                   <circle
-                                    cx={11 + gazeX + sleepBubbleR * 0.7}
-                                    cy={7 + gazeY + sleepBubbleR * 0.4}
+                                    cx={4 + gazeX + sleepBubbleR * 0.7}
+                                    cy={-16 + gazeY + sleepBubbleR * 0.3}
                                     r={sleepBubbleR * 0.28}
                                     fill="#FFFFFF"
-                                    fillOpacity="0.85"
-                                  />
-                                </g>
-                              ) : companion.mood === 'happy' ? (
-                                <g>
-                                  <path
-                                    d="M -31 -15 Q -24 -24 -17 -15 M 17 -15 Q 24 -24 31 -15"
-                                    fill="none"
-                                    stroke="#3A2110"
-                                    strokeWidth="3.2"
-                                    strokeLinecap="round"
-                                  />
-                                  <path
-                                    d="M -12 16 Q 0 18 12 16 C 12 29 -12 29 -12 16 Z"
-                                    fill="#7F1D1D"
-                                    stroke="#5C3A21"
-                                    strokeWidth="2.2"
-                                    strokeLinejoin="round"
-                                  />
-                                  <rect
-                                    x="-5.5"
-                                    y="19"
-                                    width="11"
-                                    height={10 + pantY}
-                                    rx="5.5"
-                                    fill="#FB7185"
-                                    stroke="#BE123C"
-                                    strokeWidth="1.3"
-                                  />
-                                  <line
-                                    x1="0"
-                                    y1="20"
-                                    x2="0"
-                                    y2={25 + pantY * 0.7}
-                                    stroke="#E11D48"
-                                    strokeWidth="1.2"
-                                    strokeLinecap="round"
+                                    fillOpacity="0.9"
                                   />
                                 </g>
                               ) : companion.mood === 'brake' ? (
                                 <g>
-                                  {/* Rare shocked Capybara O_O eyes + raised brows + 'o' mouth + ! */}
-                                  <circle cx="-24" cy="-18" r="8.5" fill="#FFFFFF" stroke="#5C3A21" strokeWidth="2.6" />
-                                  <circle cx="24" cy="-18" r="8.5" fill="#FFFFFF" stroke="#5C3A21" strokeWidth="2.6" />
-                                  <circle cx={-24 + gazeX} cy={-18 + gazeY} r="3.2" fill="#2B180C" />
-                                  <circle cx={24 + gazeX} cy={-18 + gazeY} r="3.2" fill="#2B180C" />
-                                  <circle cx={-23 + gazeX} cy={-19.5 + gazeY} r="1.2" fill="#FFFFFF" />
-                                  <circle cx={25 + gazeX} cy={-19.5 + gazeY} r="1.2" fill="#FFFFFF" />
+                                  <ellipse cx="0" cy="-16.2" rx="19" ry="7.2" fill="url(#ponyoSkinMouth)" />
+                                  <circle cx="0" cy="-16" r="4.2" fill="#991B1B" stroke="#432012" strokeWidth="1.8" />
                                   <path
-                                    d="M -30 -30 Q -24 -35 -18 -32 M 18 -32 Q 24 -35 30 -30"
+                                    d="M -20.5 -44 Q -14.5 -48 -8.5 -44.5 M 8.5 -44.5 Q 14.5 -48 20.5 -44"
                                     fill="none"
-                                    stroke="#5C3A21"
-                                    strokeWidth="2.5"
+                                    stroke="#432012"
+                                    strokeWidth="2.0"
                                     strokeLinecap="round"
                                   />
-                                  <circle cx="0" cy="21" r="4.8" fill="#7F1D1D" stroke="#5C3A21" strokeWidth="2.2" />
-                                  <g transform="translate(56 -52)">
+                                  <g transform="translate(66 -66)">
                                     <rect x="-2.8" y="-12" width="5.6" height="16" rx="2.8" fill={COL.red} />
                                     <circle cx="0" cy="9" r="3" fill={COL.red} />
                                   </g>
                                 </g>
                               ) : companion.mood === 'cruise' ? (
                                 <g>
-                                  {/* Unbothered Cool Capybara sunglasses + w-smile */}
-                                  <path d="M -46 -22 L -36 -20 M 36 -20 L 46 -22" stroke="#3A2110" strokeWidth="2.6" strokeLinecap="round" />
-                                  <rect x="-37" y="-25" width="25" height="16" rx="6" fill="#111827" stroke="#3A2110" strokeWidth="2.2" />
-                                  <rect x="12" y="-25" width="25" height="16" rx="6" fill="#111827" stroke="#3A2110" strokeWidth="2.2" />
-                                  <path d="M -12 -20 Q 0 -24 12 -20" fill="none" stroke="#3A2110" strokeWidth="2.6" strokeLinecap="round" />
+                                  <path d="M -29 -36 L -24 -34.5 M 24 -34.5 L 29 -36" stroke="#432012" strokeWidth="2.0" strokeLinecap="round" />
+                                  <rect x="-24.5" y="-40.5" width="20" height="13" rx="5" fill="#0F172A" stroke="#432012" strokeWidth="1.8" />
+                                  <rect x="4.5" y="-40.5" width="20" height="13" rx="5" fill="#0F172A" stroke="#432012" strokeWidth="1.8" />
+                                  <path d="M -4.5 -35.5 Q 0 -38.5 4.5 -35.5" fill="none" stroke="#432012" strokeWidth="2.0" strokeLinecap="round" />
                                   <line
-                                    x1={-30 + gazeX * 0.6}
-                                    y1="-13"
-                                    x2={-23 + gazeX * 0.6}
-                                    y2="-22"
+                                    x1={-19 + gazeX * 0.5}
+                                    y1="-30.5"
+                                    x2={-13.5 + gazeX * 0.5}
+                                    y2="-38"
                                     stroke="#FFFFFF"
-                                    strokeOpacity="0.65"
-                                    strokeWidth="2.2"
+                                    strokeOpacity="0.68"
+                                    strokeWidth="2.0"
                                     strokeLinecap="round"
                                   />
                                   <line
-                                    x1={19 + gazeX * 0.6}
-                                    y1="-13"
-                                    x2={26 + gazeX * 0.6}
-                                    y2="-22"
+                                    x1={10 + gazeX * 0.5}
+                                    y1="-30.5"
+                                    x2={15.5 + gazeX * 0.5}
+                                    y2="-38"
                                     stroke="#FFFFFF"
-                                    strokeOpacity="0.65"
-                                    strokeWidth="2.2"
+                                    strokeOpacity="0.68"
+                                    strokeWidth="2.0"
                                     strokeLinecap="round"
-                                  />
-                                  <path
-                                    d="M -10 18 Q -5 24 0 17 Q 5 24 11 17"
-                                    fill="none"
-                                    stroke="#3A2110"
-                                    strokeWidth="2.6"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
                                   />
                                 </g>
-                              ) : (
+                              ) : companion.mood === 'sport' ? (
                                 <g>
-                                  {/* CALM (signature half-lidded chill eyes + blink) & SPORT! (focused brows + panting) */}
-                                  {companion.blinking && companion.mood === 'calm' ? (
-                                    <g>
-                                      <line x1="-30" y1="-18" x2="-17" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
-                                      <line x1="17" y1="-18" x2="30" y2="-18" stroke="#3A2110" strokeWidth="2.8" strokeLinecap="round" />
-                                    </g>
-                                  ) : (
-                                    <g>
-                                      <ellipse
-                                        cx="-24"
-                                        cy="-18"
-                                        rx="5.5"
-                                        ry={companion.mood === 'sport' ? 5.6 : 4.2}
-                                        fill="#2B180C"
-                                      />
-                                      <ellipse
-                                        cx="24"
-                                        cy="-18"
-                                        rx="5.5"
-                                        ry={companion.mood === 'sport' ? 5.6 : 4.2}
-                                        fill="#2B180C"
-                                      />
-                                      {/* Signature flat calm top eyelids in CALM */}
-                                      {companion.mood === 'calm' && (
-                                        <g>
-                                          <line x1="-32" y1="-21" x2="-16" y2="-21" stroke="#5C3A21" strokeWidth="3.0" strokeLinecap="round" />
-                                          <line x1="16" y1="-21" x2="32" y2="-21" stroke="#5C3A21" strokeWidth="3.0" strokeLinecap="round" />
-                                        </g>
-                                      )}
-                                      <circle cx={-24 + gazeX + 0.8} cy={-18 + gazeY - 0.8} r="1.9" fill="#FFFFFF" />
-                                      <circle cx={24 + gazeX + 0.8} cy={-18 + gazeY - 0.8} r="1.9" fill="#FFFFFF" />
-                                    </g>
-                                  )}
-
-                                  {companion.mood === 'sport' ? (
-                                    <g>
-                                      <path
-                                        d="M -31 -29 L -18 -25 M 18 -25 L 31 -29"
-                                        fill="none"
-                                        stroke="#3A2110"
-                                        strokeWidth="2.8"
-                                        strokeLinecap="round"
-                                      />
-                                      <path
-                                        d="M -10 16 Q 0 18 10 16 C 10 27 -10 27 -10 16 Z"
-                                        fill="#7F1D1D"
-                                        stroke="#5C3A21"
-                                        strokeWidth="2.2"
-                                      />
-                                      <rect
-                                        x="-5"
-                                        y="19"
-                                        width="10"
-                                        height={9 + pantY}
-                                        rx="5"
-                                        fill="#FB7185"
-                                        stroke="#BE123C"
-                                        strokeWidth="1.2"
-                                      />
-                                      <line x1="-62" y1="-14" x2="-50" y2="-14" stroke={COL.amber} strokeWidth="2" strokeLinecap="round" opacity="0.75" />
-                                      <line x1="50" y1="-14" x2="62" y2="-14" stroke={COL.amber} strokeWidth="2" strokeLinecap="round" opacity="0.75" />
-                                    </g>
-                                  ) : (
-                                    <path
-                                      d="M -10 18 Q -5 24 0 17 Q 5 24 10 18"
-                                      fill="none"
-                                      stroke="#3A2110"
-                                      strokeWidth="2.5"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    />
-                                  )}
+                                  <path
+                                    d="M -21 -45 L -8.5 -41 M 8.5 -41 L 21 -45"
+                                    fill="none"
+                                    stroke="#432012"
+                                    strokeWidth="2.1"
+                                    strokeLinecap="round"
+                                  />
+                                  <line x1="-90" y1="-34" x2="-74" y2="-34" stroke={COL.amber} strokeWidth="2.4" strokeLinecap="round" opacity="0.85" />
+                                  <line x1="74" y1="-34" x2="90" y2="-34" stroke={COL.amber} strokeWidth="2.4" strokeLinecap="round" opacity="0.85" />
+                                  <line x1="-86" y1="-24" x2="-75" y2="-24" stroke={COL.amber} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                                  <line x1="75" y1="-24" x2="86" y2="-24" stroke={COL.amber} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
                                 </g>
-                              )}
+                              ) : companion.blinking && companion.mood === 'calm' ? (
+                                <g>
+                                  <ellipse cx="-14.5" cy="-33.8" rx="7.2" ry="6.8" fill="url(#ponyoSkinLid)" />
+                                  <ellipse cx="14.5" cy="-34.3" rx="7.2" ry="6.8" fill="url(#ponyoSkinLid)" />
+                                  <path d="M -20 -34.5 Q -14.5 -30.5 -9 -34.5" fill="none" stroke="#432012" strokeWidth="2.2" strokeLinecap="round" />
+                                  <path d="M 9 -35 Q 14.5 -31 20 -35" fill="none" stroke="#432012" strokeWidth="2.2" strokeLinecap="round" />
+                                </g>
+                              ) : null}
                             </g>
 
                             {/* Floating hearts & sparkles when petted / HAPPY */}
@@ -1496,7 +1321,7 @@ export function GaugeDisplay({
                     <button
                       type="button"
                       onClick={toggleFunMode}
-                      title="Tap to switch between Capybara and Hydro Ball"
+                      title="Tap to switch between Ponyo and Hydro Ball"
                       className="absolute bottom-[68px] left-1/2 flex h-[32px] w-[140px] -translate-x-1/2 items-center justify-center rounded-full border-2 font-mono text-[13px] font-bold tracking-wider transition-colors duration-300 cursor-pointer"
                       style={{ backgroundColor: theme.cardBg, borderColor: moodColor, color: moodColor }}
                     >
