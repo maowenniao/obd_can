@@ -2742,7 +2742,7 @@ bool koleos_ui_take_stats_reset(void)
     return r;
 }
 
-static void build_p7(lv_obj_t *page)
+static void build_p6(lv_obj_t *page)
 {
     lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
     lv_label_set_text(title, "TRIP STATS");
