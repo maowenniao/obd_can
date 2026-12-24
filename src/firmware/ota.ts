@@ -287,11 +287,11 @@ export function otaTimeSyncLabel(st: TimeSyncState): string {
     case TimeSyncState.SYNCING:
       return 'SYNCING TIME...';
     case TimeSyncState.SYNCED_NTP:
-      return 'TIME SYNCED · NTP';
+      return 'TIME SYNCED - NTP';
     case TimeSyncState.SYNCED_AP:
-      return 'TIME SYNCED · AP';
+      return 'TIME SYNCED - AP';
     case TimeSyncState.SYNCED_RTC:
-      return 'TIME SYNCED · RTC';
+      return 'TIME SYNCED - RTC';
     case TimeSyncState.NOT_SYNCED:
     default:
       return 'TIME NOT SYNCED';

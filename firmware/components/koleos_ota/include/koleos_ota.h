@@ -22,6 +22,7 @@ typedef struct {
     char info[KOLEOS_OTA_INFO_MAX];
     char ssid[KOLEOS_OTA_SSID_MAX + 1];
     char ip[KOLEOS_OTA_IP_MAX];
+    uint32_t wifi_stop_seq;
 } koleos_ota_snapshot_t;
 
 bool koleos_ota_init(void);

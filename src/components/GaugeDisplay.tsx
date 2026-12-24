@@ -1432,7 +1432,7 @@ export function GaugeDisplay({
                       {moodLabel(companion.mood)}
                     </button>
                     <div className="pointer-events-none absolute bottom-[42px] left-0 right-0 text-center font-mono text-[11px] tracking-widest" style={{ color: COL.sec }}>
-                      {funMode === 'buddy' ? 'TAP PET · BADGE MODE' : 'TAP SPLASH · BADGE MODE'}
+                      {funMode === 'buddy' ? 'TAP PET - BADGE MODE' : 'TAP SPLASH - BADGE MODE'}
                     </div>
                   </div>
                 );
@@ -1493,8 +1493,8 @@ export function GaugeDisplay({
                       style={{ color: theme.accent }}
                     >
                       {activeIdx === latestIdx
-                        ? `TODAY · ${formatYmdShort(activeDay.ymd)} · ${activeDay.trips} TRIPS`
-                        : `${formatYmdShort(activeDay.ymd)} · ${activeDay.trips} TRIPS`}
+                        ? `TODAY - ${formatYmdShort(activeDay.ymd)} - ${activeDay.trips} TRIPS`
+                        : `${formatYmdShort(activeDay.ymd)} - ${activeDay.trips} TRIPS`}
                     </div>
 
                     {/* Hero Dual KPI Split */}
@@ -1527,14 +1527,14 @@ export function GaugeDisplay({
                       <span>
                         AVG <strong className="text-white font-semibold">{avgKmh > 0.1 ? Math.round(avgKmh) : '--'}</strong>
                       </span>
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true">-</span>
                       <span>
                         MAX{' '}
                         <strong className="text-white font-semibold">
                           {activeDay.maxSpeedX10 > 0 ? Math.round(activeDay.maxSpeedX10 / 10) : '--'}
                         </strong>
                       </span>
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true">-</span>
                       <span>
                         7D <strong className="text-white font-semibold">{weekKm} km</strong>
                       </span>
@@ -1572,7 +1572,7 @@ export function GaugeDisplay({
                             key={slot}
                             type="button"
                             onClick={() => setStatsSelIdx(di)}
-                            title={`${formatYmdShort(ds.ymd)}: ${(ds.distanceM / 1000).toFixed(1)} km · ${formatDurationCompact(ds.driveSec)}`}
+                            title={`${formatYmdShort(ds.ymd)}: ${(ds.distanceM / 1000).toFixed(1)} km - ${formatDurationCompact(ds.driveSec)}`}
                             className="group flex flex-col items-center gap-1 cursor-pointer focus:outline-none"
                           >
                             <span
@@ -1639,7 +1639,7 @@ export function GaugeDisplay({
                   className="absolute left-0 right-0 top-[52px] text-center font-mono text-[14px]"
                   style={{ color: COL.sec }}
                 >
-                  v{ota.version} · {ota.slot}
+                  v{ota.version} - {ota.slot}
                 </div>
 
                 {/* Status badge (168x30, y=78) */}
@@ -1906,7 +1906,7 @@ export function GaugeDisplay({
                       letterSpacing="3"
                       fontFamily="monospace"
                     >
-                      CMF1 · 2.0L
+                      CMF1 - 2.0L
                     </text>
                   </svg>
                 </button>

@@ -1324,15 +1324,15 @@ static void test_ota_time_sync_helpers(void)
 
     CHECK(koleos_ota_resolve_time_sync(true, false, KOLEOS_TIME_SRC_NONE) == KOLEOS_TIME_SYNCED_RTC);
     CHECK(koleos_ota_time_is_synced(KOLEOS_TIME_SYNCED_RTC));
-    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_RTC), "TIME SYNCED · RTC") == 0);
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_RTC), "TIME SYNCED - RTC") == 0);
 
     CHECK(koleos_ota_resolve_time_sync(true, false, KOLEOS_TIME_SRC_NTP) == KOLEOS_TIME_SYNCED_NTP);
     CHECK(koleos_ota_time_is_synced(KOLEOS_TIME_SYNCED_NTP));
-    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_NTP), "TIME SYNCED · NTP") == 0);
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_NTP), "TIME SYNCED - NTP") == 0);
 
     CHECK(koleos_ota_resolve_time_sync(true, false, KOLEOS_TIME_SRC_AP) == KOLEOS_TIME_SYNCED_AP);
     CHECK(koleos_ota_time_is_synced(KOLEOS_TIME_SYNCED_AP));
-    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_AP), "TIME SYNCED · AP") == 0);
+    CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_AP), "TIME SYNCED - AP") == 0);
 }
 
 int main(void)

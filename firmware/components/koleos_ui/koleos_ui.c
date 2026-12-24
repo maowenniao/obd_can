@@ -232,6 +232,9 @@ static float s_disp_roll;
 static float s_disp_steer;
 static uint32_t s_last_tap_ms;
 static bool s_chime_armed = true;
+static uint32_t s_last_wifi_stop_seq;
+static bool s_last_ota_active;
+static int s_last_ota_state = -1;
 
 /* Feature #1: P6 G-force Capybara companion & liquid water ball state */
 static koleos_companion_t s_comp;
@@ -786,6 +789,7 @@ static void apply_theme(const vehicle_telemetry_t *t)
 
 static void show_page(int page)
 {
+    int prev = s_page;
     if (page < 0) {
         page = KOLEOS_PAGE_COUNT - 1;
     }
@@ -795,6 +799,9 @@ static void show_page(int page)
     s_page = page;
     if (s_tv) {
         lv_obj_set_tile_id(s_tv, (uint32_t)page, 0, LV_ANIM_OFF);
+    }
+    if (s_root && page != prev) {
+        lv_obj_invalidate(s_root);
     }
     update_page_dots();
 }
@@ -808,6 +815,7 @@ void koleos_ui_host_show_page(int page)
 
 static void on_tile_changed(lv_event_t *e)
 {
+    int prev = s_page;
     (void)e;
     lv_obj_t *tile = lv_tileview_get_tile_act(s_tv);
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
@@ -815,6 +823,9 @@ static void on_tile_changed(lv_event_t *e)
             s_page = i;
             break;
         }
+    }
+    if (s_root && s_page != prev) {
+        lv_obj_invalidate(s_root);
     }
     update_page_dots();
 }
@@ -1354,6 +1365,9 @@ static void on_ota_stop(lv_event_t *e)
 {
     (void)e;
     koleos_ota_request_stop();
+    if (s_root) {
+        lv_obj_invalidate(s_root);
+    }
 }
 
 static void build_p5(lv_obj_t *page)
@@ -1436,7 +1450,7 @@ static void on_fun_toggle(lv_event_t *e)
     }
     if (s_fun_hint) {
         set_label_text(s_fun_hint,
-                       s_fun_mode == KOLEOS_FUN_BUDDY ? "TAP PET · BADGE MODE" : "TAP SPLASH · BADGE MODE");
+                       s_fun_mode == KOLEOS_FUN_BUDDY ? "TAP PET - BADGE MODE" : "TAP SPLASH - BADGE MODE");
     }
 }
 
@@ -2000,7 +2014,7 @@ static void build_p6(lv_obj_t *page)
     lv_obj_center(s_fun_mood);
 
     s_fun_hint = make_label(page, &lv_font_montserrat_12, COL_SEC);
-    lv_label_set_text(s_fun_hint, "TAP PET · BADGE MODE");
+    lv_label_set_text(s_fun_hint, "TAP PET - BADGE MODE");
     lv_obj_align(s_fun_hint, LV_ALIGN_BOTTOM_MID, 0, -42);
 }
 
@@ -2215,7 +2229,7 @@ static void build_boot_overlay(lv_obj_t *parent)
     lv_obj_align(s_boot_title, LV_ALIGN_CENTER, 0, 88);
 
     s_boot_sub = make_label(s_boot_bg, &lv_font_montserrat_14, COL_INFO);
-    lv_label_set_text(s_boot_sub, "CMF1 · 2.0L");
+    lv_label_set_text(s_boot_sub, "CMF1 - 2.0L");
     lv_obj_set_style_opa(s_boot_sub, LV_OPA_TRANSP, 0);
     lv_obj_align(s_boot_sub, LV_ALIGN_CENTER, 0, 118);
 }
@@ -3177,6 +3191,26 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (s_page == 5) {
         update_p7(stats);
     }
+    if (ota != NULL) {
+        bool need_full_redraw = false;
+        if (ota->wifi_stop_seq != s_last_wifi_stop_seq) {
+            s_last_wifi_stop_seq = ota->wifi_stop_seq;
+            need_full_redraw = true;
+        }
+        if (s_last_ota_active && !ota->active) {
+            need_full_redraw = true;
+        }
+        if (s_last_ota_state != -1 && s_last_ota_state != (int)ota->state &&
+            (ota->state == KOLEOS_OTA_IDLE || ota->state == KOLEOS_OTA_ERROR)) {
+            need_full_redraw = true;
+        }
+        s_last_ota_active = ota->active;
+        s_last_ota_state = (int)ota->state;
+        if (need_full_redraw && s_root) {
+            lv_obj_invalidate(s_root);
+        }
+    }
+
     if (s_page == 6) {
         update_p5(ota, rtc_time_str);
     }

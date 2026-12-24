@@ -140,7 +140,7 @@ static const char INDEX_HTML[] =
     "<button onclick='save()'>SAVE WIFI AND SOURCE</button><p id='msg'></p></div>"
     "<script>"
     "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
-    "document.getElementById('meta').textContent=j.version+' · '+j.slot+' · '+j.state;"
+    "document.getElementById('meta').textContent=j.version+' - '+j.slot+' - '+j.state;"
     "document.getElementById('rtc').textContent='RTC: '+(j.rtc||'NOT SET');"
     "document.getElementById('ssid').value=j.sta_ssid||'';"
     "document.getElementById('url').value=j.url||'';"
@@ -413,11 +413,11 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
 {
     (void)arg;
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
-        if (atomic_load(&s_sta_connecting)) {
+        if (atomic_load(&s_sta_connecting) && !atomic_load(&s_abort)) {
             (void)esp_wifi_connect();
         }
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
-        if (!atomic_load(&s_sta_connecting)) {
+        if (!atomic_load(&s_sta_connecting) || atomic_load(&s_abort)) {
             return;
         }
         if (s_sta_retries < 8 && !atomic_load(&s_abort)) {
@@ -512,20 +512,41 @@ static void http_stop(void)
     }
 }
 
+static void wifi_stop_serialized(void)
+{
+    /* Serialize Wi-Fi RF power-down with the LVGL adapter lock so modem power
+     * transitions do not overlap active QSPI DMA flushes to the CO5300 panel. */
+    bool locked = koleos_board_display_ready() && koleos_board_lock();
+    (void)esp_wifi_stop();
+    if (locked) {
+        koleos_board_unlock();
+    }
+    s_wifi_started = false;
+}
+
 static void wifi_shutdown(void)
 {
+    bool was_started = s_wifi_started;
     http_stop();
     atomic_store(&s_sta_connecting, false);
-    if (s_wifi_started) {
+    if (was_started) {
         (void)esp_wifi_disconnect();
-        (void)esp_wifi_stop();
-        s_wifi_started = false;
+        vTaskDelay(pdMS_TO_TICKS(50));
+        wifi_stop_serialized();
     }
-    if (s_wifi_inited) {
-        (void)esp_wifi_deinit();
-        s_wifi_inited = false;
+    if (s_wifi_evt != NULL) {
+        xEventGroupClearBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT);
     }
+    /* Keep the Wi-Fi driver initialized in stopped state. Calling
+     * esp_wifi_deinit() while QSPI DMA and Octal PSRAM are active tears down
+     * internal MAC/PHY DMA buffers and causes transient bus contention and
+     * corrupted AMOLED strips on CO5300. */
     set_wifi_flag(false, NULL);
+    if (was_started && s_mux != NULL) {
+        xSemaphoreTake(s_mux, portMAX_DELAY);
+        s_snap.wifi_stop_seq++;
+        xSemaphoreGive(s_mux);
+    }
 }
 
 static int hex_nibble(char c)
@@ -1100,15 +1121,23 @@ static bool start_softap(void)
     }
     atomic_store(&s_sta_connecting, false);
     if (s_wifi_started) {
-        (void)esp_wifi_stop();
-        s_wifi_started = false;
+        wifi_stop_serialized();
     }
     if (atomic_load(&s_abort)) {
         return false;
     }
-    if (esp_wifi_set_mode(WIFI_MODE_APSTA) != ESP_OK ||
-        esp_wifi_set_config(WIFI_IF_AP, &cfg) != ESP_OK ||
-        esp_wifi_start() != ESP_OK) {
+    bool locked = koleos_board_display_ready() && koleos_board_lock();
+    esp_err_t ap_err = esp_wifi_set_mode(WIFI_MODE_APSTA);
+    if (ap_err == ESP_OK) {
+        ap_err = esp_wifi_set_config(WIFI_IF_AP, &cfg);
+    }
+    if (ap_err == ESP_OK) {
+        ap_err = esp_wifi_start();
+    }
+    if (locked) {
+        koleos_board_unlock();
+    }
+    if (ap_err != ESP_OK) {
         ESP_LOGE(TAG, "SoftAP start failed");
         return false;
     }
@@ -1222,8 +1251,7 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
     cfg.sta.threshold.authmode = (s_sta_pass[0] == '\0') ? WIFI_AUTH_OPEN : WIFI_AUTH_WPA2_PSK;
 
     if (s_wifi_started) {
-        (void)esp_wifi_stop();
-        s_wifi_started = false;
+        wifi_stop_serialized();
     }
     s_sta_retries = 0;
     atomic_store(&s_sta_connecting, true);
@@ -1231,12 +1259,26 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
         xEventGroupClearBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT);
     }
     if (atomic_load(&s_abort)) {
+        atomic_store(&s_sta_connecting, false);
         set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
         return false;
     }
-    if (esp_wifi_set_mode(WIFI_MODE_STA) != ESP_OK ||
-        esp_wifi_set_config(WIFI_IF_STA, &cfg) != ESP_OK ||
-        esp_wifi_start() != ESP_OK) {
+    bool locked = koleos_board_display_ready() && koleos_board_lock();
+    esp_err_t sta_err = esp_wifi_set_mode(WIFI_MODE_STA);
+    if (sta_err == ESP_OK) {
+        sta_err = esp_wifi_set_config(WIFI_IF_STA, &cfg);
+    }
+    if (sta_err == ESP_OK) {
+        sta_err = esp_wifi_start();
+    }
+    if (sta_err == ESP_OK) {
+        (void)esp_wifi_set_ps(WIFI_PS_NONE);
+    }
+    if (locked) {
+        koleos_board_unlock();
+    }
+    if (sta_err != ESP_OK) {
+        atomic_store(&s_sta_connecting, false);
         ESP_LOGE(TAG, "STA start failed");
         return false;
     }
@@ -1703,6 +1745,7 @@ void koleos_ota_request_stop(void)
         return;
     }
     atomic_store(&s_abort, true);
+    atomic_store(&s_sta_connecting, false);
     if (s_wifi_evt != NULL) {
         xEventGroupSetBits(s_wifi_evt, WIFI_FAIL_BIT);
     }

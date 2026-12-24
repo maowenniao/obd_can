@@ -421,7 +421,7 @@ export function App() {
         return {
           ...prev,
           state: OtaState.AP_READY,
-          info: 'AP Koleos-OBD-OTA · 192.168.4.1',
+          info: 'AP Koleos-OBD-OTA - 192.168.4.1',
           progress: 0,
           wifiOn: true,
           active: true,

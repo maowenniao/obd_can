@@ -553,11 +553,11 @@ const char *koleos_ota_time_sync_label(koleos_time_sync_state_t st)
     case KOLEOS_TIME_SYNCING:
         return "SYNCING TIME...";
     case KOLEOS_TIME_SYNCED_NTP:
-        return "TIME SYNCED · NTP";
+        return "TIME SYNCED - NTP";
     case KOLEOS_TIME_SYNCED_AP:
-        return "TIME SYNCED · AP";
+        return "TIME SYNCED - AP";
     case KOLEOS_TIME_SYNCED_RTC:
-        return "TIME SYNCED · RTC";
+        return "TIME SYNCED - RTC";
     case KOLEOS_TIME_NOT_SYNCED:
     default:
         return "TIME NOT SYNCED";

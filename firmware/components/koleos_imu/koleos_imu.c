@@ -56,7 +56,7 @@ bool koleos_imu_init(void)
         return false;
     }
     if (qmi8658_set_accel_range(&s_dev, QMI8658_ACCEL_RANGE_4G) != ESP_OK) {
-        ESP_LOGW(TAG, "QMI8658 ±4g range set failed");
+        ESP_LOGW(TAG, "QMI8658 +/-4g range set failed");
         return false;
     }
     (void)qmi8658_set_accel_odr(&s_dev, QMI8658_ACCEL_ODR_250HZ);
@@ -64,7 +64,7 @@ bool koleos_imu_init(void)
     (void)qmi8658_enable_gyro(&s_dev, true);
 
     s_ready = true;
-    ESP_LOGI(TAG, "QMI8658 ready on shared I2C, ±4g");
+    ESP_LOGI(TAG, "QMI8658 ready on shared I2C, +/-4g");
     return true;
 }
 
