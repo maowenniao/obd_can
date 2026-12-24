@@ -1016,41 +1016,85 @@ static void test_axp2101_power_policy(void)
 {
     axp2101_battery_t b;
 
-    /* Engine running: always allow charging regardless of battery presence or level. */
+    /* Engine running: always allow charging regardless of battery presence, level, or prev policy. */
     axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 100, true, &b);
-    CHECK(axp2101_choose_power_policy(&b, false) == AXP2101_PWR_ALLOW_CHARGE);
+    CHECK(axp2101_choose_power_policy(&b, false, AXP2101_PWR_ALLOW_CHARGE) == AXP2101_PWR_ALLOW_CHARGE);
+    CHECK(axp2101_choose_power_policy(&b, false, AXP2101_PWR_PREFER_BATTERY) == AXP2101_PWR_ALLOW_CHARGE);
     CHECK(axp2101_policy_allows_charging(AXP2101_PWR_ALLOW_CHARGE));
-    CHECK(axp2101_choose_power_policy(NULL, false) == AXP2101_PWR_ALLOW_CHARGE);
+    CHECK(axp2101_choose_power_policy(NULL, false, AXP2101_PWR_PREFER_BATTERY) == AXP2101_PWR_ALLOW_CHARGE);
 
-    /* Engine off with healthy battery (>= 20%): prefer battery (pause charging). */
+    /* Engine off with healthy battery (>= 20% and not in low-bat charge cycle): prefer battery. */
     axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 85, true, &b);
-    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_PREFER_BATTERY);
+    CHECK(axp2101_choose_power_policy(&b, true, AXP2101_PWR_ALLOW_CHARGE) == AXP2101_PWR_PREFER_BATTERY);
     CHECK(!axp2101_policy_allows_charging(AXP2101_PWR_PREFER_BATTERY));
     CHECK(strcmp(axp2101_power_policy_label(AXP2101_PWR_PREFER_BATTERY),
                  "BAT-FIRST (CHG PAUSED)") == 0);
 
-    /* Boundary check: 20% prefers battery, 19% falls back to OBD charging. */
+    /* Parked starting at 20% (not previously charging for low bat): prefer battery. */
     axp2101_decode_battery(0x08 | 0x20, 0, 20, true, &b);
-    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_PREFER_BATTERY);
+    CHECK(axp2101_choose_power_policy(&b, true, AXP2101_PWR_ALLOW_CHARGE) == AXP2101_PWR_PREFER_BATTERY);
+
+    /* Drops below 20% -> enters low-battery charging mode. */
     axp2101_decode_battery(0x08 | 0x20, 0, 19, true, &b);
-    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_LOW_BAT);
-    CHECK(axp2101_policy_allows_charging(AXP2101_PWR_FALLBACK_LOW_BAT));
+    axp2101_power_policy_t pol = axp2101_choose_power_policy(&b, true, AXP2101_PWR_PREFER_BATTERY);
+    CHECK(pol == AXP2101_PWR_FALLBACK_LOW_BAT);
+    CHECK(axp2101_policy_allows_charging(pol));
+    CHECK(strcmp(axp2101_power_policy_label(AXP2101_PWR_FALLBACK_LOW_BAT),
+                 "CHG: LOW BAT (<20% -> >50%)") == 0);
+
+    /* Hysteresis rising band: 20%, 35%, 50% stay charging until > 50%. */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 20, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_FALLBACK_LOW_BAT);
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 35, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_FALLBACK_LOW_BAT);
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 50, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_FALLBACK_LOW_BAT);
+
+    /* Reaches 51% (> 50%) -> stops charging (PREFER_BATTERY). */
+    axp2101_decode_battery(0x08 | 0x20, (uint8_t)(AXP2101_CHG_CHARGING << 5), 51, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_PREFER_BATTERY);
+    CHECK(!axp2101_policy_allows_charging(pol));
+
+    /* Hysteresis falling band: 50%, 35%, 20% stay paused until < 20%. */
+    axp2101_decode_battery(0x08 | 0x20, 0, 50, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_PREFER_BATTERY);
+    axp2101_decode_battery(0x08 | 0x20, 0, 35, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_PREFER_BATTERY);
+    axp2101_decode_battery(0x08 | 0x20, 0, 20, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_PREFER_BATTERY);
+
+    /* Falls to 19% again -> resumes charging. */
+    axp2101_decode_battery(0x08 | 0x20, 0, 19, true, &b);
+    pol = axp2101_choose_power_policy(&b, true, pol);
+    CHECK(pol == AXP2101_PWR_FALLBACK_LOW_BAT);
+
+    /* Engine starts while in PREFER_BATTERY or FALLBACK_LOW_BAT -> unrestricted ALLOW_CHARGE. */
+    axp2101_decode_battery(0x08 | 0x20, 0, 80, true, &b);
+    CHECK(axp2101_choose_power_policy(&b, false, pol) == AXP2101_PWR_ALLOW_CHARGE);
 
     /* Engine off with missing battery, invalid percent, I2C failure, or NULL: fallback. */
     axp2101_decode_battery(0x20, 0, 90, true, &b);
-    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+    CHECK(axp2101_choose_power_policy(&b, true, AXP2101_PWR_PREFER_BATTERY) == AXP2101_PWR_FALLBACK_NO_BAT);
     CHECK(axp2101_policy_allows_charging(AXP2101_PWR_FALLBACK_NO_BAT));
     axp2101_decode_battery(0x08 | 0x20, 0, 101, true, &b);
-    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+    CHECK(axp2101_choose_power_policy(&b, true, AXP2101_PWR_PREFER_BATTERY) == AXP2101_PWR_FALLBACK_NO_BAT);
     axp2101_decode_battery(0x08 | 0x20, 0, 80, false, &b);
-    CHECK(axp2101_choose_power_policy(&b, true) == AXP2101_PWR_FALLBACK_NO_BAT);
-    CHECK(axp2101_choose_power_policy(NULL, true) == AXP2101_PWR_FALLBACK_NO_BAT);
+    CHECK(axp2101_choose_power_policy(&b, true, AXP2101_PWR_PREFER_BATTERY) == AXP2101_PWR_FALLBACK_NO_BAT);
+    CHECK(axp2101_choose_power_policy(NULL, true, AXP2101_PWR_PREFER_BATTERY) == AXP2101_PWR_FALLBACK_NO_BAT);
 
     /* Ensure register bit definitions match datasheet (0x18 bit 1 = charge en, bit 3 = gauge). */
     CHECK(AXP2101_CELL_BAT_CHG_EN == 0x02u);
     CHECK(AXP2101_GAUGE_ENABLE == 0x08u);
     CHECK((AXP2101_CELL_BAT_CHG_EN & AXP2101_GAUGE_ENABLE) == 0u);
     CHECK(AXP2101_PREFER_BAT_MIN_PCT == 20u);
+    CHECK(AXP2101_CHG_STOP_PCT == 50u);
 }
 
 static void test_theme_and_brightness_decoders(void)

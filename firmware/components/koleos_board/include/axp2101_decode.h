@@ -26,14 +26,15 @@ extern "C" {
 #define AXP2101_BAT_DET_ENABLE  0x01u
 #define AXP2101_REG_BATT_PERCENT 0xA4u
 
-/* Minimum onboard battery % required to pause OBD charging when engine is off. */
+/* Engine-off charging hysteresis: start charging below 20%, stop once > 50%. */
 #define AXP2101_PREFER_BAT_MIN_PCT 20u
+#define AXP2101_CHG_STOP_PCT       50u
 
 typedef enum {
     AXP2101_PWR_ALLOW_CHARGE = 0,  /* Engine on / driving: charging allowed */
-    AXP2101_PWR_PREFER_BATTERY,    /* Engine off, battery >= 20%: pause charging */
+    AXP2101_PWR_PREFER_BATTERY,    /* Engine off, charging paused (until < 20%) */
     AXP2101_PWR_FALLBACK_NO_BAT,   /* Engine off, no valid battery: keep charging */
-    AXP2101_PWR_FALLBACK_LOW_BAT   /* Engine off, battery < 20%: keep charging */
+    AXP2101_PWR_FALLBACK_LOW_BAT   /* Engine off, < 20% triggered charging until > 50% */
 } axp2101_power_policy_t;
 
 typedef enum {
@@ -62,10 +63,16 @@ void axp2101_decode_battery(uint8_t status1, uint8_t status2, uint8_t batt_perce
 bool axp2101_is_charging(const axp2101_battery_t *batt);
 axp2101_level_t axp2101_display_level(const axp2101_battery_t *batt);
 
-/* Choose whether main cell charging should remain enabled. On engine-off,
- * prefer onboard battery (pause charging) only when a valid battery is
- * present with at least AXP2101_PREFER_BAT_MIN_PCT remaining. */
-axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt, bool engine_off);
+/* Choose whether main cell charging should remain enabled.
+ * - Driving (!engine_off): always allow charging (unrestricted).
+ * - Engine off with no valid battery: keep charging.
+ * - Engine off with percent < 20%: enable charging (stops battery discharge).
+ * - Engine off while charging (prev_policy == FALLBACK_LOW_BAT): keep charging
+ *   until percent > 50%, then pause charging.
+ * - Engine off otherwise: pause charging (prefer battery). */
+axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt,
+                                                   bool engine_off,
+                                                   axp2101_power_policy_t prev_policy);
 bool axp2101_policy_allows_charging(axp2101_power_policy_t policy);
 const char *axp2101_power_policy_label(axp2101_power_policy_t policy);
 

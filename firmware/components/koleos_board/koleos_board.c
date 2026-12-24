@@ -35,6 +35,14 @@ static SemaphoreHandle_t s_chime_sem;
 static SemaphoreHandle_t s_spk_mux;
 static bool s_codec_open;
 static _Atomic bool s_sleep_requested;
+static _Atomic int s_pending_sound;
+
+typedef enum {
+    KOLEOS_SND_CVT = 0,
+    KOLEOS_SND_TL_TICK,
+    KOLEOS_SND_TL_TICK_FINAL,
+    KOLEOS_SND_TL_GO,
+} koleos_sound_id_t;
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -54,20 +62,69 @@ static float chime_envelope(int idx, int samples, int fade_samples)
     return 1.0f;
 }
 
+static int16_t s_pcm_buf[256]; /* 128 interleaved stereo frames */
+
+static bool write_tone(int sample_rate, float freq_hz, int duration_ms, int fade_ms, float amp)
+{
+    const int frames_per_chunk = 128;
+    const int samples = (sample_rate * duration_ms) / 1000;
+    const int fade_samples = (sample_rate * fade_ms) / 1000;
+    int written = 0;
+
+    while (written < samples) {
+        int n = samples - written;
+        if (n > frames_per_chunk) {
+            n = frames_per_chunk;
+        }
+        for (int i = 0; i < n; ++i) {
+            int idx = written + i;
+            float t = (float)idx / (float)sample_rate;
+            float env = chime_envelope(idx, samples, fade_samples);
+            int16_t sample = (int16_t)(sinf(2.0f * (float)M_PI * freq_hz * t) * amp * env);
+            s_pcm_buf[2 * i] = sample;
+            s_pcm_buf[2 * i + 1] = sample;
+        }
+        if (atomic_load(&s_sleep_requested) ||
+            esp_codec_dev_write(s_spk, s_pcm_buf, n * 2 * (int)sizeof(int16_t)) != ESP_OK) {
+            return false;
+        }
+        written += n;
+    }
+    return true;
+}
+
+static bool write_silence(int sample_rate, int duration_ms)
+{
+    const int frames_per_chunk = 128;
+    const int silence_samples = (sample_rate * duration_ms) / 1000;
+    int flushed = 0;
+
+    memset(s_pcm_buf, 0, sizeof(s_pcm_buf));
+    while (flushed < silence_samples) {
+        int n = silence_samples - flushed;
+        if (n > frames_per_chunk) {
+            n = frames_per_chunk;
+        }
+        if (atomic_load(&s_sleep_requested) ||
+            esp_codec_dev_write(s_spk, s_pcm_buf, n * 2 * (int)sizeof(int16_t)) != ESP_OK) {
+            return false;
+        }
+        flushed += n;
+    }
+    return true;
+}
+
 static void chime_task(void *arg)
 {
     (void)arg;
     const int sample_rate = 22050;
-    const int samples = sample_rate / 8; /* 125 ms */
-    const int fade_samples = sample_rate / 100; /* 10 ms */
-    const int silence_samples = (sample_rate * 40) / 1000; /* 40 ms */
-    const int frames_per_chunk = 128;
-    static int16_t buf[256]; /* 128 interleaved stereo frames */
 
     while (1) {
         if (!s_chime_sem || xSemaphoreTake(s_chime_sem, portMAX_DELAY) != pdTRUE) {
             continue;
         }
+        koleos_sound_id_t snd = (koleos_sound_id_t)atomic_exchange(&s_pending_sound,
+                                                                   (int)KOLEOS_SND_CVT);
         if (!s_spk_mux || xSemaphoreTake(s_spk_mux, portMAX_DELAY) != pdTRUE) {
             continue;
         }
@@ -90,39 +147,31 @@ static void chime_task(void *arg)
         (void)esp_codec_dev_set_out_vol(s_spk, 70);
         (void)esp_codec_dev_set_out_mute(s_spk, false);
 
-        int written = 0;
-        while (written < samples) {
-            int n = samples - written;
-            if (n > frames_per_chunk) {
-                n = frames_per_chunk;
+        switch (snd) {
+        case KOLEOS_SND_TL_TICK:
+            if (write_tone(sample_rate, 660.0f, 80, 8, 10500.0f)) {
+                (void)write_silence(sample_rate, 30);
             }
-            for (int i = 0; i < n; ++i) {
-                int idx = written + i;
-                float t = (float)idx / (float)sample_rate;
-                float env = chime_envelope(idx, samples, fade_samples);
-                int16_t sample = (int16_t)(sinf(2.0f * (float)M_PI * 880.0f * t) * 12000.0f * env);
-                buf[2 * i] = sample;
-                buf[2 * i + 1] = sample;
+            break;
+        case KOLEOS_SND_TL_TICK_FINAL:
+            if (write_tone(sample_rate, 780.0f, 90, 8, 11500.0f)) {
+                (void)write_silence(sample_rate, 30);
             }
-            if (atomic_load(&s_sleep_requested) ||
-                esp_codec_dev_write(s_spk, buf, n * 2 * (int)sizeof(int16_t)) != ESP_OK) {
-                break;
+            break;
+        case KOLEOS_SND_TL_GO:
+            /* Clear ascending dual-tone (A5 -> E6) for green light GO */
+            if (write_tone(sample_rate, 880.0f, 100, 10, 12000.0f) &&
+                write_silence(sample_rate, 30) &&
+                write_tone(sample_rate, 1320.0f, 130, 12, 12500.0f)) {
+                (void)write_silence(sample_rate, 40);
             }
-            written += n;
-        }
-
-        memset(buf, 0, sizeof(buf));
-        int flushed = 0;
-        while (flushed < silence_samples) {
-            int n = silence_samples - flushed;
-            if (n > frames_per_chunk) {
-                n = frames_per_chunk;
+            break;
+        case KOLEOS_SND_CVT:
+        default:
+            if (write_tone(sample_rate, 880.0f, 125, 10, 12000.0f)) {
+                (void)write_silence(sample_rate, 40);
             }
-            if (atomic_load(&s_sleep_requested) ||
-                esp_codec_dev_write(s_spk, buf, n * 2 * (int)sizeof(int16_t)) != ESP_OK) {
-                break;
-            }
-            flushed += n;
+            break;
         }
 
         (void)esp_codec_dev_set_out_mute(s_spk, true);
@@ -289,11 +338,27 @@ bool koleos_board_read_attitude(koleos_attitude_t *out)
     return true;
 }
 
-void koleos_board_chime(void)
+static void trigger_sound(koleos_sound_id_t snd)
 {
     if (s_chime_sem && !atomic_load(&s_sleep_requested)) {
+        atomic_store(&s_pending_sound, (int)snd);
         xSemaphoreGive(s_chime_sem);
     }
+}
+
+void koleos_board_chime(void)
+{
+    trigger_sound(KOLEOS_SND_CVT);
+}
+
+void koleos_board_play_tl_tick(bool final_sec)
+{
+    trigger_sound(final_sec ? KOLEOS_SND_TL_TICK_FINAL : KOLEOS_SND_TL_TICK);
+}
+
+void koleos_board_play_tl_go(void)
+{
+    trigger_sound(KOLEOS_SND_TL_GO);
 }
 
 bool koleos_board_sample_battery(void)
@@ -322,7 +387,7 @@ void koleos_board_copy_battery(axp2101_battery_t *out)
 
 axp2101_power_policy_t koleos_board_apply_power_policy(bool engine_off)
 {
-    axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, engine_off);
+    axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, engine_off, s_power_policy);
     bool allow_chg = axp2101_policy_allows_charging(policy);
     if (policy != s_power_policy) {
         ESP_LOGI(TAG, "Power policy: %s (bat_present=%d valid=%d pct=%u%%)",
@@ -372,7 +437,7 @@ void koleos_board_pmu_prepare_sleep(void)
         if (axp2101_read_battery(&s_pmu, &fresh) == ESP_OK) {
             s_batt = fresh;
         }
-        axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, true);
+        axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, true, s_power_policy);
         if (axp2101_set_charging_enabled(&s_pmu, axp2101_policy_allows_charging(policy)) == ESP_OK) {
             s_power_policy = policy;
         }

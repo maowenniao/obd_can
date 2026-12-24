@@ -59,7 +59,9 @@ axp2101_level_t axp2101_display_level(const axp2101_battery_t *batt)
     return AXP2101_LEVEL_HIGH;
 }
 
-axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt, bool engine_off)
+axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt,
+                                                   bool engine_off,
+                                                   axp2101_power_policy_t prev_policy)
 {
     if (!engine_off) {
         return AXP2101_PWR_ALLOW_CHARGE;
@@ -68,6 +70,10 @@ axp2101_power_policy_t axp2101_choose_power_policy(const axp2101_battery_t *batt
         return AXP2101_PWR_FALLBACK_NO_BAT;
     }
     if (batt->percent < AXP2101_PREFER_BAT_MIN_PCT) {
+        return AXP2101_PWR_FALLBACK_LOW_BAT;
+    }
+    if (prev_policy == AXP2101_PWR_FALLBACK_LOW_BAT &&
+        batt->percent <= AXP2101_CHG_STOP_PCT) {
         return AXP2101_PWR_FALLBACK_LOW_BAT;
     }
     return AXP2101_PWR_PREFER_BATTERY;
@@ -86,7 +92,7 @@ const char *axp2101_power_policy_label(axp2101_power_policy_t policy)
     case AXP2101_PWR_FALLBACK_NO_BAT:
         return "FALLBACK: NO BATTERY";
     case AXP2101_PWR_FALLBACK_LOW_BAT:
-        return "FALLBACK: LOW BATTERY (<20%)";
+        return "CHG: LOW BAT (<20% -> >50%)";
     case AXP2101_PWR_ALLOW_CHARGE:
     default:
         return "OBD CHG ALLOWED";

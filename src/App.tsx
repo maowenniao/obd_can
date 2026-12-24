@@ -8,6 +8,7 @@ import {
   axp2101ChoosePowerPolicy,
   axp2101DecodeBattery,
   axp2101PolicyAllowsCharging,
+  Axp2101PowerPolicy,
 } from './firmware/axp2101';
 import {
   createCompanion,
@@ -66,6 +67,7 @@ import {
   onTrafficLightDisconnect,
   parseTrafficLightPacket,
   tickTrafficLight,
+  TrafficLightPhase,
 } from './firmware/trafficLight';
 import {
   createDrivingStats,
@@ -142,6 +144,61 @@ function playPetChirp() {
   }
 }
 
+function playTlTick(finalSec: boolean) {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const t0 = ctx.currentTime;
+    const dur = finalSec ? 0.09 : 0.08;
+    osc.type = 'sine';
+    osc.frequency.value = finalSec ? 780 : 660;
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(finalSec ? 0.08 : 0.065, t0 + 0.008);
+    gain.gain.setValueAtTime(finalSec ? 0.08 : 0.065, t0 + dur - 0.008);
+    gain.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.01);
+    osc.onended = () => ctx.close();
+  } catch {
+    // Audio playback blocked before user interaction
+  }
+}
+
+function playTlGo() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const t0 = ctx.currentTime;
+    const playSeg = (freq: number, startOffset: number, dur: number, vol: number) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const s = t0 + startOffset;
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, s);
+      gain.gain.linearRampToValueAtTime(vol, s + 0.01);
+      gain.gain.setValueAtTime(vol, s + dur - 0.012);
+      gain.gain.linearRampToValueAtTime(0.0001, s + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(s);
+      osc.stop(s + dur + 0.01);
+      return osc;
+    };
+    playSeg(880, 0, 0.1, 0.08);
+    const second = playSeg(1320, 0.13, 0.13, 0.085);
+    second.onended = () => ctx.close();
+  } catch {
+    // Audio playback blocked before user interaction
+  }
+}
+
 export function App() {
   const [page, setPage] = useState(0);
   const [simMode, setSimMode] = useState<SimMode>('demo');
@@ -200,6 +257,9 @@ export function App() {
   const lastStatsSaveRef = useRef<number>(0);
   const tlRef = useRef(createTrafficLightState());
   const tlCycleTimerRef = useRef<number | null>(null);
+  const prevTlPhaseRef = useRef<TrafficLightPhase>(TrafficLightPhase.NONE);
+  const prevTlSecRef = useRef<number>(0);
+  const prevPowerPolicyRef = useRef<Axp2101PowerPolicy>(Axp2101PowerPolicy.ALLOW_CHARGE);
   const bleConnectedRef = useRef(bleConnected);
   bleConnectedRef.current = bleConnected;
 
@@ -251,6 +311,28 @@ export function App() {
         otaSuppressTl,
         bleConnectedRef.current,
       );
+
+      if (!tlViewNow.preempt) {
+        prevTlPhaseRef.current = tlViewNow.phase;
+        prevTlSecRef.current = 0;
+      } else if (tlViewNow.phase === TrafficLightPhase.PREEMPT_RED) {
+        if (
+          tlViewNow.remainingSec >= 1 &&
+          tlViewNow.remainingSec <= 5 &&
+          (prevTlPhaseRef.current !== TrafficLightPhase.PREEMPT_RED ||
+            tlViewNow.remainingSec !== prevTlSecRef.current)
+        ) {
+          if (soundRef.current) playTlTick(tlViewNow.remainingSec === 1);
+          prevTlSecRef.current = tlViewNow.remainingSec;
+        }
+        prevTlPhaseRef.current = tlViewNow.phase;
+      } else if (tlViewNow.phase === TrafficLightPhase.PREEMPT_GREEN) {
+        if (prevTlPhaseRef.current !== TrafficLightPhase.PREEMPT_GREEN) {
+          if (soundRef.current) playTlGo();
+        }
+        prevTlPhaseRef.current = tlViewNow.phase;
+        prevTlSecRef.current = 0;
+      }
 
       fsm.demoHold = mode === 'demo';
       fsm.sleepHold = otaStateInhibitsSleep(otaRef.current.state) || tlViewNow.preempt;
@@ -701,7 +783,14 @@ export function App() {
     fsmRef.current.state === FsmState.SUMMARY ||
     fsmRef.current.state === FsmState.FADE ||
     fsmRef.current.state === FsmState.SLEEP;
-  const powerPolicy = axp2101ChoosePowerPolicy(rawBattery, engineOff);
+  const powerPolicy = axp2101ChoosePowerPolicy(
+    rawBattery,
+    engineOff,
+    prevPowerPolicyRef.current,
+  );
+  useEffect(() => {
+    prevPowerPolicyRef.current = powerPolicy;
+  }, [powerPolicy]);
   const chgAllowed = axp2101PolicyAllowsCharging(powerPolicy);
   const effectiveStatus2 = chgAllowed ? rawStatus2 : 0;
   const boardBattery = axp2101DecodeBattery(status1, effectiveStatus2, devBattPct, true);

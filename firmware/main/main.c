@@ -102,6 +102,8 @@ static void ui_task(void *arg)
     bool batt_sampled = false;
     uint32_t last_stats_save_ms = 0;
     bool was_engine_off = false;
+    koleos_tl_phase_t prev_tl_phase = KOLEOS_TL_PHASE_NONE;
+    uint16_t prev_tl_sec = 0u;
 
     while (1) {
         uint32_t t = now_ms();
@@ -142,12 +144,32 @@ static void ui_task(void *arg)
         koleos_tl_view_t tl;
         koleos_ble_tick(t, ota_suppress_tl, &tl);
 
+        if (!tl.preempt) {
+            prev_tl_phase = tl.phase;
+            prev_tl_sec = 0u;
+        } else if (tl.phase == KOLEOS_TL_PHASE_PREEMPT_RED) {
+            if (tl.remaining_sec >= 1u && tl.remaining_sec <= 5u &&
+                (prev_tl_phase != KOLEOS_TL_PHASE_PREEMPT_RED ||
+                 tl.remaining_sec != prev_tl_sec)) {
+                koleos_board_play_tl_tick(tl.remaining_sec == 1u);
+                prev_tl_sec = tl.remaining_sec;
+            }
+            prev_tl_phase = tl.phase;
+        } else if (tl.phase == KOLEOS_TL_PHASE_PREEMPT_GREEN) {
+            if (prev_tl_phase != KOLEOS_TL_PHASE_PREEMPT_GREEN) {
+                koleos_board_play_tl_go();
+            }
+            prev_tl_phase = tl.phase;
+            prev_tl_sec = 0u;
+        }
+
         koleos_fsm_set_sleep_hold(&s_fsm, ota_pre.active || tl.preempt);
         koleos_fsm_tick(&s_fsm, t);
 
-        /* Double safeguard: pause OBD battery charging as soon as the vehicle
-         * shuts off (SUMMARY/FADE/SLEEP) if a healthy onboard Li-Po (>=20%) is
-         * detected; deep sleep still triggers after the fade finishes. */
+        /* Double safeguard: when the vehicle shuts off (SUMMARY/FADE/SLEEP),
+         * charge only if the onboard Li-Po drops below 20% and keep charging
+         * until >50%; otherwise pause charging. Deep sleep still triggers
+         * after the fade finishes. */
         bool engine_off = (s_fsm.state == KOLEOS_FSM_SUMMARY ||
                            s_fsm.state == KOLEOS_FSM_FADE ||
                            s_fsm.state == KOLEOS_FSM_SLEEP);

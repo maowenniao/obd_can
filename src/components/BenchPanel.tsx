@@ -643,7 +643,7 @@ export function BenchPanel({
                 </span>
               </div>
               <p className="text-[10px] leading-snug text-[#8E9299]">
-                Engine-off pauses <span className="font-mono text-white/80">REG 0x18[1]</span> charging when Li-Po ≥ 20% and keeps 10 s deep sleep as double safeguard.
+                Driving allows unrestricted charging. Engine-off charges when Li-Po &lt; 20% until &gt; 50%, then pauses <span className="font-mono text-white/80">REG 0x18[1]</span> charging (10 s deep sleep stays as safeguard).
               </p>
             </div>
 
