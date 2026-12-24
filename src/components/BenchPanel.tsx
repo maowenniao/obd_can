@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Activity,
+  Bluetooth,
   Car,
   Radio,
   RotateCcw,
@@ -61,6 +62,16 @@ import {
   VehicleTelemetry,
 } from '../firmware/protocol';
 import { AMBI_COLORS, computeTargetBrightness, resolveTheme, SKIN_THEMES } from '../firmware/theme';
+import {
+  KOLEOS_BLE_DEVICE_NAME,
+  KOLEOS_BLE_RX_CHAR_UUID,
+  KOLEOS_BLE_SERVICE_UUID,
+  KOLEOS_BLE_TX_CHAR_UUID,
+  parseTrafficLightPacket,
+  TrafficLightPhase,
+  trafficLightPhaseLabel,
+  TrafficLightView,
+} from '../firmware/trafficLight';
 
 export interface ThemeOverrideState {
   skin: 'auto' | KoleosClusterSkin;
@@ -175,6 +186,12 @@ interface BenchPanelProps {
   onThemeOverrideChange: (patch: Partial<ThemeOverrideState>) => void;
   brightnessPct: number;
   onReplayBoot: () => void;
+  trafficLight: TrafficLightView;
+  bleConnected: boolean;
+  onBleToggle: () => void;
+  onTlSendRaw: (payload: string) => void;
+  onTlStartCycle: () => void;
+  onTlDismiss: () => void;
 }
 
 export function BenchPanel({
@@ -216,13 +233,21 @@ export function BenchPanel({
   onThemeOverrideChange,
   brightnessPct,
   onReplayBoot,
+  trafficLight,
+  bleConnected,
+  onBleToggle,
+  onTlSendRaw,
+  onTlStartCycle,
+  onTlDismiss,
 }: BenchPanelProps) {
-  const [tab, setTab] = useState<'bench' | 'can' | 'ota'>('bench');
+  const [tab, setTab] = useState<'bench' | 'can' | 'ota' | 'ble'>('bench');
   const [canKind, setCanKind] = useState<'passive' | 'uds'>('passive');
   const [selectedPassiveId, setSelectedPassiveId] = useState<number>(KOLEOS_ID_ENGINE);
   const [selectedUdsIdx, setSelectedUdsIdx] = useState<number>(0);
   const [hexPayload, setHexPayload] = useState<string>(PASSIVE_PRESETS[0].hex);
   const [showScanJson, setShowScanJson] = useState(false);
+  const [tlRaw, setTlRaw] = useState<string>('R:5');
+  const [tlStatusMsg, setTlStatusMsg] = useState<string>('');
 
   const ssidOk = otaSsidValid(otaSsid);
   const passOk = otaStaPasswordValid(otaPass);
@@ -303,11 +328,12 @@ export function BenchPanel({
       </div>
 
       {/* Tabs */}
-      <div className="shrink-0 grid grid-cols-3 border-b border-white/10 bg-black/30">
+      <div className="shrink-0 grid grid-cols-4 border-b border-white/10 bg-black/30">
         {[
           { id: 'bench', label: 'Controls', icon: Activity },
           { id: 'can', label: 'CAN / UDS', icon: Terminal },
-          { id: 'ota', label: 'OTA Logic', icon: Wifi },
+          { id: 'ota', label: 'OTA', icon: Wifi },
+          { id: 'ble', label: 'BLE TL', icon: Bluetooth },
         ].map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -315,8 +341,8 @@ export function BenchPanel({
             <button
               key={item.id}
               type="button"
-              onClick={() => setTab(item.id as 'bench' | 'can' | 'ota')}
-              className={`flex items-center justify-center gap-1.5 py-2.5 font-mono text-[11px] font-semibold border-b-2 transition cursor-pointer ${
+              onClick={() => setTab(item.id as 'bench' | 'can' | 'ota' | 'ble')}
+              className={`flex items-center justify-center gap-1 py-2.5 font-mono text-[11px] font-semibold border-b-2 transition cursor-pointer ${
                 active
                   ? 'border-[#38BDF8] text-[#38BDF8] bg-[#38BDF8]/5'
                   : 'border-transparent text-[#8E9299] hover:text-white'
@@ -1045,6 +1071,180 @@ export function BenchPanel({
                   {otaScanJson(SAMPLE_SCAN_APS)}
                 </pre>
               )}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 4: BLE TRAFFIC LIGHT ================= */}
+        {tab === 'ble' && (
+          <div className="space-y-3">
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                  BLE PHONE LINK (ESP32-S3 NIMBLE)
+                </span>
+                <button
+                  type="button"
+                  onClick={onBleToggle}
+                  className={`rounded-md px-2.5 py-1 font-mono text-[10px] font-bold transition cursor-pointer ring-1 ${
+                    bleConnected
+                      ? 'bg-[#18D97A]/20 text-[#18D97A] ring-[#18D97A]/50'
+                      : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                  }`}
+                >
+                  {bleConnected ? 'CONNECTED' : 'DISCONNECTED'}
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <div className="rounded-lg bg-black/60 p-2 border border-white/5">
+                  <div className="text-[9px] text-[#8E9299]">PHASE</div>
+                  <div
+                    className={`mt-0.5 font-bold ${
+                      trafficLight.phase === TrafficLightPhase.PREEMPT_RED
+                        ? 'text-[#FF3B30]'
+                        : trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN
+                          ? 'text-[#18D97A]'
+                          : trafficLight.phase === TrafficLightPhase.WAIT
+                            ? 'text-[#F59E0B]'
+                            : 'text-white'
+                    }`}
+                  >
+                    {trafficLightPhaseLabel(trafficLight.phase)}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-black/60 p-2 border border-white/5">
+                  <div className="text-[9px] text-[#8E9299]">PREEMPT / COUNTDOWN</div>
+                  <div className="mt-0.5 font-bold text-white tabular-nums">
+                    {trafficLight.preempt ? 'ACTIVE' : 'OFF'}
+                    {trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN
+                      ? ` - ${trafficLight.greenHoldLeftMs}ms`
+                      : trafficLight.remainingSec > 0
+                        ? ` - ${trafficLight.remainingSec}s`
+                        : ''}
+                  </div>
+                </div>
+              </div>
+              <p className="font-mono text-[10px] leading-relaxed text-[#8E9299]">
+                ESP32-S3 has built-in BLE 5.0 (NimBLE). ESP32-S2 has no Bluetooth hardware.
+                Preempts all pages when red countdown is 5s or less; holds green GO for 1.0s.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">
+              <div className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                QUICK PUSH ACTIONS
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onTlStartCycle();
+                  setTlStatusMsg('Started 8s red -> 5s flash -> 1s GO demo');
+                }}
+                className="w-full rounded-lg bg-[#38BDF8]/20 py-2 font-mono text-[11px] font-bold text-[#38BDF8] ring-1 ring-[#38BDF8]/50 hover:bg-[#38BDF8]/30 transition cursor-pointer"
+              >
+                Cycle 8s Red -&gt; 5s Flash -&gt; 1s GO
+              </button>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onTlSendRaw('R:12');
+                    setTlStatusMsg('Sent R:12 (wait pill)');
+                  }}
+                  className="rounded-lg bg-[#F59E0B]/15 py-1.5 font-mono text-[11px] font-semibold text-[#F59E0B] ring-1 ring-[#F59E0B]/40 hover:bg-[#F59E0B]/25 transition cursor-pointer"
+                >
+                  Red 12s (Wait)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onTlSendRaw('R:5');
+                    setTlStatusMsg('Sent R:5 (preempt red flash)');
+                  }}
+                  className="rounded-lg bg-[#FF3B30]/20 py-1.5 font-mono text-[11px] font-semibold text-[#FF3B30] ring-1 ring-[#FF3B30]/50 hover:bg-[#FF3B30]/30 transition cursor-pointer"
+                >
+                  Red 5s (Preempt)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onTlSendRaw('G');
+                    setTlStatusMsg('Sent G (1s green GO hold)');
+                  }}
+                  className="rounded-lg bg-[#18D97A]/20 py-1.5 font-mono text-[11px] font-semibold text-[#18D97A] ring-1 ring-[#18D97A]/50 hover:bg-[#18D97A]/30 transition cursor-pointer"
+                >
+                  Green Now (1s GO)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onTlDismiss();
+                    setTlStatusMsg('Cleared traffic-light alert');
+                  }}
+                  className="rounded-lg bg-white/5 py-1.5 font-mono text-[11px] font-semibold text-[#8E9299] ring-1 ring-white/10 hover:text-white transition cursor-pointer"
+                >
+                  Cancel / Clear
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">
+              <div className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                RAW BLE RX PAYLOAD
+              </div>
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={tlRaw}
+                  onChange={(e) => setTlRaw(e.target.value)}
+                  placeholder='R:5 or {"state":"red","countdown":5}'
+                  className="flex-1 rounded-lg border border-white/10 bg-black/60 px-2.5 py-1.5 font-mono text-[11px] text-white outline-none focus:border-[#38BDF8]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const parsed = parseTrafficLightPacket(tlRaw);
+                    if (!parsed) {
+                      setTlStatusMsg('Invalid payload (try R:5, RED:12, G, Y:3, C)');
+                      return;
+                    }
+                    onTlSendRaw(tlRaw);
+                    setTlStatusMsg(`Sent: ${tlRaw.trim()}`);
+                  }}
+                  className="rounded-lg bg-[#38BDF8] px-3 py-1.5 font-mono text-[11px] font-bold text-black hover:bg-[#7DD3FC] transition cursor-pointer"
+                >
+                  Send
+                </button>
+              </div>
+              {tlStatusMsg && (
+                <div className="font-mono text-[10px] text-[#38BDF8]">{tlStatusMsg}</div>
+              )}
+              <div className="font-mono text-[10px] text-[#8E9299]">
+                Supports ASCII (<span className="text-white">R:5</span>,{' '}
+                <span className="text-white">RED:12</span>, <span className="text-white">G</span>,{' '}
+                <span className="text-white">Y:3</span>, <span className="text-white">C</span>) or
+                JSON (<span className="text-white">{`{"state":"red","countdown":5}`}</span>).
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-1.5 font-mono text-[10px]">
+              <div className="tracking-widest text-[#8E9299]">GATT PROFILE</div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#8E9299]">Name</span>
+                <span className="text-white select-all">{KOLEOS_BLE_DEVICE_NAME}</span>
+              </div>
+              <div className="space-y-0.5 pt-1">
+                <div className="text-[#8E9299]">Service UUID</div>
+                <div className="break-all text-white/90 select-all">{KOLEOS_BLE_SERVICE_UUID}</div>
+              </div>
+              <div className="space-y-0.5">
+                <div className="text-[#8E9299]">RX Write UUID</div>
+                <div className="break-all text-[#38BDF8] select-all">{KOLEOS_BLE_RX_CHAR_UUID}</div>
+              </div>
+              <div className="space-y-0.5">
+                <div className="text-[#8E9299]">TX Notify UUID</div>
+                <div className="break-all text-[#18D97A] select-all">{KOLEOS_BLE_TX_CHAR_UUID}</div>
+              </div>
             </div>
           </div>
         )}

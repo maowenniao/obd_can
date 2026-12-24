@@ -1,3 +1,4 @@
+#include "koleos_ble.h"
 #include "koleos_board.h"
 #include "koleos_can.h"
 #include "koleos_fsm.h"
@@ -134,7 +135,14 @@ static void ui_task(void *arg)
             koleos_fsm_on_can(&s_fsm, t);
         }
         (void)last_can_seen_ms;
-        koleos_fsm_set_sleep_hold(&s_fsm, koleos_ota_is_active());
+        koleos_ota_snapshot_t ota_pre;
+        koleos_ota_snapshot(&ota_pre);
+        bool ota_suppress_tl = (ota_pre.state == KOLEOS_OTA_FLASHING ||
+                                ota_pre.state == KOLEOS_OTA_REBOOTING);
+        koleos_tl_view_t tl;
+        koleos_ble_tick(t, ota_suppress_tl, &tl);
+
+        koleos_fsm_set_sleep_hold(&s_fsm, ota_pre.active || tl.preempt);
         koleos_fsm_tick(&s_fsm, t);
 
         /* Double safeguard: pause OBD battery charging as soon as the vehicle
@@ -203,7 +211,7 @@ static void ui_task(void *arg)
         if (!s_input_busy && koleos_board_lock()) {
             s_input_busy = koleos_ui_input_busy();
             if (!s_input_busy) {
-                koleos_ui_tick(&snap, &s_fsm, &ota, &s_stats,
+                koleos_ui_tick(&snap, &s_fsm, &ota, &s_stats, &tl,
                                att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour, rtc_str);
             }
             koleos_board_unlock();
@@ -249,6 +257,9 @@ void app_main(void)
     }
     if (!koleos_imu_init()) {
         ESP_LOGW(TAG, "QMI8658 init failed");
+    }
+    if (!koleos_ble_init()) {
+        ESP_LOGW(TAG, "BLE traffic-light peripheral unavailable");
     }
 
 #if !CONFIG_KOLEOS_DEMO_MODE

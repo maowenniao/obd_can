@@ -2,10 +2,10 @@ menu "Koleos II OBD gauge"
 
 config KOLEOS_DEMO_MODE
     bool "Bench demo / simulation data generator"
-    default y
+    default n
     help
         Feeds synthetic vehicle telemetry so the LVGL UI can be exercised
-        without a car. Disable this before in-vehicle use.
+        without a car. Leave disabled for in-vehicle production CAN builds.
 
 config KOLEOS_DIAG_HEX_LOG
     bool "Raw hex diagnostic logger"

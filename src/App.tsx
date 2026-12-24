@@ -60,6 +60,14 @@ import {
   VehicleTelemetry,
 } from './firmware/protocol';
 import {
+  applyTrafficLightPacket,
+  clearTrafficLightState,
+  createTrafficLightState,
+  onTrafficLightDisconnect,
+  parseTrafficLightPacket,
+  tickTrafficLight,
+} from './firmware/trafficLight';
+import {
   createDrivingStats,
   DrivingStatsState,
   localYmd,
@@ -170,6 +178,7 @@ export function App() {
   });
 
   const [frameLog, setFrameLog] = useState<FrameLogEntry[]>([]);
+  const [bleConnected, setBleConnected] = useState<boolean>(true);
 
   // Mutable simulation refs so the 20 Hz loop stays zero-overhead and faithful to C firmware
   const telemRef = useRef<VehicleTelemetry>(createVehicleTelemetry());
@@ -189,6 +198,10 @@ export function App() {
   const bootSkippedRef = useRef<boolean>(false);
   const statsRef = useRef<DrivingStatsState>(createDrivingStats(true));
   const lastStatsSaveRef = useRef<number>(0);
+  const tlRef = useRef(createTrafficLightState());
+  const tlCycleTimerRef = useRef<number | null>(null);
+  const bleConnectedRef = useRef(bleConnected);
+  bleConnectedRef.current = bleConnected;
 
   const simModeRef = useRef(simMode);
   simModeRef.current = simMode;
@@ -230,8 +243,17 @@ export function App() {
       const imu = imuRef.current;
       const mode = simModeRef.current;
 
+      const otaSuppressTl =
+        otaRef.current.state === OtaState.FLASHING || otaRef.current.state === OtaState.REBOOTING;
+      const tlViewNow = tickTrafficLight(
+        tlRef.current,
+        nowMs,
+        otaSuppressTl,
+        bleConnectedRef.current,
+      );
+
       fsm.demoHold = mode === 'demo';
-      fsm.sleepHold = otaStateInhibitsSleep(otaRef.current.state);
+      fsm.sleepHold = otaStateInhibitsSleep(otaRef.current.state) || tlViewNow.preempt;
 
       if (mode === 'demo') {
         demoFill(t, imu, nowMs);
@@ -714,6 +736,78 @@ export function App() {
     setTick((n) => (n + 1) % 1000000);
   };
 
+  useEffect(() => {
+    return () => {
+      if (tlCycleTimerRef.current !== null) {
+        window.clearTimeout(tlCycleTimerRef.current);
+      }
+    };
+  }, []);
+
+  const clearTlCycleTimer = () => {
+    if (tlCycleTimerRef.current !== null) {
+      window.clearTimeout(tlCycleTimerRef.current);
+      tlCycleTimerRef.current = null;
+    }
+  };
+
+  const handleTlSendRaw = (payload: string) => {
+    const pkt = parseTrafficLightPacket(payload);
+    if (!pkt) return;
+    if (!bleConnectedRef.current) {
+      setBleConnected(true);
+      bleConnectedRef.current = true;
+    }
+    clearTlCycleTimer();
+    const tNow = Math.floor(performance.now() - startTimeRef.current);
+    applyTrafficLightPacket(tlRef.current, pkt, tNow);
+    setTick((n) => (n + 1) % 1000000);
+  };
+
+  const handleTlStartCycle = () => {
+    if (!bleConnectedRef.current) {
+      setBleConnected(true);
+      bleConnectedRef.current = true;
+    }
+    clearTlCycleTimer();
+    const tNow = Math.floor(performance.now() - startTimeRef.current);
+    const redPkt = parseTrafficLightPacket('R:8');
+    if (redPkt) applyTrafficLightPacket(tlRef.current, redPkt, tNow);
+    tlCycleTimerRef.current = window.setTimeout(() => {
+      const goPkt = parseTrafficLightPacket('G');
+      if (goPkt) {
+        const gNow = Math.floor(performance.now() - startTimeRef.current);
+        applyTrafficLightPacket(tlRef.current, goPkt, gNow);
+      }
+      tlCycleTimerRef.current = null;
+      setTick((n) => (n + 1) % 1000000);
+    }, 8000);
+    setTick((n) => (n + 1) % 1000000);
+  };
+
+  const handleTlDismiss = () => {
+    clearTlCycleTimer();
+    clearTrafficLightState(tlRef.current);
+    setTick((n) => (n + 1) % 1000000);
+  };
+
+  const handleBleToggle = () => {
+    setBleConnected((prev) => {
+      const next = !prev;
+      bleConnectedRef.current = next;
+      if (!next) {
+        clearTlCycleTimer();
+        onTrafficLightDisconnect(tlRef.current);
+      }
+      return next;
+    });
+    setTick((n) => (n + 1) % 1000000);
+  };
+
+  const otaSuppressTlView =
+    ota.state === OtaState.FLASHING || ota.state === OtaState.REBOOTING;
+  const tlView = tickTrafficLight(tlRef.current, nowMs, otaSuppressTlView, bleConnected);
+
   const handleResetTodayStats = () => {
     resetTodayDrivingStats(statsRef.current, localYmd());
     setTick((n) => (n + 1) % 1000000);
@@ -770,6 +864,8 @@ export function App() {
             onBootSkip={handleBootSkip}
             drivingStats={statsRef.current}
             onResetTodayStats={handleResetTodayStats}
+            trafficLight={tlView}
+            onTrafficLightDismiss={handleTlDismiss}
           />
         </div>
 
@@ -821,6 +917,12 @@ export function App() {
           onThemeOverrideChange={(patch) => setThemeOverride((prev) => ({ ...prev, ...patch }))}
           brightnessPct={currentBrightnessPct}
           onReplayBoot={handleReplayBoot}
+          trafficLight={tlView}
+          bleConnected={bleConnected}
+          onBleToggle={handleBleToggle}
+          onTlSendRaw={handleTlSendRaw}
+          onTlStartCycle={handleTlStartCycle}
+          onTlDismiss={handleTlDismiss}
         />
         </div>
       </main>

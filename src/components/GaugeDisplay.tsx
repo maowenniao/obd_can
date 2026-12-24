@@ -10,6 +10,7 @@ import { BootAnimState, CompanionState, FunMode, moodLabel } from '../firmware/c
 import { KoleosFsm, FsmState } from '../firmware/fsm';
 import { FuelView } from '../firmware/fuel';
 import { imuClampG, imuTotalG, KOLEOS_IMU_DIAL_MAX_G } from '../firmware/imu';
+import { TrafficLightPhase, TrafficLightView } from '../firmware/trafficLight';
 import {
   otaResolveTimeSync,
   OtaSnapshot,
@@ -174,6 +175,8 @@ interface GaugeDisplayProps {
   onBootSkip: () => void;
   drivingStats: DrivingStatsState;
   onResetTodayStats: () => void;
+  trafficLight: TrafficLightView;
+  onTrafficLightDismiss: () => void;
 }
 
 export function GaugeDisplay({
@@ -200,6 +203,8 @@ export function GaugeDisplay({
   onBootSkip,
   drivingStats,
   onResetTodayStats,
+  trafficLight,
+  onTrafficLightDismiss,
 }: GaugeDisplayProps) {
   const [funMode, setFunMode] = useState<FunMode>('buddy');
   const [statsSelIdx, setStatsSelIdx] = useState<number>(-1);
@@ -1912,6 +1917,63 @@ export function GaugeDisplay({
                 </button>
               );
             })()}
+
+            {/* BLE Traffic-Light non-preemptive wait pill (red > 5s) */}
+            {!trafficLight.preempt &&
+              trafficLight.phase === TrafficLightPhase.WAIT &&
+              !trafficLight.suppressed && (
+                <div
+                  className="pointer-events-none absolute top-[14px] left-1/2 z-40 flex h-[30px] min-w-[118px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#FF3B30] bg-[#3B0A0A]/90 px-3 font-mono text-[14px] font-bold tracking-wider text-white shadow-lg"
+                >
+                  RED {trafficLight.remainingSec}s
+                </div>
+              )}
+
+            {/* BLE Traffic-Light highest-Z-order preemption overlay (red <= 5s flash / green 1s GO) */}
+            {trafficLight.preempt && (
+              <button
+                type="button"
+                onClick={onTrafficLightDismiss}
+                title="Tap to dismiss traffic light alert"
+                aria-label={
+                  trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN
+                    ? 'Green light GO'
+                    : `Red light countdown ${trafficLight.remainingSec}`
+                }
+                className="absolute inset-0 z-50 flex flex-col items-center justify-center rounded-full cursor-pointer select-none border-[12px] transition-colors duration-75"
+                style={
+                  trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN
+                    ? {
+                        backgroundColor: '#0F7A43',
+                        borderColor: '#18D97A',
+                      }
+                    : {
+                        backgroundColor: trafficLight.flashOn ? '#DC2626' : '#3B0A0A',
+                        borderColor: trafficLight.flashOn ? '#FF9999' : '#991B1B',
+                      }
+                }
+              >
+                <span className="font-mono text-[22px] font-bold tracking-[0.18em] text-white">
+                  {trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN ? 'GREEN LIGHT' : 'RED LIGHT'}
+                </span>
+                <span
+                  className="my-2 font-mono font-extrabold leading-none text-white tabular-nums"
+                  style={{
+                    fontSize:
+                      trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN ? '96px' : '148px',
+                  }}
+                >
+                  {trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN
+                    ? 'GO'
+                    : trafficLight.remainingSec}
+                </span>
+                <span className="font-mono text-[16px] font-semibold tracking-[0.14em] text-white/95">
+                  {trafficLight.phase === TrafficLightPhase.PREEMPT_GREEN
+                    ? 'SAFE TO PROCEED'
+                    : 'WAIT - GET READY'}
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </div>

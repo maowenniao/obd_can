@@ -49,6 +49,10 @@ jobs:
           . /opt/esp/idf/export.sh
           python -m pip install --no-cache-dir "idf-component-manager==2.5.3"
           idf.py -C firmware set-target esp32s3
+          if grep -q '^CONFIG_KOLEOS_DEMO_MODE=y$' firmware/sdkconfig; then
+            echo "ERROR: CONFIG_KOLEOS_DEMO_MODE=y detected; expected production CAN build."
+            exit 1
+          fi
           idf.py -C firmware build
 
       - name: Package release assets

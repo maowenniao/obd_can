@@ -7,6 +7,7 @@
 #include "koleos_ota_logic.h"
 #include "koleos_protocol.h"
 #include "koleos_stats.h"
+#include "koleos_traffic_logic.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -1335,6 +1336,100 @@ static void test_ota_time_sync_helpers(void)
     CHECK(strcmp(koleos_ota_time_sync_label(KOLEOS_TIME_SYNCED_AP), "TIME SYNCED - AP") == 0);
 }
 
+static void test_traffic_light_preemption(void)
+{
+    koleos_tl_packet_t pkt;
+    koleos_tl_state_t st;
+    koleos_tl_view_t v;
+
+    /* Compact ASCII and JSON parsing */
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"R:5", 3, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_RED && pkt.has_countdown && pkt.countdown_s == 5);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"RED:12", 6, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_RED && pkt.has_countdown && pkt.countdown_s == 12);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"r 4", 3, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_RED && pkt.has_countdown && pkt.countdown_s == 4);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"G", 1, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_GREEN && !pkt.has_countdown);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"Y:3", 3, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_YELLOW && pkt.has_countdown && pkt.countdown_s == 3);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"C", 1, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_NONE);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"{\"state\":\"red\",\"countdown\":5}", 29, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_RED && pkt.has_countdown && pkt.countdown_s == 5);
+
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"{\"s\":\"G\"}", 9, &pkt));
+    CHECK(pkt.light == KOLEOS_TL_LIGHT_GREEN);
+
+    CHECK(!koleos_tl_parse_packet((const uint8_t *)"", 0, &pkt));
+    CHECK(!koleos_tl_parse_packet((const uint8_t *)"XYZ:99", 6, &pkt));
+
+    /* Steady green without prior red wait should NOT preempt */
+    koleos_tl_init(&st);
+    pkt = (koleos_tl_packet_t){ .light = KOLEOS_TL_LIGHT_GREEN, .countdown_s = 0, .has_countdown = false };
+    koleos_tl_apply_packet(&st, &pkt, 1000u);
+    koleos_tl_tick(&st, 1000u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_NONE && !v.preempt);
+
+    /* Red 8s -> WAIT (non-preemptive), crosses 5s -> PREEMPT_RED with 200ms flash */
+    pkt = (koleos_tl_packet_t){ .light = KOLEOS_TL_LIGHT_RED, .countdown_s = 8, .has_countdown = true };
+    koleos_tl_apply_packet(&st, &pkt, 1000u);
+    koleos_tl_tick(&st, 2000u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_WAIT && !v.preempt && v.remaining_sec == 7);
+
+    koleos_tl_tick(&st, 4000u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_PREEMPT_RED && v.preempt && v.remaining_sec == 5 && v.flash_on);
+    koleos_tl_tick(&st, 4200u, false, true, &v);
+    CHECK(v.preempt && !v.flash_on);
+    koleos_tl_tick(&st, 4400u, false, true, &v);
+    CHECK(v.preempt && v.flash_on);
+
+    /* Suppression (e.g. OTA flashing) hides preemption */
+    koleos_tl_tick(&st, 4500u, true, true, &v);
+    CHECK(!v.preempt && v.suppressed);
+
+    /* Green turns on -> 1000ms GO hold, then restores normal display */
+    pkt = (koleos_tl_packet_t){ .light = KOLEOS_TL_LIGHT_GREEN, .countdown_s = 0, .has_countdown = false };
+    koleos_tl_apply_packet(&st, &pkt, 5000u);
+    koleos_tl_tick(&st, 5000u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_PREEMPT_GREEN && v.preempt && v.green_hold_left_ms == 1000u);
+    /* Disconnect during green hold lets the 1s GO finish */
+    koleos_tl_on_disconnect(&st);
+    koleos_tl_tick(&st, 5500u, false, false, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_PREEMPT_GREEN && v.preempt);
+    koleos_tl_tick(&st, 6000u, false, false, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_NONE && !v.preempt);
+
+    /* Stale timeout (8000ms) and disconnect clear active red */
+    pkt = (koleos_tl_packet_t){ .light = KOLEOS_TL_LIGHT_RED, .countdown_s = 12, .has_countdown = true };
+    koleos_tl_apply_packet(&st, &pkt, 10000u);
+    koleos_tl_tick(&st, 17999u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_PREEMPT_RED);
+    koleos_tl_tick(&st, 18000u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_NONE && !v.preempt);
+
+    /* Zero grace window (2000ms) */
+    pkt = (koleos_tl_packet_t){ .light = KOLEOS_TL_LIGHT_RED, .countdown_s = 2, .has_countdown = true };
+    koleos_tl_apply_packet(&st, &pkt, 20000u);
+    koleos_tl_tick(&st, 23999u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_PREEMPT_RED && v.preempt);
+    koleos_tl_tick(&st, 24000u, false, true, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_NONE && !v.preempt);
+
+    /* Disconnect clears active red flash immediately */
+    pkt = (koleos_tl_packet_t){ .light = KOLEOS_TL_LIGHT_RED, .countdown_s = 4, .has_countdown = true };
+    koleos_tl_apply_packet(&st, &pkt, 30000u);
+    koleos_tl_on_disconnect(&st);
+    koleos_tl_tick(&st, 30100u, false, false, &v);
+    CHECK(v.phase == KOLEOS_TL_PHASE_NONE && !v.preempt);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -1356,6 +1451,7 @@ int main(void)
     test_companion_and_boot();
     test_daily_driving_stats();
     test_ota_time_sync_helpers();
+    test_traffic_light_preemption();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

@@ -2,6 +2,7 @@
 #include "koleos_suv_img.h"
 
 #include "axp2101_decode.h"
+#include "koleos_ble.h"
 #include "koleos_board.h"
 #include "koleos_companion.h"
 #include "koleos_demo.h"
@@ -297,6 +298,16 @@ static lv_img_dsc_t s_boot_img_dsc;
 static koleos_boot_anim_t s_boot_anim;
 static bool s_boot_done;
 static uint32_t s_boot_start_ms;
+
+/* BLE traffic-light preemption overlay (highest Z-order on s_root) */
+static lv_obj_t *s_tl_overlay;
+static lv_obj_t *s_tl_title;
+static lv_obj_t *s_tl_digit;
+static lv_obj_t *s_tl_go;
+static lv_obj_t *s_tl_sub;
+static lv_obj_t *s_tl_pill;
+static lv_obj_t *s_tl_pill_lbl;
+static bool s_tl_prev_preempt;
 
 static float damp(float cur, float tgt)
 {
@@ -2528,6 +2539,67 @@ static void apply_day_night(const vehicle_telemetry_t *t, int hour)
     }
 }
 
+static void on_tl_overlay_tap(lv_event_t *e)
+{
+    (void)e;
+    koleos_ble_dismiss_alert();
+    if (s_tl_overlay) {
+        set_obj_hidden(s_tl_overlay, true);
+    }
+    if (s_tl_pill) {
+        set_obj_hidden(s_tl_pill, true);
+    }
+    s_tl_prev_preempt = false;
+    if (s_root) {
+        lv_obj_invalidate(s_root);
+    }
+}
+
+static void update_tl_overlay(const koleos_tl_view_t *tl)
+{
+    char buf[32];
+    bool preempt = (tl != NULL && tl->preempt);
+
+    if (s_tl_overlay == NULL || s_tl_pill == NULL) {
+        return;
+    }
+
+    if (preempt && tl->phase == KOLEOS_TL_PHASE_PREEMPT_RED) {
+        set_obj_hidden(s_tl_pill, true);
+        set_obj_hidden(s_tl_overlay, false);
+        set_bg_color(s_tl_overlay, tl->flash_on ? lv_color_hex(0xDC2626) : lv_color_hex(0x3B0A0A));
+        set_border_color(s_tl_overlay, tl->flash_on ? lv_color_hex(0xFF9999) : lv_color_hex(0x991B1B));
+        set_label_text(s_tl_title, "RED LIGHT");
+        snprintf(buf, sizeof(buf), "%u", (unsigned)tl->remaining_sec);
+        set_label_text(s_tl_digit, buf);
+        set_obj_hidden(s_tl_digit, false);
+        set_obj_hidden(s_tl_go, true);
+        set_label_text(s_tl_sub, "WAIT - GET READY");
+    } else if (preempt && tl->phase == KOLEOS_TL_PHASE_PREEMPT_GREEN) {
+        set_obj_hidden(s_tl_pill, true);
+        set_obj_hidden(s_tl_overlay, false);
+        set_bg_color(s_tl_overlay, lv_color_hex(0x0F7A43));
+        set_border_color(s_tl_overlay, COL_OK);
+        set_label_text(s_tl_title, "GREEN LIGHT");
+        set_obj_hidden(s_tl_digit, true);
+        set_obj_hidden(s_tl_go, false);
+        set_label_text(s_tl_sub, "SAFE TO PROCEED");
+    } else if (tl != NULL && tl->phase == KOLEOS_TL_PHASE_WAIT && !tl->suppressed) {
+        set_obj_hidden(s_tl_overlay, true);
+        set_obj_hidden(s_tl_pill, false);
+        snprintf(buf, sizeof(buf), "RED %us", (unsigned)tl->remaining_sec);
+        set_label_text(s_tl_pill_lbl, buf);
+    } else {
+        set_obj_hidden(s_tl_overlay, true);
+        set_obj_hidden(s_tl_pill, true);
+    }
+
+    if (s_tl_prev_preempt && !preempt && s_root) {
+        lv_obj_invalidate(s_root);
+    }
+    s_tl_prev_preempt = preempt;
+}
+
 void koleos_ui_init(void)
 {
     s_root = lv_scr_act();
@@ -2614,6 +2686,54 @@ void koleos_ui_init(void)
     lv_obj_add_flag(s_fade, LV_OBJ_FLAG_HIDDEN);
 
     build_boot_overlay(s_root);
+
+    /* Highest-Z-order BLE traffic-light preemption overlay and wait pill */
+    s_tl_pill = lv_obj_create(s_root);
+    lv_obj_set_size(s_tl_pill, 118, 30);
+    lv_obj_align(s_tl_pill, LV_ALIGN_TOP_MID, 0, 14);
+    lv_obj_set_style_radius(s_tl_pill, 15, 0);
+    lv_obj_set_style_bg_color(s_tl_pill, lv_color_hex(0x3B0A0A), 0);
+    lv_obj_set_style_bg_opa(s_tl_pill, LV_OPA_90, 0);
+    lv_obj_set_style_border_width(s_tl_pill, 2, 0);
+    lv_obj_set_style_border_color(s_tl_pill, lv_color_hex(0xFF3B30), 0);
+    lv_obj_set_style_pad_all(s_tl_pill, 0, 0);
+    lv_obj_clear_flag(s_tl_pill, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_clear_flag(s_tl_pill, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(s_tl_pill, LV_OBJ_FLAG_HIDDEN);
+    s_tl_pill_lbl = make_label(s_tl_pill, &lv_font_montserrat_14, COL_WHITE);
+    lv_obj_center(s_tl_pill_lbl);
+
+    s_tl_overlay = lv_obj_create(s_root);
+    lv_obj_set_size(s_tl_overlay, KOLEOS_LCD_W, KOLEOS_LCD_H);
+    lv_obj_center(s_tl_overlay);
+    lv_obj_set_style_radius(s_tl_overlay, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_color(s_tl_overlay, lv_color_hex(0xDC2626), 0);
+    lv_obj_set_style_bg_opa(s_tl_overlay, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(s_tl_overlay, 12, 0);
+    lv_obj_set_style_border_color(s_tl_overlay, lv_color_hex(0xFF6B6B), 0);
+    lv_obj_set_style_pad_all(s_tl_overlay, 0, 0);
+    lv_obj_clear_flag(s_tl_overlay, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_tl_overlay, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(s_tl_overlay, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_add_event_cb(s_tl_overlay, on_tl_overlay_tap, LV_EVENT_CLICKED, NULL);
+
+    s_tl_title = make_label(s_tl_overlay, &lv_font_montserrat_22, COL_WHITE);
+    lv_obj_align(s_tl_title, LV_ALIGN_TOP_MID, 0, 82);
+    lv_obj_set_style_text_letter_space(s_tl_title, 3, 0);
+
+    /* koleos_font_speed_128 only contains digits 0-9 and '-' */
+    s_tl_digit = make_label(s_tl_overlay, &koleos_font_speed_128, COL_WHITE);
+    lv_obj_align(s_tl_digit, LV_ALIGN_CENTER, 0, 4);
+
+    s_tl_go = make_label(s_tl_overlay, &lv_font_montserrat_48, COL_WHITE);
+    lv_label_set_text(s_tl_go, "GO");
+    lv_obj_align(s_tl_go, LV_ALIGN_CENTER, 0, 4);
+    lv_obj_add_flag(s_tl_go, LV_OBJ_FLAG_HIDDEN);
+
+    s_tl_sub = make_label(s_tl_overlay, &lv_font_montserrat_16, COL_WHITE);
+    lv_obj_align(s_tl_sub, LV_ALIGN_BOTTOM_MID, 0, -84);
+    lv_obj_set_style_text_letter_space(s_tl_sub, 2, 0);
+
     apply_theme(NULL);
     apply_day_night(NULL, koleos_board_hour_local());
 }
@@ -3011,6 +3131,7 @@ static void update_p7(const koleos_stats_t *st)
 
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                     const koleos_ota_snapshot_t *ota, const koleos_stats_t *stats,
+                    const koleos_tl_view_t *tl,
                     float roll_deg, float pitch_deg,
                     bool imu_valid, int hour_local, const char *rtc_time_str)
 {
@@ -3019,6 +3140,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (snap == NULL || fsm == NULL) {
         return;
     }
+    update_tl_overlay(tl);
     if (koleos_ui_input_busy()) {
         return;
     }

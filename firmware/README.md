@@ -57,7 +57,7 @@ On Windows:
 
 Cursor / VS Code: install the Espressif ESP-IDF extension, open this folder, select the `esp32s3` target, then Build / Flash.
 
-`CONFIG_KOLEOS_DEMO_MODE` defaults to **on** so the UI can run on the bench without a car. Demo mode also feeds a smooth synthetic G-force trajectory so the P4 ball animates without driving. Turn demo mode off in `idf.py menuconfig` → *Koleos II OBD gauge* before in-vehicle use.
+`CONFIG_KOLEOS_DEMO_MODE` defaults to **off** for production in-vehicle CAN builds. Enable it in `idf.py menuconfig` → *Koleos II OBD gauge* only for bench testing without a car.
 
 `CONFIG_KOLEOS_DIAG_HEX_LOG` prints raw frames for `0x15C`, `0x29A`, `0x411`, `0x44E`, `0x549`, BCM `0x745/0x765`, TCM `0x7E1/0x7E9`, ECM `0x7E0/0x7E8`, and USM `0x74D/0x76D`. When a BCM `22 41 02` response arrives, the four slot-position bytes are logged so the slot-to-wheel order can be confirmed on the car.
 
