@@ -952,6 +952,8 @@ static void build_p1(lv_obj_t *page)
     lv_arc_set_range(s_rpm_arc, 0, 6500);
 
     s_fuel_arc = make_arc(page, 384, 55, 125, COL_FUEL_BG, COL_INFO, 12);
+    lv_arc_set_mode(s_fuel_arc, LV_ARC_MODE_REVERSE);
+    lv_arc_set_value(s_fuel_arc, 0);
 
     s_inner_ring = make_arc(page, 376, 0, 360, COL_INFO, COL_INFO, 3);
     lv_arc_set_value(s_inner_ring, 0);
@@ -1421,7 +1423,19 @@ static void build_p5(lv_obj_t *page)
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
 
     s_ota_ver = make_label(page, &lv_font_montserrat_14, COL_SEC);
-    lv_label_set_text(s_ota_ver, "v1.0 - ota_0");
+    {
+        koleos_ota_snapshot_t init_ota;
+        char ver_buf[48];
+        koleos_ota_snapshot(&init_ota);
+        const char *ver = init_ota.version[0] ? init_ota.version : "--";
+        if (ver[0] == 'v' || ver[0] == 'V') {
+            ver++;
+        }
+        snprintf(ver_buf, sizeof(ver_buf), "v%s - %s",
+                 *ver ? ver : "--",
+                 init_ota.slot[0] ? init_ota.slot : "ota_0");
+        lv_label_set_text(s_ota_ver, ver_buf);
+    }
     lv_obj_align(s_ota_ver, LV_ALIGN_TOP_MID, 0, 52);
 
     s_ota_badge = lv_obj_create(page);
@@ -2164,8 +2178,12 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
     if (ota == NULL) {
         return;
     }
+    const char *ver = ota->version[0] ? ota->version : "--";
+    if (ver[0] == 'v' || ver[0] == 'V') {
+        ver++;
+    }
     snprintf(buf, sizeof(buf), "v%s - %s",
-             ota->version[0] ? ota->version : "1.0",
+             *ver ? ver : "--",
              ota->slot[0] ? ota->slot : "ota_0");
     set_label_text(s_ota_ver, buf);
 

@@ -223,7 +223,7 @@ export function App() {
   const [ota, setOta] = useState<OtaSnapshot>({
     state: OtaState.IDLE,
     source: OtaSource.AUTO,
-    version: '1.0',
+    version: __SIM_FW_VERSION__,
     slot: 'ota_0',
     info: 'Wi-Fi off',
     progress: 0,
@@ -636,16 +636,25 @@ export function App() {
         setOta((p) => ({ ...p, state: OtaState.REBOOTING, info: 'Marking slot valid...', progress: 98 }));
       } else {
         clearOtaTimer();
-        setOta((p) => ({
-          ...p,
-          state: OtaState.DONE,
-          slot: p.slot === 'ota_0' ? 'ota_1' : 'ota_0',
-          version: p.version === '1.0' ? '1.1' : '1.0',
-          info: `OK via ${host}`,
-          progress: 100,
-          wifiOn: false,
-          active: false,
-        }));
+        setOta((p) => {
+          const parts = p.version.replace(/^[vV]/, '').split('.').map((n) => parseInt(n, 10));
+          let nextVer = p.version;
+          if (parts.length >= 3 && parts.slice(0, 3).every((n) => !Number.isNaN(n))) {
+            nextVer = `${parts[0]}.${parts[1]}.${parts[2] + 1}`;
+          } else if (parts.length === 2 && parts.every((n) => !Number.isNaN(n))) {
+            nextVer = `${parts[0]}.${parts[1] + 1}`;
+          }
+          return {
+            ...p,
+            state: OtaState.DONE,
+            slot: p.slot === 'ota_0' ? 'ota_1' : 'ota_0',
+            version: nextVer,
+            info: `OK via ${host}`,
+            progress: 100,
+            wifiOn: false,
+            active: false,
+          };
+        });
       }
     }, 260);
   }, [clearOtaTimer, otaSimFailFirst, otaSource, otaSsid, otaUrl]);

@@ -529,15 +529,18 @@ export function GaugeDisplay({
                         strokeWidth={fuelWidth}
                         strokeLinecap="round"
                       />
-                      {fuelPct > 0.5 && (
-                        <path
-                          d={describeArc(233, 233, 186, fuelStart, (fuelPct / 100) * fuelSweep)}
-                          fill="none"
-                          stroke={fuelColor}
-                          strokeWidth={fuelWidth}
-                          strokeLinecap="round"
-                        />
-                      )}
+                      {fuelPct > 0.5 && (() => {
+                        const fillSweep = (fuelPct / 100) * fuelSweep;
+                        return (
+                          <path
+                            d={describeArc(233, 233, 186, fuelStart + fuelSweep - fillSweep, fillSweep)}
+                            fill="none"
+                            stroke={fuelColor}
+                            strokeWidth={fuelWidth}
+                            strokeLinecap="round"
+                          />
+                        );
+                      })()}
                     </svg>
 
                     {/* Status line */}

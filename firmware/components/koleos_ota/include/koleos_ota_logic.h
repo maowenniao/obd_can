@@ -13,7 +13,7 @@ extern "C" {
 #define KOLEOS_OTA_URL_MAX      256
 #define KOLEOS_OTA_STATUS_MAX    48
 #define KOLEOS_OTA_INFO_MAX      64
-#define KOLEOS_OTA_VERSION_MAX   16
+#define KOLEOS_OTA_VERSION_MAX   32
 #define KOLEOS_OTA_SLOT_MAX      16
 #define KOLEOS_OTA_IP_MAX        16
 #define KOLEOS_OTA_SCAN_READ_MAX 24

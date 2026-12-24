@@ -48,12 +48,20 @@ jobs:
         run: |
           . /opt/esp/idf/export.sh
           python -m pip install --no-cache-dir "idf-component-manager==2.5.3"
-          idf.py -C firmware set-target esp32s3
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            FW_VER="${GITHUB_REF_NAME#v}"
+          else
+            BASE_VER=$(cut -d. -f1-2 firmware/version.txt | tr -d '[:space:]')
+            FW_VER="${BASE_VER:-1.1}.${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
+          fi
+          echo "Building firmware version: ${FW_VER}"
+          export PROJECT_VER="${FW_VER}"
+          idf.py -C firmware -DPROJECT_VER="${FW_VER}" set-target esp32s3
           if grep -q '^CONFIG_KOLEOS_DEMO_MODE=y$' firmware/sdkconfig; then
             echo "ERROR: CONFIG_KOLEOS_DEMO_MODE=y detected; expected production CAN build."
             exit 1
           fi
-          idf.py -C firmware build
+          idf.py -C firmware -DPROJECT_VER="${FW_VER}" build
 
       - name: Package release assets
         run: |

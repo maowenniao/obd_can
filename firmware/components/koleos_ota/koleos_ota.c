@@ -140,7 +140,7 @@ static const char INDEX_HTML[] =
     "<button onclick='save()'>SAVE WIFI AND SOURCE</button><p id='msg'></p></div>"
     "<script>"
     "async function refresh(){try{const r=await fetch('/status');const j=await r.json();"
-    "document.getElementById('meta').textContent=j.version+' - '+j.slot+' - '+j.state;"
+    "document.getElementById('meta').textContent=((j.version&&j.version[0]==='v')?'':'v')+j.version+' - '+j.slot+' - '+j.state;"
     "document.getElementById('rtc').textContent='RTC: '+(j.rtc||'NOT SET');"
     "document.getElementById('ssid').value=j.sta_ssid||'';"
     "document.getElementById('url').value=j.url||'';"
@@ -1567,20 +1567,26 @@ static bool run_url_ota(void)
     return false;
 }
 
-static void fill_identity_locked(void)
+static void resolve_running_identity(char *ver_out, size_t ver_len, char *slot_out, size_t slot_len)
 {
     const esp_app_desc_t *app = esp_app_get_description();
     const esp_partition_t *run = esp_ota_get_running_partition();
-    if (app != NULL && app->version[0] != '\0') {
-        copy_trunc(s_snap.version, sizeof(s_snap.version), app->version);
-    } else {
-        copy_trunc(s_snap.version, sizeof(s_snap.version), "1.0");
+    const char *v = (app != NULL && app->version[0] != '\0') ? app->version : "1.1.0";
+    if (v[0] == 'v' || v[0] == 'V') {
+        v++;
     }
+    copy_trunc(ver_out, ver_len, (*v != '\0') ? v : "1.1.0");
     if (run != NULL && run->label[0] != '\0') {
-        copy_trunc(s_snap.slot, sizeof(s_snap.slot), run->label);
+        copy_trunc(slot_out, slot_len, run->label);
     } else {
-        copy_trunc(s_snap.slot, sizeof(s_snap.slot), "ota_0");
+        copy_trunc(slot_out, slot_len, "ota_0");
     }
+}
+
+static void fill_identity_locked(void)
+{
+    resolve_running_identity(s_snap.version, sizeof(s_snap.version),
+                             s_snap.slot, sizeof(s_snap.slot));
 }
 
 static void do_stop(void)
@@ -1754,8 +1760,8 @@ void koleos_ota_snapshot(koleos_ota_snapshot_t *out)
     if (s_mux == NULL) {
         copy_trunc(out->status, sizeof(out->status), "IDLE");
         copy_trunc(out->info, sizeof(out->info), "Wi-Fi off");
-        copy_trunc(out->version, sizeof(out->version), "1.0");
-        copy_trunc(out->slot, sizeof(out->slot), "ota_0");
+        resolve_running_identity(out->version, sizeof(out->version),
+                                 out->slot, sizeof(out->slot));
         return;
     }
     xSemaphoreTake(s_mux, portMAX_DELAY);
