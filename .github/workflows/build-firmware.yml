@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run host unit tests
-        run: make -C firmware/host_tests test
+        run: make -C firmware/host_tests clean test
 
   build-firmware:
     needs: host-tests
