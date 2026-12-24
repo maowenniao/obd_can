@@ -2542,7 +2542,7 @@ void koleos_ui_init(void)
     build_p3(s_pages[2]);
     build_p4(s_pages[3]);
     build_p6(s_pages[4]); /* P5: Capybara / Hydro Ball */
-    build_p7(s_pages[5]); /* P6: Daily Trip Stats */
+    build_p6(s_pages[5]); /* P6: Daily Trip Stats */
     build_p5(s_pages[6]); /* P7: OTA Update (Last) */
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
