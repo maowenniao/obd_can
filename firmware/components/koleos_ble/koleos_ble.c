@@ -6,6 +6,8 @@
 #include "freertos/semphr.h"
 #include "sdkconfig.h"
 
+#include <stdatomic.h>
+
 static const char *TAG = "koleos_ble";
 
 static SemaphoreHandle_t s_mux;
@@ -51,7 +53,7 @@ static const ble_uuid128_t s_tx_uuid =
 static uint8_t s_own_addr_type;
 static uint16_t s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
 static uint16_t s_tx_val_handle;
-static bool s_inited;
+static _Atomic bool s_inited;
 
 static void start_advertising(void);
 
@@ -80,7 +82,7 @@ static int gatt_access_cb(uint16_t conn_handle, uint16_t attr_handle,
             }
             return 0;
         }
-        ESP_LOGW(TAG, "Ignored invalid traffic packet: %s", (char *)buf);
+        ESP_LOGW(TAG, "Ignored invalid traffic packet (%u bytes)", (unsigned)rx_len);
         return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
     }
 
@@ -274,7 +276,7 @@ bool koleos_ble_init(void)
     }
 
     nimble_port_freertos_init(nimble_host_task);
-    s_inited = true;
+    atomic_store(&s_inited, true);
     return true;
 }
 

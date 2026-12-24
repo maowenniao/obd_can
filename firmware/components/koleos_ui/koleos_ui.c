@@ -18,6 +18,7 @@
 LV_FONT_DECLARE(koleos_font_speed_128)
 
 #include <math.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -43,7 +44,9 @@ LV_FONT_DECLARE(koleos_font_speed_128)
 #define TPMS_LOW_BAR      2.0f
 #define TPMS_HIGH_BAR     3.0f
 #define TPMS_HOT_C       75.0f
-#define FUEL_AMBER_PCT   18.0f
+#define FUEL_AMBER_PCT     18.0f
+#define OVERSPEED_ON_KMH  122.0f
+#define OVERSPEED_OFF_KMH 120.0f
 
 typedef struct {
     lv_color_t accent;
@@ -142,6 +145,9 @@ static lv_obj_t *s_dots[KOLEOS_PAGE_COUNT];
 static lv_obj_t *s_summary;
 static lv_obj_t *s_summary_bg;
 static lv_obj_t *s_fade;
+static lv_obj_t *s_overspeed_glow;
+static lv_obj_t *s_overspeed_ring;
+static bool s_overspeed_active;
 static lv_obj_t *s_alert;
 static int s_page;
 
@@ -268,7 +274,7 @@ static lv_obj_t *s_st_mode_btn;
 static lv_obj_t *s_st_reset_btn;
 static int s_st_sel_idx = -1; /* -1 = always follow latest/today */
 static bool s_st_metric_time; /* false = distance km, true = duration min */
-static bool s_st_reset_req;
+static _Atomic bool s_st_reset_req;
 static bool s_st_reset_armed;
 static uint32_t s_st_reset_arm_ms;
 
@@ -377,6 +383,20 @@ static lv_color_t rpm_arc_color_for_speed(float kmh)
     return lv_color_mix(to, from, (uint8_t)(t * 255.0f + 0.5f));
 }
 
+/* Smoothly tint the 128px speed numeral from crisp white at standstill into
+ * the active theme's speed gradient so the numeral and RPM arc harmonize. */
+static lv_color_t speed_text_color_for_speed(float kmh)
+{
+    if (!isfinite(kmh) || kmh <= 0.0f) {
+        return COL_WHITE;
+    }
+    lv_color_t target = rpm_arc_color_for_speed(kmh);
+    if (kmh < 20.0f) {
+        return lv_color_mix(target, COL_WHITE, (uint8_t)((kmh / 20.0f) * 255.0f + 0.5f));
+    }
+    return target;
+}
+
 static void set_border_color(lv_obj_t *obj, lv_color_t color)
 {
     if (obj == NULL) {
@@ -408,6 +428,17 @@ static void set_bg_opa(lv_obj_t *obj, lv_opa_t opa)
         return;
     }
     lv_obj_set_style_bg_opa(obj, opa, 0);
+}
+
+static void set_border_opa(lv_obj_t *obj, lv_opa_t opa)
+{
+    if (obj == NULL) {
+        return;
+    }
+    if (lv_obj_get_style_border_opa(obj, 0) == opa) {
+        return;
+    }
+    lv_obj_set_style_border_opa(obj, opa, 0);
 }
 
 static void set_obj_hidden(lv_obj_t *obj, bool hidden)
@@ -2650,6 +2681,33 @@ void koleos_ui_init(void)
     }
     show_page(0);
 
+    /* Non-interactive circular red edge-glow warning overlay (>122 km/h on, <120 km/h off). */
+    s_overspeed_glow = lv_obj_create(s_root);
+    lv_obj_set_size(s_overspeed_glow, KOLEOS_LCD_W - 22, KOLEOS_LCD_H - 22);
+    lv_obj_center(s_overspeed_glow);
+    lv_obj_set_style_radius(s_overspeed_glow, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_opa(s_overspeed_glow, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_overspeed_glow, 16, 0);
+    lv_obj_set_style_border_color(s_overspeed_glow, COL_RED, 0);
+    lv_obj_set_style_border_opa(s_overspeed_glow, LV_OPA_40, 0);
+    lv_obj_set_style_pad_all(s_overspeed_glow, 0, 0);
+    lv_obj_clear_flag(s_overspeed_glow, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(s_overspeed_glow, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_overspeed_glow, LV_OBJ_FLAG_HIDDEN);
+
+    s_overspeed_ring = lv_obj_create(s_root);
+    lv_obj_set_size(s_overspeed_ring, KOLEOS_LCD_W, KOLEOS_LCD_H);
+    lv_obj_center(s_overspeed_ring);
+    lv_obj_set_style_radius(s_overspeed_ring, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_bg_opa(s_overspeed_ring, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_overspeed_ring, 12, 0);
+    lv_obj_set_style_border_color(s_overspeed_ring, COL_RED, 0);
+    lv_obj_set_style_border_opa(s_overspeed_ring, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(s_overspeed_ring, 0, 0);
+    lv_obj_clear_flag(s_overspeed_ring, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(s_overspeed_ring, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_overspeed_ring, LV_OBJ_FLAG_HIDDEN);
+
     s_summary_bg = lv_obj_create(s_root);
     lv_obj_set_size(s_summary_bg, KOLEOS_LCD_W, KOLEOS_LCD_H);
     lv_obj_center(s_summary_bg);
@@ -2868,7 +2926,7 @@ static void on_st_reset_click(lv_event_t *e)
         return;
     }
     s_st_reset_armed = false;
-    s_st_reset_req = true;
+    atomic_store(&s_st_reset_req, true);
     s_st_sel_idx = -1;
     if (s_st_reset_btn) {
         set_border_color(s_st_reset_btn, COL_SEC);
@@ -2879,9 +2937,7 @@ static void on_st_reset_click(lv_event_t *e)
 
 bool koleos_ui_take_stats_reset(void)
 {
-    bool r = s_st_reset_req;
-    s_st_reset_req = false;
-    return r;
+    return atomic_exchange(&s_st_reset_req, false);
 }
 
 static void build_p7(lv_obj_t *page)
@@ -3198,6 +3254,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
 
         snprintf(buf, sizeof(buf), "%.0f", s_disp_speed);
         set_label_text(s_speed, t->speed_kmh.valid ? buf : "--");
+        set_text_color(s_speed, t->speed_kmh.valid ? speed_text_color_for_speed(s_disp_speed) : COL_WHITE);
         set_label_text(s_gear, t->gear_valid ? koleos_gear_label(t->gear) : "-");
 
         if (t->coolant_c.valid && isfinite(s_disp_cool)) {
@@ -3460,6 +3517,31 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         set_label_text(s_sum_volt, buf);
     } else {
         set_obj_hidden(s_summary_bg, true);
+    }
+
+    if (!t->speed_kmh.valid || !isfinite(t->speed_kmh.value)) {
+        s_overspeed_active = false;
+    } else if (!s_overspeed_active && t->speed_kmh.value > OVERSPEED_ON_KMH) {
+        s_overspeed_active = true;
+    } else if (s_overspeed_active && t->speed_kmh.value < OVERSPEED_OFF_KMH) {
+        s_overspeed_active = false;
+    }
+    bool show_overspeed = s_overspeed_active && s_boot_done &&
+                          !fsm->show_summary && !fsm->fade_active &&
+                          fsm->state != KOLEOS_FSM_SLEEP;
+    if (show_overspeed) {
+        /* Smooth ~600 ms red pulse around the circular AMOLED rim. */
+        float phase = (float)(lv_tick_get() % 600u) * (6.2831853f / 600.0f);
+        float k = 0.5f + 0.5f * sinf(phase);
+        lv_opa_t ring_opa = (lv_opa_t)(56.0f + k * 199.0f);
+        lv_opa_t glow_opa = (lv_opa_t)(16.0f + k * 112.0f);
+        set_border_opa(s_overspeed_ring, ring_opa);
+        set_border_opa(s_overspeed_glow, glow_opa);
+        set_obj_hidden(s_overspeed_ring, false);
+        set_obj_hidden(s_overspeed_glow, false);
+    } else {
+        set_obj_hidden(s_overspeed_ring, true);
+        set_obj_hidden(s_overspeed_glow, true);
     }
 
     if (fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP) {

@@ -27,7 +27,8 @@ static bool extract_bits(const uint8_t *data, uint8_t dlc, uint8_t i, uint8_t bi
     }
     uint16_t start = (uint16_t)i * 8u + bitoffset;
     uint16_t end = (uint16_t)(start + bitlen);
-    if (dlc < (uint8_t)((end + 7u) / 8u)) {
+    uint16_t req_bytes = (uint16_t)((end + 7u) / 8u);
+    if ((uint16_t)dlc < req_bytes) {
         return false;
     }
     uint32_t v = 0;

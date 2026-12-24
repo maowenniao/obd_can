@@ -302,7 +302,7 @@ void koleos_tl_tick(koleos_tl_state_t *st, uint32_t now_ms, bool suppress,
                     out->remaining_sec = (uint16_t)((rem_ms + 999u) / 1000u);
                 }
             } else {
-                uint32_t over_ms = (uint32_t)(-diff);
+                uint32_t over_ms = (uint32_t)(now_ms - st->countdown_end_ms);
                 if (over_ms >= KOLEOS_TL_ZERO_GRACE_MS) {
                     /* Phone did not send GREEN within grace window after 0s;
                      * safely release preemption so the gauge never locks up. */

@@ -1,5 +1,6 @@
 #include "koleos_fuel.h"
 
+#include <math.h>
 #include <string.h>
 
 void koleos_fuel_init_ex(koleos_fuel_filter_t *f, float tank_l, uint32_t window_ms,
@@ -47,7 +48,8 @@ float koleos_fuel_percent(float liters, float tank_l)
 
 float koleos_fuel_range_km(float liters, float consumption_l_per_100km)
 {
-    if (liters < 0.0f || consumption_l_per_100km < 0.5f) {
+    if (!isfinite(liters) || !isfinite(consumption_l_per_100km) ||
+        liters < 0.0f || consumption_l_per_100km < 0.5f) {
         return -1.0f;
     }
     return (liters / consumption_l_per_100km) * 100.0f;
@@ -108,7 +110,7 @@ void koleos_fuel_push(koleos_fuel_filter_t *f, uint32_t now_ms, bool raw_valid, 
         koleos_fuel_tick(f, now_ms);
         return;
     }
-    if (liters < 0.0f) {
+    if (!isfinite(liters) || liters < 0.0f) {
         koleos_fuel_tick(f, now_ms);
         return;
     }

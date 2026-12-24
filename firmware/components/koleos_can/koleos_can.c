@@ -257,11 +257,15 @@ bool koleos_can_start(void)
         if (s_rx_task) {
             /* RX task will exit on the next receive timeout. */
         }
-        (void)xEventGroupWaitBits(s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT, pdTRUE, pdTRUE,
-                                  pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
-        twai_stop();
-        twai_driver_uninstall();
-        s_rx_task = NULL;
+        EventBits_t rx_bits = xEventGroupWaitBits(s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT, pdTRUE, pdTRUE,
+                                                  pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
+        if (rx_bits & KOLEOS_CAN_RX_EXIT_BIT) {
+            twai_stop();
+            twai_driver_uninstall();
+            s_rx_task = NULL;
+        } else {
+            ESP_LOGW(TAG, "RX task still exiting; skipping TWAI uninstall");
+        }
         return false;
     }
     ESP_LOGI(TAG, "TWAI 500 kbps on TX=%d RX=%d", KOLEOS_PIN_TWAI_TX, KOLEOS_PIN_TWAI_RX);
@@ -277,26 +281,34 @@ void koleos_can_stop(void)
     if (s_uds_task) {
         xTaskNotifyGive(s_uds_task);
     }
+    bool exited = true;
     if (s_exit_evt) {
         EventBits_t bits = xEventGroupWaitBits(
             s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT, pdTRUE, pdTRUE,
             pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
         if ((bits & (KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT)) !=
             (KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT)) {
-            ESP_LOGW(TAG, "CAN tasks did not exit within %d ms", KOLEOS_CAN_STOP_WAIT_MS);
+            exited = false;
+            ESP_LOGW(TAG, "CAN tasks did not exit within %d ms; skipping TWAI uninstall",
+                     KOLEOS_CAN_STOP_WAIT_MS);
         }
     } else {
         vTaskDelay(pdMS_TO_TICKS(80));
     }
-    twai_stop();
-    twai_driver_uninstall();
-    s_rx_task = NULL;
-    s_uds_task = NULL;
-    ESP_LOGI(TAG, "TWAI stopped and uninstalled");
+    if (exited) {
+        twai_stop();
+        twai_driver_uninstall();
+        s_rx_task = NULL;
+        s_uds_task = NULL;
+        ESP_LOGI(TAG, "TWAI stopped and uninstalled");
+    }
 }
 
 void koleos_can_snapshot(koleos_snapshot_t *out)
 {
+    if (out == NULL) {
+        return;
+    }
     memset(out, 0, sizeof(*out));
     if (!s_mux) {
         return;

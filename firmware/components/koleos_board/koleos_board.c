@@ -20,10 +20,10 @@
 
 static const char *TAG = "koleos_board";
 
-static bool s_display_ready;
-static uint8_t s_brightness = 0xFF;
+static _Atomic bool s_display_ready;
+static _Atomic uint8_t s_brightness = 0xFF;
 static pcf85063a_dev_t s_rtc;
-static bool s_rtc_ready;
+static _Atomic bool s_rtc_ready;
 static SemaphoreHandle_t s_rtc_mux;
 static _Atomic uint32_t s_rtc_sync_seq;
 static axp2101_t s_pmu;
@@ -38,7 +38,8 @@ static _Atomic bool s_sleep_requested;
 static _Atomic int s_pending_sound;
 
 typedef enum {
-    KOLEOS_SND_CVT = 0,
+    KOLEOS_SND_NONE = 0,
+    KOLEOS_SND_CVT,
     KOLEOS_SND_TL_TICK,
     KOLEOS_SND_TL_TICK_FINAL,
     KOLEOS_SND_TL_GO,
@@ -124,7 +125,10 @@ static void chime_task(void *arg)
             continue;
         }
         koleos_sound_id_t snd = (koleos_sound_id_t)atomic_exchange(&s_pending_sound,
-                                                                   (int)KOLEOS_SND_CVT);
+                                                                   (int)KOLEOS_SND_NONE);
+        if (snd == KOLEOS_SND_NONE) {
+            continue;
+        }
         if (!s_spk_mux || xSemaphoreTake(s_spk_mux, portMAX_DELAY) != pdTRUE) {
             continue;
         }
@@ -288,7 +292,7 @@ void koleos_board_unlock(void)
 
 bool koleos_board_display_ready(void)
 {
-    return s_display_ready;
+    return atomic_load(&s_display_ready);
 }
 
 void koleos_board_set_brightness(uint8_t percent)
@@ -296,11 +300,11 @@ void koleos_board_set_brightness(uint8_t percent)
     if (percent > 100) {
         percent = 100;
     }
-    if (percent == s_brightness) {
+    if (percent == atomic_load(&s_brightness)) {
         return;
     }
-    if (!s_display_ready) {
-        s_brightness = percent;
+    if (!atomic_load(&s_display_ready)) {
+        atomic_store(&s_brightness, percent);
         return;
     }
 
@@ -313,14 +317,15 @@ void koleos_board_set_brightness(uint8_t percent)
     if (!koleos_board_lock()) {
         return;
     }
-    s_brightness = percent;
+    atomic_store(&s_brightness, percent);
     (void)bsp_display_brightness_set(percent);
     koleos_board_unlock();
 }
 
 uint8_t koleos_board_brightness(void)
 {
-    return (s_brightness == 0xFF) ? 0 : s_brightness;
+    uint8_t b = atomic_load(&s_brightness);
+    return (b == 0xFF) ? 0 : b;
 }
 
 bool koleos_board_read_attitude(koleos_attitude_t *out)
@@ -369,11 +374,11 @@ bool koleos_board_sample_battery(void)
         return false;
     }
     bool ok = axp2101_read_battery(&s_pmu, &next) == ESP_OK;
-    xSemaphoreGive(s_pmu_mux);
     if (!ok) {
         axp2101_battery_clear(&next);
     }
     s_batt = next;
+    xSemaphoreGive(s_pmu_mux);
     return ok && next.valid;
 }
 
@@ -382,32 +387,53 @@ void koleos_board_copy_battery(axp2101_battery_t *out)
     if (out == NULL) {
         return;
     }
-    *out = s_batt;
+    if (s_pmu_mux != NULL && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
+        *out = s_batt;
+        xSemaphoreGive(s_pmu_mux);
+    } else {
+        axp2101_battery_clear(out);
+    }
 }
 
 axp2101_power_policy_t koleos_board_apply_power_policy(bool engine_off)
 {
-    axp2101_power_policy_t policy = axp2101_choose_power_policy(&s_batt, engine_off, s_power_policy);
+    axp2101_power_policy_t cur = AXP2101_PWR_ALLOW_CHARGE;
+    axp2101_power_policy_t policy = AXP2101_PWR_ALLOW_CHARGE;
+    axp2101_battery_t batt_snap;
+    bool changed = false;
+
+    if (s_pmu_mux == NULL || xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(20)) != pdTRUE) {
+        return koleos_board_power_policy();
+    }
+    batt_snap = s_batt;
+    cur = s_power_policy;
+    policy = axp2101_choose_power_policy(&batt_snap, engine_off, cur);
     bool allow_chg = axp2101_policy_allows_charging(policy);
-    if (policy != s_power_policy) {
+    changed = (policy != cur);
+    if (axp2101_set_charging_enabled(&s_pmu, allow_chg) == ESP_OK) {
+        s_power_policy = policy;
+        cur = policy;
+    }
+    xSemaphoreGive(s_pmu_mux);
+
+    if (changed) {
         ESP_LOGI(TAG, "Power policy: %s (bat_present=%d valid=%d pct=%u%%)",
                  axp2101_power_policy_label(policy),
-                 s_batt.bat_present ? 1 : 0,
-                 s_batt.valid ? 1 : 0,
-                 (unsigned)s_batt.percent);
+                 batt_snap.bat_present ? 1 : 0,
+                 batt_snap.valid ? 1 : 0,
+                 (unsigned)batt_snap.percent);
     }
-    if (s_pmu_mux != NULL && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
-        if (axp2101_set_charging_enabled(&s_pmu, allow_chg) == ESP_OK) {
-            s_power_policy = policy;
-        }
-        xSemaphoreGive(s_pmu_mux);
-    }
-    return s_power_policy;
+    return cur;
 }
 
 axp2101_power_policy_t koleos_board_power_policy(void)
 {
-    return s_power_policy;
+    axp2101_power_policy_t cur = AXP2101_PWR_ALLOW_CHARGE;
+    if (s_pmu_mux != NULL && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
+        cur = s_power_policy;
+        xSemaphoreGive(s_pmu_mux);
+    }
+    return cur;
 }
 
 void koleos_board_pmu_prepare_sleep(void)
@@ -419,15 +445,12 @@ void koleos_board_pmu_prepare_sleep(void)
     } else {
         koleos_board_set_brightness(0);
     }
-    if (s_spk_mux && xSemaphoreTake(s_spk_mux, pdMS_TO_TICKS(200)) == pdTRUE) {
+    if (s_spk_mux && xSemaphoreTake(s_spk_mux, pdMS_TO_TICKS(500)) == pdTRUE) {
         if (s_spk && s_codec_open) {
             (void)esp_codec_dev_close(s_spk);
             s_codec_open = false;
         }
         xSemaphoreGive(s_spk_mux);
-    } else if (s_spk && s_codec_open) {
-        (void)esp_codec_dev_close(s_spk);
-        s_codec_open = false;
     }
     if (s_pmu_mux && xSemaphoreTake(s_pmu_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
         /* Refresh battery reading once before deep sleep so we never pause
@@ -444,14 +467,12 @@ void koleos_board_pmu_prepare_sleep(void)
         ESP_LOGI(TAG, "Sleep power policy: %s", axp2101_power_policy_label(policy));
         (void)axp2101_prepare_sleep(&s_pmu);
         xSemaphoreGive(s_pmu_mux);
-    } else {
-        (void)axp2101_prepare_sleep(&s_pmu);
     }
 }
 
 int koleos_board_hour_local(void)
 {
-    if (!s_rtc_ready || s_rtc_mux == NULL) {
+    if (!atomic_load(&s_rtc_ready) || s_rtc_mux == NULL) {
         return -1;
     }
     pcf85063a_datetime_t now = {0};
@@ -468,7 +489,7 @@ int koleos_board_hour_local(void)
 
 uint32_t koleos_board_date_ymd(void)
 {
-    if (!s_rtc_ready || s_rtc_mux == NULL) {
+    if (!atomic_load(&s_rtc_ready) || s_rtc_mux == NULL) {
         return 0u;
     }
     pcf85063a_datetime_t now = {0};
@@ -488,7 +509,7 @@ uint32_t koleos_board_date_ymd(void)
 
 bool koleos_board_set_datetime(int year, int month, int day, int hour, int min, int sec, int dotw)
 {
-    if (!s_rtc_ready || s_rtc_mux == NULL) {
+    if (!atomic_load(&s_rtc_ready) || s_rtc_mux == NULL) {
         return false;
     }
     if (year < 2024 || year > 2099 ||
@@ -532,7 +553,7 @@ bool koleos_board_get_datetime_str(char *buf, size_t buf_len)
         return false;
     }
     buf[0] = '\0';
-    if (!s_rtc_ready || s_rtc_mux == NULL) {
+    if (!atomic_load(&s_rtc_ready) || s_rtc_mux == NULL) {
         return false;
     }
     pcf85063a_datetime_t now = {0};
@@ -558,7 +579,7 @@ bool koleos_board_get_time_str(char *buf, size_t buf_len)
         return false;
     }
     buf[0] = '\0';
-    if (!s_rtc_ready || s_rtc_mux == NULL) {
+    if (!atomic_load(&s_rtc_ready) || s_rtc_mux == NULL) {
         return false;
     }
     pcf85063a_datetime_t now = {0};
@@ -591,6 +612,7 @@ bool koleos_board_init(void)
              KOLEOS_PIN_I2C_SCL, KOLEOS_PIN_I2C_SDA, KOLEOS_PIN_TWAI_TX, KOLEOS_PIN_TWAI_RX);
 
     atomic_store(&s_sleep_requested, false);
+    atomic_store(&s_pending_sound, (int)KOLEOS_SND_NONE);
     axp2101_battery_clear(&s_batt);
     s_power_policy = AXP2101_PWR_ALLOW_CHARGE;
     if (s_pmu_mux == NULL) {
@@ -655,7 +677,7 @@ bool koleos_board_init(void)
         return false;
     }
     ESP_LOGI(TAG, "Display and CST9217 touch rotated 180° for upside-down mount");
-    s_display_ready = true;
+    atomic_store(&s_display_ready, true);
     koleos_board_set_brightness(80);
 
     /* 30 ms touch/refresh periods make the tileview trail the finger. */
@@ -683,7 +705,7 @@ bool koleos_board_init(void)
     /* QMI8658 is owned by koleos_imu on this same shared bus handle. */
 
     if (pcf85063a_init(&s_rtc, bus, PCF85063A_ADDRESS) == ESP_OK) {
-        s_rtc_ready = true;
+        atomic_store(&s_rtc_ready, true);
         ESP_LOGI(TAG, "PCF85063 ready, hour=%d", koleos_board_hour_local());
     } else {
         ESP_LOGW(TAG, "PCF85063 init failed");

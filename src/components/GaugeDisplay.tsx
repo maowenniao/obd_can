@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Axp2101Battery,
   axp2101DisplayLevel,
@@ -63,6 +63,8 @@ const TPMS_LOW_BAR = 2.0;
 const TPMS_HIGH_BAR = 3.0;
 const TPMS_HOT_C = 75.0;
 const FUEL_AMBER_PCT = 18.0;
+const OVERSPEED_ON_KMH = 122.0;
+const OVERSPEED_OFF_KMH = 120.0;
 
 function mixRgb(
   a: readonly [number, number, number],
@@ -76,12 +78,37 @@ function mixRgb(
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
+function mixRgbTuple(
+  a: readonly [number, number, number],
+  b: readonly [number, number, number],
+  t: number,
+): readonly [number, number, number] {
+  const k = Math.max(0, Math.min(1, t));
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * k),
+    Math.round(a[1] + (b[1] - a[1]) * k),
+    Math.round(a[2] + (b[2] - a[2]) * k),
+  ] as const;
+}
+
+function rpmArcRgbForSpeed(kmh: number, theme: ResolvedTheme): readonly [number, number, number] {
+  if (!Number.isFinite(kmh) || kmh <= 0) return theme.spdLow;
+  if (kmh >= 160) return theme.spdRed;
+  if (kmh < 80) return mixRgbTuple(theme.spdLow, theme.spdMid, kmh / 80);
+  if (kmh < 120) return mixRgbTuple(theme.spdMid, theme.spdHigh, (kmh - 80) / 40);
+  return mixRgbTuple(theme.spdHigh, theme.spdRed, (kmh - 120) / 40);
+}
+
 function rpmArcColorForSpeed(kmh: number, theme: ResolvedTheme): string {
-  if (!Number.isFinite(kmh) || kmh <= 0) return `rgb(${theme.spdLow[0]}, ${theme.spdLow[1]}, ${theme.spdLow[2]})`;
-  if (kmh >= 160) return `rgb(${theme.spdRed[0]}, ${theme.spdRed[1]}, ${theme.spdRed[2]})`;
-  if (kmh < 80) return mixRgb(theme.spdLow, theme.spdMid, kmh / 80);
-  if (kmh < 120) return mixRgb(theme.spdMid, theme.spdHigh, (kmh - 80) / 40);
-  return mixRgb(theme.spdHigh, theme.spdRed, (kmh - 120) / 40);
+  const c = rpmArcRgbForSpeed(kmh, theme);
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
+function speedTextColorForSpeed(kmh: number, valid: boolean, theme: ResolvedTheme): string {
+  if (!valid || !Number.isFinite(kmh) || kmh <= 0) return COL.white;
+  const target = rpmArcRgbForSpeed(kmh, theme);
+  if (kmh < 20) return mixRgb([255, 255, 255], target, kmh / 20);
+  return `rgb(${target[0]}, ${target[1]}, ${target[2]})`;
 }
 
 function devBatteryColor(batt: Axp2101Battery, accent: string): string {
@@ -214,6 +241,7 @@ export function GaugeDisplay({
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
   const statsResetTimerRef = useRef<number | null>(null);
+  const overspeedActiveRef = useRef<boolean>(false);
 
   const theme = resolveTheme(t);
   const briInfo = computeTargetBrightness(t, hourLocal);
@@ -267,11 +295,45 @@ export function GaugeDisplay({
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (longPressTimerRef.current) {
+        window.clearTimeout(longPressTimerRef.current);
+        longPressTimerRef.current = null;
+      }
+      if (statsResetTimerRef.current) {
+        window.clearTimeout(statsResetTimerRef.current);
+        statsResetTimerRef.current = null;
+      }
+    };
+  }, []);
+
   // --- P1 computed values ---
   const rpmVal = t.rpm.valid ? Math.max(0, Math.min(6500, t.rpm.value)) : 0;
   const spdVal = t.speedKmh.valid ? t.speedKmh.value : 0;
   const rpmFraction = rpmVal / 6500;
   const rpmColor = rpmArcColorForSpeed(spdVal, theme);
+  const speedRgb = rpmArcRgbForSpeed(spdVal, theme);
+  const speedTextColor = speedTextColorForSpeed(spdVal, t.speedKmh.valid, theme);
+  const speedTextShadow =
+    t.speedKmh.valid && spdVal >= 80
+      ? `0 0 ${spdVal >= 120 ? 24 : 14}px rgba(${speedRgb.join(', ')}, ${spdVal >= 120 ? 0.45 : 0.25})`
+      : 'none';
+  const overspeedActive =
+    !t.speedKmh.valid || !Number.isFinite(t.speedKmh.value)
+      ? false
+      : overspeedActiveRef.current
+        ? t.speedKmh.value >= OVERSPEED_OFF_KMH
+        : t.speedKmh.value > OVERSPEED_ON_KMH;
+  useEffect(() => {
+    overspeedActiveRef.current = overspeedActive;
+  }, [overspeedActive]);
+  const showOverspeedFlash =
+    overspeedActive &&
+    !bootAnim.active &&
+    !fsm.showSummary &&
+    !fsm.fadeActive &&
+    fsm.state !== FsmState.SLEEP;
   const eco = !t.accelPct.valid || t.accelPct.value < 40.0;
   const statusText = isDemoMode
     ? eco
@@ -529,8 +591,12 @@ export function GaugeDisplay({
 
                     {/* Speed 128px */}
                     <div
-                      className="absolute left-0 right-0 text-center font-sans text-[128px] font-bold leading-none tracking-tight text-white tabular-nums transition-all duration-200"
-                      style={{ top: speedTop }}
+                      className="absolute left-0 right-0 text-center font-sans text-[128px] font-bold leading-none tracking-tight tabular-nums transition-all duration-200"
+                      style={{
+                        top: speedTop,
+                        color: speedTextColor,
+                        textShadow: speedTextShadow,
+                      }}
                     >
                       {t.speedKmh.valid ? Math.round(t.speedKmh.value) : '--'}
                     </div>
@@ -1812,6 +1878,14 @@ export function GaugeDisplay({
                   </div>
                 </div>
               </div>
+            )}
+
+            {/* Overspeed pulsing red edge warning (>122 km/h on, <120 km/h off) */}
+            {showOverspeedFlash && (
+              <div
+                aria-hidden="true"
+                className="overspeed-edge-flash pointer-events-none absolute inset-0 z-20 rounded-full"
+              />
             )}
 
             {/* Stepless light sensor + dimmer brightness dim overlay */}

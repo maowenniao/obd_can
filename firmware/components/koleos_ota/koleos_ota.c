@@ -82,9 +82,9 @@ static bool s_nvs_ready;
 static bool s_netif_ready;
 static bool s_event_ready;
 static bool s_wifi_inited;
-static bool s_wifi_started;
+static _Atomic bool s_wifi_started;
 static bool s_handlers_ready;
-static int s_sta_retries;
+static _Atomic int s_sta_retries;
 static uint8_t s_chunk[KOLEOS_OTA_CHUNK];
 static uint8_t s_work[KOLEOS_OTA_CHUNK + 96];
 static char s_sta_ssid[KOLEOS_OTA_SSID_MAX + 1];
@@ -308,35 +308,71 @@ static void apply_source_local(koleos_ota_source_t src)
     }
 }
 
+static void snapshot_config(char *ssid, size_t ssid_len,
+                            char *pass, size_t pass_len,
+                            char *url, size_t url_len)
+{
+    if (ssid != NULL && ssid_len > 0) {
+        ssid[0] = '\0';
+    }
+    if (pass != NULL && pass_len > 0) {
+        pass[0] = '\0';
+    }
+    if (url != NULL && url_len > 0) {
+        url[0] = '\0';
+    }
+    if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) == pdTRUE) {
+        if (ssid != NULL && ssid_len > 0) {
+            copy_trunc(ssid, ssid_len, s_sta_ssid);
+        }
+        if (pass != NULL && pass_len > 0) {
+            copy_trunc(pass, pass_len, s_sta_pass);
+        }
+        if (url != NULL && url_len > 0) {
+            copy_trunc(url, url_len, s_ota_url);
+        }
+        xSemaphoreGive(s_mux);
+    }
+}
+
 static void load_config(void)
 {
+    char ssid[KOLEOS_OTA_SSID_MAX + 1];
+    char pass[KOLEOS_OTA_PASS_MAX];
+    char url[KOLEOS_OTA_URL_MAX + 1];
     uint8_t src_val = (uint8_t)KOLEOS_OTA_SRC_AUTO;
 
-    copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), CONFIG_KOLEOS_OTA_STA_SSID);
-    copy_trunc(s_sta_pass, sizeof(s_sta_pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
-    copy_trunc(s_ota_url, sizeof(s_ota_url), CONFIG_KOLEOS_OTA_URL);
+    copy_trunc(ssid, sizeof(ssid), CONFIG_KOLEOS_OTA_STA_SSID);
+    copy_trunc(pass, sizeof(pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
+    copy_trunc(url, sizeof(url), CONFIG_KOLEOS_OTA_URL);
     apply_source_local(KOLEOS_OTA_SRC_AUTO);
 
     nvs_handle_t h;
-    if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READONLY, &h) != ESP_OK) {
-        return;
+    if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READONLY, &h) == ESP_OK) {
+        size_t len = sizeof(ssid);
+        if (nvs_get_str(h, "ssid", ssid, &len) != ESP_OK) {
+            copy_trunc(ssid, sizeof(ssid), CONFIG_KOLEOS_OTA_STA_SSID);
+        }
+        len = sizeof(pass);
+        if (nvs_get_str(h, "pass", pass, &len) != ESP_OK) {
+            copy_trunc(pass, sizeof(pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
+        }
+        len = sizeof(url);
+        if (nvs_get_str(h, "url", url, &len) != ESP_OK || url[0] == '\0') {
+            copy_trunc(url, sizeof(url), CONFIG_KOLEOS_OTA_URL);
+        }
+        if (nvs_get_u8(h, "src", &src_val) == ESP_OK && koleos_ota_source_valid((int)src_val)) {
+            apply_source_local((koleos_ota_source_t)src_val);
+        }
+        nvs_close(h);
     }
-    size_t len = sizeof(s_sta_ssid);
-    if (nvs_get_str(h, "ssid", s_sta_ssid, &len) != ESP_OK) {
-        copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), CONFIG_KOLEOS_OTA_STA_SSID);
+
+    if (s_mux != NULL && xSemaphoreTake(s_mux, portMAX_DELAY) == pdTRUE) {
+        copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
+        copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
+        copy_trunc(s_ota_url, sizeof(s_ota_url), url);
+        xSemaphoreGive(s_mux);
     }
-    len = sizeof(s_sta_pass);
-    if (nvs_get_str(h, "pass", s_sta_pass, &len) != ESP_OK) {
-        copy_trunc(s_sta_pass, sizeof(s_sta_pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
-    }
-    len = sizeof(s_ota_url);
-    if (nvs_get_str(h, "url", s_ota_url, &len) != ESP_OK || s_ota_url[0] == '\0') {
-        copy_trunc(s_ota_url, sizeof(s_ota_url), CONFIG_KOLEOS_OTA_URL);
-    }
-    if (nvs_get_u8(h, "src", &src_val) == ESP_OK && koleos_ota_source_valid((int)src_val)) {
-        apply_source_local((koleos_ota_source_t)src_val);
-    }
-    nvs_close(h);
 }
 
 static bool save_source_nvs(koleos_ota_source_t src)
@@ -375,9 +411,12 @@ static bool save_config(const char *ssid, const char *pass, const char *url,
     }
     nvs_close(h);
     if (ok) {
-        copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
-        copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
-        copy_trunc(s_ota_url, sizeof(s_ota_url), url);
+        if (s_mux != NULL && xSemaphoreTake(s_mux, portMAX_DELAY) == pdTRUE) {
+            copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
+            copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
+            copy_trunc(s_ota_url, sizeof(s_ota_url), url);
+            xSemaphoreGive(s_mux);
+        }
         if (has_src && koleos_ota_source_valid((int)src)) {
             apply_source_local(src);
         }
@@ -420,8 +459,8 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
         if (!atomic_load(&s_sta_connecting) || atomic_load(&s_abort)) {
             return;
         }
-        if (s_sta_retries < 8 && !atomic_load(&s_abort)) {
-            s_sta_retries++;
+        if (atomic_load(&s_sta_retries) < 8 && !atomic_load(&s_abort)) {
+            atomic_fetch_add(&s_sta_retries, 1);
             (void)esp_wifi_connect();
         } else if (s_wifi_evt != NULL) {
             xEventGroupSetBits(s_wifi_evt, WIFI_FAIL_BIT);
@@ -432,7 +471,7 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
         if (event != NULL) {
             snprintf(ip, sizeof(ip), IPSTR, IP2STR(&event->ip_info.ip));
         }
-        s_sta_retries = 0;
+        atomic_store(&s_sta_retries, 0);
         set_wifi_flag(true, ip);
         if (s_wifi_evt != NULL) {
             xEventGroupSetBits(s_wifi_evt, WIFI_GOT_IP_BIT);
@@ -521,12 +560,12 @@ static void wifi_stop_serialized(void)
     if (locked) {
         koleos_board_unlock();
     }
-    s_wifi_started = false;
+    atomic_store(&s_wifi_started, false);
 }
 
 static void wifi_shutdown(void)
 {
-    bool was_started = s_wifi_started;
+    bool was_started = atomic_load(&s_wifi_started);
     http_stop();
     atomic_store(&s_sta_connecting, false);
     if (was_started) {
@@ -681,6 +720,7 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
     static const char HDR_END[] = "\r\n\r\n";
 
     if (part == NULL) {
+        atomic_store(&s_flashing, false);
         set_status(KOLEOS_OTA_ERROR, "ERROR", "No OTA partition");
         return ESP_FAIL;
     }
@@ -688,11 +728,11 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
         snprintf(bound_mark, sizeof(bound_mark), "\r\n--%s", boundary);
         mark_len = strlen(bound_mark);
         if (mark_len == 0 || mark_len >= sizeof(hold)) {
+            atomic_store(&s_flashing, false);
             return ESP_FAIL;
         }
     }
 
-    atomic_store(&s_flashing, true);
     set_status(KOLEOS_OTA_FLASHING, "FLASHING", "Writing firmware");
     set_progress(0);
 
@@ -833,21 +873,60 @@ static esp_err_t root_get(httpd_req_t *req)
     return httpd_resp_send(req, INDEX_HTML, HTTPD_RESP_USE_STRLEN);
 }
 
+static bool recv_full_body(httpd_req_t *req, char *buf, size_t total)
+{
+    size_t offset = 0;
+    int timeouts = 0;
+
+    while (offset < total) {
+        int got = httpd_req_recv(req, buf + offset, total - offset);
+        if (got == HTTPD_SOCK_ERR_TIMEOUT) {
+            if (++timeouts >= 4) {
+                return false;
+            }
+            continue;
+        }
+        if (got <= 0) {
+            return false;
+        }
+        offset += (size_t)got;
+        timeouts = 0;
+    }
+    buf[total] = '\0';
+    return true;
+}
+
 static esp_err_t status_get(httpd_req_t *req)
 {
     koleos_ota_snapshot_t snap;
     char rtc[24];
-    char json[832];
+    char ssid[KOLEOS_OTA_SSID_MAX + 1];
+    char url[KOLEOS_OTA_URL_MAX + 1];
+    char esc_ssid[KOLEOS_OTA_SSID_MAX * 6 + 1];
+    char esc_url[KOLEOS_OTA_URL_MAX * 6 + 1];
+    char json[2048];
+    int n;
+
     koleos_ota_snapshot(&snap);
+    snapshot_config(ssid, sizeof(ssid), NULL, 0, url, sizeof(url));
     if (!koleos_board_get_datetime_str(rtc, sizeof(rtc))) {
         rtc[0] = '\0';
     }
-    snprintf(json, sizeof(json),
-             "{\"state\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"progress\":%u,"
-             "\"sta_ssid\":\"%s\",\"url\":\"%s\",\"src\":%d,\"src_label\":\"%s\",\"rtc\":\"%s\"}",
-             koleos_ota_state_label(snap.state), snap.version, snap.slot,
-             (unsigned)snap.progress, s_sta_ssid, s_ota_url,
-             (int)snap.source, koleos_ota_source_label(snap.source), rtc);
+    if (!koleos_ota_json_escape(ssid, esc_ssid, sizeof(esc_ssid)) ||
+        !koleos_ota_json_escape(url, esc_url, sizeof(esc_url))) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Encode failed");
+        return ESP_FAIL;
+    }
+    n = snprintf(json, sizeof(json),
+                 "{\"state\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"progress\":%u,"
+                 "\"sta_ssid\":\"%s\",\"url\":\"%s\",\"src\":%d,\"src_label\":\"%s\",\"rtc\":\"%s\"}",
+                 koleos_ota_state_label(snap.state), snap.version, snap.slot,
+                 (unsigned)snap.progress, esc_ssid, esc_url,
+                 (int)snap.source, koleos_ota_source_label(snap.source), rtc);
+    if (n < 0 || n >= (int)sizeof(json)) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Encode failed");
+        return ESP_FAIL;
+    }
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
 }
@@ -858,18 +937,15 @@ static esp_err_t time_post(httpd_req_t *req)
     char year_s[16], month_s[8], day_s[8], hour_s[8], min_s[8], sec_s[8], dotw_s[8];
     koleos_ota_datetime_t dt;
     char resp[80];
-    int got;
 
     if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad time body");
         return ESP_FAIL;
     }
-    got = httpd_req_recv(req, body, req->content_len);
-    if (got <= 0) {
+    if (!recv_full_body(req, body, (size_t)req->content_len)) {
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Recv failed");
         return ESP_FAIL;
     }
-    body[got] = '\0';
     year_s[0] = month_s[0] = day_s[0] = hour_s[0] = min_s[0] = sec_s[0] = dotw_s[0] = '\0';
     (void)form_get(body, "year", year_s, sizeof(year_s));
     (void)form_get(body, "month", month_s, sizeof(month_s));
@@ -903,17 +979,14 @@ static esp_err_t config_post(httpd_req_t *req)
     char src_buf[8];
     bool has_src = false;
     koleos_ota_source_t src = KOLEOS_OTA_SRC_AUTO;
-    int got;
     if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad config");
         return ESP_FAIL;
     }
-    got = httpd_req_recv(req, body, req->content_len);
-    if (got <= 0) {
+    if (!recv_full_body(req, body, (size_t)req->content_len)) {
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Recv failed");
         return ESP_FAIL;
     }
-    body[got] = '\0';
     ssid[0] = pass[0] = url[0] = src_buf[0] = '\0';
     (void)form_get(body, "ssid", ssid, sizeof(ssid));
     (void)form_get(body, "pass", pass, sizeof(pass));
@@ -986,7 +1059,7 @@ static esp_err_t scan_get(httpd_req_t *req)
         xSemaphoreTake(s_scan_mux, pdMS_TO_TICKS(KOLEOS_OTA_SCAN_WAIT_MS)) != pdTRUE) {
         return scan_busy(req);
     }
-    if (atomic_load(&s_flashing) || !s_wifi_started) {
+    if (atomic_load(&s_flashing) || !atomic_load(&s_wifi_started)) {
         xSemaphoreGive(s_scan_mux);
         return atomic_load(&s_flashing) ? scan_busy(req) : scan_fail(req);
     }
@@ -1040,20 +1113,23 @@ static esp_err_t ota_post(httpd_req_t *req)
     char boundary[72] = {0};
     esp_err_t err;
 
-    if (atomic_load(&s_flashing)) {
+    if (atomic_exchange(&s_flashing, true)) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Flash busy");
         return ESP_FAIL;
     }
     if (req->content_len <= 0) {
+        atomic_store(&s_flashing, false);
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Empty body");
         return ESP_FAIL;
     }
     if (multipart && !extract_boundary(req, boundary, sizeof(boundary))) {
+        atomic_store(&s_flashing, false);
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing boundary");
         return ESP_FAIL;
     }
 
     err = ota_write_stream(req, multipart, boundary);
+    atomic_store(&s_flashing, false);
     if (err != ESP_OK) {
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "OTA failed");
         return ESP_FAIL;
@@ -1120,7 +1196,7 @@ static bool start_softap(void)
         return false;
     }
     atomic_store(&s_sta_connecting, false);
-    if (s_wifi_started) {
+    if (atomic_load(&s_wifi_started)) {
         wifi_stop_serialized();
     }
     if (atomic_load(&s_abort)) {
@@ -1141,7 +1217,7 @@ static bool start_softap(void)
         ESP_LOGE(TAG, "SoftAP start failed");
         return false;
     }
-    s_wifi_started = true;
+    atomic_store(&s_wifi_started, true);
     if (atomic_load(&s_abort)) {
         return false;
     }
@@ -1226,16 +1302,19 @@ static bool sntp_sync_to_rtc(uint32_t timeout_ms)
 static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
 {
     wifi_config_t cfg;
+    char ssid[KOLEOS_OTA_SSID_MAX + 1];
+    char pass[KOLEOS_OTA_PASS_MAX];
     EventBits_t bits;
 
     load_config();
-    if (!koleos_ota_ssid_valid(s_sta_ssid)) {
+    snapshot_config(ssid, sizeof(ssid), pass, sizeof(pass), NULL, 0);
+    if (!koleos_ota_ssid_valid(ssid)) {
         if (set_err_status) {
             set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI IN AP");
         }
         return false;
     }
-    if (!koleos_ota_sta_password_valid(s_sta_pass)) {
+    if (!koleos_ota_sta_password_valid(pass)) {
         if (set_err_status) {
             set_status(KOLEOS_OTA_ERROR, "ERROR", "Bad station password");
         }
@@ -1246,14 +1325,14 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
     }
 
     memset(&cfg, 0, sizeof(cfg));
-    copy_trunc((char *)cfg.sta.ssid, sizeof(cfg.sta.ssid), s_sta_ssid);
-    copy_trunc((char *)cfg.sta.password, sizeof(cfg.sta.password), s_sta_pass);
-    cfg.sta.threshold.authmode = (s_sta_pass[0] == '\0') ? WIFI_AUTH_OPEN : WIFI_AUTH_WPA2_PSK;
+    copy_trunc((char *)cfg.sta.ssid, sizeof(cfg.sta.ssid), ssid);
+    copy_trunc((char *)cfg.sta.password, sizeof(cfg.sta.password), pass);
+    cfg.sta.threshold.authmode = (pass[0] == '\0') ? WIFI_AUTH_OPEN : WIFI_AUTH_WPA2_PSK;
 
-    if (s_wifi_started) {
+    if (atomic_load(&s_wifi_started)) {
         wifi_stop_serialized();
     }
-    s_sta_retries = 0;
+    atomic_store(&s_sta_retries, 0);
     atomic_store(&s_sta_connecting, true);
     if (s_wifi_evt != NULL) {
         xEventGroupClearBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT);
@@ -1282,13 +1361,13 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
         ESP_LOGE(TAG, "STA start failed");
         return false;
     }
-    s_wifi_started = true;
+    atomic_store(&s_wifi_started, true);
     if (atomic_load(&s_abort)) {
         set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
         return false;
     }
     if (set_err_status) {
-        set_status(KOLEOS_OTA_CONNECTING, "CONNECTING", s_sta_ssid);
+        set_status(KOLEOS_OTA_CONNECTING, "CONNECTING", ssid);
     } else {
         set_status(KOLEOS_OTA_CONNECTING, "CONNECTING", "Syncing RTC...");
     }
@@ -1433,8 +1512,10 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
 static bool run_url_ota(void)
 {
     const char *candidates[KOLEOS_OTA_CANDIDATES_MAX];
+    char custom_url[KOLEOS_OTA_URL_MAX + 1];
     koleos_ota_source_t src = (koleos_ota_source_t)atomic_load(&s_ota_source);
-    size_t count = koleos_ota_build_candidates(src, s_ota_url, CONFIG_KOLEOS_OTA_URL, candidates);
+    snapshot_config(NULL, 0, NULL, 0, custom_url, sizeof(custom_url));
+    size_t count = koleos_ota_build_candidates(src, custom_url, CONFIG_KOLEOS_OTA_URL, candidates);
     char last_err[KOLEOS_OTA_INFO_MAX];
 
     last_err[0] = '\0';
@@ -1566,10 +1647,13 @@ static void worker_task(void *arg)
             }
         } else if (req == KOLEOS_OTA_REQ_URL) {
             const char *cands[KOLEOS_OTA_CANDIDATES_MAX];
+            char ssid[KOLEOS_OTA_SSID_MAX + 1];
+            char custom_url[KOLEOS_OTA_URL_MAX + 1];
+            snapshot_config(ssid, sizeof(ssid), NULL, 0, custom_url, sizeof(custom_url));
             size_t n_cands = koleos_ota_build_candidates(
                 (koleos_ota_source_t)atomic_load(&s_ota_source),
-                s_ota_url, CONFIG_KOLEOS_OTA_URL, cands);
-            if (!koleos_ota_ssid_valid(s_sta_ssid) || n_cands == 0) {
+                custom_url, CONFIG_KOLEOS_OTA_URL, cands);
+            if (!koleos_ota_ssid_valid(ssid) || n_cands == 0) {
                 set_status(KOLEOS_OTA_ERROR, "ERROR", "SET WIFI & URL IN AP");
                 continue;
             }
@@ -1593,8 +1677,11 @@ static void worker_task(void *arg)
                 wifi_shutdown();
             }
         } else if (req == KOLEOS_OTA_REQ_TIME) {
-            if (!koleos_ota_ssid_valid(s_sta_ssid) ||
-                !koleos_ota_sta_password_valid(s_sta_pass) ||
+            char ssid[KOLEOS_OTA_SSID_MAX + 1];
+            char pass[KOLEOS_OTA_PASS_MAX];
+            snapshot_config(ssid, sizeof(ssid), pass, sizeof(pass), NULL, 0);
+            if (!koleos_ota_ssid_valid(ssid) ||
+                !koleos_ota_sta_password_valid(pass) ||
                 atomic_load(&s_abort)) {
                 set_time_sync_state(false, -1);
                 set_status(KOLEOS_OTA_IDLE, "IDLE", "Wi-Fi off");
@@ -1727,10 +1814,12 @@ void koleos_ota_request_start_url(void)
 
 void koleos_ota_request_time_sync(void)
 {
+    char ssid[KOLEOS_OTA_SSID_MAX + 1];
     if (!atomic_load(&s_inited) || atomic_load(&s_active)) {
         return;
     }
-    if (!koleos_ota_ssid_valid(s_sta_ssid)) {
+    snapshot_config(ssid, sizeof(ssid), NULL, 0, NULL, 0);
+    if (!koleos_ota_ssid_valid(ssid)) {
         return;
     }
     post_req(KOLEOS_OTA_REQ_TIME);
