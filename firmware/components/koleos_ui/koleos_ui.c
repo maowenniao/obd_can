@@ -1425,13 +1425,13 @@ static void build_p5(lv_obj_t *page)
     s_ota_ver = make_label(page, &lv_font_montserrat_14, COL_SEC);
     {
         koleos_ota_snapshot_t init_ota;
-        char ver_buf[48];
+        char ver_buf[64];
         koleos_ota_snapshot(&init_ota);
         const char *ver = init_ota.version[0] ? init_ota.version : "--";
         if (ver[0] == 'v' || ver[0] == 'V') {
             ver++;
         }
-        snprintf(ver_buf, sizeof(ver_buf), "v%s - %s",
+        snprintf(ver_buf, sizeof(ver_buf), "v%.31s - %.15s",
                  *ver ? ver : "--",
                  init_ota.slot[0] ? init_ota.slot : "ota_0");
         lv_label_set_text(s_ota_ver, ver_buf);
@@ -2173,7 +2173,7 @@ static lv_color_t ota_state_color(koleos_ota_state_t state)
 
 static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str)
 {
-    char buf[48];
+    char buf[64];
     lv_color_t color;
     if (ota == NULL) {
         return;
@@ -2182,7 +2182,7 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
     if (ver[0] == 'v' || ver[0] == 'V') {
         ver++;
     }
-    snprintf(buf, sizeof(buf), "v%s - %s",
+    snprintf(buf, sizeof(buf), "v%.31s - %.15s",
              *ver ? ver : "--",
              ota->slot[0] ? ota->slot : "ota_0");
     set_label_text(s_ota_ver, buf);
