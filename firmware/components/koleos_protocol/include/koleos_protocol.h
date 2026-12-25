@@ -177,6 +177,19 @@ typedef struct {
     bool day_night_valid;
     bool is_night;
 
+    /* P1 telltale warning states (left/right of speed & below odometer).
+     * Stay invalid/hidden on live CAN until verified from on-car SD logs. */
+    bool brake_valid;
+    bool brake_pressed;
+    bool seatbelt_valid;
+    bool seatbelt_unfastened;
+    bool epb_valid;
+    bool epb_applied;
+    bool turn_left_valid;
+    bool turn_left_on;
+    bool turn_right_valid;
+    bool turn_right_on;
+
     koleos_tire_t tire[KOLEOS_TIRE_COUNT];
     koleos_tpms_slot_t tpms_slot[KOLEOS_TPMS_SLOT_COUNT];
     bool tpms_state_valid;

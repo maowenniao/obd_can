@@ -96,6 +96,11 @@ const INITIAL_MANUAL: ManualState = {
   tpmsTempC: 31,
   latG: 0.28,
   lonG: -0.15,
+  brakePressed: false,
+  seatbeltUnfastened: false,
+  epbApplied: false,
+  turnLeftOn: false,
+  turnRightOn: false,
 };
 
 function playChime880() {
@@ -360,6 +365,16 @@ export function App() {
           t.steerDeg = { valid: true, value: m.steerDeg };
           t.odometerKm = { valid: true, value: m.odometerKm };
           t.fuelRawL = { valid: !m.dropFuelFrame, value: m.fuelL };
+          t.brakeValid = true;
+          t.brakePressed = m.brakePressed;
+          t.seatbeltValid = true;
+          t.seatbeltUnfastened = m.seatbeltUnfastened;
+          t.epbValid = true;
+          t.epbApplied = m.epbApplied;
+          t.turnLeftValid = true;
+          t.turnLeftOn = m.turnLeftOn;
+          t.turnRightValid = true;
+          t.turnRightOn = m.turnRightOn;
 
           for (let i = 0; i < 4; i++) {
             if (i === KOLEOS_TIRE_RL && m.rlOffline) {

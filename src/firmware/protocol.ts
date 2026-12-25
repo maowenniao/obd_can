@@ -169,6 +169,17 @@ export interface VehicleTelemetry {
   dayNightValid: boolean;
   isNight: boolean;
 
+  brakeValid: boolean;
+  brakePressed: boolean;
+  seatbeltValid: boolean;
+  seatbeltUnfastened: boolean;
+  epbValid: boolean;
+  epbApplied: boolean;
+  turnLeftValid: boolean;
+  turnLeftOn: boolean;
+  turnRightValid: boolean;
+  turnRightOn: boolean;
+
   tire: [KoleosTire, KoleosTire, KoleosTire, KoleosTire];
   tpmsSlot: [KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot];
   tpmsStateValid: boolean;
@@ -297,6 +308,16 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     ambiIntensityPct: emptySigF(),
     dayNightValid: false,
     isNight: false,
+    brakeValid: false,
+    brakePressed: false,
+    seatbeltValid: false,
+    seatbeltUnfastened: false,
+    epbValid: false,
+    epbApplied: false,
+    turnLeftValid: false,
+    turnLeftOn: false,
+    turnRightValid: false,
+    turnRightOn: false,
     tire: [emptyTire(), emptyTire(), emptyTire(), emptyTire()],
     tpmsSlot: [emptySlot(), emptySlot(), emptySlot(), emptySlot()],
     tpmsStateValid: false,

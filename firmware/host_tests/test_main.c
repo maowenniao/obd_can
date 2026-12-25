@@ -483,11 +483,11 @@ static void test_fsm(void)
     CHECK(fsm.state == KOLEOS_FSM_FADE);
     CHECK(fsm.fade_active);
 
-    koleos_fsm_tick(&fsm, 100 + 10000 + 2500 + 500);
+    koleos_fsm_tick(&fsm, 100 + 10000 + 2500 + 750);
     CHECK(fsm.state == KOLEOS_FSM_FADE);
     CHECK(fsm.fade_pct < 100);
 
-    koleos_fsm_tick(&fsm, 100 + 10000 + 2500 + 1000);
+    koleos_fsm_tick(&fsm, 100 + 10000 + 2500 + 1500);
     CHECK(fsm.state == KOLEOS_FSM_SLEEP);
     CHECK(fsm.request_twai_stop);
     CHECK(fsm.request_deep_sleep);
@@ -1330,6 +1330,27 @@ static void test_companion_and_boot(void)
     koleos_boot_eval(KOLEOS_BOOT_DURATION_MS, &bs);
     CHECK(!bs.active);
     CHECK(bs.overlay_opa == 0u);
+
+    /* Shutdown Nouvel'R fade-out curve checks */
+    koleos_shutdown_state_t ss;
+    koleos_shutdown_eval(100u, false, &ss);
+    CHECK(ss.active);
+    CHECK(ss.bg_opa == 0u);
+    CHECK(ss.logo_opa == 0u);
+
+    koleos_shutdown_eval(68u, false, &ss); /* p = 0.32 -> hold at full logo brightness */
+    CHECK(ss.bg_opa == 255u);
+    CHECK(ss.logo_opa == 255u);
+    CHECK(ss.scale_pct == 100u);
+
+    koleos_shutdown_eval(20u, false, &ss); /* p = 0.80 -> fading out */
+    CHECK(ss.bg_opa == 255u);
+    CHECK(ss.logo_opa > 0u && ss.logo_opa < 255u);
+    CHECK(ss.scale_pct < 100u);
+
+    koleos_shutdown_eval(0u, true, &ss);
+    CHECK(ss.bg_opa == 255u);
+    CHECK(ss.logo_opa == 0u);
 
     /* KBA1 SD card boot animation header validation */
     uint8_t kba_ok[12] = {'K', 'B', 'A', '1', 200, 0, 200, 0, 20, 0, 30, 0};

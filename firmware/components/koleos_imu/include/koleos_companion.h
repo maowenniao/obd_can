@@ -28,6 +28,13 @@ typedef struct {
 } koleos_boot_state_t;
 
 typedef struct {
+    bool active;
+    uint8_t bg_opa;       /* 0 .. 255 */
+    uint8_t logo_opa;     /* 0 .. 255 */
+    uint8_t scale_pct;    /* 86 .. 104 */
+} koleos_shutdown_state_t;
+
+typedef struct {
     uint16_t width;
     uint16_t height;
     uint16_t fps;
@@ -72,6 +79,7 @@ typedef struct {
 } koleos_companion_t;
 
 void koleos_boot_eval(uint32_t elapsed_ms, koleos_boot_state_t *out);
+void koleos_shutdown_eval(uint8_t fade_pct, bool sleep_state, koleos_shutdown_state_t *out);
 bool koleos_kba_validate_header(const uint8_t *buf, size_t len, uint32_t max_bytes,
                                 koleos_kba_header_t *out);
 void koleos_companion_init(koleos_companion_t *c);

@@ -9,7 +9,7 @@ extern "C" {
 
 #define KOLEOS_CAN_TIMEOUT_MS     10000u
 #define KOLEOS_SUMMARY_MS          2500u
-#define KOLEOS_FADE_MS             1000u
+#define KOLEOS_FADE_MS             1500u
 
 typedef enum {
     KOLEOS_FSM_BOOT = 0,

@@ -7,7 +7,13 @@ import {
   axp2101FormatP3Dev,
   Axp2101Level,
 } from '../firmware/axp2101';
-import { BootAnimState, CompanionState, FunMode, moodLabel } from '../firmware/companion';
+import {
+  BootAnimState,
+  CompanionState,
+  evalShutdownAnim,
+  FunMode,
+  moodLabel,
+} from '../firmware/companion';
 import { KoleosFsm, FsmState } from '../firmware/fsm';
 import { FuelView } from '../firmware/fuel';
 import { imuClampG, imuTotalG, KOLEOS_IMU_DIAL_MAX_G } from '../firmware/imu';
@@ -56,6 +62,9 @@ const COL = {
   spdYellow: [0xf5, 0xd0, 0x00] as const,
   spdRed: [0xff, 0x3b, 0x30] as const,
 };
+
+const NOUVEL_R_PATH =
+  'M17.463 11.99l-4.097-7.692-.924 1.707 3.213 5.985-5.483 10.283L4.69 11.99 11.096 0H9.27L2.882 11.99 9.269 24h1.807zm3.655 0L14.711 0h-1.807L6.517 11.99l4.117 7.712.904-1.707-3.193-6.005 5.463-10.263L19.29 11.99 12.904 24h1.807Z';
 
 const CVT_ALERT_C = 105.0;
 const COOLANT_WARN_C = 98.0;
@@ -335,16 +344,7 @@ export function GaugeDisplay({
     !fsm.showSummary &&
     !fsm.fadeActive &&
     fsm.state !== FsmState.SLEEP;
-  const eco = !t.accelPct.valid || t.accelPct.value < 40.0;
-  const statusText = isDemoMode
-    ? eco
-      ? 'ECO  DEMO'
-      : 'DEMO MODE'
-    : !canAlive
-      ? 'NO LINK'
-      : eco
-        ? 'ECO  OBD'
-        : 'OBD OK';
+  const statusText = isDemoMode ? theme.name : !canAlive ? 'NO LINK' : theme.name;
   const statusColor = isDemoMode ? COL.amber : !canAlive ? COL.red : COL.ok;
 
   const coolantColor =
@@ -363,6 +363,8 @@ export function GaugeDisplay({
         : theme.accent;
   const fuelPct = fuel.showDashes ? 0 : Math.max(0, Math.min(100, fuel.percent));
   const cvtAlert = t.cvtOilC.valid && t.cvtOilC.value >= CVT_ALERT_C;
+  const fuelAlert =
+    !fuel.showDashes && (fuel.red || fuel.amber || fuel.percent <= FUEL_AMBER_PCT);
 
   // --- P2 TPMS computed ---
   const wheelDefs = [
@@ -404,8 +406,10 @@ export function GaugeDisplay({
   const ballY = (-cLon / KOLEOS_IMU_DIAL_MAX_G) * gmRadius;
   const ballColor = gBallColor(t.totalG, theme.accent);
 
-  const fadeOverlayOpacity =
-    fsm.fadeActive || fsm.state === FsmState.SLEEP ? (100 - fsm.fadePct) / 100 : 0;
+  const shutdownAnim =
+    fsm.fadeActive || fsm.state === FsmState.SLEEP
+      ? evalShutdownAnim(fsm.fadePct, fsm.state === FsmState.SLEEP)
+      : null;
 
   return (
     <div className="relative flex flex-col items-center select-none">
@@ -485,6 +489,20 @@ export function GaugeDisplay({
                       ? 'bottom-[116px] right-[82px] w-[96px]'
                       : 'bottom-[141px] right-[62px] w-[108px]';
                 const footerBottom = isEco ? 112 : isNormal ? 94 : isDynamic ? 84 : 96;
+                const speedMidY = speedTop + 62;
+                const sideWarnTop = speedMidY - 42;
+                const sideWarnInset = isDynamic ? 86 : isNormal ? 84 : 76;
+                const epbBottom = isEco ? 66 : isNormal ? 56 : isDynamic ? 49 : 58;
+                const turnTop = speedMidY + 4;
+                const turnInset = sideWarnInset + 2;
+                const cvtTop = isEco ? 233 : isNormal ? 242 : isDynamic ? 237 : 234;
+                const cvtRight = isDynamic ? 72 : isNormal ? 70 : 66;
+                const turnBlinkOn = (Date.now() % 700) < 350;
+                const showBrakeWarn = t.brakeValid && t.brakePressed;
+                const showSeatbeltWarn = t.seatbeltValid && t.seatbeltUnfastened;
+                const showEpbWarn = t.epbValid && t.epbApplied;
+                const showTurnLeft = t.turnLeftValid && t.turnLeftOn && turnBlinkOn;
+                const showTurnRight = t.turnRightValid && t.turnRightOn && turnBlinkOn;
 
                 return (
                   <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
@@ -693,7 +711,91 @@ export function GaugeDisplay({
                       )}
                     </div>
 
-                {/* Tappable CVT warning badge */}
+                    {/* Brake pedal warning icon (left of speed) */}
+                    {showBrakeWarn && (
+                      <div
+                        className="pointer-events-none absolute flex h-[38px] w-[38px] items-center justify-center drop-shadow-[0_0_6px_rgba(255,59,48,0.55)]"
+                        style={{ top: sideWarnTop, left: sideWarnInset }}
+                        title="Brake Pedal Pressed"
+                      >
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                          <path d="M8.5 9.5A14.5 14.5 0 0 0 8.5 28.5" stroke="#FF3B30" strokeWidth="2.8" strokeLinecap="round" />
+                          <path d="M29.5 9.5A14.5 14.5 0 0 1 29.5 28.5" stroke="#FF3B30" strokeWidth="2.8" strokeLinecap="round" />
+                          <path d="M24 9.5L16.5 21.5" stroke="#FF3B30" strokeWidth="3" strokeLinecap="round" />
+                          <path d="M11 24.5L22.5 19.5" stroke="#FF3B30" strokeWidth="4.6" strokeLinecap="round" />
+                          <path d="M13 11L16 14.5M9.5 16L13.5 17.8" stroke="#FF3B30" strokeWidth="2" strokeLinecap="round" />
+                        </svg>
+                      </div>
+                    )}
+
+                    {/* Seatbelt unfastened warning icon (right of speed) */}
+                    {showSeatbeltWarn && (
+                      <div
+                        className="pointer-events-none absolute flex h-[38px] w-[38px] items-center justify-center drop-shadow-[0_0_6px_rgba(255,59,48,0.55)]"
+                        style={{ top: sideWarnTop, right: sideWarnInset }}
+                        title="Seatbelt Unfastened"
+                      >
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+                          <circle cx="19" cy="10" r="4.8" fill="#FF3B30" />
+                          <rect x="9.5" y="17.5" width="19" height="14.5" rx="5.5" stroke="#FF3B30" strokeWidth="2.8" />
+                          <path d="M29.5 16L8.5 30" stroke="#FF3B30" strokeWidth="3.8" strokeLinecap="round" />
+                        </svg>
+                      </div>
+                    )}
+
+                    {/* Electronic Parking Brake (EPB) warning icon (below odometer) */}
+                    {showEpbWarn && (
+                      <div
+                        className="pointer-events-none absolute left-1/2 flex h-[34px] w-[34px] -translate-x-1/2 items-center justify-center drop-shadow-[0_0_6px_rgba(255,59,48,0.55)]"
+                        style={{ bottom: epbBottom }}
+                        title="Electronic Parking Brake Applied"
+                      >
+                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                          <circle cx="17" cy="17" r="10" stroke="#FF3B30" strokeWidth="2.2" />
+                          <path d="M7.5 6.8A14.5 14.5 0 0 0 7.5 27.2" stroke="#FF3B30" strokeWidth="2.2" strokeLinecap="round" />
+                          <path d="M26.5 6.8A14.5 14.5 0 0 1 26.5 27.2" stroke="#FF3B30" strokeWidth="2.2" strokeLinecap="round" />
+                          <text
+                            x="17"
+                            y="22.5"
+                            textAnchor="middle"
+                            fill="#FF3B30"
+                            fontSize="16"
+                            fontWeight="700"
+                            fontFamily="system-ui, sans-serif"
+                          >
+                            P
+                          </text>
+                        </svg>
+                      </div>
+                    )}
+
+                    {/* Left turn signal icon (below brake icon) */}
+                    {showTurnLeft && (
+                      <div
+                        className="pointer-events-none absolute flex h-[34px] w-[34px] items-center justify-center drop-shadow-[0_0_7px_rgba(24,217,122,0.7)]"
+                        style={{ top: turnTop, left: turnInset }}
+                        title="Left Turn Signal"
+                      >
+                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                          <path d="M3 17L15 7V13H30V21H15V27L3 17Z" fill="#18D97A" />
+                        </svg>
+                      </div>
+                    )}
+
+                    {/* Right turn signal icon (below seatbelt icon) */}
+                    {showTurnRight && (
+                      <div
+                        className="pointer-events-none absolute flex h-[34px] w-[34px] items-center justify-center drop-shadow-[0_0_7px_rgba(24,217,122,0.7)]"
+                        style={{ top: turnTop, right: turnInset }}
+                        title="Right Turn Signal"
+                      >
+                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                          <path d="M31 17L19 7V13H4V21H19V27L31 17Z" fill="#18D97A" />
+                        </svg>
+                      </div>
+                    )}
+
+                {/* Tappable CVT warning badge (cleanly below left turn icon, above COOLANT) */}
                 {cvtAlert && (
                   <button
                     type="button"
@@ -701,12 +803,28 @@ export function GaugeDisplay({
                       e.stopPropagation();
                       onPageChange(2);
                     }}
-                    className="absolute right-[92px] top-[108px] flex h-[28px] w-[64px] items-center justify-center rounded-full text-[13px] font-extrabold text-black shadow-lg animate-pulse cursor-pointer"
-                    style={{ backgroundColor: COL.amber }}
+                    className="absolute flex h-[24px] w-[58px] items-center justify-center rounded-full text-[12px] font-extrabold text-black shadow-lg animate-pulse cursor-pointer"
+                    style={{ top: cvtTop, left: cvtRight, backgroundColor: COL.amber }}
                     title="CVT oil over threshold — tap to open P3"
                   >
                     CVT
                   </button>
+                )}
+
+                {/* Symmetric low-fuel warning badge (cleanly below right turn icon, above FUEL) */}
+                {fuelAlert && (
+                  <div
+                    className="pointer-events-none absolute flex h-[24px] w-[58px] items-center justify-center rounded-full text-[12px] font-extrabold shadow-lg animate-pulse"
+                    style={{
+                      top: cvtTop,
+                      right: cvtRight,
+                      backgroundColor: fuel.red ? COL.red : COL.amber,
+                      color: fuel.red ? COL.white : COL.bg,
+                    }}
+                    title="Low fuel warning"
+                  >
+                    FUEL
+                  </div>
                 )}
                   </div>
                 );
@@ -1724,18 +1842,51 @@ export function GaugeDisplay({
               />
             )}
 
-            {/* Sleep fade-to-black overlay */}
-            {fadeOverlayOpacity > 0 && (
+            {/* Shutdown Renault Nouvel'R fade-out animation & Sleep black screen */}
+            {shutdownAnim && (
               <div
-                className="pointer-events-none absolute inset-0 bg-black"
-                style={{ opacity: fadeOverlayOpacity }}
-              />
+                className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center"
+                style={{ backgroundColor: `rgba(0, 0, 0, ${shutdownAnim.bgOpa})` }}
+              >
+                <svg viewBox="0 0 466 466" className="h-full w-full">
+                  <g
+                    transform={`translate(233 209) scale(${(5.4 * (shutdownAnim.scalePct / 100)).toFixed(3)}) translate(-12 -12)`}
+                    opacity={shutdownAnim.logoOpa}
+                  >
+                    <path d={NOUVEL_R_PATH} fill="#D8DFEA" />
+                  </g>
+                  <text
+                    x="233"
+                    y="324"
+                    textAnchor="middle"
+                    fill={COL.white}
+                    fillOpacity={shutdownAnim.logoOpa}
+                    fontSize="28"
+                    fontWeight="800"
+                    letterSpacing="4"
+                    fontFamily="sans-serif"
+                  >
+                    KOLEOS II
+                  </text>
+                  <text
+                    x="233"
+                    y="350"
+                    textAnchor="middle"
+                    fill={theme.accent}
+                    fillOpacity={shutdownAnim.logoOpa}
+                    fontSize="14"
+                    fontWeight="600"
+                    letterSpacing="3"
+                    fontFamily="monospace"
+                  >
+                    GOODBYE
+                  </text>
+                </svg>
+              </div>
             )}
 
             {/* 3.0s Renault Nouvel'R Boot Welcome Animation overlay (tap to skip) */}
             {bootAnim.active && (() => {
-              const nouvelRPath =
-                'M17.463 11.99l-4.097-7.692-.924 1.707 3.213 5.985-5.483 10.283L4.69 11.99 11.096 0H9.27L2.882 11.99 9.269 24h1.807zm3.655 0L14.711 0h-1.807L6.517 11.99l4.117 7.712.904-1.707-3.193-6.005 5.463-10.263L19.29 11.99 12.904 24h1.807Z';
               const logoScale = 5.4 * (bootAnim.scalePct / 100);
               const glintX = 12 + bootAnim.glintPos * 12;
               return (
@@ -1752,7 +1903,7 @@ export function GaugeDisplay({
                   <svg viewBox="0 0 466 466" className="h-full w-full">
                     <defs>
                       <clipPath id="nouvelRClip">
-                        <path d={nouvelRPath} />
+                        <path d={NOUVEL_R_PATH} />
                       </clipPath>
                       <linearGradient id="nouvelRSheen" x1="0" y1="0" x2="1" y2="0.35">
                         <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
@@ -1778,7 +1929,7 @@ export function GaugeDisplay({
                     />
                     {/* Official 2021 Renault Nouvel'R flat interlocking diamond emblem */}
                     <g transform={`translate(233 209) scale(${logoScale.toFixed(3)}) translate(-12 -12)`}>
-                      <path d={nouvelRPath} fill="#D8DFEA" />
+                      <path d={NOUVEL_R_PATH} fill="#D8DFEA" />
                       {bootAnim.glintPos > -0.95 && bootAnim.glintPos < 0.95 && (
                         <g clipPath="url(#nouvelRClip)">
                           <polygon

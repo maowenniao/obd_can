@@ -14,6 +14,13 @@ export interface BootAnimState {
   overlayOpa: number; // 0..1
 }
 
+export interface ShutdownAnimState {
+  active: boolean;
+  bgOpa: number; // 0..1
+  logoOpa: number; // 0..1
+  scalePct: number; // 86..104
+}
+
 export interface CompanionState {
   x: number;
   y: number;
@@ -77,6 +84,30 @@ export function evalBootAnim(elapsedMs: number): BootAnimState {
     textOpa: tp,
     overlayOpa,
   };
+}
+
+export function evalShutdownAnim(fadePct: number, sleepState: boolean): ShutdownAnimState {
+  if (sleepState) {
+    return { active: true, bgOpa: 1, logoOpa: 0, scalePct: 86 };
+  }
+  const p = clamp((100 - fadePct) / 100, 0, 1);
+  const bp = clamp(p / 0.22, 0, 1);
+  let logoOpa = 1;
+  let scalePct = 100;
+  if (p <= 0.22) {
+    const le = 1 - (1 - bp) * (1 - bp);
+    logoOpa = le;
+    scalePct = Math.round(104 - 4 * bp);
+  } else if (p <= 0.42) {
+    logoOpa = 1;
+    scalePct = 100;
+  } else {
+    const fp = clamp((p - 0.42) / 0.58, 0, 1);
+    const fe = fp * fp;
+    logoOpa = 1 - fe;
+    scalePct = Math.round(100 - 14 * fe);
+  }
+  return { active: true, bgOpa: bp, logoOpa, scalePct };
 }
 
 export function createCompanion(): CompanionState {

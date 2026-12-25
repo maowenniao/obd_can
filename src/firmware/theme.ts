@@ -6,6 +6,7 @@ import { KoleosClusterSkin, VehicleTelemetry } from './protocol';
 export interface SkinTheme {
   skin: KoleosClusterSkin;
   label: string;
+  name: string;
   accent: string;
   cardBg: string;
   track: string;
@@ -21,6 +22,7 @@ export const SKIN_THEMES: Record<KoleosClusterSkin, SkinTheme> = {
   [KoleosClusterSkin.ECO]: {
     skin: KoleosClusterSkin.ECO,
     label: 'S1 ECO',
+    name: 'ECO',
     accent: '#8FD929',
     cardBg: '#091408',
     track: '#192917',
@@ -34,6 +36,7 @@ export const SKIN_THEMES: Record<KoleosClusterSkin, SkinTheme> = {
   [KoleosClusterSkin.COMFORT]: {
     skin: KoleosClusterSkin.COMFORT,
     label: 'S2 CMF',
+    name: 'COMFORT',
     accent: '#2E9BFF',
     cardBg: '#0D1117',
     track: '#1F2937',
@@ -47,6 +50,7 @@ export const SKIN_THEMES: Record<KoleosClusterSkin, SkinTheme> = {
   [KoleosClusterSkin.NORMAL]: {
     skin: KoleosClusterSkin.NORMAL,
     label: 'S3 NRM',
+    name: 'NORMAL',
     accent: '#C44DFF',
     cardBg: '#110D19',
     track: '#231D30',
@@ -60,6 +64,7 @@ export const SKIN_THEMES: Record<KoleosClusterSkin, SkinTheme> = {
   [KoleosClusterSkin.DYNAMIC]: {
     skin: KoleosClusterSkin.DYNAMIC,
     label: 'S4 DYN',
+    name: 'SPORT',
     accent: '#F43F3E',
     cardBg: '#170C0C',
     track: '#2E1818',

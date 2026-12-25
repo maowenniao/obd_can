@@ -109,6 +109,18 @@ void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
         t->dimmer_pct.value = k_demo_themes[phase].dimmer;
     }
 
+    /* Demo telltale warnings on P1 (brake follows deceleration slope). */
+    t->brake_valid = true;
+    t->brake_pressed = (cosf(sec * 0.35f + 1.2f) < -0.35f);
+    t->seatbelt_valid = true;
+    t->seatbelt_unfastened = (((now_ms / 4000u) % 4u) == 1u);
+    t->epb_valid = true;
+    t->epb_applied = (((now_ms / 4000u) % 4u) == 2u);
+    t->turn_left_valid = true;
+    t->turn_left_on = (((now_ms / 4000u) % 4u) == 0u);
+    t->turn_right_valid = true;
+    t->turn_right_on = (((now_ms / 4000u) % 4u) == 2u);
+
     if (!s_demo_g_ready) {
         koleos_imu_filter_init(&s_demo_g);
         s_demo_g_ready = true;

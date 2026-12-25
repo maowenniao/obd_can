@@ -70,6 +70,25 @@ static const uint32_t k_ambi_palette[KOLEOS_AMBI_COLOR_COUNT] = {
     0xE2C04Fu, /* 5: Gold (Sepia) */
 };
 
+static const char *cluster_skin_name(const vehicle_telemetry_t *t)
+{
+    koleos_cluster_skin_t skin = KOLEOS_SKIN_COMFORT;
+    if (t != NULL && t->cluster_skin_valid) {
+        skin = t->cluster_skin;
+    }
+    switch (skin) {
+    case KOLEOS_SKIN_ECO:
+        return "ECO";
+    case KOLEOS_SKIN_NORMAL:
+        return "NORMAL";
+    case KOLEOS_SKIN_DYNAMIC:
+        return "SPORT";
+    case KOLEOS_SKIN_COMFORT:
+    default:
+        return "COMFORT";
+    }
+}
+
 static koleos_theme_t resolve_theme(const vehicle_telemetry_t *t)
 {
     koleos_cluster_skin_t skin = KOLEOS_SKIN_COMFORT;
@@ -146,10 +165,17 @@ static lv_obj_t *s_dots[KOLEOS_PAGE_COUNT];
 static lv_obj_t *s_summary;
 static lv_obj_t *s_summary_bg;
 static lv_obj_t *s_fade;
+static lv_obj_t *s_fade_logo;
+static lv_obj_t *s_fade_title;
+static lv_obj_t *s_fade_sub;
+static uint8_t s_fade_scale_pct = 100u;
+static uint8_t s_fade_logo_opa = 0u;
 static lv_obj_t *s_overspeed_glow;
 static lv_obj_t *s_overspeed_ring;
 static bool s_overspeed_active;
 static lv_obj_t *s_alert;
+static lv_obj_t *s_fuel_alert;
+static lv_obj_t *s_fuel_alert_lbl;
 static int s_page;
 
 static lv_obj_t *s_rpm_arc;
@@ -168,6 +194,11 @@ static lv_obj_t *s_p1_extra_val;
 static lv_obj_t *s_p1_extra_cap;
 static lv_obj_t *s_p1_bar;
 static lv_obj_t *s_footer;
+static lv_obj_t *s_warn_brake;
+static lv_obj_t *s_warn_seatbelt;
+static lv_obj_t *s_warn_epb;
+static lv_obj_t *s_turn_left;
+static lv_obj_t *s_turn_right;
 
 static lv_obj_t *s_car_img;
 static lv_obj_t *s_tire_card[4];
@@ -597,6 +628,27 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -74, -172);
         lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -70, -152);
         lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -112);
+        if (s_warn_brake) {
+            lv_obj_align(s_warn_brake, LV_ALIGN_CENTER, -138, -79);
+        }
+        if (s_warn_seatbelt) {
+            lv_obj_align(s_warn_seatbelt, LV_ALIGN_CENTER, 138, -79);
+        }
+        if (s_warn_epb) {
+            lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -66);
+        }
+        if (s_turn_left) {
+            lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -138, -35);
+        }
+        if (s_turn_right) {
+            lv_obj_align(s_turn_right, LV_ALIGN_CENTER, 138, -35);
+        }
+        if (s_alert) {
+            lv_obj_align(s_alert, LV_ALIGN_CENTER, -138, 12);
+        }
+        if (s_fuel_alert) {
+            lv_obj_align(s_fuel_alert, LV_ALIGN_CENTER, 138, 12);
+        }
         break;
 
     case KOLEOS_SKIN_NORMAL:
@@ -631,6 +683,27 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -78, -158);
         lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -72, -134);
         lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -94);
+        if (s_warn_brake) {
+            lv_obj_align(s_warn_brake, LV_ALIGN_CENTER, -130, -63);
+        }
+        if (s_warn_seatbelt) {
+            lv_obj_align(s_warn_seatbelt, LV_ALIGN_CENTER, 130, -63);
+        }
+        if (s_warn_epb) {
+            lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -56);
+        }
+        if (s_turn_left) {
+            lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -130, -19);
+        }
+        if (s_turn_right) {
+            lv_obj_align(s_turn_right, LV_ALIGN_CENTER, 130, -19);
+        }
+        if (s_alert) {
+            lv_obj_align(s_alert, LV_ALIGN_CENTER, -134, 21);
+        }
+        if (s_fuel_alert) {
+            lv_obj_align(s_fuel_alert, LV_ALIGN_CENTER, 134, 21);
+        }
         break;
 
     case KOLEOS_SKIN_DYNAMIC:
@@ -670,6 +743,27 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -82, -134);
         lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -82, -116);
         lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -84);
+        if (s_warn_brake) {
+            lv_obj_align(s_warn_brake, LV_ALIGN_CENTER, -128, -87);
+        }
+        if (s_warn_seatbelt) {
+            lv_obj_align(s_warn_seatbelt, LV_ALIGN_CENTER, 128, -87);
+        }
+        if (s_warn_epb) {
+            lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -49);
+        }
+        if (s_turn_left) {
+            lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -128, -43);
+        }
+        if (s_turn_right) {
+            lv_obj_align(s_turn_right, LV_ALIGN_CENTER, 128, -43);
+        }
+        if (s_alert) {
+            lv_obj_align(s_alert, LV_ALIGN_CENTER, -132, 16);
+        }
+        if (s_fuel_alert) {
+            lv_obj_align(s_fuel_alert, LV_ALIGN_CENTER, 132, 16);
+        }
         break;
 
     case KOLEOS_SKIN_COMFORT:
@@ -699,6 +793,27 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_align(s_fuel_val, LV_ALIGN_BOTTOM_RIGHT, -78, -168);
         lv_obj_align(s_fuel_cap, LV_ALIGN_BOTTOM_RIGHT, -72, -141);
         lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -96);
+        if (s_warn_brake) {
+            lv_obj_align(s_warn_brake, LV_ALIGN_CENTER, -138, -73);
+        }
+        if (s_warn_seatbelt) {
+            lv_obj_align(s_warn_seatbelt, LV_ALIGN_CENTER, 138, -73);
+        }
+        if (s_warn_epb) {
+            lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -58);
+        }
+        if (s_turn_left) {
+            lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -138, -29);
+        }
+        if (s_turn_right) {
+            lv_obj_align(s_turn_right, LV_ALIGN_CENTER, 138, -29);
+        }
+        if (s_alert) {
+            lv_obj_align(s_alert, LV_ALIGN_CENTER, -138, 13);
+        }
+        if (s_fuel_alert) {
+            lv_obj_align(s_fuel_alert, LV_ALIGN_CENTER, 138, 13);
+        }
         break;
     }
 }
@@ -833,6 +948,9 @@ static void apply_theme(const vehicle_telemetry_t *t)
     if (s_boot_sub) {
         set_text_color(s_boot_sub, s_theme.accent);
     }
+    if (s_fade_sub) {
+        set_text_color(s_fade_sub, s_theme.accent);
+    }
     update_page_dots();
 }
 
@@ -951,6 +1069,207 @@ static lv_obj_t *make_att_mark(lv_obj_t *page, const char *text, lv_coord_t dx, 
     return lbl;
 }
 
+static void on_draw_warn_brake(lv_event_t *e)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+
+    /* Pivot arm + depressed pedal pad + side shoe arcs in crisp red */
+    lv_draw_arc_dsc_t arc;
+    lv_draw_arc_dsc_init(&arc);
+    arc.color = COL_RED;
+    arc.width = 3;
+    arc.rounded = 1;
+    arc.opa = LV_OPA_COVER;
+    lv_point_t ac = {cx, cy};
+    lv_draw_arc(draw_ctx, &arc, &ac, 16, 135, 225);
+    lv_draw_arc(draw_ctx, &arc, &ac, 16, 315, 45);
+
+    lv_draw_line_dsc_t ln;
+    lv_draw_line_dsc_init(&ln);
+    ln.color = COL_RED;
+    ln.width = 3;
+    ln.round_start = 1;
+    ln.round_end = 1;
+    ln.opa = LV_OPA_COVER;
+    /* Pedal lever */
+    lv_point_t arm0 = {(lv_coord_t)(cx + 5), (lv_coord_t)(cy - 10)};
+    lv_point_t arm1 = {(lv_coord_t)(cx - 3), (lv_coord_t)(cy + 3)};
+    lv_draw_line(draw_ctx, &ln, &arm0, &arm1);
+    /* Wide pedal foot pad */
+    lv_draw_line_dsc_t pad = ln;
+    pad.width = 5;
+    lv_point_t p0 = {(lv_coord_t)(cx - 8), (lv_coord_t)(cy + 6)};
+    lv_point_t p1 = {(lv_coord_t)(cx + 4), (lv_coord_t)(cy + 1)};
+    lv_draw_line(draw_ctx, &pad, &p0, &p1);
+    /* Pressure accent ticks */
+    lv_draw_line_dsc_t tk = ln;
+    tk.width = 2;
+    lv_point_t t0 = {(lv_coord_t)(cx - 6), (lv_coord_t)(cy - 8)};
+    lv_point_t t1 = {(lv_coord_t)(cx - 3), (lv_coord_t)(cy - 4)};
+    lv_draw_line(draw_ctx, &tk, &t0, &t1);
+    lv_point_t t2 = {(lv_coord_t)(cx - 10), (lv_coord_t)(cy - 3)};
+    lv_point_t t3 = {(lv_coord_t)(cx - 6), (lv_coord_t)(cy - 1)};
+    lv_draw_line(draw_ctx, &tk, &t2, &t3);
+}
+
+static void on_draw_warn_seatbelt(lv_event_t *e)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+
+    /* Head circle */
+    lv_draw_rect_dsc_t hd;
+    lv_draw_rect_dsc_init(&hd);
+    hd.bg_color = COL_RED;
+    hd.bg_opa = LV_OPA_COVER;
+    hd.border_width = 0;
+    hd.radius = LV_RADIUS_CIRCLE;
+    lv_area_t ha = {
+        (lv_coord_t)(cx - 5), (lv_coord_t)(cy - 14),
+        (lv_coord_t)(cx + 5), (lv_coord_t)(cy - 4)
+    };
+    lv_draw_rect(draw_ctx, &hd, &ha);
+
+    /* Seated torso outline */
+    lv_draw_rect_dsc_t bd;
+    lv_draw_rect_dsc_init(&bd);
+    bd.bg_opa = LV_OPA_TRANSP;
+    bd.border_color = COL_RED;
+    bd.border_width = 3;
+    bd.border_opa = LV_OPA_COVER;
+    bd.radius = 6;
+    lv_area_t ba = {
+        (lv_coord_t)(cx - 10), (lv_coord_t)(cy - 1),
+        (lv_coord_t)(cx + 10), (lv_coord_t)(cy + 14)
+    };
+    lv_draw_rect(draw_ctx, &bd, &ba);
+
+    /* Diagonal seatbelt sash across torso */
+    lv_draw_line_dsc_t ln;
+    lv_draw_line_dsc_init(&ln);
+    ln.color = COL_RED;
+    ln.width = 4;
+    ln.round_start = 1;
+    ln.round_end = 1;
+    ln.opa = LV_OPA_COVER;
+    lv_point_t s0 = {(lv_coord_t)(cx + 11), (lv_coord_t)(cy - 3)};
+    lv_point_t s1 = {(lv_coord_t)(cx - 11), (lv_coord_t)(cy + 11)};
+    lv_draw_line(draw_ctx, &ln, &s0, &s1);
+}
+
+static void on_draw_warn_epb(lv_event_t *e)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+
+    lv_draw_arc_dsc_t arc;
+    lv_draw_arc_dsc_init(&arc);
+    arc.color = COL_RED;
+    arc.width = 2;
+    arc.rounded = 1;
+    arc.opa = LV_OPA_COVER;
+    lv_point_t ac = {cx, cy};
+    /* Inner circle */
+    lv_draw_arc(draw_ctx, &arc, &ac, 10, 0, 360);
+    /* Outer brake-shoe arcs */
+    lv_draw_arc(draw_ctx, &arc, &ac, 15, 130, 230);
+    lv_draw_arc(draw_ctx, &arc, &ac, 15, 310, 50);
+}
+
+static void draw_turn_arrow(lv_event_t *e, int dir)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+
+    lv_draw_rect_dsc_t dsc;
+    lv_draw_rect_dsc_init(&dsc);
+    dsc.bg_color = COL_OK;
+    dsc.bg_opa = LV_OPA_COVER;
+    dsc.border_width = 0;
+
+    lv_point_t tri[3];
+    lv_area_t shaft;
+    if (dir < 0) {
+        tri[0].x = (lv_coord_t)(cx - 14);
+        tri[0].y = cy;
+        tri[1].x = (lv_coord_t)(cx - 2);
+        tri[1].y = (lv_coord_t)(cy - 10);
+        tri[2].x = (lv_coord_t)(cx - 2);
+        tri[2].y = (lv_coord_t)(cy + 10);
+        shaft.x1 = (lv_coord_t)(cx - 2);
+        shaft.y1 = (lv_coord_t)(cy - 4);
+        shaft.x2 = (lv_coord_t)(cx + 13);
+        shaft.y2 = (lv_coord_t)(cy + 4);
+    } else {
+        tri[0].x = (lv_coord_t)(cx + 14);
+        tri[0].y = cy;
+        tri[1].x = (lv_coord_t)(cx + 2);
+        tri[1].y = (lv_coord_t)(cy - 10);
+        tri[2].x = (lv_coord_t)(cx + 2);
+        tri[2].y = (lv_coord_t)(cy + 10);
+        shaft.x1 = (lv_coord_t)(cx - 13);
+        shaft.y1 = (lv_coord_t)(cy - 4);
+        shaft.x2 = (lv_coord_t)(cx + 2);
+        shaft.y2 = (lv_coord_t)(cy + 4);
+    }
+    dsc.radius = 2;
+    lv_draw_rect(draw_ctx, &dsc, &shaft);
+    dsc.radius = 0;
+    lv_draw_polygon(draw_ctx, &dsc, tri, 3);
+}
+
+static void on_draw_turn_left(lv_event_t *e)
+{
+    draw_turn_arrow(e, -1);
+}
+
+static void on_draw_turn_right(lv_event_t *e)
+{
+    draw_turn_arrow(e, 1);
+}
+
+static lv_obj_t *make_warn_icon(lv_obj_t *parent, lv_coord_t size, lv_event_cb_t draw_cb)
+{
+    lv_obj_t *obj = lv_obj_create(parent);
+    lv_obj_set_size(obj, size, size);
+    style_plain(obj);
+    lv_obj_set_style_bg_opa(obj, LV_OPA_TRANSP, 0);
+    lv_obj_clear_flag(obj, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(obj, draw_cb, LV_EVENT_DRAW_MAIN, NULL);
+    lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
+    return obj;
+}
+
 static void build_p1(lv_obj_t *page)
 {
     s_rpm_arc = make_arc(page, 438, 135, 45, COL_RPM_BG, COL_OK, 22);
@@ -965,7 +1284,7 @@ static void build_p1(lv_obj_t *page)
     lv_obj_add_flag(s_inner_ring, LV_OBJ_FLAG_HIDDEN);
 
     s_status = make_label(page, &lv_font_montserrat_24, COL_OK);
-    lv_label_set_text(s_status, "OBD OK");
+    lv_label_set_text(s_status, "COMFORT");
     lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -140);
 
     s_speed = make_label(page, &koleos_font_speed_128, COL_WHITE);
@@ -1027,17 +1346,49 @@ static void build_p1(lv_obj_t *page)
     lv_obj_set_style_text_align(s_footer, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_align(s_footer, LV_ALIGN_BOTTOM_MID, 0, -96);
 
+    s_warn_brake = make_warn_icon(page, 38, on_draw_warn_brake);
+    lv_obj_align(s_warn_brake, LV_ALIGN_CENTER, -138, -73);
+
+    s_warn_seatbelt = make_warn_icon(page, 38, on_draw_warn_seatbelt);
+    lv_obj_align(s_warn_seatbelt, LV_ALIGN_CENTER, 138, -73);
+
+    s_warn_epb = make_warn_icon(page, 34, on_draw_warn_epb);
+    lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -58);
+    {
+        lv_obj_t *epb_p = make_label(s_warn_epb, &lv_font_montserrat_16, COL_RED);
+        lv_label_set_text(epb_p, "P");
+        lv_obj_center(epb_p);
+    }
+
+    s_turn_left = make_warn_icon(page, 34, on_draw_turn_left);
+    lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -138, -29);
+
+    s_turn_right = make_warn_icon(page, 34, on_draw_turn_right);
+    lv_obj_align(s_turn_right, LV_ALIGN_CENTER, 138, -29);
+
     s_alert = lv_btn_create(page);
-    lv_obj_set_size(s_alert, 64, 28);
-    lv_obj_align(s_alert, LV_ALIGN_TOP_RIGHT, -92, 108);
+    lv_obj_set_size(s_alert, 58, 24);
+    lv_obj_align(s_alert, LV_ALIGN_CENTER, -138, 13);
     lv_obj_set_style_bg_color(s_alert, COL_AMBER, 0);
-    lv_obj_set_style_radius(s_alert, 14, 0);
+    lv_obj_set_style_radius(s_alert, 12, 0);
     lv_obj_t *al = lv_label_create(s_alert);
     lv_label_set_text(al, "CVT");
     lv_obj_set_style_text_color(al, COL_BG, 0);
     lv_obj_center(al);
     lv_obj_add_flag(s_alert, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_event_cb(s_alert, on_alert, LV_EVENT_CLICKED, NULL);
+
+    s_fuel_alert = lv_btn_create(page);
+    lv_obj_set_size(s_fuel_alert, 58, 24);
+    lv_obj_align(s_fuel_alert, LV_ALIGN_CENTER, 138, 13);
+    lv_obj_set_style_bg_color(s_fuel_alert, COL_AMBER, 0);
+    lv_obj_set_style_radius(s_fuel_alert, 12, 0);
+    lv_obj_clear_flag(s_fuel_alert, LV_OBJ_FLAG_CLICKABLE);
+    s_fuel_alert_lbl = lv_label_create(s_fuel_alert);
+    lv_label_set_text(s_fuel_alert_lbl, "FUEL");
+    lv_obj_set_style_text_color(s_fuel_alert_lbl, COL_BG, 0);
+    lv_obj_center(s_fuel_alert_lbl);
+    lv_obj_add_flag(s_fuel_alert, LV_OBJ_FLAG_HIDDEN);
 }
 
 static void build_tire_card(lv_obj_t *page, int i, lv_coord_t x, lv_coord_t y)
@@ -1990,7 +2341,8 @@ static void on_boot_skip(lv_event_t *e)
 /* Official 2021 Renault Nouvel'R emblem (24x24 viewBox, centered at 12,12),
  * decomposed into 10 strictly convex quads (5 per interlocking ribbon) so
  * LVGL 8.4 lv_draw_polygon renders razor-sharp flat ribbons with 0 KB PSRAM. */
-static void on_boot_logo_draw(lv_event_t *e)
+static void draw_nouvel_r_emblem(lv_obj_t *obj, lv_draw_ctx_t *draw_ctx,
+                                 uint8_t scale_pct, uint8_t opa, float glint_pos)
 {
     static const float k_quads[10][4][2] = {
         /* Ribbon A (left interlocking loop) */
@@ -2006,17 +2358,15 @@ static void on_boot_logo_draw(lv_event_t *e)
         {{13.808f,  1.727f}, { 8.345f, 11.990f}, { 6.517f, 11.990f}, {12.904f,  0.000f}},
         {{ 8.345f, 11.990f}, {11.538f, 17.995f}, {10.634f, 19.702f}, { 6.517f, 11.990f}},
     };
-    lv_obj_t *obj = lv_event_get_target(e);
-    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
-    if (!obj || !draw_ctx || s_boot_logo_opa == 0u) {
+    if (!obj || !draw_ctx || opa == 0u) {
         return;
     }
 
     float cx = (float)(obj->coords.x1 + obj->coords.x2) * 0.5f;
     float cy = (float)(obj->coords.y1 + obj->coords.y2) * 0.5f;
-    float k = 5.4f * ((float)s_boot_scale_pct / 100.0f);
+    float k = 5.4f * ((float)scale_pct / 100.0f);
     lv_color_t base_col = lv_color_make(0xD8, 0xDF, 0xEA);
-    bool glint_on = (s_boot_glint_pos > -0.95f && s_boot_glint_pos < 0.95f);
+    bool glint_on = (glint_pos > -0.95f && glint_pos < 0.95f);
 
     lv_draw_rect_dsc_t dsc;
     lv_draw_rect_dsc_init(&dsc);
@@ -2036,18 +2386,30 @@ static void on_boot_logo_draw(lv_event_t *e)
         lv_color_t col = base_col;
         if (glint_on) {
             float nx = (avg_x * 0.25f) / 9.2f;
-            float dist = fabsf(nx - s_boot_glint_pos);
+            float dist = fabsf(nx - glint_pos);
             if (dist < 0.65f) {
                 float mix = (1.0f - dist / 0.65f);
                 col = lv_color_mix(COL_WHITE, base_col, (uint8_t)lroundf(mix * 255.0f));
             }
         }
-        if (s_boot_logo_opa < 255u) {
-            col = lv_color_mix(col, COL_BG, s_boot_logo_opa);
+        if (opa < 255u) {
+            col = lv_color_mix(col, COL_BG, opa);
         }
         dsc.bg_color = col;
         lv_draw_polygon(draw_ctx, &dsc, pts, 4);
     }
+}
+
+static void on_boot_logo_draw(lv_event_t *e)
+{
+    draw_nouvel_r_emblem(lv_event_get_target(e), lv_event_get_draw_ctx(e),
+                         s_boot_scale_pct, s_boot_logo_opa, s_boot_glint_pos);
+}
+
+static void on_fade_logo_draw(lv_event_t *e)
+{
+    draw_nouvel_r_emblem(lv_event_get_target(e), lv_event_get_draw_ctx(e),
+                         s_fade_scale_pct, s_fade_logo_opa, -1.0f);
 }
 
 static void build_boot_overlay(lv_obj_t *parent)
@@ -2577,9 +2939,29 @@ void koleos_ui_init(void)
     lv_obj_set_style_bg_color(s_fade, COL_BG, 0);
     lv_obj_set_style_bg_opa(s_fade, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_fade, 0, 0);
+    lv_obj_set_style_pad_all(s_fade, 0, 0);
     lv_obj_clear_flag(s_fade, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_clear_flag(s_fade, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(s_fade, LV_OBJ_FLAG_HIDDEN);
+
+    s_fade_logo = lv_obj_create(s_fade);
+    lv_obj_set_size(s_fade_logo, 148, 160);
+    lv_obj_align(s_fade_logo, LV_ALIGN_CENTER, 0, -24);
+    style_plain(s_fade_logo);
+    lv_obj_set_style_bg_opa(s_fade_logo, LV_OPA_TRANSP, 0);
+    lv_obj_clear_flag(s_fade_logo, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(s_fade_logo, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_fade_logo, on_fade_logo_draw, LV_EVENT_DRAW_MAIN, NULL);
+
+    s_fade_title = make_label(s_fade, &lv_font_montserrat_28, COL_WHITE);
+    lv_label_set_text(s_fade_title, "KOLEOS II");
+    lv_obj_set_style_opa(s_fade_title, LV_OPA_TRANSP, 0);
+    lv_obj_align(s_fade_title, LV_ALIGN_CENTER, 0, 88);
+
+    s_fade_sub = make_label(s_fade, &lv_font_montserrat_14, COL_INFO);
+    lv_label_set_text(s_fade_sub, "GOODBYE");
+    lv_obj_set_style_opa(s_fade_sub, LV_OPA_TRANSP, 0);
+    lv_obj_align(s_fade_sub, LV_ALIGN_CENTER, 0, 118);
 
     build_boot_overlay(s_root);
 
@@ -3078,19 +3460,16 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         lv_arc_set_value(s_rpm_arc, rpm_i);
         set_arc_color(s_rpm_arc, rpm_arc_color_for_speed(s_disp_speed));
 
-        bool eco = !t->accel_pct.valid || t->accel_pct.value < 40.0f;
+        const char *skin_name = cluster_skin_name(t);
 #if CONFIG_KOLEOS_DEMO_MODE
-        set_label_text(s_status, eco ? "ECO  DEMO" : "DEMO MODE");
+        set_label_text(s_status, skin_name);
         set_text_color(s_status, COL_AMBER);
 #else
         if (!snap->can_alive) {
             set_label_text(s_status, "NO LINK");
             set_text_color(s_status, COL_RED);
-        } else if (eco) {
-            set_label_text(s_status, "ECO  OBD");
-            set_text_color(s_status, COL_OK);
         } else {
-            set_label_text(s_status, "OBD OK");
+            set_label_text(s_status, skin_name);
             set_text_color(s_status, COL_OK);
         }
 #endif
@@ -3187,6 +3566,15 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                                      sizeof(buf));
             set_label_text(s_footer, buf);
         }
+
+        set_obj_hidden(s_warn_brake, !(t->brake_valid && t->brake_pressed));
+        set_obj_hidden(s_warn_seatbelt, !(t->seatbelt_valid && t->seatbelt_unfastened));
+        set_obj_hidden(s_warn_epb, !(t->epb_valid && t->epb_applied));
+        {
+            bool blink_on = ((lv_tick_get() % 700u) < 350u);
+            set_obj_hidden(s_turn_left, !(t->turn_left_valid && t->turn_left_on && blink_on));
+            set_obj_hidden(s_turn_right, !(t->turn_right_valid && t->turn_right_on && blink_on));
+        }
     }
 
     bool cvt_alert = t->cvt_oil_c.valid && t->cvt_oil_c.value >= CVT_ALERT_C;
@@ -3199,6 +3587,18 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     } else {
         set_obj_hidden(s_alert, true);
         s_chime_armed = true;
+    }
+
+    bool fuel_low_alert = !snap->fuel.show_dashes &&
+                          (snap->fuel.red || snap->fuel.amber || snap->fuel.percent <= FUEL_AMBER_PCT);
+    if (fuel_low_alert) {
+        lv_color_t pill_bg = snap->fuel.red ? COL_RED : COL_AMBER;
+        lv_color_t pill_fg = snap->fuel.red ? COL_WHITE : COL_BG;
+        set_bg_color(s_fuel_alert, pill_bg);
+        set_text_color(s_fuel_alert_lbl, pill_fg);
+        set_obj_hidden(s_fuel_alert, false);
+    } else {
+        set_obj_hidden(s_fuel_alert, true);
     }
 
     if (s_page == 1) {
@@ -3388,10 +3788,32 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
 
     if (fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP) {
+        koleos_shutdown_state_t ss;
+        koleos_shutdown_eval(fsm->fade_pct, fsm->state == KOLEOS_FSM_SLEEP, &ss);
         set_obj_hidden(s_fade, false);
-        lv_opa_t opa = (lv_opa_t)(((100 - fsm->fade_pct) * 255) / 100);
-        set_bg_opa(s_fade, opa);
+        set_bg_opa(s_fade, ss.bg_opa);
+        bool logo_dirty = (s_fade_scale_pct != ss.scale_pct || s_fade_logo_opa != ss.logo_opa);
+        s_fade_scale_pct = ss.scale_pct;
+        s_fade_logo_opa = ss.logo_opa;
+        if (s_fade_logo && logo_dirty) {
+            lv_obj_invalidate(s_fade_logo);
+        }
+        if (s_fade_title && lv_obj_get_style_opa(s_fade_title, 0) != ss.logo_opa) {
+            lv_obj_set_style_opa(s_fade_title, ss.logo_opa, 0);
+        }
+        if (s_fade_sub && lv_obj_get_style_opa(s_fade_sub, 0) != ss.logo_opa) {
+            lv_obj_set_style_opa(s_fade_sub, ss.logo_opa, 0);
+        }
     } else {
         set_obj_hidden(s_fade, true);
+        set_bg_opa(s_fade, LV_OPA_TRANSP);
+        s_fade_logo_opa = 0u;
+        s_fade_scale_pct = 100u;
+        if (s_fade_title && lv_obj_get_style_opa(s_fade_title, 0) != LV_OPA_TRANSP) {
+            lv_obj_set_style_opa(s_fade_title, LV_OPA_TRANSP, 0);
+        }
+        if (s_fade_sub && lv_obj_get_style_opa(s_fade_sub, 0) != LV_OPA_TRANSP) {
+            lv_obj_set_style_opa(s_fade_sub, LV_OPA_TRANSP, 0);
+        }
     }
 }

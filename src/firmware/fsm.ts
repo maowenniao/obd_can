@@ -2,7 +2,7 @@
 
 export const KOLEOS_CAN_TIMEOUT_MS = 10000;
 export const KOLEOS_SUMMARY_MS = 2500;
-export const KOLEOS_FADE_MS = 1000;
+export const KOLEOS_FADE_MS = 1500;
 
 export enum FsmState {
   BOOT = 'boot',

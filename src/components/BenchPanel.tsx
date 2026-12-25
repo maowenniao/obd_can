@@ -99,6 +99,11 @@ export interface ManualState {
   tpmsTempC: number;
   latG: number;
   lonG: number;
+  brakePressed: boolean;
+  seatbeltUnfastened: boolean;
+  epbApplied: boolean;
+  turnLeftOn: boolean;
+  turnRightOn: boolean;
 }
 
 export interface FrameLogEntry {
@@ -769,6 +774,65 @@ export function BenchPanel({
                     }`}
                   >
                     {manual.rlOffline ? 'RL TPMS Offline' : 'Set RL Offline'}
+                  </button>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ brakePressed: !manual.brakePressed })}
+                    className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.brakePressed
+                        ? 'bg-[#FF3B30]/20 text-[#FF3B30] ring-[#FF3B30]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.brakePressed ? 'Brake ON' : 'Brake'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ seatbeltUnfastened: !manual.seatbeltUnfastened })}
+                    className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.seatbeltUnfastened
+                        ? 'bg-[#FF3B30]/20 text-[#FF3B30] ring-[#FF3B30]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.seatbeltUnfastened ? 'Belt OFF' : 'Seatbelt'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ epbApplied: !manual.epbApplied })}
+                    className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.epbApplied
+                        ? 'bg-[#FF3B30]/20 text-[#FF3B30] ring-[#FF3B30]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.epbApplied ? 'EPB ON' : 'EPB'}
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ turnLeftOn: !manual.turnLeftOn })}
+                    className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.turnLeftOn
+                        ? 'bg-[#18D97A]/20 text-[#18D97A] ring-[#18D97A]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.turnLeftOn ? '<- Left ON' : '<- Left Turn'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ turnRightOn: !manual.turnRightOn })}
+                    className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.turnRightOn
+                        ? 'bg-[#18D97A]/20 text-[#18D97A] ring-[#18D97A]/50'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                  >
+                    {manual.turnRightOn ? 'Right ON ->' : 'Right Turn ->'}
                   </button>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

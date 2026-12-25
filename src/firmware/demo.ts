@@ -82,6 +82,18 @@ export function demoFill(t: VehicleTelemetry, imuFilter: ImuFilter, nowMs: numbe
   t.isNight = th.night;
   t.dimmerPct = { valid: true, value: th.dimmer };
 
+  // Demo telltale warnings on P1 (brake follows deceleration slope).
+  t.brakeValid = true;
+  t.brakePressed = Math.cos(sec * 0.35 + 1.2) < -0.35;
+  t.seatbeltValid = true;
+  t.seatbeltUnfastened = Math.floor(nowMs / 4000) % 4 === 1;
+  t.epbValid = true;
+  t.epbApplied = Math.floor(nowMs / 4000) % 4 === 2;
+  t.turnLeftValid = true;
+  t.turnLeftOn = Math.floor(nowMs / 4000) % 4 === 0;
+  t.turnRightValid = true;
+  t.turnRightOn = Math.floor(nowMs / 4000) % 4 === 2;
+
   const [lat, lon] = imuDemoG(nowMs);
   imuFilterPushVehicle(imuFilter, lat, lon);
   t.latG = imuFilter.latG;

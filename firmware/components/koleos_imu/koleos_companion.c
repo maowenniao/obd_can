@@ -75,6 +75,39 @@ void koleos_boot_eval(uint32_t elapsed_ms, koleos_boot_state_t *out)
     }
 }
 
+void koleos_shutdown_eval(uint8_t fade_pct, bool sleep_state, koleos_shutdown_state_t *out)
+{
+    if (out == NULL) {
+        return;
+    }
+    memset(out, 0, sizeof(*out));
+    out->active = true;
+    if (sleep_state) {
+        out->bg_opa = 255u;
+        out->logo_opa = 0u;
+        out->scale_pct = 86u;
+        return;
+    }
+
+    float p = clampf((100.0f - (float)fade_pct) / 100.0f, 0.0f, 1.0f);
+    float bp = clampf(p / 0.22f, 0.0f, 1.0f);
+    out->bg_opa = (uint8_t)lroundf(bp * 255.0f);
+
+    if (p <= 0.22f) {
+        float le = 1.0f - (1.0f - bp) * (1.0f - bp);
+        out->logo_opa = (uint8_t)lroundf(le * 255.0f);
+        out->scale_pct = (uint8_t)lroundf(104.0f - 4.0f * bp);
+    } else if (p <= 0.42f) {
+        out->logo_opa = 255u;
+        out->scale_pct = 100u;
+    } else {
+        float fp = clampf((p - 0.42f) / 0.58f, 0.0f, 1.0f);
+        float fe = fp * fp;
+        out->logo_opa = (uint8_t)lroundf((1.0f - fe) * 255.0f);
+        out->scale_pct = (uint8_t)lroundf(100.0f - 14.0f * fe);
+    }
+}
+
 bool koleos_kba_validate_header(const uint8_t *buf, size_t len, uint32_t max_bytes,
                                 koleos_kba_header_t *out)
 {
