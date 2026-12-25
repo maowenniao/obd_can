@@ -13,6 +13,7 @@ extern "C" {
 #endif
 
 void koleos_ui_init(void);
+bool koleos_ui_boot_done(void);
 bool koleos_ui_input_busy(void);
 bool koleos_ui_take_stats_reset(void);
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,

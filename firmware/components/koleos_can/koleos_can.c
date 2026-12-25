@@ -22,17 +22,19 @@ static const char *TAG = "koleos_can";
 
 #define KOLEOS_CAN_RX_EXIT_BIT   BIT0
 #define KOLEOS_CAN_UDS_EXIT_BIT  BIT1
-#define KOLEOS_CAN_STOP_WAIT_MS  500
+#define KOLEOS_CAN_STOP_WAIT_MS  600
 
 #define KOLEOS_CAN_LOG_MAX_FRAMES  32768u
 #define KOLEOS_CAN_LOG_WINDOW_US   30000000ull /* 30 s from first real RX frame */
 #define KOLEOS_CAN_LOG_FLAG_TX     0x01u
+#define KOLEOS_CAN_LOG_MAX_RETRIES 2u
 
 typedef enum {
     KOLEOS_CAN_LOG_OFF = 0,
     KOLEOS_CAN_LOG_ARMED,
     KOLEOS_CAN_LOG_RECORDING,
     KOLEOS_CAN_LOG_READY,
+    KOLEOS_CAN_LOG_FLUSHING,
     KOLEOS_CAN_LOG_DONE
 } koleos_can_log_state_t;
 
@@ -44,6 +46,7 @@ typedef struct {
     uint8_t data[8];
 } koleos_can_log_rec_t;
 
+static _Atomic int s_state_init;
 static SemaphoreHandle_t s_mux;
 static EventGroupHandle_t s_exit_evt;
 static vehicle_telemetry_t s_telem;
@@ -58,6 +61,7 @@ static uint32_t s_log_count;
 static uint32_t s_log_dropped;
 static uint64_t s_log_start_us;
 static uint64_t s_log_end_us;
+static uint8_t s_log_flush_retries;
 
 static bool diag_id(uint32_t id)
 {
@@ -274,29 +278,46 @@ static void uds_task(void *arg)
 
 static bool ensure_state(void)
 {
-    if (!s_mux) {
-        s_mux = xSemaphoreCreateMutex();
+    int expected = 0;
+    if (atomic_load(&s_state_init) == 2) {
+        return s_mux != NULL && s_exit_evt != NULL;
+    }
+    if (atomic_compare_exchange_strong(&s_state_init, &expected, 1)) {
         if (!s_mux) {
-            ESP_LOGE(TAG, "CAN mutex create failed");
-            return false;
+            s_mux = xSemaphoreCreateMutex();
+            if (!s_mux) {
+                ESP_LOGE(TAG, "CAN mutex create failed");
+                atomic_store(&s_state_init, 0);
+                return false;
+            }
+            vehicle_telemetry_init(&s_telem);
+            koleos_fuel_init(&s_fuel);
         }
-        vehicle_telemetry_init(&s_telem);
-        koleos_fuel_init(&s_fuel);
-    }
-    if (!s_exit_evt) {
-        s_exit_evt = xEventGroupCreate();
         if (!s_exit_evt) {
-            ESP_LOGE(TAG, "CAN exit event group create failed");
-            return false;
+            s_exit_evt = xEventGroupCreate();
+            if (!s_exit_evt) {
+                ESP_LOGE(TAG, "CAN exit event group create failed");
+                atomic_store(&s_state_init, 0);
+                return false;
+            }
         }
+        atomic_store(&s_state_init, 2);
+        return true;
     }
-    return true;
+    for (int i = 0; i < 50 && atomic_load(&s_state_init) == 1; ++i) {
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+    return atomic_load(&s_state_init) == 2 && s_mux != NULL && s_exit_evt != NULL;
 }
 
 bool koleos_can_start(void)
 {
     if (atomic_load(&s_running)) {
         return true;
+    }
+    if (s_rx_task != NULL || s_uds_task != NULL) {
+        ESP_LOGW(TAG, "Previous CAN tasks still exiting; cannot restart TWAI yet");
+        return false;
     }
     if (!ensure_state()) {
         return false;
@@ -366,14 +387,22 @@ void koleos_can_stop(void)
         EventBits_t bits = xEventGroupWaitBits(
             s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT, pdTRUE, pdTRUE,
             pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
+        if (bits & KOLEOS_CAN_RX_EXIT_BIT) {
+            s_rx_task = NULL;
+        }
+        if (bits & KOLEOS_CAN_UDS_EXIT_BIT) {
+            s_uds_task = NULL;
+        }
         if ((bits & (KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT)) !=
             (KOLEOS_CAN_RX_EXIT_BIT | KOLEOS_CAN_UDS_EXIT_BIT)) {
             exited = false;
-            ESP_LOGW(TAG, "CAN tasks did not exit within %d ms; skipping TWAI uninstall",
-                     KOLEOS_CAN_STOP_WAIT_MS);
+            ESP_LOGW(TAG, "CAN tasks did not exit within %d ms (bits=0x%lx); skipping TWAI uninstall",
+                     KOLEOS_CAN_STOP_WAIT_MS, (unsigned long)bits);
         }
     } else {
         vTaskDelay(pdMS_TO_TICKS(80));
+        s_rx_task = NULL;
+        s_uds_task = NULL;
     }
     if (exited) {
         twai_stop();
@@ -447,37 +476,59 @@ typedef struct {
 
 static bool write_can_log_cb(FILE *f, void *arg)
 {
+    static const char hex[] = "0123456789ABCDEF";
     const can_log_write_ctx_t *ctx = (const can_log_write_ctx_t *)arg;
     const char *dt = (ctx->datetime_str != NULL && ctx->datetime_str[0] != '\0')
                      ? ctx->datetime_str
                      : "unknown";
-    if (fprintf(f,
-                "# koleos_can_log v1\n"
-                "# datetime: %s\n"
-                "# frames: %lu, dropped: %lu, duration_ms: %lu\n"
-                "t_ms,dir,id,dlc,data\n",
-                dt,
-                (unsigned long)ctx->count,
-                (unsigned long)ctx->dropped,
-                (unsigned long)ctx->duration_ms) < 0) {
+    char chunk[1024];
+    size_t used = 0;
+    int hdr_n = snprintf(chunk, sizeof(chunk),
+                         "# koleos_can_log v1\n"
+                         "# datetime: %s\n"
+                         "# frames: %lu, dropped: %lu, duration_ms: %lu\n"
+                         "t_ms,dir,id,dlc,data\n",
+                         dt,
+                         (unsigned long)ctx->count,
+                         (unsigned long)ctx->dropped,
+                         (unsigned long)ctx->duration_ms);
+    if (hdr_n < 0 || (size_t)hdr_n >= sizeof(chunk)) {
         return false;
     }
+    used = (size_t)hdr_n;
+
     for (uint32_t i = 0; i < ctx->count; ++i) {
         const koleos_can_log_rec_t *r = &ctx->buf[i];
         const char *dir = (r->flags & KOLEOS_CAN_LOG_FLAG_TX) ? "TX" : "RX";
         uint8_t dlc = clamp_dlc(r->dlc);
-        if (fprintf(f, "%lu,%s,%03X,%u,",
-                    (unsigned long)r->t_ms, dir, (unsigned)r->id, (unsigned)dlc) < 0) {
+        char line[64];
+        int n = snprintf(line, sizeof(line), "%lu,%s,%03X,%u,",
+                         (unsigned long)r->t_ms, dir, (unsigned)r->id, (unsigned)dlc);
+        if (n < 0 || (size_t)n + (size_t)dlc * 3u + 2u >= sizeof(line)) {
             return false;
         }
+        size_t pos = (size_t)n;
         for (uint8_t j = 0; j < dlc; ++j) {
-            if (fprintf(f, j == 0 ? "%02X" : " %02X", (unsigned)r->data[j]) < 0) {
+            if (j > 0) {
+                line[pos++] = ' ';
+            }
+            uint8_t b = r->data[j];
+            line[pos++] = hex[(b >> 4) & 0x0Fu];
+            line[pos++] = hex[b & 0x0Fu];
+        }
+        line[pos++] = '\n';
+
+        if (used + pos > sizeof(chunk)) {
+            if (fwrite(chunk, 1, used, f) != used) {
                 return false;
             }
+            used = 0;
         }
-        if (fputc('\n', f) == EOF) {
-            return false;
-        }
+        memcpy(chunk + used, line, pos);
+        used += pos;
+    }
+    if (used > 0 && fwrite(chunk, 1, used, f) != used) {
+        return false;
     }
     return true;
 }
@@ -488,15 +539,26 @@ void koleos_can_log_enable(void)
         return;
     }
     xSemaphoreTake(s_mux, portMAX_DELAY);
+    bool should_alloc = (s_log_state == KOLEOS_CAN_LOG_OFF);
+    xSemaphoreGive(s_mux);
+    if (!should_alloc) {
+        return;
+    }
+
+    size_t bytes = (size_t)KOLEOS_CAN_LOG_MAX_FRAMES * sizeof(koleos_can_log_rec_t);
+    koleos_can_log_rec_t *mem = (koleos_can_log_rec_t *)heap_caps_malloc(
+        bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+
+    xSemaphoreTake(s_mux, portMAX_DELAY);
     if (s_log_state == KOLEOS_CAN_LOG_OFF) {
-        size_t bytes = (size_t)KOLEOS_CAN_LOG_MAX_FRAMES * sizeof(koleos_can_log_rec_t);
-        s_log_buf = (koleos_can_log_rec_t *)heap_caps_malloc(
-            bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-        if (s_log_buf != NULL) {
+        if (mem != NULL) {
+            s_log_buf = mem;
+            mem = NULL;
             s_log_count = 0;
             s_log_dropped = 0;
             s_log_start_us = 0;
             s_log_end_us = 0;
+            s_log_flush_retries = 0;
             s_log_state = KOLEOS_CAN_LOG_ARMED;
             ESP_LOGI(TAG, "SD CAN logger armed (%u frames max, %u KB PSRAM)",
                      (unsigned)KOLEOS_CAN_LOG_MAX_FRAMES, (unsigned)(bytes / 1024u));
@@ -506,6 +568,10 @@ void koleos_can_log_enable(void)
         }
     }
     xSemaphoreGive(s_mux);
+
+    if (mem != NULL) {
+        free(mem);
+    }
 }
 
 bool koleos_can_log_ready(void)
@@ -540,6 +606,8 @@ bool koleos_can_log_flush_sd(const char *datetime_str, bool force)
     uint32_t count = 0;
     uint32_t dropped = 0;
     uint32_t dur_ms = 0;
+    uint64_t saved_start_us = 0;
+    uint64_t saved_end_us = 0;
 
     xSemaphoreTake(s_mux, portMAX_DELAY);
     bool can_flush = (s_log_state == KOLEOS_CAN_LOG_READY) ||
@@ -548,13 +616,13 @@ bool koleos_can_log_flush_sd(const char *datetime_str, bool force)
         buf = s_log_buf;
         count = s_log_count;
         dropped = s_log_dropped;
+        saved_start_us = s_log_start_us;
+        saved_end_us = s_log_end_us;
         if (s_log_end_us >= s_log_start_us) {
             dur_ms = (uint32_t)((s_log_end_us - s_log_start_us) / 1000ull);
         }
         s_log_buf = NULL;
-        s_log_count = 0;
-        s_log_dropped = 0;
-        s_log_state = KOLEOS_CAN_LOG_DONE;
+        s_log_state = KOLEOS_CAN_LOG_FLUSHING;
     }
     xSemaphoreGive(s_mux);
 
@@ -571,13 +639,48 @@ bool koleos_can_log_flush_sd(const char *datetime_str, bool force)
     };
     char saved_path[64] = {0};
     bool ok = koleos_board_write_sd_can_log(write_can_log_cb, &ctx, saved_path, sizeof(saved_path));
-    free(buf);
     if (ok) {
+        xSemaphoreTake(s_mux, portMAX_DELAY);
+        s_log_count = 0;
+        s_log_dropped = 0;
+        s_log_flush_retries = 0;
+        s_log_state = KOLEOS_CAN_LOG_DONE;
+        xSemaphoreGive(s_mux);
+        free(buf);
         ESP_LOGI(TAG, "Saved CAN log to %s (%lu frames, %lu dropped, %lu ms)",
                  saved_path, (unsigned long)count, (unsigned long)dropped, (unsigned long)dur_ms);
+        return true;
+    }
+
+    bool requeued = false;
+    xSemaphoreTake(s_mux, portMAX_DELAY);
+    if (!force && s_log_flush_retries < KOLEOS_CAN_LOG_MAX_RETRIES &&
+        s_log_state == KOLEOS_CAN_LOG_FLUSHING && s_log_buf == NULL) {
+        s_log_buf = buf;
+        buf = NULL;
+        s_log_count = count;
+        s_log_dropped = dropped;
+        s_log_start_us = saved_start_us;
+        s_log_end_us = saved_end_us;
+        s_log_flush_retries++;
+        s_log_state = KOLEOS_CAN_LOG_READY;
+        requeued = true;
+    } else {
+        s_log_count = 0;
+        s_log_dropped = 0;
+        s_log_state = KOLEOS_CAN_LOG_DONE;
+    }
+    xSemaphoreGive(s_mux);
+
+    if (buf != NULL) {
+        free(buf);
+    }
+    if (requeued) {
+        ESP_LOGW(TAG, "SD CAN log save failed; retaining buffer for retry (%lu frames)",
+                 (unsigned long)count);
     } else {
         ESP_LOGW(TAG, "Failed to save CAN log to SD card (%lu frames lost)",
                  (unsigned long)count);
     }
-    return ok;
+    return false;
 }

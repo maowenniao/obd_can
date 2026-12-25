@@ -63,6 +63,7 @@ static const char *TAG = "koleos_ota";
 
 static SemaphoreHandle_t s_mux;
 static SemaphoreHandle_t s_scan_mux;
+static SemaphoreHandle_t s_nvs_mux;
 static EventGroupHandle_t s_wifi_evt;
 static koleos_ota_snapshot_t s_snap;
 static _Atomic bool s_inited;
@@ -352,12 +353,15 @@ static void load_config(void)
     char pass[KOLEOS_OTA_PASS_MAX];
     char url[KOLEOS_OTA_URL_MAX + 1];
     uint8_t src_val = (uint8_t)KOLEOS_OTA_SRC_AUTO;
+    bool have_nvs_src = false;
 
     copy_trunc(ssid, sizeof(ssid), CONFIG_KOLEOS_OTA_STA_SSID);
     copy_trunc(pass, sizeof(pass), CONFIG_KOLEOS_OTA_STA_PASSWORD);
     copy_trunc(url, sizeof(url), CONFIG_KOLEOS_OTA_URL);
-    apply_source_local(KOLEOS_OTA_SRC_AUTO);
 
+    if (s_nvs_mux != NULL) {
+        xSemaphoreTake(s_nvs_mux, portMAX_DELAY);
+    }
     nvs_handle_t h;
     if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READONLY, &h) == ESP_OK) {
         size_t len = sizeof(ssid);
@@ -373,7 +377,7 @@ static void load_config(void)
             copy_trunc(url, sizeof(url), CONFIG_KOLEOS_OTA_URL);
         }
         if (nvs_get_u8(h, "src", &src_val) == ESP_OK && koleos_ota_source_valid((int)src_val)) {
-            apply_source_local((koleos_ota_source_t)src_val);
+            have_nvs_src = true;
         }
         nvs_close(h);
     }
@@ -382,7 +386,16 @@ static void load_config(void)
         copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
         copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
         copy_trunc(s_ota_url, sizeof(s_ota_url), url);
+        if (!atomic_load(&s_src_dirty)) {
+            koleos_ota_source_t next = have_nvs_src ? (koleos_ota_source_t)src_val
+                                                    : KOLEOS_OTA_SRC_AUTO;
+            s_snap.source = next;
+            atomic_store(&s_ota_source, (int)next);
+        }
         xSemaphoreGive(s_mux);
+    }
+    if (s_nvs_mux != NULL) {
+        xSemaphoreGive(s_nvs_mux);
     }
 }
 
@@ -404,33 +417,61 @@ static bool save_source_nvs(koleos_ota_source_t src)
     return ok;
 }
 
+static void flush_src_if_dirty(void)
+{
+    if (s_nvs_mux == NULL || s_mux == NULL) {
+        return;
+    }
+    if (xSemaphoreTake(s_nvs_mux, pdMS_TO_TICKS(500)) != pdTRUE) {
+        return;
+    }
+    xSemaphoreTake(s_mux, portMAX_DELAY);
+    bool dirty = atomic_exchange(&s_src_dirty, false);
+    koleos_ota_source_t src = s_snap.source;
+    xSemaphoreGive(s_mux);
+    if (dirty) {
+        (void)save_source_nvs(src);
+    }
+    xSemaphoreGive(s_nvs_mux);
+}
+
 static bool save_config(const char *ssid, const char *pass, const char *url,
                         bool has_src, koleos_ota_source_t src)
 {
     nvs_handle_t h;
+    bool valid_src = has_src && koleos_ota_source_valid((int)src);
+    if (s_nvs_mux != NULL) {
+        xSemaphoreTake(s_nvs_mux, portMAX_DELAY);
+    }
     if (nvs_open(KOLEOS_OTA_NVS_NS, NVS_READWRITE, &h) != ESP_OK) {
+        if (s_nvs_mux != NULL) {
+            xSemaphoreGive(s_nvs_mux);
+        }
         return false;
     }
     bool ok = nvs_set_str(h, "ssid", ssid ? ssid : "") == ESP_OK &&
               nvs_set_str(h, "pass", pass ? pass : "") == ESP_OK &&
               nvs_set_str(h, "url", url ? url : "") == ESP_OK;
-    if (ok && has_src && koleos_ota_source_valid((int)src)) {
+    if (ok && valid_src) {
         ok = nvs_set_u8(h, "src", (uint8_t)src) == ESP_OK;
     }
     if (ok) {
         ok = nvs_commit(h) == ESP_OK;
     }
     nvs_close(h);
-    if (ok) {
-        if (s_mux != NULL && xSemaphoreTake(s_mux, portMAX_DELAY) == pdTRUE) {
-            copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
-            copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
-            copy_trunc(s_ota_url, sizeof(s_ota_url), url);
-            xSemaphoreGive(s_mux);
+    if (ok && s_mux != NULL && xSemaphoreTake(s_mux, portMAX_DELAY) == pdTRUE) {
+        copy_trunc(s_sta_ssid, sizeof(s_sta_ssid), ssid);
+        copy_trunc(s_sta_pass, sizeof(s_sta_pass), pass);
+        copy_trunc(s_ota_url, sizeof(s_ota_url), url);
+        if (valid_src) {
+            s_snap.source = src;
+            atomic_store(&s_ota_source, (int)src);
+            atomic_store(&s_src_dirty, false);
         }
-        if (has_src && koleos_ota_source_valid((int)src)) {
-            apply_source_local(src);
-        }
+        xSemaphoreGive(s_mux);
+    }
+    if (s_nvs_mux != NULL) {
+        xSemaphoreGive(s_nvs_mux);
     }
     return ok;
 }
@@ -577,15 +618,25 @@ static void wifi_stop_serialized(void)
 static void wifi_shutdown(void)
 {
     bool was_started = atomic_load(&s_wifi_started);
+    atomic_store(&s_sta_connecting, false);
     if (was_started && s_httpd != NULL) {
         (void)esp_wifi_scan_stop();
     }
+    /* Wait for any active HTTP handler (including GET /scan) to return before
+     * tearing down Wi-Fi so driver calls cannot overlap scan API calls. */
     http_stop();
-    atomic_store(&s_sta_connecting, false);
+    bool scan_locked = (s_scan_mux != NULL &&
+                        xSemaphoreTake(s_scan_mux, pdMS_TO_TICKS(2000)) == pdTRUE);
+    if (s_scan_mux != NULL && !scan_locked) {
+        ESP_LOGW(TAG, "Scan mutex timeout during Wi-Fi shutdown");
+    }
     if (was_started) {
         (void)esp_wifi_disconnect();
         vTaskDelay(pdMS_TO_TICKS(50));
         wifi_stop_serialized();
+    }
+    if (scan_locked) {
+        xSemaphoreGive(s_scan_mux);
     }
     if (s_wifi_evt != NULL) {
         xEventGroupClearBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT);
@@ -1124,7 +1175,7 @@ static esp_err_t scan_get(httpd_req_t *req)
         xSemaphoreTake(s_scan_mux, pdMS_TO_TICKS(2000)) != pdTRUE) {
         return scan_busy(req);
     }
-    if (atomic_load(&s_flashing) || !atomic_load(&s_wifi_started)) {
+    if (atomic_load(&s_abort) || atomic_load(&s_flashing) || !atomic_load(&s_wifi_started)) {
         xSemaphoreGive(s_scan_mux);
         return atomic_load(&s_flashing) ? scan_busy(req) : scan_fail(req);
     }
@@ -1398,9 +1449,7 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
     char pass[KOLEOS_OTA_PASS_MAX];
     EventBits_t bits;
 
-    if (atomic_exchange(&s_src_dirty, false)) {
-        (void)save_source_nvs((koleos_ota_source_t)atomic_load(&s_ota_source));
-    }
+    flush_src_if_dirty();
     load_config();
     snapshot_config(ssid, sizeof(ssid), pass, sizeof(pass), NULL, 0);
     if (!koleos_ota_ssid_valid(ssid)) {
@@ -1469,6 +1518,7 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
 
     bits = xEventGroupWaitBits(s_wifi_evt, WIFI_GOT_IP_BIT | WIFI_FAIL_BIT, pdTRUE, pdFALSE,
                                pdMS_TO_TICKS(timeout_ms));
+    atomic_store(&s_sta_connecting, false);
     if (atomic_load(&s_abort)) {
         set_status(KOLEOS_OTA_IDLE, "IDLE", "Stopped");
         return false;
@@ -1714,9 +1764,7 @@ static void worker_task(void *arg)
     while (1) {
         int req;
         (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(200));
-        if (atomic_exchange(&s_src_dirty, false)) {
-            (void)save_source_nvs((koleos_ota_source_t)atomic_load(&s_ota_source));
-        }
+        flush_src_if_dirty();
         req = atomic_exchange(&s_req, KOLEOS_OTA_REQ_NONE);
         if (req == KOLEOS_OTA_REQ_NONE) {
             continue;
@@ -1822,6 +1870,19 @@ bool koleos_ota_init(void)
         s_scan_mux = xSemaphoreCreateMutex();
         if (s_scan_mux == NULL) {
             ESP_LOGE(TAG, "Scan mutex create failed");
+            vSemaphoreDelete(s_mux);
+            s_mux = NULL;
+            return false;
+        }
+    }
+    if (s_nvs_mux == NULL) {
+        s_nvs_mux = xSemaphoreCreateMutex();
+        if (s_nvs_mux == NULL) {
+            ESP_LOGE(TAG, "NVS mutex create failed");
+            vSemaphoreDelete(s_scan_mux);
+            s_scan_mux = NULL;
+            vSemaphoreDelete(s_mux);
+            s_mux = NULL;
             return false;
         }
     }
@@ -1911,7 +1972,24 @@ static void post_req(int req)
     if (!atomic_load(&s_inited) || s_worker == NULL) {
         return;
     }
-    atomic_store(&s_req, req);
+    if (req == KOLEOS_OTA_REQ_STOP) {
+        atomic_store(&s_req, req);
+    } else if (req == KOLEOS_OTA_REQ_TIME) {
+        int expected = KOLEOS_OTA_REQ_NONE;
+        if (!atomic_compare_exchange_strong(&s_req, &expected, req)) {
+            return;
+        }
+    } else {
+        int cur = atomic_load(&s_req);
+        while (cur != KOLEOS_OTA_REQ_STOP) {
+            if (atomic_compare_exchange_weak(&s_req, &cur, req)) {
+                break;
+            }
+        }
+        if (cur == KOLEOS_OTA_REQ_STOP) {
+            return;
+        }
+    }
     xTaskNotifyGive(s_worker);
 }
 

@@ -202,14 +202,15 @@ bool koleos_board_load_boot_anim(koleos_boot_anim_t *out)
     memset(out, 0, sizeof(*out));
 
 #ifdef BSP_SD_MOUNT_POINT
-    if (s_sd_mux != NULL) {
-        (void)xSemaphoreTake(s_sd_mux, portMAX_DELAY);
+    if (s_sd_mux == NULL) {
+        ESP_LOGW(TAG, "SD mutex unavailable; skipping boot animation read");
+        return false;
     }
-    if (bsp_sdcard_mount() != ESP_OK) {
+    (void)xSemaphoreTake(s_sd_mux, portMAX_DELAY);
+    bool mounted = (bsp_sdcard_mount() == ESP_OK);
+    if (!mounted) {
         atomic_store(&s_sd_detected, false);
-        if (s_sd_mux != NULL) {
-            xSemaphoreGive(s_sd_mux);
-        }
+        xSemaphoreGive(s_sd_mux);
         ESP_LOGI(TAG, "No SD card mounted; using built-in boot animation");
         return false;
     }
@@ -267,10 +268,10 @@ cleanup:
         free(frames);
     }
     /* Unmount immediately after boot read to reclaim ~20 KB internal SRAM for Wi-Fi OTA / audio. */
-    (void)bsp_sdcard_unmount();
-    if (s_sd_mux != NULL) {
-        xSemaphoreGive(s_sd_mux);
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
     }
+    xSemaphoreGive(s_sd_mux);
     if (!ok) {
         memset(out, 0, sizeof(*out));
     }
@@ -299,11 +300,16 @@ bool koleos_board_write_sd_can_log(bool (*writer)(FILE *f, void *ctx), void *ctx
         return false;
     }
 #ifdef BSP_SD_MOUNT_POINT
-    if (s_sd_mux != NULL && xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(2000)) != pdTRUE) {
+    if (s_sd_mux == NULL) {
+        ESP_LOGW(TAG, "SD mutex unavailable; skipping CAN log save");
+        return false;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(2000)) != pdTRUE) {
         ESP_LOGW(TAG, "SD mutex timeout; skipping CAN log save");
         return false;
     }
     bool ok = false;
+    bool mounted = false;
     FILE *f = NULL;
     char path[64];
     if (bsp_sdcard_mount() != ESP_OK) {
@@ -311,6 +317,7 @@ bool koleos_board_write_sd_can_log(bool (*writer)(FILE *f, void *ctx), void *ctx
         ESP_LOGW(TAG, "SD card mount failed while saving CAN log");
         goto cleanup;
     }
+    mounted = true;
     atomic_store(&s_sd_detected, true);
     bool found = false;
     for (int idx = 1; idx <= 99; ++idx) {
@@ -334,7 +341,6 @@ bool koleos_board_write_sd_can_log(bool (*writer)(FILE *f, void *ctx), void *ctx
         ESP_LOGW(TAG, "Failed to open %s for CAN log", path);
         goto cleanup;
     }
-    (void)setvbuf(f, NULL, _IOFBF, 4096);
     ok = writer(f, ctx);
     if (fflush(f) != 0 || ferror(f)) {
         ok = false;
@@ -351,10 +357,10 @@ cleanup:
         (void)fclose(f);
     }
     /* Unmount right after saving to reclaim ~20 KB internal SRAM for Wi-Fi OTA / audio. */
-    (void)bsp_sdcard_unmount();
-    if (s_sd_mux != NULL) {
-        xSemaphoreGive(s_sd_mux);
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
     }
+    xSemaphoreGive(s_sd_mux);
     return ok;
 #else
     (void)ctx;
@@ -711,12 +717,21 @@ bool koleos_board_init(void)
     s_power_policy = AXP2101_PWR_ALLOW_CHARGE;
     if (s_pmu_mux == NULL) {
         s_pmu_mux = xSemaphoreCreateMutex();
+        if (s_pmu_mux == NULL) {
+            ESP_LOGW(TAG, "PMU mutex create failed");
+        }
     }
     if (s_rtc_mux == NULL) {
         s_rtc_mux = xSemaphoreCreateMutex();
+        if (s_rtc_mux == NULL) {
+            ESP_LOGW(TAG, "RTC mutex create failed");
+        }
     }
     if (s_sd_mux == NULL) {
         s_sd_mux = xSemaphoreCreateMutex();
+        if (s_sd_mux == NULL) {
+            ESP_LOGW(TAG, "SD mutex create failed");
+        }
     }
 
     if (bsp_i2c_init() != ESP_OK) {
@@ -864,6 +879,10 @@ bool koleos_board_init(void)
             }
         } else if (xTaskCreate(chime_task, "chime", 4096, NULL, 4, NULL) != pdPASS) {
             ESP_LOGW(TAG, "ES8311 chime task create failed");
+            vSemaphoreDelete(s_chime_sem);
+            s_chime_sem = NULL;
+            vSemaphoreDelete(s_spk_mux);
+            s_spk_mux = NULL;
         } else {
             ESP_LOGI(TAG, "ES8311 speaker ready");
         }

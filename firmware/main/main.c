@@ -129,11 +129,6 @@ static void ui_task(void *arg)
     }
     koleos_ui_init();
     koleos_board_unlock();
-#if !CONFIG_KOLEOS_DEMO_MODE
-    if (koleos_board_sd_detected()) {
-        koleos_can_log_enable();
-    }
-#endif
     ESP_LOGI(TAG, "UI ready; internal DMA free=%u largest=%u",
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL),
              (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL));
@@ -154,6 +149,9 @@ static void ui_task(void *arg)
     bool was_engine_off = false;
     koleos_tl_phase_t prev_tl_phase = KOLEOS_TL_PHASE_NONE;
     uint16_t prev_tl_sec = 0u;
+#if !CONFIG_KOLEOS_DEMO_MODE
+    bool can_log_armed = false;
+#endif
 
     while (1) {
         uint32_t t = now_ms();
@@ -280,6 +278,14 @@ static void ui_task(void *arg)
         koleos_ota_snapshot(&ota);
 
 #if !CONFIG_KOLEOS_DEMO_MODE
+        /* Defer 512 KB PSRAM CAN logger allocation until after boot splash
+         * releases any SD boot.kba buffer to lower peak boot PSRAM usage. */
+        if (!can_log_armed && !s_input_busy && koleos_ui_boot_done()) {
+            can_log_armed = true;
+            if (koleos_board_sd_detected()) {
+                koleos_can_log_enable();
+            }
+        }
         if (!s_input_busy && !ota.active && !ota.wifi_on && koleos_can_log_ready()) {
             char dt[32] = {0};
             (void)koleos_board_get_datetime_str(dt, sizeof(dt));

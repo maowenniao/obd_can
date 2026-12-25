@@ -304,7 +304,7 @@ static lv_obj_t *s_boot_sub;
 static lv_obj_t *s_boot_img;
 static lv_img_dsc_t s_boot_img_dsc;
 static koleos_boot_anim_t s_boot_anim;
-static bool s_boot_done;
+static _Atomic bool s_boot_done;
 static uint32_t s_boot_start_ms;
 
 /* BLE traffic-light preemption overlay (highest Z-order on s_root) */
@@ -320,6 +320,11 @@ static bool s_tl_prev_preempt;
 static float damp(float cur, float tgt)
 {
     return cur + (tgt - cur) * 0.28f;
+}
+
+static lv_obj_t *btn_label(lv_obj_t *btn)
+{
+    return btn ? lv_obj_get_child(btn, 0) : NULL;
 }
 
 static void set_label_text(lv_obj_t *lbl, const char *text)
@@ -783,12 +788,12 @@ static void apply_theme(const vehicle_telemetry_t *t)
     if (s_ota_src) {
         set_bg_color(s_ota_src, s_theme.card_bg);
         set_border_color(s_ota_src, s_theme.accent);
-        set_text_color(lv_obj_get_child(s_ota_src, 0), s_theme.accent);
+        set_text_color(btn_label(s_ota_src), s_theme.accent);
     }
     if (s_ota_ap) {
         set_bg_color(s_ota_ap, s_theme.card_bg);
         set_border_color(s_ota_ap, s_theme.accent);
-        set_text_color(lv_obj_get_child(s_ota_ap, 0), s_theme.accent);
+        set_text_color(btn_label(s_ota_ap), s_theme.accent);
     }
     if (s_ota_url) {
         set_bg_color(s_ota_url, s_theme.card_bg);
@@ -1960,10 +1965,10 @@ static void update_p6(const vehicle_telemetry_t *t)
 
 static void finish_boot_anim(void)
 {
-    if (s_boot_done) {
+    if (atomic_load(&s_boot_done)) {
         return;
     }
-    s_boot_done = true;
+    atomic_store(&s_boot_done, true);
     if (s_boot_bg) {
         set_obj_hidden(s_boot_bg, true);
     }
@@ -2047,7 +2052,7 @@ static void on_boot_logo_draw(lv_event_t *e)
 
 static void build_boot_overlay(lv_obj_t *parent)
 {
-    s_boot_done = false;
+    atomic_store(&s_boot_done, false);
     s_boot_start_ms = lv_tick_get();
     s_boot_scale_pct = 68u;
     s_boot_logo_opa = 255u;
@@ -2109,7 +2114,7 @@ static void update_boot_anim(void)
 {
     koleos_boot_state_t bs;
     uint32_t elapsed = lv_tick_get() - s_boot_start_ms;
-    if (s_boot_done || !s_boot_bg) {
+    if (atomic_load(&s_boot_done) || !s_boot_bg) {
         return;
     }
     koleos_boot_eval(elapsed, &bs);
@@ -2211,16 +2216,16 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
         } else {
             snprintf(buf, sizeof(buf), "SRC: %s", koleos_ota_source_label(ota->source));
         }
-        set_label_text(lv_obj_get_child(s_ota_src, 0), buf);
+        set_label_text(btn_label(s_ota_src), buf);
         if (ota->active) {
             set_border_color(s_ota_src, COL_SEC);
-            set_text_color(lv_obj_get_child(s_ota_src, 0), COL_SEC);
+            set_text_color(btn_label(s_ota_src), COL_SEC);
             if (!lv_obj_has_state(s_ota_src, LV_STATE_DISABLED)) {
                 lv_obj_add_state(s_ota_src, LV_STATE_DISABLED);
             }
         } else {
             set_border_color(s_ota_src, s_theme.accent);
-            set_text_color(lv_obj_get_child(s_ota_src, 0), s_theme.accent);
+            set_text_color(btn_label(s_ota_src), s_theme.accent);
             if (lv_obj_has_state(s_ota_src, LV_STATE_DISABLED)) {
                 lv_obj_clear_state(s_ota_src, LV_STATE_DISABLED);
             }
@@ -2229,13 +2234,13 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
 
     if (ota->active) {
         set_border_color(s_ota_stop, COL_RED);
-        set_text_color(lv_obj_get_child(s_ota_stop, 0), COL_RED);
+        set_text_color(btn_label(s_ota_stop), COL_RED);
         if (lv_obj_has_state(s_ota_stop, LV_STATE_DISABLED)) {
             lv_obj_clear_state(s_ota_stop, LV_STATE_DISABLED);
         }
     } else {
         set_border_color(s_ota_stop, COL_SEC);
-        set_text_color(lv_obj_get_child(s_ota_stop, 0), COL_SEC);
+        set_text_color(btn_label(s_ota_stop), COL_SEC);
         if (!lv_obj_has_state(s_ota_stop, LV_STATE_DISABLED)) {
             lv_obj_add_state(s_ota_stop, LV_STATE_DISABLED);
         }
@@ -2739,7 +2744,7 @@ static void on_st_mode_click(lv_event_t *e)
     (void)e;
     s_st_metric_time = !s_st_metric_time;
     if (s_st_mode_btn) {
-        set_label_text(lv_obj_get_child(s_st_mode_btn, 0),
+        set_label_text(btn_label(s_st_mode_btn),
                        s_st_metric_time ? "VIEW: TIME" : "VIEW: KM");
     }
 }
@@ -2753,8 +2758,8 @@ static void on_st_reset_click(lv_event_t *e)
         s_st_reset_arm_ms = now;
         if (s_st_reset_btn) {
             set_border_color(s_st_reset_btn, COL_RED);
-            set_text_color(lv_obj_get_child(s_st_reset_btn, 0), COL_RED);
-            set_label_text(lv_obj_get_child(s_st_reset_btn, 0), "CONFIRM?");
+            set_text_color(btn_label(s_st_reset_btn), COL_RED);
+            set_label_text(btn_label(s_st_reset_btn), "CONFIRM?");
         }
         return;
     }
@@ -2763,9 +2768,14 @@ static void on_st_reset_click(lv_event_t *e)
     s_st_sel_idx = -1;
     if (s_st_reset_btn) {
         set_border_color(s_st_reset_btn, COL_SEC);
-        set_text_color(lv_obj_get_child(s_st_reset_btn, 0), COL_SEC);
-        set_label_text(lv_obj_get_child(s_st_reset_btn, 0), "RESET DAY");
+        set_text_color(btn_label(s_st_reset_btn), COL_SEC);
+        set_label_text(btn_label(s_st_reset_btn), "RESET DAY");
     }
+}
+
+bool koleos_ui_boot_done(void)
+{
+    return atomic_load(&s_boot_done);
 }
 
 bool koleos_ui_take_stats_reset(void)
@@ -2913,8 +2923,8 @@ static void update_p7(const koleos_stats_t *st)
         s_st_reset_armed = false;
         if (s_st_reset_btn) {
             set_border_color(s_st_reset_btn, COL_SEC);
-            set_text_color(lv_obj_get_child(s_st_reset_btn, 0), COL_SEC);
-            set_label_text(lv_obj_get_child(s_st_reset_btn, 0), "RESET DAY");
+            set_text_color(btn_label(s_st_reset_btn), COL_SEC);
+            set_label_text(btn_label(s_st_reset_btn), "RESET DAY");
         }
     }
 
@@ -3014,7 +3024,7 @@ static void update_p7(const koleos_stats_t *st)
 
     if (s_st_mode_btn) {
         set_border_color(s_st_mode_btn, s_theme.accent);
-        set_text_color(lv_obj_get_child(s_st_mode_btn, 0), s_theme.accent);
+        set_text_color(btn_label(s_st_mode_btn), s_theme.accent);
     }
 }
 
@@ -3035,7 +3045,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
     t = &snap->telem;
     apply_theme(t);
-    if (!s_boot_done) {
+    if (!atomic_load(&s_boot_done)) {
         update_boot_anim();
         if (fsm->show_summary || fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP) {
             finish_boot_anim();
@@ -3359,7 +3369,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     } else if (s_overspeed_active && t->speed_kmh.value < OVERSPEED_OFF_KMH) {
         s_overspeed_active = false;
     }
-    bool show_overspeed = s_overspeed_active && s_boot_done &&
+    bool show_overspeed = s_overspeed_active && atomic_load(&s_boot_done) &&
                           !fsm->show_summary && !fsm->fade_active &&
                           fsm->state != KOLEOS_FSM_SLEEP;
     if (show_overspeed) {

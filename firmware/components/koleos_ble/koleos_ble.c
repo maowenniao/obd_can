@@ -136,9 +136,11 @@ static int gap_event_cb(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_CONNECT:
         if (event->connect.status == 0) {
             s_conn_handle = event->connect.conn_handle;
-            if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
+            if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) == pdTRUE) {
                 s_connected = true;
                 xSemaphoreGive(s_mux);
+            } else {
+                ESP_LOGW(TAG, "BLE connect mutex timeout");
             }
             ESP_LOGI(TAG, "Phone BLE connected (handle=%u)", (unsigned)s_conn_handle);
         } else {
@@ -148,10 +150,12 @@ static int gap_event_cb(struct ble_gap_event *event, void *arg)
 
     case BLE_GAP_EVENT_DISCONNECT:
         s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
-        if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
+        if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) == pdTRUE) {
             s_connected = false;
             koleos_tl_on_disconnect(&s_tl);
             xSemaphoreGive(s_mux);
+        } else {
+            ESP_LOGW(TAG, "BLE disconnect mutex timeout");
         }
         ESP_LOGI(TAG, "Phone BLE disconnected; resuming advertising");
         start_advertising();
@@ -267,11 +271,13 @@ bool koleos_ble_init(void)
     rc = ble_gatts_count_cfg(s_gatt_svcs);
     if (rc != 0) {
         ESP_LOGE(TAG, "ble_gatts_count_cfg failed: %d", rc);
+        (void)nimble_port_deinit();
         return false;
     }
     rc = ble_gatts_add_svcs(s_gatt_svcs);
     if (rc != 0) {
         ESP_LOGE(TAG, "ble_gatts_add_svcs failed: %d", rc);
+        (void)nimble_port_deinit();
         return false;
     }
 
