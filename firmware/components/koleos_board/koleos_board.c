@@ -651,12 +651,9 @@ bool koleos_board_init(void)
             .mirror_y = 0,
         },
     };
-    /* Keep ESP_LV_ADAPTER_DEFAULT_CONFIG(): task_core_id -1, priority 6,
-     * task_min_delay_ms 1. Pinning the worker to Core 1 made the first
-     * QSPI flush run in parallel with app_main on Core 0.
-     * Draw buffers stay at the Waveshare BSP defaults: QSPI DMA, PSRAM,
-     * buffer_height 50, and double buffering. Those already fit octal PSRAM
-     * without taking internal DRAM. */
+    /* Place the 8 KB LVGL adapter worker stack in Octal PSRAM so internal
+     * DMA SRAM stays reserved for CO5300 QSPI bounce buffers. */
+    disp_cfg.lv_adapter_cfg.stack_in_psram = true;
     lv_display_t *disp = bsp_display_start_with_config(&disp_cfg);
     if (disp == NULL) {
         ESP_LOGE(TAG, "CO5300/CST9217 display start failed");
@@ -676,9 +673,23 @@ bool koleos_board_init(void)
         koleos_board_unlock();
         return false;
     }
+    /* Replace LVGL default theme white screen with black and keep brightness
+     * at 0 until koleos_ui_init() populates the boot overlay cleanly. */
+    {
+        lv_obj_t *scr = lv_scr_act();
+        if (scr != NULL) {
+            lv_obj_set_style_bg_color(scr, lv_color_black(), 0);
+            lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
+            lv_obj_set_style_border_width(scr, 0, 0);
+            lv_obj_set_style_pad_all(scr, 0, 0);
+        }
+    }
     ESP_LOGI(TAG, "Display and CST9217 touch rotated 180° for upside-down mount");
+    ESP_LOGI(TAG, "Internal DMA heap: free=%u largest=%u",
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL));
     atomic_store(&s_display_ready, true);
-    koleos_board_set_brightness(80);
+    koleos_board_set_brightness(0);
 
     /* 30 ms touch/refresh periods make the tileview trail the finger. */
     lv_disp_t *lv_disp = lv_disp_get_default();

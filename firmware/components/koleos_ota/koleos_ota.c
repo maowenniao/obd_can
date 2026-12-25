@@ -3,6 +3,7 @@
 #include "esp_app_desc.h"
 #include "esp_crt_bundle.h"
 #include "esp_event.h"
+#include "esp_heap_caps.h"
 #include "esp_http_server.h"
 #include "esp_https_ota.h"
 #include "esp_log.h"
@@ -85,14 +86,9 @@ static bool s_wifi_inited;
 static _Atomic bool s_wifi_started;
 static bool s_handlers_ready;
 static _Atomic int s_sta_retries;
-static uint8_t s_chunk[KOLEOS_OTA_CHUNK];
-static uint8_t s_work[KOLEOS_OTA_CHUNK + 96];
 static char s_sta_ssid[KOLEOS_OTA_SSID_MAX + 1];
 static char s_sta_pass[KOLEOS_OTA_PASS_MAX];
 static char s_ota_url[KOLEOS_OTA_URL_MAX + 1];
-static wifi_ap_record_t s_scan_records[KOLEOS_OTA_SCAN_READ_MAX];
-static koleos_ota_scan_ap_t s_scan_aps[KOLEOS_OTA_SCAN_READ_MAX];
-static char s_scan_json[KOLEOS_OTA_SCAN_JSON_MAX];
 
 static const char INDEX_HTML[] =
     "<!DOCTYPE html><html><head><meta charset='utf-8'>"
@@ -718,6 +714,8 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
     bool body_done = false;
     esp_err_t err = ESP_OK;
     static const char HDR_END[] = "\r\n\r\n";
+    uint8_t *chunk = NULL;
+    uint8_t *work = NULL;
 
     if (part == NULL) {
         atomic_store(&s_flashing, false);
@@ -733,11 +731,23 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
         }
     }
 
+    chunk = (uint8_t *)malloc(KOLEOS_OTA_CHUNK);
+    work = multipart ? (uint8_t *)malloc(KOLEOS_OTA_CHUNK + 96) : NULL;
+    if (chunk == NULL || (multipart && work == NULL)) {
+        free(chunk);
+        free(work);
+        atomic_store(&s_flashing, false);
+        set_status(KOLEOS_OTA_ERROR, "ERROR", "Out of memory");
+        return ESP_ERR_NO_MEM;
+    }
+
     set_status(KOLEOS_OTA_FLASHING, "FLASHING", "Writing firmware");
     set_progress(0);
 
     err = esp_ota_begin(part, OTA_SIZE_UNKNOWN, &handle);
     if (err != ESP_OK) {
+        free(chunk);
+        free(work);
         atomic_store(&s_flashing, false);
         set_status(KOLEOS_OTA_ERROR, "ERROR", "OTA begin failed");
         return err;
@@ -746,7 +756,7 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
 
     while (remaining > 0 && !atomic_load(&s_abort) && !body_done) {
         int want = remaining > KOLEOS_OTA_CHUNK ? KOLEOS_OTA_CHUNK : remaining;
-        int got = httpd_req_recv(req, (char *)s_chunk, want);
+        int got = httpd_req_recv(req, (char *)chunk, want);
         if (got == HTTPD_SOCK_ERR_TIMEOUT) {
             continue;
         }
@@ -760,7 +770,7 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
         size_t idx = 0;
         if (!headers_done) {
             while (idx < (size_t)got) {
-                char c = (char)s_chunk[idx++];
+                char c = (char)chunk[idx++];
                 if (c == HDR_END[hdr_match]) {
                     hdr_match++;
                     if (hdr_match == 4) {
@@ -777,25 +787,25 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
         }
 
         if (!multipart) {
-            if (!ota_write_bytes(handle, s_chunk + idx, (size_t)got - idx, &written)) {
+            if (!ota_write_bytes(handle, chunk + idx, (size_t)got - idx, &written)) {
                 err = ESP_FAIL;
                 break;
             }
         } else {
             size_t work_len = 0;
             if (hold_len > 0) {
-                memcpy(s_work, hold, hold_len);
+                memcpy(work, hold, hold_len);
                 work_len = hold_len;
                 hold_len = 0;
             }
-            memcpy(s_work + work_len, s_chunk + idx, (size_t)got - idx);
+            memcpy(work + work_len, chunk + idx, (size_t)got - idx);
             work_len += (size_t)got - idx;
 
             size_t search_lim = work_len;
             size_t found_at = work_len;
             if (work_len >= mark_len) {
                 for (size_t i = 0; i + mark_len <= work_len; ++i) {
-                    if (memcmp(s_work + i, bound_mark, mark_len) == 0) {
+                    if (memcmp(work + i, bound_mark, mark_len) == 0) {
                         found_at = i;
                         body_done = true;
                         break;
@@ -804,17 +814,17 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
             }
             if (!body_done && work_len > mark_len) {
                 size_t flush = work_len - mark_len;
-                if (!ota_write_bytes(handle, s_work, flush, &written)) {
+                if (!ota_write_bytes(handle, work, flush, &written)) {
                     err = ESP_FAIL;
                     break;
                 }
-                memcpy(hold, s_work + flush, mark_len);
+                memcpy(hold, work + flush, mark_len);
                 hold_len = mark_len;
             } else if (!body_done) {
-                memcpy(hold, s_work, work_len);
+                memcpy(hold, work, work_len);
                 hold_len = work_len;
             } else if (found_at > 0) {
-                if (!ota_write_bytes(handle, s_work, found_at, &written)) {
+                if (!ota_write_bytes(handle, work, found_at, &written)) {
                     err = ESP_FAIL;
                     break;
                 }
@@ -839,6 +849,9 @@ static esp_err_t ota_write_stream(httpd_req_t *req, bool multipart, const char *
             err = ESP_FAIL;
         }
     }
+
+    free(chunk);
+    free(work);
 
     if (err != ESP_OK || atomic_load(&s_abort) || written < 256) {
         if (ota_started) {
@@ -1064,45 +1077,72 @@ static esp_err_t scan_get(httpd_req_t *req)
         return atomic_load(&s_flashing) ? scan_busy(req) : scan_fail(req);
     }
 
+    wifi_ap_record_t *scan_records = (wifi_ap_record_t *)heap_caps_calloc(
+        KOLEOS_OTA_SCAN_READ_MAX, sizeof(wifi_ap_record_t), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    koleos_ota_scan_ap_t *scan_aps = (koleos_ota_scan_ap_t *)heap_caps_calloc(
+        KOLEOS_OTA_SCAN_READ_MAX, sizeof(koleos_ota_scan_ap_t), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    char *scan_json = (char *)heap_caps_calloc(
+        KOLEOS_OTA_SCAN_JSON_MAX, 1, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (scan_records == NULL || scan_aps == NULL || scan_json == NULL) {
+        free(scan_records);
+        free(scan_aps);
+        free(scan_json);
+        xSemaphoreGive(s_scan_mux);
+        return scan_fail(req);
+    }
+
     memset(&scan_cfg, 0, sizeof(scan_cfg));
     scan_cfg.show_hidden = false;
     err = esp_wifi_scan_start(&scan_cfg, true);
     if (err != ESP_OK) {
         ESP_LOGW(TAG, "Wi-Fi scan failed: %s", esp_err_to_name(err));
+        free(scan_records);
+        free(scan_aps);
+        free(scan_json);
         xSemaphoreGive(s_scan_mux);
         return scan_fail(req);
     }
     if (esp_wifi_scan_get_ap_num(&ap_num) != ESP_OK) {
         (void)esp_wifi_clear_ap_list();
+        free(scan_records);
+        free(scan_aps);
+        free(scan_json);
         xSemaphoreGive(s_scan_mux);
         return scan_fail(req);
     }
     if (want > ap_num) {
         want = ap_num;
     }
-    memset(s_scan_records, 0, sizeof(s_scan_records));
     if (want == 0) {
         (void)esp_wifi_clear_ap_list();
-    } else if (esp_wifi_scan_get_ap_records(&want, s_scan_records) != ESP_OK) {
+    } else if (esp_wifi_scan_get_ap_records(&want, scan_records) != ESP_OK) {
         (void)esp_wifi_clear_ap_list();
+        free(scan_records);
+        free(scan_aps);
+        free(scan_json);
         xSemaphoreGive(s_scan_mux);
         return scan_fail(req);
     }
 
-    memset(s_scan_aps, 0, sizeof(s_scan_aps));
     for (uint16_t i = 0; i < want; ++i) {
-        copy_scan_ssid(s_scan_aps[i].ssid, s_scan_records[i].ssid);
-        s_scan_aps[i].rssi = s_scan_records[i].rssi;
-        s_scan_aps[i].auth = s_scan_records[i].authmode != WIFI_AUTH_OPEN;
+        copy_scan_ssid(scan_aps[i].ssid, scan_records[i].ssid);
+        scan_aps[i].rssi = scan_records[i].rssi;
+        scan_aps[i].auth = scan_records[i].authmode != WIFI_AUTH_OPEN;
     }
-    kept = koleos_ota_scan_normalize(s_scan_aps, want, KOLEOS_OTA_SCAN_KEEP_MAX);
-    if (!koleos_ota_scan_json(s_scan_aps, kept, s_scan_json, sizeof(s_scan_json))) {
+    kept = koleos_ota_scan_normalize(scan_aps, want, KOLEOS_OTA_SCAN_KEEP_MAX);
+    if (!koleos_ota_scan_json(scan_aps, kept, scan_json, KOLEOS_OTA_SCAN_JSON_MAX)) {
+        free(scan_records);
+        free(scan_aps);
+        free(scan_json);
         xSemaphoreGive(s_scan_mux);
         return scan_fail(req);
     }
 
     httpd_resp_set_type(req, "application/json");
-    err = httpd_resp_send(req, s_scan_json, HTTPD_RESP_USE_STRLEN);
+    err = httpd_resp_send(req, scan_json, HTTPD_RESP_USE_STRLEN);
+    free(scan_records);
+    free(scan_aps);
+    free(scan_json);
     xSemaphoreGive(s_scan_mux);
     return err;
 }

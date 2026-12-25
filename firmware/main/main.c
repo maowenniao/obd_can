@@ -8,6 +8,7 @@
 #include "koleos_ui.h"
 
 #include "driver/gpio.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_ota_ops.h"
 #include "esp_sleep.h"
@@ -87,6 +88,9 @@ static void ui_task(void *arg)
     }
     koleos_ui_init();
     koleos_board_unlock();
+    ESP_LOGI(TAG, "UI ready; internal DMA free=%u largest=%u",
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL));
 
     uint32_t last_can_seen_ms = 0;
     uint64_t last_rx = 0;
