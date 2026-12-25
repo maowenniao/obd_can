@@ -19,8 +19,26 @@ extern "C" {
 #define KOLEOS_OTA_SCAN_READ_MAX 24
 #define KOLEOS_OTA_SCAN_KEEP_MAX 20
 #define KOLEOS_OTA_JSON_ESC_MAX  (KOLEOS_OTA_SSID_MAX * 6)
-#define KOLEOS_OTA_CANDIDATES_MAX 10
+#define KOLEOS_OTA_CANDIDATES_MAX 19
 
+#define KOLEOS_OTA_URL_EO_COM \
+    "https://edgeone.gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_HK_COM \
+    "https://hk.gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_MONLOR \
+    "https://gh.monlor.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_J8 \
+    "https://gh.j8.work/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_CDN_ORG \
+    "https://cdn.gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_WGETLA \
+    "https://wget.la/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_NXNOW \
+    "https://gh.nxnow.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_FASTGIT \
+    "https://fastgit.cc/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_DPIK \
+    "https://gh.dpik.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
 #define KOLEOS_OTA_URL_EDGEONE \
     "https://edgeone.gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
 #define KOLEOS_OTA_URL_GHORG \
@@ -61,6 +79,15 @@ typedef enum {
     KOLEOS_OTA_SRC_GHNET,
     KOLEOS_OTA_SRC_HKGH,
     KOLEOS_OTA_SRC_AKAMS,
+    KOLEOS_OTA_SRC_EO_COM,
+    KOLEOS_OTA_SRC_HK_COM,
+    KOLEOS_OTA_SRC_MONLOR,
+    KOLEOS_OTA_SRC_J8,
+    KOLEOS_OTA_SRC_CDN_ORG,
+    KOLEOS_OTA_SRC_WGETLA,
+    KOLEOS_OTA_SRC_NXNOW,
+    KOLEOS_OTA_SRC_FASTGIT,
+    KOLEOS_OTA_SRC_DPIK,
     KOLEOS_OTA_SRC_COUNT
 } koleos_ota_source_t;
 

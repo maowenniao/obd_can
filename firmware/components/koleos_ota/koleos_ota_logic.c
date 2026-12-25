@@ -227,6 +227,15 @@ const char *koleos_ota_source_label(koleos_ota_source_t src)
     case KOLEOS_OTA_SRC_GHNET: return "GH-NET";
     case KOLEOS_OTA_SRC_HKGH: return "HK-PROXY";
     case KOLEOS_OTA_SRC_AKAMS: return "AKAMS";
+    case KOLEOS_OTA_SRC_EO_COM: return "EO-COM";
+    case KOLEOS_OTA_SRC_HK_COM: return "HK-COM";
+    case KOLEOS_OTA_SRC_MONLOR: return "MONLOR";
+    case KOLEOS_OTA_SRC_J8: return "GH-J8";
+    case KOLEOS_OTA_SRC_CDN_ORG: return "CDN-ORG";
+    case KOLEOS_OTA_SRC_WGETLA: return "WGET-LA";
+    case KOLEOS_OTA_SRC_NXNOW: return "NXNOW";
+    case KOLEOS_OTA_SRC_FASTGIT: return "FASTGIT";
+    case KOLEOS_OTA_SRC_DPIK: return "DPIK";
     default: return "AUTO";
     }
 }
@@ -292,6 +301,33 @@ size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_u
     }
 
     switch (src) {
+    case KOLEOS_OTA_SRC_EO_COM:
+        push_candidate(out, &n, KOLEOS_OTA_URL_EO_COM);
+        break;
+    case KOLEOS_OTA_SRC_HK_COM:
+        push_candidate(out, &n, KOLEOS_OTA_URL_HK_COM);
+        break;
+    case KOLEOS_OTA_SRC_MONLOR:
+        push_candidate(out, &n, KOLEOS_OTA_URL_MONLOR);
+        break;
+    case KOLEOS_OTA_SRC_J8:
+        push_candidate(out, &n, KOLEOS_OTA_URL_J8);
+        break;
+    case KOLEOS_OTA_SRC_CDN_ORG:
+        push_candidate(out, &n, KOLEOS_OTA_URL_CDN_ORG);
+        break;
+    case KOLEOS_OTA_SRC_WGETLA:
+        push_candidate(out, &n, KOLEOS_OTA_URL_WGETLA);
+        break;
+    case KOLEOS_OTA_SRC_NXNOW:
+        push_candidate(out, &n, KOLEOS_OTA_URL_NXNOW);
+        break;
+    case KOLEOS_OTA_SRC_FASTGIT:
+        push_candidate(out, &n, KOLEOS_OTA_URL_FASTGIT);
+        break;
+    case KOLEOS_OTA_SRC_DPIK:
+        push_candidate(out, &n, KOLEOS_OTA_URL_DPIK);
+        break;
     case KOLEOS_OTA_SRC_EDGEONE:
         push_candidate(out, &n, KOLEOS_OTA_URL_EDGEONE);
         break;
@@ -329,6 +365,15 @@ size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_u
         if (custom_url != NULL && koleos_ota_url_valid(custom_url) &&
             strcmp(custom_url, gh) != 0 &&
             strcmp(custom_url, KOLEOS_OTA_URL_GITHUB) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_EO_COM) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_HK_COM) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_MONLOR) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_J8) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_CDN_ORG) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_WGETLA) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_NXNOW) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_FASTGIT) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_DPIK) != 0 &&
             strcmp(custom_url, KOLEOS_OTA_URL_EDGEONE) != 0 &&
             strcmp(custom_url, KOLEOS_OTA_URL_GHORG) != 0 &&
             strcmp(custom_url, KOLEOS_OTA_URL_GHFAST) != 0 &&
@@ -338,12 +383,23 @@ size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_u
             strcmp(custom_url, KOLEOS_OTA_URL_AKAMS) != 0) {
             push_candidate(out, &n, custom_url);
         }
-        push_candidate(out, &n, KOLEOS_OTA_URL_EDGEONE);
-        push_candidate(out, &n, KOLEOS_OTA_URL_GHORG);
-        push_candidate(out, &n, KOLEOS_OTA_URL_GHFAST);
+        /* Diverse live-verified mirrors first (fastest & independent hosts). */
+        push_candidate(out, &n, KOLEOS_OTA_URL_EO_COM);
+        push_candidate(out, &n, KOLEOS_OTA_URL_HK_COM);
+        push_candidate(out, &n, KOLEOS_OTA_URL_MONLOR);
+        push_candidate(out, &n, KOLEOS_OTA_URL_J8);
         push_candidate(out, &n, KOLEOS_OTA_URL_GHPROXY);
-        push_candidate(out, &n, KOLEOS_OTA_URL_GHNET);
+        push_candidate(out, &n, KOLEOS_OTA_URL_CDN_ORG);
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHORG);
         push_candidate(out, &n, KOLEOS_OTA_URL_HKGH);
+        push_candidate(out, &n, KOLEOS_OTA_URL_WGETLA);
+        push_candidate(out, &n, KOLEOS_OTA_URL_NXNOW);
+        push_candidate(out, &n, KOLEOS_OTA_URL_FASTGIT);
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHNET);
+        push_candidate(out, &n, KOLEOS_OTA_URL_DPIK);
+        /* Regional / legacy backups and GitHub direct last. */
+        push_candidate(out, &n, KOLEOS_OTA_URL_EDGEONE);
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHFAST);
         push_candidate(out, &n, KOLEOS_OTA_URL_AKAMS);
         push_candidate(out, &n, gh);
         break;

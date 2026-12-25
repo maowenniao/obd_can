@@ -806,6 +806,15 @@ static void test_ota_logic(void)
         "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"));
 
     /* Built-in mirrors & source selection */
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_EO_COM));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_HK_COM));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_MONLOR));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_J8));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_CDN_ORG));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_WGETLA));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_NXNOW));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_FASTGIT));
+    CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_DPIK));
     CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_EDGEONE));
     CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_GHORG));
     CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_GHFAST));
@@ -815,7 +824,7 @@ static void test_ota_logic(void)
     CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_AKAMS));
     CHECK(koleos_ota_url_valid(KOLEOS_OTA_URL_GITHUB));
     CHECK(koleos_ota_source_valid(KOLEOS_OTA_SRC_AUTO));
-    CHECK(koleos_ota_source_valid(KOLEOS_OTA_SRC_AKAMS));
+    CHECK(koleos_ota_source_valid(KOLEOS_OTA_SRC_DPIK));
     CHECK(!koleos_ota_source_valid(-1));
     CHECK(!koleos_ota_source_valid(KOLEOS_OTA_SRC_COUNT));
     CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_AUTO) == KOLEOS_OTA_SRC_GHFAST);
@@ -827,7 +836,16 @@ static void test_ota_logic(void)
     CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_GHORG) == KOLEOS_OTA_SRC_GHNET);
     CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_GHNET) == KOLEOS_OTA_SRC_HKGH);
     CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_HKGH) == KOLEOS_OTA_SRC_AKAMS);
-    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_AKAMS) == KOLEOS_OTA_SRC_AUTO);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_AKAMS) == KOLEOS_OTA_SRC_EO_COM);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_EO_COM) == KOLEOS_OTA_SRC_HK_COM);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_HK_COM) == KOLEOS_OTA_SRC_MONLOR);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_MONLOR) == KOLEOS_OTA_SRC_J8);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_J8) == KOLEOS_OTA_SRC_CDN_ORG);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_CDN_ORG) == KOLEOS_OTA_SRC_WGETLA);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_WGETLA) == KOLEOS_OTA_SRC_NXNOW);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_NXNOW) == KOLEOS_OTA_SRC_FASTGIT);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_FASTGIT) == KOLEOS_OTA_SRC_DPIK);
+    CHECK(koleos_ota_source_next(KOLEOS_OTA_SRC_DPIK) == KOLEOS_OTA_SRC_AUTO);
     CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_AUTO), "AUTO") == 0);
     CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_GHFAST), "GHFAST") == 0);
     CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_GHPROXY), "GHPROXY") == 0);
@@ -838,6 +856,15 @@ static void test_ota_logic(void)
     CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_GHNET), "GH-NET") == 0);
     CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_HKGH), "HK-PROXY") == 0);
     CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_AKAMS), "AKAMS") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_EO_COM), "EO-COM") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_HK_COM), "HK-COM") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_MONLOR), "MONLOR") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_J8), "GH-J8") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_CDN_ORG), "CDN-ORG") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_WGETLA), "WGET-LA") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_NXNOW), "NXNOW") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_FASTGIT), "FASTGIT") == 0);
+    CHECK(strcmp(koleos_ota_source_label(KOLEOS_OTA_SRC_DPIK), "DPIK") == 0);
     CHECK(koleos_ota_transition_ok(KOLEOS_OTA_FLASHING, KOLEOS_OTA_DOWNLOADING));
 
     {
@@ -845,51 +872,60 @@ static void test_ota_logic(void)
         const char *cands[KOLEOS_OTA_CANDIDATES_MAX];
         size_t n;
 
-        koleos_ota_url_host(KOLEOS_OTA_URL_EDGEONE, host, sizeof(host));
-        CHECK(strcmp(host, "edgeone.gh-proxy.org") == 0);
-        koleos_ota_url_host(KOLEOS_OTA_URL_GHFAST, host, sizeof(host));
-        CHECK(strcmp(host, "ghfast.top") == 0);
-        koleos_ota_url_host(KOLEOS_OTA_URL_GHPROXY, host, sizeof(host));
-        CHECK(strcmp(host, "gh-proxy.com") == 0);
-        koleos_ota_url_host(KOLEOS_OTA_URL_AKAMS, host, sizeof(host));
-        CHECK(strcmp(host, "github.akams.cn") == 0);
+        koleos_ota_url_host(KOLEOS_OTA_URL_EO_COM, host, sizeof(host));
+        CHECK(strcmp(host, "edgeone.gh-proxy.com") == 0);
+        koleos_ota_url_host(KOLEOS_OTA_URL_MONLOR, host, sizeof(host));
+        CHECK(strcmp(host, "gh.monlor.com") == 0);
+        koleos_ota_url_host(KOLEOS_OTA_URL_WGETLA, host, sizeof(host));
+        CHECK(strcmp(host, "wget.la") == 0);
         koleos_ota_url_host("http://192.168.1.50:8000/fw.bin", host, sizeof(host));
         CHECK(strcmp(host, "192.168.1.50:8000") == 0);
 
-        /* AUTO with default URL: 7 mirrors first, then GitHub direct (8 unique) */
+        /* AUTO with default URL: 16 mirrors first, then GitHub direct (17 unique) */
         n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, KOLEOS_OTA_URL_GITHUB,
                                         KOLEOS_OTA_URL_GITHUB, cands);
-        CHECK(n == 8);
-        CHECK(strcmp(cands[0], KOLEOS_OTA_URL_EDGEONE) == 0);
-        CHECK(strcmp(cands[1], KOLEOS_OTA_URL_GHORG) == 0);
-        CHECK(strcmp(cands[2], KOLEOS_OTA_URL_GHFAST) == 0);
-        CHECK(strcmp(cands[3], KOLEOS_OTA_URL_GHPROXY) == 0);
-        CHECK(strcmp(cands[4], KOLEOS_OTA_URL_GHNET) == 0);
-        CHECK(strcmp(cands[5], KOLEOS_OTA_URL_HKGH) == 0);
-        CHECK(strcmp(cands[6], KOLEOS_OTA_URL_AKAMS) == 0);
-        CHECK(strcmp(cands[7], KOLEOS_OTA_URL_GITHUB) == 0);
+        CHECK(n == 17);
+        CHECK(strcmp(cands[0], KOLEOS_OTA_URL_EO_COM) == 0);
+        CHECK(strcmp(cands[1], KOLEOS_OTA_URL_HK_COM) == 0);
+        CHECK(strcmp(cands[2], KOLEOS_OTA_URL_MONLOR) == 0);
+        CHECK(strcmp(cands[3], KOLEOS_OTA_URL_J8) == 0);
+        CHECK(strcmp(cands[4], KOLEOS_OTA_URL_GHPROXY) == 0);
+        CHECK(strcmp(cands[15], KOLEOS_OTA_URL_AKAMS) == 0);
+        CHECK(strcmp(cands[16], KOLEOS_OTA_URL_GITHUB) == 0);
 
-        /* AUTO with distinct custom URL: custom first, then 7 mirrors, then GitHub (9 unique) */
+        /* AUTO with distinct custom URL: custom first, then 16 mirrors, then GitHub (18 unique) */
         n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, "http://192.168.1.50:8000/fw.bin",
                                         KOLEOS_OTA_URL_GITHUB, cands);
-        CHECK(n == 9);
+        CHECK(n == 18);
         CHECK(strcmp(cands[0], "http://192.168.1.50:8000/fw.bin") == 0);
-        CHECK(strcmp(cands[1], KOLEOS_OTA_URL_EDGEONE) == 0);
-        CHECK(strcmp(cands[2], KOLEOS_OTA_URL_GHORG) == 0);
-        CHECK(strcmp(cands[3], KOLEOS_OTA_URL_GHFAST) == 0);
-        CHECK(strcmp(cands[4], KOLEOS_OTA_URL_GHPROXY) == 0);
-        CHECK(strcmp(cands[5], KOLEOS_OTA_URL_GHNET) == 0);
-        CHECK(strcmp(cands[6], KOLEOS_OTA_URL_HKGH) == 0);
-        CHECK(strcmp(cands[7], KOLEOS_OTA_URL_AKAMS) == 0);
-        CHECK(strcmp(cands[8], KOLEOS_OTA_URL_GITHUB) == 0);
+        CHECK(strcmp(cands[1], KOLEOS_OTA_URL_EO_COM) == 0);
+        CHECK(strcmp(cands[17], KOLEOS_OTA_URL_GITHUB) == 0);
 
         /* AUTO deduplicates when custom URL matches one of the built-in mirrors */
-        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, KOLEOS_OTA_URL_GHFAST,
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_AUTO, KOLEOS_OTA_URL_MONLOR,
                                         KOLEOS_OTA_URL_GITHUB, cands);
-        CHECK(n == 8);
-        CHECK(strcmp(cands[0], KOLEOS_OTA_URL_EDGEONE) == 0);
+        CHECK(n == 17);
+        CHECK(strcmp(cands[0], KOLEOS_OTA_URL_EO_COM) == 0);
 
         /* Manual single-source modes return exactly 1 URL */
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_EO_COM, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_EO_COM) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_HK_COM, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_HK_COM) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_MONLOR, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_MONLOR) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_J8, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_J8) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_CDN_ORG, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_CDN_ORG) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_WGETLA, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_WGETLA) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_NXNOW, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_NXNOW) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_FASTGIT, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_FASTGIT) == 0);
+        n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_DPIK, "", KOLEOS_OTA_URL_GITHUB, cands);
+        CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_DPIK) == 0);
         n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_EDGEONE, "", KOLEOS_OTA_URL_GITHUB, cands);
         CHECK(n == 1 && strcmp(cands[0], KOLEOS_OTA_URL_EDGEONE) == 0);
         n = koleos_ota_build_candidates(KOLEOS_OTA_SRC_GHORG, "", KOLEOS_OTA_URL_GITHUB, cands);

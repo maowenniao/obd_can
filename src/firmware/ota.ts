@@ -6,6 +6,24 @@ export const KOLEOS_OTA_URL_MAX = 256;
 export const KOLEOS_OTA_SCAN_KEEP_MAX = 20;
 export const DEFAULT_OTA_URL =
   'https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin';
+export const OTA_URL_EO_COM =
+  'https://edgeone.gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_HK_COM =
+  'https://hk.gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_MONLOR =
+  'https://gh.monlor.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_J8 =
+  'https://gh.j8.work/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_CDN_ORG =
+  'https://cdn.gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_WGETLA =
+  'https://wget.la/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_NXNOW =
+  'https://gh.nxnow.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_FASTGIT =
+  'https://fastgit.cc/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
+export const OTA_URL_DPIK =
+  'https://gh.dpik.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
 export const OTA_URL_EDGEONE =
   'https://edgeone.gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin';
 export const OTA_URL_GHORG =
@@ -45,6 +63,15 @@ export enum OtaSource {
   GHNET = 7,
   HKGH = 8,
   AKAMS = 9,
+  EO_COM = 10,
+  HK_COM = 11,
+  MONLOR = 12,
+  J8 = 13,
+  CDN_ORG = 14,
+  WGETLA = 15,
+  NXNOW = 16,
+  FASTGIT = 17,
+  DPIK = 18,
 }
 
 export const OTA_SOURCE_ORDER: OtaSource[] = [
@@ -58,6 +85,15 @@ export const OTA_SOURCE_ORDER: OtaSource[] = [
   OtaSource.GHNET,
   OtaSource.HKGH,
   OtaSource.AKAMS,
+  OtaSource.EO_COM,
+  OtaSource.HK_COM,
+  OtaSource.MONLOR,
+  OtaSource.J8,
+  OtaSource.CDN_ORG,
+  OtaSource.WGETLA,
+  OtaSource.NXNOW,
+  OtaSource.FASTGIT,
+  OtaSource.DPIK,
 ];
 
 export enum TimeSyncSrc {
@@ -218,6 +254,15 @@ export function otaSourceLabel(src: OtaSource): string {
     case OtaSource.GHNET: return 'GH-NET';
     case OtaSource.HKGH: return 'HK-PROXY';
     case OtaSource.AKAMS: return 'AKAMS';
+    case OtaSource.EO_COM: return 'EO-COM';
+    case OtaSource.HK_COM: return 'HK-COM';
+    case OtaSource.MONLOR: return 'MONLOR';
+    case OtaSource.J8: return 'GH-J8';
+    case OtaSource.CDN_ORG: return 'CDN-ORG';
+    case OtaSource.WGETLA: return 'WGET-LA';
+    case OtaSource.NXNOW: return 'NXNOW';
+    case OtaSource.FASTGIT: return 'FASTGIT';
+    case OtaSource.DPIK: return 'DPIK';
   }
 }
 
@@ -241,11 +286,38 @@ export function otaBuildCandidates(
   const gh = otaUrlValid(defaultUrl) ? defaultUrl : OTA_URL_GITHUB;
   const out: string[] = [];
   const push = (u: string) => {
-    if (!otaUrlValid(u) || out.length >= 10 || out.includes(u)) return;
+    if (!otaUrlValid(u) || out.length >= 19 || out.includes(u)) return;
     out.push(u);
   };
 
   switch (src) {
+    case OtaSource.EO_COM:
+      push(OTA_URL_EO_COM);
+      break;
+    case OtaSource.HK_COM:
+      push(OTA_URL_HK_COM);
+      break;
+    case OtaSource.MONLOR:
+      push(OTA_URL_MONLOR);
+      break;
+    case OtaSource.J8:
+      push(OTA_URL_J8);
+      break;
+    case OtaSource.CDN_ORG:
+      push(OTA_URL_CDN_ORG);
+      break;
+    case OtaSource.WGETLA:
+      push(OTA_URL_WGETLA);
+      break;
+    case OtaSource.NXNOW:
+      push(OTA_URL_NXNOW);
+      break;
+    case OtaSource.FASTGIT:
+      push(OTA_URL_FASTGIT);
+      break;
+    case OtaSource.DPIK:
+      push(OTA_URL_DPIK);
+      break;
     case OtaSource.EDGEONE:
       push(OTA_URL_EDGEONE);
       break;
@@ -279,6 +351,15 @@ export function otaBuildCandidates(
         otaUrlValid(customUrl) &&
         customUrl !== gh &&
         customUrl !== OTA_URL_GITHUB &&
+        customUrl !== OTA_URL_EO_COM &&
+        customUrl !== OTA_URL_HK_COM &&
+        customUrl !== OTA_URL_MONLOR &&
+        customUrl !== OTA_URL_J8 &&
+        customUrl !== OTA_URL_CDN_ORG &&
+        customUrl !== OTA_URL_WGETLA &&
+        customUrl !== OTA_URL_NXNOW &&
+        customUrl !== OTA_URL_FASTGIT &&
+        customUrl !== OTA_URL_DPIK &&
         customUrl !== OTA_URL_EDGEONE &&
         customUrl !== OTA_URL_GHORG &&
         customUrl !== OTA_URL_GHFAST &&
@@ -289,12 +370,21 @@ export function otaBuildCandidates(
       ) {
         push(customUrl);
       }
-      push(OTA_URL_EDGEONE);
-      push(OTA_URL_GHORG);
-      push(OTA_URL_GHFAST);
+      push(OTA_URL_EO_COM);
+      push(OTA_URL_HK_COM);
+      push(OTA_URL_MONLOR);
+      push(OTA_URL_J8);
       push(OTA_URL_GHPROXY);
-      push(OTA_URL_GHNET);
+      push(OTA_URL_CDN_ORG);
+      push(OTA_URL_GHORG);
       push(OTA_URL_HKGH);
+      push(OTA_URL_WGETLA);
+      push(OTA_URL_NXNOW);
+      push(OTA_URL_FASTGIT);
+      push(OTA_URL_GHNET);
+      push(OTA_URL_DPIK);
+      push(OTA_URL_EDGEONE);
+      push(OTA_URL_GHFAST);
       push(OTA_URL_AKAMS);
       push(gh);
       break;

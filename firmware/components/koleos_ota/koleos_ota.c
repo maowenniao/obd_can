@@ -127,14 +127,23 @@ static const char INDEX_HTML[] =
     "<label>Station password</label><input id='pass' type='password' maxlength='63'>"
     "<label>Download Source</label>"
     "<select id='src'>"
-    "<option value='0'>AUTO (Custom / 7 Mirrors / GitHub fallback)</option>"
-    "<option value='5'>EdgeOne CDN (edgeone.gh-proxy.org)</option>"
-    "<option value='6'>GH-ORG Mirror (gh-proxy.org)</option>"
-    "<option value='1'>GHFAST Mirror (ghfast.top)</option>"
-    "<option value='2'>GHPROXY Mirror (gh-proxy.com)</option>"
-    "<option value='7'>GH-NET Mirror (ghproxy.net)</option>"
-    "<option value='8'>HK-PROXY Mirror (hk.gh-proxy.org)</option>"
-    "<option value='9'>AKAMS Mirror (github.akams.cn)</option>"
+    "<option value='0'>AUTO (Custom / 16 Mirrors / GitHub fallback)</option>"
+    "<option value='10'>EO-COM (edgeone.gh-proxy.com)</option>"
+    "<option value='11'>HK-COM (hk.gh-proxy.com)</option>"
+    "<option value='12'>MONLOR (gh.monlor.com)</option>"
+    "<option value='13'>GH-J8 (gh.j8.work)</option>"
+    "<option value='2'>GHPROXY (gh-proxy.com)</option>"
+    "<option value='14'>CDN-ORG (cdn.gh-proxy.org)</option>"
+    "<option value='6'>GH-ORG (gh-proxy.org)</option>"
+    "<option value='8'>HK-PROXY (hk.gh-proxy.org)</option>"
+    "<option value='15'>WGET-LA (wget.la)</option>"
+    "<option value='16'>NXNOW (gh.nxnow.top)</option>"
+    "<option value='17'>FASTGIT (fastgit.cc)</option>"
+    "<option value='7'>GH-NET (ghproxy.net)</option>"
+    "<option value='18'>DPIK (gh.dpik.top)</option>"
+    "<option value='5'>EdgeOne Org (edgeone.gh-proxy.org)</option>"
+    "<option value='1'>GHFAST (ghfast.top)</option>"
+    "<option value='9'>AKAMS (github.akams.cn)</option>"
     "<option value='3'>GitHub Direct</option>"
     "<option value='4'>Custom URL only</option>"
     "</select>"
@@ -1490,7 +1499,7 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
 
     memset(&http_cfg, 0, sizeof(http_cfg));
     http_cfg.url = url;
-    http_cfg.timeout_ms = 12000;
+    http_cfg.timeout_ms = 10000;
     http_cfg.keep_alive_enable = true;
     http_cfg.crt_bundle_attach = esp_crt_bundle_attach;
     /* GitHub Releases uses 2 HTTPS 302 hops; Location can exceed 1 KB. */

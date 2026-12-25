@@ -236,6 +236,7 @@ export function App() {
 
   const [frameLog, setFrameLog] = useState<FrameLogEntry[]>([]);
   const [bleConnected, setBleConnected] = useState<boolean>(true);
+  const [showDemoVideo, setShowDemoVideo] = useState<boolean>(false);
 
   // Mutable simulation refs so the 20 Hz loop stays zero-overhead and faithful to C firmware
   const telemRef = useRef<VehicleTelemetry>(createVehicleTelemetry());
@@ -927,13 +928,53 @@ export function App() {
               </p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-3 font-mono text-[10px] text-[#8E9299]">
-            <span>Swipe or ←/→ keys</span>
-            <span>·</span>
-            <span>Double-tap → P1</span>
+          <div className="flex items-center gap-3 font-mono text-[10px] text-[#8E9299]">
+            <button
+              type="button"
+              onClick={() => setShowDemoVideo(true)}
+              className="rounded-md bg-[#38BDF8]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#38BDF8] ring-1 ring-[#38BDF8]/40 hover:bg-[#38BDF8]/25 transition cursor-pointer"
+            >
+              Demo Video (21s)
+            </button>
+            <span className="hidden sm:inline">Swipe or ←/→ keys</span>
+            <span className="hidden sm:inline">·</span>
+            <span className="hidden sm:inline">Double-tap → P1</span>
           </div>
         </div>
       </header>
+
+      {showDemoVideo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setShowDemoVideo(false)}
+        >
+          <div
+            className="flex flex-col items-center gap-3 rounded-2xl border border-white/15 bg-[#0A0E14] p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex w-full items-center justify-between gap-4">
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-white">
+                UI &amp; Traffic Light Demo (21.4s)
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowDemoVideo(false)}
+                className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/80 hover:bg-white/20 cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+            <video
+              src="/assets/ui_demo.mp4"
+              controls
+              autoPlay
+              loop
+              playsInline
+              className="max-h-[75vh] rounded-xl bg-[#05070A]"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Main layout: sticky gauge on narrow viewports, viewport-locked side-by-side on desktop */}
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center lg:flex-row lg:items-center lg:justify-center lg:gap-10 lg:px-6 lg:py-4 lg:min-h-0 lg:overflow-hidden">
