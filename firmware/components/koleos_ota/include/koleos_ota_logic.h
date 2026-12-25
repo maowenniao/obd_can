@@ -19,12 +19,22 @@ extern "C" {
 #define KOLEOS_OTA_SCAN_READ_MAX 24
 #define KOLEOS_OTA_SCAN_KEEP_MAX 20
 #define KOLEOS_OTA_JSON_ESC_MAX  (KOLEOS_OTA_SSID_MAX * 6)
-#define KOLEOS_OTA_CANDIDATES_MAX 4
+#define KOLEOS_OTA_CANDIDATES_MAX 10
 
+#define KOLEOS_OTA_URL_EDGEONE \
+    "https://edgeone.gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_GHORG \
+    "https://gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
 #define KOLEOS_OTA_URL_GHFAST \
     "https://ghfast.top/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
 #define KOLEOS_OTA_URL_GHPROXY \
     "https://gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_GHNET \
+    "https://ghproxy.net/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_HKGH \
+    "https://hk.gh-proxy.org/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
+#define KOLEOS_OTA_URL_AKAMS \
+    "https://github.akams.cn/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
 #define KOLEOS_OTA_URL_GITHUB \
     "https://github.com/maowenniao/obd_can/releases/latest/download/koleos_obd_gauge.bin"
 
@@ -46,6 +56,11 @@ typedef enum {
     KOLEOS_OTA_SRC_GHPROXY,
     KOLEOS_OTA_SRC_GITHUB,
     KOLEOS_OTA_SRC_CUSTOM,
+    KOLEOS_OTA_SRC_EDGEONE,
+    KOLEOS_OTA_SRC_GHORG,
+    KOLEOS_OTA_SRC_GHNET,
+    KOLEOS_OTA_SRC_HKGH,
+    KOLEOS_OTA_SRC_AKAMS,
     KOLEOS_OTA_SRC_COUNT
 } koleos_ota_source_t;
 

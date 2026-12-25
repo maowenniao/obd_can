@@ -170,7 +170,8 @@ bool koleos_ota_transition_ok(koleos_ota_state_t from, koleos_ota_state_t to)
     case KOLEOS_OTA_DOWNLOADING:
         return to == KOLEOS_OTA_FLASHING;
     case KOLEOS_OTA_FLASHING:
-        return to == KOLEOS_OTA_REBOOTING || to == KOLEOS_OTA_DONE;
+        return to == KOLEOS_OTA_REBOOTING || to == KOLEOS_OTA_DONE ||
+               to == KOLEOS_OTA_DOWNLOADING;
     case KOLEOS_OTA_REBOOTING:
         return to == KOLEOS_OTA_DONE;
     default:
@@ -221,6 +222,11 @@ const char *koleos_ota_source_label(koleos_ota_source_t src)
     case KOLEOS_OTA_SRC_GHPROXY: return "GHPROXY";
     case KOLEOS_OTA_SRC_GITHUB: return "GITHUB";
     case KOLEOS_OTA_SRC_CUSTOM: return "CUSTOM";
+    case KOLEOS_OTA_SRC_EDGEONE: return "EDGEONE";
+    case KOLEOS_OTA_SRC_GHORG: return "GH-ORG";
+    case KOLEOS_OTA_SRC_GHNET: return "GH-NET";
+    case KOLEOS_OTA_SRC_HKGH: return "HK-PROXY";
+    case KOLEOS_OTA_SRC_AKAMS: return "AKAMS";
     default: return "AUTO";
     }
 }
@@ -286,11 +292,26 @@ size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_u
     }
 
     switch (src) {
+    case KOLEOS_OTA_SRC_EDGEONE:
+        push_candidate(out, &n, KOLEOS_OTA_URL_EDGEONE);
+        break;
+    case KOLEOS_OTA_SRC_GHORG:
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHORG);
+        break;
     case KOLEOS_OTA_SRC_GHFAST:
         push_candidate(out, &n, KOLEOS_OTA_URL_GHFAST);
         break;
     case KOLEOS_OTA_SRC_GHPROXY:
         push_candidate(out, &n, KOLEOS_OTA_URL_GHPROXY);
+        break;
+    case KOLEOS_OTA_SRC_GHNET:
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHNET);
+        break;
+    case KOLEOS_OTA_SRC_HKGH:
+        push_candidate(out, &n, KOLEOS_OTA_URL_HKGH);
+        break;
+    case KOLEOS_OTA_SRC_AKAMS:
+        push_candidate(out, &n, KOLEOS_OTA_URL_AKAMS);
         break;
     case KOLEOS_OTA_SRC_GITHUB:
         push_candidate(out, &n, gh);
@@ -308,12 +329,22 @@ size_t koleos_ota_build_candidates(koleos_ota_source_t src, const char *custom_u
         if (custom_url != NULL && koleos_ota_url_valid(custom_url) &&
             strcmp(custom_url, gh) != 0 &&
             strcmp(custom_url, KOLEOS_OTA_URL_GITHUB) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_EDGEONE) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_GHORG) != 0 &&
             strcmp(custom_url, KOLEOS_OTA_URL_GHFAST) != 0 &&
-            strcmp(custom_url, KOLEOS_OTA_URL_GHPROXY) != 0) {
+            strcmp(custom_url, KOLEOS_OTA_URL_GHPROXY) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_GHNET) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_HKGH) != 0 &&
+            strcmp(custom_url, KOLEOS_OTA_URL_AKAMS) != 0) {
             push_candidate(out, &n, custom_url);
         }
+        push_candidate(out, &n, KOLEOS_OTA_URL_EDGEONE);
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHORG);
         push_candidate(out, &n, KOLEOS_OTA_URL_GHFAST);
         push_candidate(out, &n, KOLEOS_OTA_URL_GHPROXY);
+        push_candidate(out, &n, KOLEOS_OTA_URL_GHNET);
+        push_candidate(out, &n, KOLEOS_OTA_URL_HKGH);
+        push_candidate(out, &n, KOLEOS_OTA_URL_AKAMS);
         push_candidate(out, &n, gh);
         break;
     }
