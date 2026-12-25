@@ -93,6 +93,8 @@ static char s_sta_ssid[KOLEOS_OTA_SSID_MAX + 1];
 static char s_sta_pass[KOLEOS_OTA_PASS_MAX];
 static char s_ota_url[KOLEOS_OTA_URL_MAX + 1];
 
+static void post_req(int req);
+
 static const char INDEX_HTML[] =
     "<!DOCTYPE html><html><head><meta charset='utf-8'>"
     "<meta name='viewport' content='width=device-width,initial-scale=1'>"
