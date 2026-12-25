@@ -86,6 +86,7 @@ static bool s_wifi_inited;
 static _Atomic bool s_wifi_started;
 static bool s_handlers_ready;
 static _Atomic int s_sta_retries;
+static _Atomic bool s_src_dirty;
 static char s_sta_ssid[KOLEOS_OTA_SSID_MAX + 1];
 static char s_sta_pass[KOLEOS_OTA_PASS_MAX];
 static char s_ota_url[KOLEOS_OTA_URL_MAX + 1];
@@ -562,6 +563,9 @@ static void wifi_stop_serialized(void)
 static void wifi_shutdown(void)
 {
     bool was_started = atomic_load(&s_wifi_started);
+    if (was_started && s_httpd != NULL) {
+        (void)esp_wifi_scan_stop();
+    }
     http_stop();
     atomic_store(&s_sta_connecting, false);
     if (was_started) {
@@ -909,8 +913,16 @@ static bool recv_full_body(httpd_req_t *req, char *buf, size_t total)
     return true;
 }
 
-static esp_err_t status_get(httpd_req_t *req)
+static void *ota_psram_calloc(size_t size)
 {
+    void *p = heap_caps_calloc(1, size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (p == NULL) {
+        p = calloc(1, size);
+    }
+    return p;
+}
+
+typedef struct {
     koleos_ota_snapshot_t snap;
     char rtc[24];
     char ssid[KOLEOS_OTA_SSID_MAX + 1];
@@ -918,30 +930,45 @@ static esp_err_t status_get(httpd_req_t *req)
     char esc_ssid[KOLEOS_OTA_SSID_MAX * 6 + 1];
     char esc_url[KOLEOS_OTA_URL_MAX * 6 + 1];
     char json[2048];
-    int n;
+} ota_status_buf_t;
 
-    koleos_ota_snapshot(&snap);
-    snapshot_config(ssid, sizeof(ssid), NULL, 0, url, sizeof(url));
-    if (!koleos_board_get_datetime_str(rtc, sizeof(rtc))) {
-        rtc[0] = '\0';
+static esp_err_t status_get(httpd_req_t *req)
+{
+    ota_status_buf_t *b = (ota_status_buf_t *)ota_psram_calloc(sizeof(*b));
+    int n;
+    esp_err_t err;
+
+    if (b == NULL) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Out of memory");
+        return ESP_ERR_NO_MEM;
     }
-    if (!koleos_ota_json_escape(ssid, esc_ssid, sizeof(esc_ssid)) ||
-        !koleos_ota_json_escape(url, esc_url, sizeof(esc_url))) {
+
+    koleos_ota_snapshot(&b->snap);
+    snapshot_config(b->ssid, sizeof(b->ssid), NULL, 0, b->url, sizeof(b->url));
+    if (!koleos_board_get_datetime_str(b->rtc, sizeof(b->rtc))) {
+        b->rtc[0] = '\0';
+    }
+    if (!koleos_ota_json_escape(b->ssid, b->esc_ssid, sizeof(b->esc_ssid)) ||
+        !koleos_ota_json_escape(b->url, b->esc_url, sizeof(b->esc_url))) {
+        free(b);
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Encode failed");
         return ESP_FAIL;
     }
-    n = snprintf(json, sizeof(json),
+    n = snprintf(b->json, sizeof(b->json),
                  "{\"state\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"progress\":%u,"
                  "\"sta_ssid\":\"%s\",\"url\":\"%s\",\"src\":%d,\"src_label\":\"%s\",\"rtc\":\"%s\"}",
-                 koleos_ota_state_label(snap.state), snap.version, snap.slot,
-                 (unsigned)snap.progress, esc_ssid, esc_url,
-                 (int)snap.source, koleos_ota_source_label(snap.source), rtc);
-    if (n < 0 || n >= (int)sizeof(json)) {
+                 koleos_ota_state_label(b->snap.state), b->snap.version, b->snap.slot,
+                 (unsigned)b->snap.progress, b->esc_ssid, b->esc_url,
+                 (int)b->snap.source, koleos_ota_source_label(b->snap.source), b->rtc);
+    if (n < 0 || n >= (int)sizeof(b->json)) {
+        free(b);
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Encode failed");
         return ESP_FAIL;
     }
     httpd_resp_set_type(req, "application/json");
-    return httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
+    err = httpd_resp_send(req, b->json, HTTPD_RESP_USE_STRLEN);
+    free(b);
+    return err;
 }
 
 static esp_err_t time_post(httpd_req_t *req)
@@ -983,42 +1010,53 @@ static esp_err_t time_post(httpd_req_t *req)
     return httpd_resp_send(req, resp, HTTPD_RESP_USE_STRLEN);
 }
 
-static esp_err_t config_post(httpd_req_t *req)
-{
+typedef struct {
     char body[1024];
     char ssid[KOLEOS_OTA_SSID_MAX + 1];
     char pass[KOLEOS_OTA_PASS_MAX];
     char url[KOLEOS_OTA_URL_MAX + 1];
     char src_buf[8];
+} ota_config_buf_t;
+
+static esp_err_t config_post(httpd_req_t *req)
+{
     bool has_src = false;
     koleos_ota_source_t src = KOLEOS_OTA_SRC_AUTO;
-    if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
+    if (req->content_len <= 0 || req->content_len >= 1024) {
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad config");
         return ESP_FAIL;
     }
-    if (!recv_full_body(req, body, (size_t)req->content_len)) {
+    ota_config_buf_t *b = (ota_config_buf_t *)ota_psram_calloc(sizeof(*b));
+    if (b == NULL) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Out of memory");
+        return ESP_ERR_NO_MEM;
+    }
+    if (!recv_full_body(req, b->body, (size_t)req->content_len)) {
+        free(b);
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Recv failed");
         return ESP_FAIL;
     }
-    ssid[0] = pass[0] = url[0] = src_buf[0] = '\0';
-    (void)form_get(body, "ssid", ssid, sizeof(ssid));
-    (void)form_get(body, "pass", pass, sizeof(pass));
-    (void)form_get(body, "url", url, sizeof(url));
-    if (form_get(body, "src", src_buf, sizeof(src_buf)) && src_buf[0] != '\0') {
+    (void)form_get(b->body, "ssid", b->ssid, sizeof(b->ssid));
+    (void)form_get(b->body, "pass", b->pass, sizeof(b->pass));
+    (void)form_get(b->body, "url", b->url, sizeof(b->url));
+    if (form_get(b->body, "src", b->src_buf, sizeof(b->src_buf)) && b->src_buf[0] != '\0') {
         char *end = NULL;
-        long parsed = strtol(src_buf, &end, 10);
-        if (end != src_buf && *end == '\0' && koleos_ota_source_valid((int)parsed)) {
+        long parsed = strtol(b->src_buf, &end, 10);
+        if (end != b->src_buf && *end == '\0' && koleos_ota_source_valid((int)parsed)) {
             has_src = true;
             src = (koleos_ota_source_t)parsed;
         }
     }
-    if ((ssid[0] != '\0' && !koleos_ota_ssid_valid(ssid)) ||
-        !koleos_ota_sta_password_valid(pass) ||
-        (url[0] != '\0' && !koleos_ota_url_valid(url))) {
+    if ((b->ssid[0] != '\0' && !koleos_ota_ssid_valid(b->ssid)) ||
+        !koleos_ota_sta_password_valid(b->pass) ||
+        (b->url[0] != '\0' && !koleos_ota_url_valid(b->url))) {
+        free(b);
         httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid config");
         return ESP_FAIL;
     }
-    if (!save_config(ssid, pass, url, has_src, src)) {
+    bool saved = save_config(b->ssid, b->pass, b->url, has_src, src);
+    free(b);
+    if (!saved) {
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "NVS save failed");
         return ESP_FAIL;
     }
@@ -1069,7 +1107,7 @@ static esp_err_t scan_get(httpd_req_t *req)
         return scan_busy(req);
     }
     if (s_scan_mux == NULL ||
-        xSemaphoreTake(s_scan_mux, pdMS_TO_TICKS(KOLEOS_OTA_SCAN_WAIT_MS)) != pdTRUE) {
+        xSemaphoreTake(s_scan_mux, pdMS_TO_TICKS(2000)) != pdTRUE) {
         return scan_busy(req);
     }
     if (atomic_load(&s_flashing) || !atomic_load(&s_wifi_started)) {
@@ -1191,7 +1229,7 @@ static bool http_start(void)
     httpd_uri_t time_uri = {.uri = "/time", .method = HTTP_POST, .handler = time_post};
 
     cfg.server_port = 80;
-    cfg.stack_size = 10240;
+    cfg.stack_size = 8192;
     cfg.recv_wait_timeout = 30;
     cfg.send_wait_timeout = 30;
     cfg.lru_purge_enable = true;
@@ -1346,6 +1384,9 @@ static bool start_sta_ex(uint32_t timeout_ms, bool set_err_status)
     char pass[KOLEOS_OTA_PASS_MAX];
     EventBits_t bits;
 
+    if (atomic_exchange(&s_src_dirty, false)) {
+        (void)save_source_nvs((koleos_ota_source_t)atomic_load(&s_ota_source));
+    }
     load_config();
     snapshot_config(ssid, sizeof(ssid), pass, sizeof(pass), NULL, 0);
     if (!koleos_ota_ssid_valid(ssid)) {
@@ -1659,6 +1700,9 @@ static void worker_task(void *arg)
     while (1) {
         int req;
         (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(200));
+        if (atomic_exchange(&s_src_dirty, false)) {
+            (void)save_source_nvs((koleos_ota_source_t)atomic_load(&s_ota_source));
+        }
         req = atomic_exchange(&s_req, KOLEOS_OTA_REQ_NONE);
         if (req == KOLEOS_OTA_REQ_NONE) {
             continue;
@@ -1674,6 +1718,9 @@ static void worker_task(void *arg)
             atomic_load(&s_state) != (int)KOLEOS_OTA_ERROR &&
             atomic_load(&s_state) != (int)KOLEOS_OTA_DONE) {
             do_stop();
+        }
+        if (atomic_load(&s_req) == KOLEOS_OTA_REQ_STOP) {
+            continue;
         }
         atomic_store(&s_abort, false);
         load_config();
@@ -1773,6 +1820,7 @@ bool koleos_ota_init(void)
     atomic_store(&s_flashing, false);
     atomic_store(&s_abort, false);
     atomic_store(&s_sta_connecting, false);
+    atomic_store(&s_src_dirty, false);
     atomic_store(&s_req, KOLEOS_OTA_REQ_NONE);
     atomic_store(&s_state, (int)KOLEOS_OTA_IDLE);
     (void)nvs_init_once();
@@ -1827,7 +1875,12 @@ void koleos_ota_set_source(koleos_ota_source_t src)
     }
     apply_source_local(src);
     if (atomic_load(&s_inited)) {
-        (void)save_source_nvs(src);
+        /* Never write NVS from the LVGL task whose stack resides in PSRAM;
+         * flush on the internal-DRAM OTA worker task instead. */
+        atomic_store(&s_src_dirty, true);
+        if (s_worker != NULL) {
+            xTaskNotifyGive(s_worker);
+        }
     }
 }
 
@@ -1850,11 +1903,17 @@ static void post_req(int req)
 
 void koleos_ota_request_start_ap(void)
 {
+    if (atomic_load(&s_active)) {
+        return;
+    }
     post_req(KOLEOS_OTA_REQ_AP);
 }
 
 void koleos_ota_request_start_url(void)
 {
+    if (atomic_load(&s_active)) {
+        return;
+    }
     post_req(KOLEOS_OTA_REQ_URL);
 }
 

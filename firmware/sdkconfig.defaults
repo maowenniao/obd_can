@@ -11,11 +11,10 @@ CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
 CONFIG_SPIRAM_SPEED_80M=y
 CONFIG_SPIRAM_USE_MALLOC=y
-# Route medium/large heap allocations (>512 B, including LVGL/network buffers)
+# Route medium/large heap allocations (>256 B, including LVGL/network buffers)
 # to 8 MB Octal PSRAM and strictly protect a 128 KB internal DMA pool so
-# spicommon_dma_setup_priv_buffer() can always allocate CO5300 QSPI 46,600 B
-# TX bounce buffers without fragmentation/OOM.
-CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=512
+# Wi-Fi/BLE/SPI peripherals do not fragment or exhaust internal SRAM.
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=256
 CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=131072
 CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
 CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=y
@@ -51,6 +50,18 @@ CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+# Route mbedTLS handshake and RX/TX buffers (~40-60 KB) to Octal PSRAM to
+# avoid MBEDTLS_ERR_SSL_ALLOC_FAILED (-0x008DE) when Wi-Fi + BLE are active.
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+# Reclaim ~50 KB of internal SRAM/DMA from Wi-Fi/LwIP when running alongside
+# NimBLE BLE and CO5300 QSPI display.
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=4
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_RX_BA_WIN=4
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+CONFIG_LWIP_IRAM_OPTIMIZATION=n
 # Production CAN build: demo/simulation generator disabled by default.
 # CONFIG_KOLEOS_DEMO_MODE is not set
 # ESP-IDF 5.5+ deprecated the legacy TWAI driver (driver/twai.h) in favour of

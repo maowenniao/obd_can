@@ -22,6 +22,7 @@ static const char *TAG = "koleos_board";
 
 static _Atomic bool s_display_ready;
 static _Atomic uint8_t s_brightness = 0xFF;
+static void *s_dma_draw_buf;
 static pcf85063a_dev_t s_rtc;
 static _Atomic bool s_rtc_ready;
 static SemaphoreHandle_t s_rtc_mux;
@@ -673,6 +674,33 @@ bool koleos_board_init(void)
         koleos_board_unlock();
         return false;
     }
+
+    /* Waveshare BSP 3.0.1 puts LVGL's 466x50x2 = 46,600 B draw strip in
+     * PSRAM, forcing panel_io_spi_tx_color() to dynamically allocate a 46.6 KB
+     * contiguous internal DMA bounce buffer on every flush. Once Wi-Fi and BLE
+     * reserve internal RAM, that dynamic alloc fails with ESP_ERR_NO_MEM.
+     * Switch LVGL to a fixed 16-line (14,912 B) internal DMA strip allocated
+     * once at boot so QSPI sends directly from DMA SRAM with zero runtime
+     * bounce-buffer allocation. */
+    lv_disp_t *lv_disp = lv_disp_get_default();
+    if (lv_disp && lv_disp->driver && lv_disp->driver->draw_buf &&
+        lv_disp->driver->hor_res > 0) {
+        const uint32_t strip_lines = 16u;
+        const uint32_t px_cnt = (uint32_t)lv_disp->driver->hor_res * strip_lines;
+        if (s_dma_draw_buf == NULL) {
+            s_dma_draw_buf = heap_caps_calloc(px_cnt, sizeof(lv_color_t),
+                                              MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
+        }
+        if (s_dma_draw_buf != NULL) {
+            lv_disp_draw_buf_init(lv_disp->driver->draw_buf, s_dma_draw_buf, NULL, px_cnt);
+            ESP_LOGI(TAG, "LVGL internal DMA strip: %ux%u (%u B)",
+                     (unsigned)lv_disp->driver->hor_res, (unsigned)strip_lines,
+                     (unsigned)(px_cnt * sizeof(lv_color_t)));
+        } else {
+            ESP_LOGW(TAG, "LVGL internal DMA strip alloc failed; using BSP buffer");
+        }
+    }
+
     /* Replace LVGL default theme white screen with black and keep brightness
      * at 0 until koleos_ui_init() populates the boot overlay cleanly. */
     {
@@ -692,7 +720,6 @@ bool koleos_board_init(void)
     koleos_board_set_brightness(0);
 
     /* 30 ms touch/refresh periods make the tileview trail the finger. */
-    lv_disp_t *lv_disp = lv_disp_get_default();
     if (lv_disp && lv_disp->refr_timer) {
         lv_timer_set_period(lv_disp->refr_timer, 10);
     }
@@ -739,7 +766,7 @@ bool koleos_board_init(void)
                 vSemaphoreDelete(s_spk_mux);
                 s_spk_mux = NULL;
             }
-        } else if (xTaskCreate(chime_task, "chime", 6144, NULL, 4, NULL) != pdPASS) {
+        } else if (xTaskCreate(chime_task, "chime", 4096, NULL, 4, NULL) != pdPASS) {
             ESP_LOGW(TAG, "ES8311 chime task create failed");
         } else {
             ESP_LOGI(TAG, "ES8311 speaker ready");

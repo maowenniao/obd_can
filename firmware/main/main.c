@@ -141,10 +141,10 @@ static void ui_task(void *arg)
             koleos_fsm_on_can(&s_fsm, t);
         }
         (void)last_can_seen_ms;
-        koleos_ota_snapshot_t ota_pre;
-        koleos_ota_snapshot(&ota_pre);
-        bool ota_suppress_tl = (ota_pre.state == KOLEOS_OTA_FLASHING ||
-                                ota_pre.state == KOLEOS_OTA_REBOOTING);
+        koleos_ota_snapshot_t ota;
+        koleos_ota_snapshot(&ota);
+        bool ota_suppress_tl = (ota.state == KOLEOS_OTA_FLASHING ||
+                                ota.state == KOLEOS_OTA_REBOOTING);
         koleos_tl_view_t tl;
         koleos_ble_tick(t, ota_suppress_tl, &tl);
 
@@ -167,7 +167,7 @@ static void ui_task(void *arg)
             prev_tl_sec = 0u;
         }
 
-        koleos_fsm_set_sleep_hold(&s_fsm, ota_pre.active || tl.preempt);
+        koleos_fsm_set_sleep_hold(&s_fsm, ota.active || tl.preempt);
         koleos_fsm_tick(&s_fsm, t);
 
         /* Double safeguard: when the vehicle shuts off (SUMMARY/FADE/SLEEP),
@@ -231,7 +231,6 @@ static void ui_task(void *arg)
         }
         was_engine_off = engine_off;
 
-        koleos_ota_snapshot_t ota;
         koleos_ota_snapshot(&ota);
 
         if (!s_input_busy && koleos_board_lock()) {
