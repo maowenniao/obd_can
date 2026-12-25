@@ -67,14 +67,28 @@ static void save_stats_nvs(bool force)
 
 static void enter_deep_sleep(void)
 {
-    ESP_LOGI(TAG, "Preparing deep sleep, wake on GPIO %d CAN RX", KOLEOS_PIN_TWAI_RX);
+    ESP_LOGI(TAG, "Preparing deep sleep, wake on GPIO %d CAN RX or GPIO %d Touch INT",
+             KOLEOS_PIN_TWAI_RX, KOLEOS_PIN_TP_INT);
     save_stats_nvs(false);
     koleos_can_stop();
     koleos_board_pmu_prepare_sleep();
+
+    /* Configure GPIO 18 (CAN RX) as input with pullup */
     gpio_reset_pin((gpio_num_t)KOLEOS_PIN_TWAI_RX);
     gpio_set_direction((gpio_num_t)KOLEOS_PIN_TWAI_RX, GPIO_MODE_INPUT);
     gpio_pullup_en((gpio_num_t)KOLEOS_PIN_TWAI_RX);
-    ESP_ERROR_CHECK(esp_sleep_enable_ext0_wakeup((gpio_num_t)KOLEOS_PIN_TWAI_RX, 0));
+
+    /* Configure GPIO 11 (TP_INT) as input with pullup */
+    gpio_reset_pin((gpio_num_t)KOLEOS_PIN_TP_INT);
+    gpio_set_direction((gpio_num_t)KOLEOS_PIN_TP_INT, GPIO_MODE_INPUT);
+    gpio_pullup_en((gpio_num_t)KOLEOS_PIN_TP_INT);
+
+    /* Use EXT1 wakeup on ESP32-S3 to support multiple RTC GPIOs:
+     * GPIO 18 (CAN RX low level when vehicle ignition turns on / CAN frames arrive)
+     * and GPIO 11 (Touch panel interrupt active low when tapped).
+     * ESP32-S3 supports ESP_EXT1_WAKEUP_ANY_LOW. */
+    uint64_t pin_mask = (1ULL << KOLEOS_PIN_TWAI_RX) | (1ULL << KOLEOS_PIN_TP_INT);
+    ESP_ERROR_CHECK(esp_sleep_enable_ext1_wakeup_io(pin_mask, ESP_EXT1_WAKEUP_ANY_LOW));
     esp_deep_sleep_start();
 }
 
@@ -167,7 +181,7 @@ static void ui_task(void *arg)
             prev_tl_sec = 0u;
         }
 
-        koleos_fsm_set_sleep_hold(&s_fsm, ota.active || tl.preempt);
+        koleos_fsm_set_sleep_hold(&s_fsm, ota.active || ota.wifi_on || tl.preempt);
         koleos_fsm_tick(&s_fsm, t);
 
         /* Double safeguard: when the vehicle shuts off (SUMMARY/FADE/SLEEP),
