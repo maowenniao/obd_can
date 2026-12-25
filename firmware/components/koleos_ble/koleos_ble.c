@@ -12,7 +12,8 @@ static const char *TAG = "koleos_ble";
 
 static SemaphoreHandle_t s_mux;
 static koleos_tl_state_t s_tl;
-static bool s_connected;
+static _Atomic bool s_connected;
+static _Atomic bool s_disconnect_pending;
 
 static uint32_t now_ms_u32(void)
 {
@@ -76,11 +77,13 @@ static int gatt_access_cb(uint16_t conn_handle, uint16_t attr_handle,
         koleos_tl_packet_t pkt;
         if (koleos_tl_parse_packet(buf, rx_len, &pkt)) {
             uint32_t t = now_ms_u32();
-            if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
+            if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) == pdTRUE) {
                 koleos_tl_apply_packet(&s_tl, &pkt, t);
                 xSemaphoreGive(s_mux);
+                return 0;
             }
-            return 0;
+            ESP_LOGW(TAG, "BLE write mutex timeout");
+            return BLE_ATT_ERR_UNLIKELY;
         }
         ESP_LOGW(TAG, "Ignored invalid traffic packet (%u bytes)", (unsigned)rx_len);
         return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
@@ -90,10 +93,12 @@ static int gatt_access_cb(uint16_t conn_handle, uint16_t attr_handle,
         char status[64];
         koleos_tl_view_t view;
         memset(&view, 0, sizeof(view));
-        if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
-            koleos_tl_tick(&s_tl, now_ms_u32(), false, s_connected, &view);
-            xSemaphoreGive(s_mux);
+        if (s_mux == NULL || xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) != pdTRUE) {
+            ESP_LOGW(TAG, "BLE read mutex timeout");
+            return BLE_ATT_ERR_UNLIKELY;
         }
+        koleos_tl_tick(&s_tl, now_ms_u32(), false, atomic_load(&s_connected), &view);
+        xSemaphoreGive(s_mux);
         int n = snprintf(status, sizeof(status), "%s:%u",
                          koleos_tl_phase_label(view.phase),
                          (unsigned)view.remaining_sec);
@@ -136,12 +141,8 @@ static int gap_event_cb(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_CONNECT:
         if (event->connect.status == 0) {
             s_conn_handle = event->connect.conn_handle;
-            if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) == pdTRUE) {
-                s_connected = true;
-                xSemaphoreGive(s_mux);
-            } else {
-                ESP_LOGW(TAG, "BLE connect mutex timeout");
-            }
+            atomic_store(&s_disconnect_pending, false);
+            atomic_store(&s_connected, true);
             ESP_LOGI(TAG, "Phone BLE connected (handle=%u)", (unsigned)s_conn_handle);
         } else {
             start_advertising();
@@ -150,12 +151,14 @@ static int gap_event_cb(struct ble_gap_event *event, void *arg)
 
     case BLE_GAP_EVENT_DISCONNECT:
         s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
-        if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(100)) == pdTRUE) {
-            s_connected = false;
+        atomic_store(&s_connected, false);
+        if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(200)) == pdTRUE) {
+            atomic_store(&s_disconnect_pending, false);
             koleos_tl_on_disconnect(&s_tl);
             xSemaphoreGive(s_mux);
         } else {
-            ESP_LOGW(TAG, "BLE disconnect mutex timeout");
+            atomic_store(&s_disconnect_pending, true);
+            ESP_LOGW(TAG, "BLE disconnect cleanup deferred");
         }
         ESP_LOGI(TAG, "Phone BLE disconnected; resuming advertising");
         start_advertising();
@@ -250,7 +253,8 @@ bool koleos_ble_init(void)
         }
     }
     koleos_tl_init(&s_tl);
-    s_connected = false;
+    atomic_store(&s_connected, false);
+    atomic_store(&s_disconnect_pending, false);
 
     esp_err_t err = nimble_port_init();
     if (err != ESP_OK) {
@@ -294,7 +298,8 @@ bool koleos_ble_init(void)
         s_mux = xSemaphoreCreateMutex();
     }
     koleos_tl_init(&s_tl);
-    s_connected = false;
+    atomic_store(&s_connected, false);
+    atomic_store(&s_disconnect_pending, false);
     ESP_LOGW(TAG, "BLE disabled in sdkconfig (ESP32-S2 has no BT hardware)");
     return false;
 }
@@ -304,7 +309,10 @@ bool koleos_ble_init(void)
 void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *out)
 {
     if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(10)) == pdTRUE) {
-        koleos_tl_tick(&s_tl, now_ms, suppress_preempt, s_connected, out);
+        if (atomic_exchange(&s_disconnect_pending, false)) {
+            koleos_tl_on_disconnect(&s_tl);
+        }
+        koleos_tl_tick(&s_tl, now_ms, suppress_preempt, atomic_load(&s_connected), out);
         xSemaphoreGive(s_mux);
     } else if (out != NULL) {
         memset(out, 0, sizeof(*out));
@@ -321,10 +329,5 @@ void koleos_ble_dismiss_alert(void)
 
 bool koleos_ble_is_connected(void)
 {
-    bool c = false;
-    if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(10)) == pdTRUE) {
-        c = s_connected;
-        xSemaphoreGive(s_mux);
-    }
-    return c;
+    return atomic_load(&s_connected);
 }

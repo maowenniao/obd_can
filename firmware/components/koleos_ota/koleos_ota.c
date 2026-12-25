@@ -70,6 +70,7 @@ static _Atomic bool s_inited;
 static _Atomic bool s_active;
 static _Atomic bool s_flashing;
 static _Atomic bool s_abort;
+static _Atomic bool s_stop_pending;
 static _Atomic bool s_sta_connecting;
 static _Atomic bool s_sntp_synced;
 static _Atomic int s_req;
@@ -1180,12 +1181,11 @@ static esp_err_t scan_get(httpd_req_t *req)
         return atomic_load(&s_flashing) ? scan_busy(req) : scan_fail(req);
     }
 
-    wifi_ap_record_t *scan_records = (wifi_ap_record_t *)heap_caps_calloc(
-        KOLEOS_OTA_SCAN_READ_MAX, sizeof(wifi_ap_record_t), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-    koleos_ota_scan_ap_t *scan_aps = (koleos_ota_scan_ap_t *)heap_caps_calloc(
-        KOLEOS_OTA_SCAN_READ_MAX, sizeof(koleos_ota_scan_ap_t), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-    char *scan_json = (char *)heap_caps_calloc(
-        KOLEOS_OTA_SCAN_JSON_MAX, 1, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    wifi_ap_record_t *scan_records = (wifi_ap_record_t *)ota_psram_calloc(
+        (size_t)KOLEOS_OTA_SCAN_READ_MAX * sizeof(wifi_ap_record_t));
+    koleos_ota_scan_ap_t *scan_aps = (koleos_ota_scan_ap_t *)ota_psram_calloc(
+        (size_t)KOLEOS_OTA_SCAN_READ_MAX * sizeof(koleos_ota_scan_ap_t));
+    char *scan_json = (char *)ota_psram_calloc(KOLEOS_OTA_SCAN_JSON_MAX);
     if (scan_records == NULL || scan_aps == NULL || scan_json == NULL) {
         free(scan_records);
         free(scan_aps);
@@ -1274,9 +1274,14 @@ static esp_err_t ota_post(httpd_req_t *req)
     err = ota_write_stream(req, multipart, boundary);
     atomic_store(&s_flashing, false);
     if (err != ESP_OK) {
+        if (atomic_exchange(&s_stop_pending, false)) {
+            post_req(KOLEOS_OTA_REQ_STOP);
+        }
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "OTA failed");
         return ESP_FAIL;
     }
+    atomic_store(&s_stop_pending, false);
+    atomic_store(&s_abort, false);
     httpd_resp_set_type(req, "text/plain");
     err = httpd_resp_send(req, "OK", HTTPD_RESP_USE_STRLEN);
     schedule_reboot();
@@ -1586,6 +1591,7 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
         return false;
     }
 
+    bool flashing_marked = false;
     while (!atomic_load(&s_abort)) {
         int image_size;
         int read_len;
@@ -1599,7 +1605,7 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
                 last_pct = pct;
             }
         }
-        if (read_len > 0) {
+        if (read_len > 0 && !flashing_marked) {
             if (total > 1) {
                 snprintf(info, sizeof(info), "[%u/%u] Flash %.20s", (unsigned)(idx + 1),
                          (unsigned)total, host);
@@ -1608,6 +1614,7 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
             }
             set_status(KOLEOS_OTA_FLASHING, "FLASHING", info);
             atomic_store(&s_flashing, true);
+            flashing_marked = true;
         }
         if (err == ESP_ERR_HTTPS_OTA_IN_PROGRESS) {
             continue;
@@ -1734,7 +1741,7 @@ static void fill_identity_locked(void)
                              s_snap.slot, sizeof(s_snap.slot));
 }
 
-static void do_stop(void)
+static bool do_stop(void)
 {
     int waited_ms = 0;
     atomic_store(&s_abort, true);
@@ -1743,10 +1750,11 @@ static void do_stop(void)
         waited_ms += 50;
     }
     if (atomic_load(&s_flashing)) {
-        ESP_LOGW(TAG, "Flash still busy; leaving OTA session up");
-        atomic_store(&s_abort, false);
-        return;
+        ESP_LOGW(TAG, "Flash still busy; deferring OTA stop");
+        atomic_store(&s_stop_pending, true);
+        return false;
     }
+    atomic_store(&s_stop_pending, false);
     wifi_shutdown();
     set_progress(0);
     set_status(KOLEOS_OTA_IDLE, "IDLE", "Wi-Fi off");
@@ -1756,6 +1764,7 @@ static void do_stop(void)
         xSemaphoreGive(s_mux);
     }
     atomic_store(&s_abort, false);
+    return true;
 }
 
 static void worker_task(void *arg)
@@ -1770,7 +1779,7 @@ static void worker_task(void *arg)
             continue;
         }
         if (req == KOLEOS_OTA_REQ_STOP) {
-            do_stop();
+            (void)do_stop();
             continue;
         }
         if (atomic_load(&s_state) == (int)KOLEOS_OTA_REBOOTING) {
@@ -1779,12 +1788,15 @@ static void worker_task(void *arg)
         if (atomic_load(&s_state) != (int)KOLEOS_OTA_IDLE &&
             atomic_load(&s_state) != (int)KOLEOS_OTA_ERROR &&
             atomic_load(&s_state) != (int)KOLEOS_OTA_DONE) {
-            do_stop();
+            if (!do_stop()) {
+                continue;
+            }
         }
         if (atomic_load(&s_req) == KOLEOS_OTA_REQ_STOP) {
             continue;
         }
         atomic_store(&s_abort, false);
+        atomic_store(&s_stop_pending, false);
         load_config();
         set_progress(0);
         set_status(KOLEOS_OTA_STARTING, "STARTING", "Starting Wi-Fi");
@@ -1894,10 +1906,18 @@ bool koleos_ota_init(void)
     atomic_store(&s_active, false);
     atomic_store(&s_flashing, false);
     atomic_store(&s_abort, false);
+    atomic_store(&s_stop_pending, false);
     atomic_store(&s_sta_connecting, false);
     atomic_store(&s_src_dirty, false);
     atomic_store(&s_req, KOLEOS_OTA_REQ_NONE);
     atomic_store(&s_state, (int)KOLEOS_OTA_IDLE);
+    if (s_reboot_timer == NULL) {
+        const esp_timer_create_args_t args = {
+            .callback = reboot_cb,
+            .name = "ota_reboot",
+        };
+        (void)esp_timer_create(&args, &s_reboot_timer);
+    }
     (void)nvs_init_once();
     load_config();
 

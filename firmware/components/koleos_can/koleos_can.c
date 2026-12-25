@@ -347,6 +347,7 @@ bool koleos_can_start(void)
     atomic_store(&s_running, true);
     if (xTaskCreatePinnedToCore(rx_task, "twai_rx", 4096, NULL, 10, &s_rx_task, 0) != pdPASS) {
         ESP_LOGE(TAG, "TWAI RX task create failed");
+        s_rx_task = NULL;
         atomic_store(&s_running, false);
         twai_stop();
         twai_driver_uninstall();
@@ -354,12 +355,10 @@ bool koleos_can_start(void)
     }
     if (xTaskCreatePinnedToCore(uds_task, "uds_sched", 4096, NULL, 8, &s_uds_task, 0) != pdPASS) {
         ESP_LOGE(TAG, "UDS task create failed");
+        s_uds_task = NULL;
         atomic_store(&s_running, false);
-        if (s_rx_task) {
-            /* RX task will exit on the next receive timeout. */
-        }
         EventBits_t rx_bits = xEventGroupWaitBits(s_exit_evt, KOLEOS_CAN_RX_EXIT_BIT, pdTRUE, pdTRUE,
-                                                  pdMS_TO_TICKS(KOLEOS_CAN_STOP_WAIT_MS));
+                                                  pdMS_TO_TICKS(1000));
         if (rx_bits & KOLEOS_CAN_RX_EXIT_BIT) {
             twai_stop();
             twai_driver_uninstall();
