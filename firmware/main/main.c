@@ -8,6 +8,7 @@
 #include "koleos_ui.h"
 
 #include "driver/gpio.h"
+#include "driver/rtc_io.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_ota_ops.h"
@@ -65,30 +66,56 @@ static void save_stats_nvs(bool force)
     nvs_close(h);
 }
 
+static void configure_rtc_wake_input(gpio_num_t pin)
+{
+    rtc_gpio_init(pin);
+    rtc_gpio_set_direction(pin, RTC_GPIO_MODE_INPUT_ONLY);
+    rtc_gpio_pullup_en(pin);
+    rtc_gpio_pulldown_dis(pin);
+}
+
+static uint64_t arm_wake_pin_if_high(gpio_num_t pin, const char *name)
+{
+    if (rtc_gpio_get_level(pin) == 1) {
+        ESP_LOGI(TAG, "Deep sleep wake armed on GPIO %d (%s)", (int)pin, name);
+        return 1ULL << (uint32_t)pin;
+    }
+    ESP_LOGW(TAG, "Skipping GPIO %d (%s) wake: pin reads LOW before sleep", (int)pin, name);
+    return 0;
+}
+
 static void enter_deep_sleep(void)
 {
-    ESP_LOGI(TAG, "Preparing deep sleep, wake on GPIO %d CAN RX or GPIO %d Touch INT",
-             KOLEOS_PIN_TWAI_RX, KOLEOS_PIN_TP_INT);
+    const gpio_num_t can_rx = (gpio_num_t)KOLEOS_PIN_TWAI_RX;
+    const gpio_num_t tp_int = (gpio_num_t)KOLEOS_PIN_TP_INT;
+
+    ESP_LOGI(TAG, "Preparing deep sleep, EXT1 dual wake: GPIO %d (CAN RX) + GPIO %d (Touch INT)",
+             (int)can_rx, (int)tp_int);
     save_stats_nvs(false);
     koleos_can_stop();
+#if !CONFIG_KOLEOS_DEMO_MODE
+    if (koleos_can_log_has_data()) {
+        char dt[32] = {0};
+        (void)koleos_board_get_datetime_str(dt, sizeof(dt));
+        (void)koleos_can_log_flush_sd(dt, true);
+    }
+#endif
     koleos_board_pmu_prepare_sleep();
 
-    /* Configure GPIO 18 (CAN RX) as input with pullup */
-    gpio_reset_pin((gpio_num_t)KOLEOS_PIN_TWAI_RX);
-    gpio_set_direction((gpio_num_t)KOLEOS_PIN_TWAI_RX, GPIO_MODE_INPUT);
-    gpio_pullup_en((gpio_num_t)KOLEOS_PIN_TWAI_RX);
+    configure_rtc_wake_input(can_rx);
+    configure_rtc_wake_input(tp_int);
+    vTaskDelay(pdMS_TO_TICKS(5));
 
-    /* Configure GPIO 11 (TP_INT) as input with pullup */
-    gpio_reset_pin((gpio_num_t)KOLEOS_PIN_TP_INT);
-    gpio_set_direction((gpio_num_t)KOLEOS_PIN_TP_INT, GPIO_MODE_INPUT);
-    gpio_pullup_en((gpio_num_t)KOLEOS_PIN_TP_INT);
+    uint64_t pin_mask = 0;
+    pin_mask |= arm_wake_pin_if_high(can_rx, "CAN RX");
+    pin_mask |= arm_wake_pin_if_high(tp_int, "Touch INT");
 
-    /* Use EXT1 wakeup on ESP32-S3 to support multiple RTC GPIOs:
-     * GPIO 18 (CAN RX low level when vehicle ignition turns on / CAN frames arrive)
-     * and GPIO 11 (Touch panel interrupt active low when tapped).
-     * ESP32-S3 supports ESP_EXT1_WAKEUP_ANY_LOW. */
-    uint64_t pin_mask = (1ULL << KOLEOS_PIN_TWAI_RX) | (1ULL << KOLEOS_PIN_TP_INT);
-    ESP_ERROR_CHECK(esp_sleep_enable_ext1_wakeup_io(pin_mask, ESP_EXT1_WAKEUP_ANY_LOW));
+    if (pin_mask != 0) {
+        ESP_ERROR_CHECK(esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_ON));
+        ESP_ERROR_CHECK(esp_sleep_enable_ext1_wakeup_io(pin_mask, ESP_EXT1_WAKEUP_ANY_LOW));
+    } else {
+        ESP_LOGW(TAG, "No EXT1 wake pins idle HIGH; sleeping without EXT1 wake");
+    }
     esp_deep_sleep_start();
 }
 
@@ -102,6 +129,11 @@ static void ui_task(void *arg)
     }
     koleos_ui_init();
     koleos_board_unlock();
+#if !CONFIG_KOLEOS_DEMO_MODE
+    if (koleos_board_sd_detected()) {
+        koleos_can_log_enable();
+    }
+#endif
     ESP_LOGI(TAG, "UI ready; internal DMA free=%u largest=%u",
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL),
              (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL));
@@ -246,6 +278,14 @@ static void ui_task(void *arg)
         was_engine_off = engine_off;
 
         koleos_ota_snapshot(&ota);
+
+#if !CONFIG_KOLEOS_DEMO_MODE
+        if (!s_input_busy && !ota.active && !ota.wifi_on && koleos_can_log_ready()) {
+            char dt[32] = {0};
+            (void)koleos_board_get_datetime_str(dt, sizeof(dt));
+            (void)koleos_can_log_flush_sd(dt, false);
+        }
+#endif
 
         if (!s_input_busy && koleos_board_lock()) {
             s_input_busy = koleos_ui_input_busy();

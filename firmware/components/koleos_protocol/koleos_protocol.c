@@ -271,13 +271,19 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         t->fuel_rate_lph.valid = false;
         return true;
 
-    case KOLEOS_ID_ODOMETER:
+    case KOLEOS_ID_ODOMETER: {
         if (dlc < 3) {
             return false;
         }
+        uint32_t km = ((uint32_t)data[0] << 16) | ((uint32_t)data[1] << 8) | data[2];
+        if (km == 0xFFFFFFu) {
+            return false;
+        }
         t->odometer_km.valid = true;
-        t->odometer_km.value = ((uint32_t)data[0] << 16) | ((uint32_t)data[1] << 8) | data[2];
+        t->odometer_km.value = km;
+        t->passive_odo_us = now;
         return true;
+    }
 
     case KOLEOS_ID_FUEL:
         if (!extract_bits(data, dlc, 4, 1, 7, &raw)) {
@@ -622,6 +628,26 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
         return false;
     }
 
+    if (rsp_id == KOLEOS_UDS_CLUSTER_RSP) {
+        if (did == KOLEOS_DID_CLUSTER_ODO) {
+            if (payload_len < 3) {
+                return false;
+            }
+            uint32_t km = ((uint32_t)payload[0] << 16) |
+                          ((uint32_t)payload[1] << 8) |
+                          (uint32_t)payload[2];
+            if (km == 0xFFFFFFu) {
+                return false;
+            }
+            if (!passive_fresh(t, t->passive_odo_us)) {
+                t->odometer_km.valid = true;
+                t->odometer_km.value = km;
+            }
+            return true;
+        }
+        return false;
+    }
+
     if (rsp_id == KOLEOS_UDS_ECM_RSP) {
         switch (did) {
         case KOLEOS_DID_ECM_RPM:
@@ -711,6 +737,7 @@ static const koleos_uds_job_t k_jobs[] = {
     {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_TORQUE, 2},
     {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SOC, 1},
     {KOLEOS_UDS_ECM_REQ, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SPEED, 2},
+    {KOLEOS_UDS_CLUSTER_REQ, KOLEOS_UDS_CLUSTER_RSP, KOLEOS_DID_CLUSTER_ODO, 3},
 };
 
 const koleos_uds_job_t *koleos_uds_jobs(size_t *count)

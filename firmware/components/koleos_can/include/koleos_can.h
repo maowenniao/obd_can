@@ -23,6 +23,10 @@ void koleos_can_snapshot(koleos_snapshot_t *out);
 void koleos_can_set_diag(bool enable);
 void koleos_can_inject_demo(uint32_t now_ms);
 void koleos_can_apply_imu(const vehicle_telemetry_t *imu_fields);
+void koleos_can_log_enable(void);
+bool koleos_can_log_ready(void);
+bool koleos_can_log_has_data(void);
+bool koleos_can_log_flush_sd(const char *datetime_str, bool force);
 
 #ifdef __cplusplus
 }

@@ -143,6 +143,10 @@ static void test_passive_decoders(void)
 
     uint8_t odo[] = {0x01, 0x02, 0x03};
     CHECK(koleos_decode_passive(&t, KOLEOS_ID_ODOMETER, odo, 3));
+    CHECK(t.odometer_km.valid);
+    CHECK(t.odometer_km.value == 0x010203u);
+    uint8_t odo_sna[] = {0xFF, 0xFF, 0xFF};
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_ODOMETER, odo_sna, 3));
     CHECK(t.odometer_km.value == 0x010203u);
 
     /* Fuel: bitoffset 1, 7 bits. 0x4C -> 0x4C & 0x7F = 76 L. High bit ignored. */
@@ -304,6 +308,16 @@ static void test_uds_isotp(void)
     CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_SPEED, spd_neg, 2));
     CHECK_NEAR(t.speed_kmh.value, -1.0f, 0.01f);
 
+    uint8_t cl_odo[] = {0x01, 0x23, 0x45};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_CLUSTER_RSP, KOLEOS_DID_CLUSTER_ODO, cl_odo, 3));
+    CHECK(t.odometer_km.valid);
+    CHECK(t.odometer_km.value == 0x012345u);
+    uint8_t cl_odo_sna[] = {0xFF, 0xFF, 0xFF};
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_CLUSTER_RSP, KOLEOS_DID_CLUSTER_ODO, cl_odo_sna, 3));
+    CHECK(t.odometer_km.value == 0x012345u);
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_CLUSTER_RSP, KOLEOS_DID_CLUSTER_ODO, cl_odo, 2));
+    CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_CLUSTER_RSP, 0x2006, cl_odo, 3));
+
     CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, 0x0142, ecm_v, 1));
     CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, 0x1101, cvt, 1));
     CHECK(!koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, 0x2001, payload, 2));
@@ -315,9 +329,13 @@ static void test_uds_isotp(void)
 
     size_t n = 0;
     const koleos_uds_job_t *jobs = koleos_uds_jobs(&n);
-    CHECK(n == 21);
+    CHECK(n == 22);
     CHECK(jobs[0].req_id == KOLEOS_UDS_TCM_REQ);
     CHECK(jobs[0].did == KOLEOS_DID_TCM_CVT_OIL);
+    CHECK(jobs[21].req_id == KOLEOS_UDS_CLUSTER_REQ);
+    CHECK(jobs[21].rsp_id == KOLEOS_UDS_CLUSTER_RSP);
+    CHECK(jobs[21].did == KOLEOS_DID_CLUSTER_ODO);
+    CHECK(jobs[21].min_payload == 3);
 }
 
 static void test_multi_ecu_arbitration(void)
@@ -350,6 +368,12 @@ static void test_multi_ecu_arbitration(void)
     CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, tcm_gear, 1));
     CHECK(t.gear == KOLEOS_GEAR_D);
 
+    uint8_t odo_p[] = {0x00, 0xC3, 0x50}; /* 50000 km */
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_ODOMETER, odo_p, 3));
+    uint8_t odo_u[] = {0x01, 0x86, 0xA0}; /* 100000 km */
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_CLUSTER_RSP, KOLEOS_DID_CLUSTER_ODO, odo_u, 3));
+    CHECK(t.odometer_km.value == 50000u);
+
     /* After the passive hold expires, UDS fallback may write. */
     rx(&t, 10000 + KOLEOS_PASSIVE_HOLD_US + 1);
     CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_ECM_RSP, KOLEOS_DID_ECM_COOLANT, ecm_cool, 1));
@@ -363,6 +387,8 @@ static void test_multi_ecu_arbitration(void)
     CHECK_NEAR(t.cvt_oil_c.value, 100.0f, 0.01f);
     CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_TCM_RSP, KOLEOS_DID_TCM_GEAR, tcm_gear, 1));
     CHECK(t.gear == KOLEOS_GEAR_R);
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_CLUSTER_RSP, KOLEOS_DID_CLUSTER_ODO, odo_u, 3));
+    CHECK(t.odometer_km.value == 100000u);
 }
 
 static void test_fuel_filter(void)

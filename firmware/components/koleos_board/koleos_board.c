@@ -37,6 +37,8 @@ static SemaphoreHandle_t s_spk_mux;
 static bool s_codec_open;
 static _Atomic bool s_sleep_requested;
 static _Atomic int s_pending_sound;
+static SemaphoreHandle_t s_sd_mux;
+static _Atomic bool s_sd_detected;
 
 typedef enum {
     KOLEOS_SND_NONE = 0,
@@ -200,10 +202,18 @@ bool koleos_board_load_boot_anim(koleos_boot_anim_t *out)
     memset(out, 0, sizeof(*out));
 
 #ifdef BSP_SD_MOUNT_POINT
+    if (s_sd_mux != NULL) {
+        (void)xSemaphoreTake(s_sd_mux, portMAX_DELAY);
+    }
     if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        if (s_sd_mux != NULL) {
+            xSemaphoreGive(s_sd_mux);
+        }
         ESP_LOGI(TAG, "No SD card mounted; using built-in boot animation");
         return false;
     }
+    atomic_store(&s_sd_detected, true);
     snprintf(path, sizeof(path), "%.48s/boot.kba", BSP_SD_MOUNT_POINT);
     f = fopen(path, "rb");
     if (f == NULL) {
@@ -258,6 +268,9 @@ cleanup:
     }
     /* Unmount immediately after boot read to reclaim ~20 KB internal SRAM for Wi-Fi OTA / audio. */
     (void)bsp_sdcard_unmount();
+    if (s_sd_mux != NULL) {
+        xSemaphoreGive(s_sd_mux);
+    }
     if (!ok) {
         memset(out, 0, sizeof(*out));
     }
@@ -266,8 +279,88 @@ cleanup:
     (void)path;
     (void)f;
     (void)frames;
+    atomic_store(&s_sd_detected, false);
 #endif
     return ok;
+}
+
+bool koleos_board_sd_detected(void)
+{
+    return atomic_load(&s_sd_detected);
+}
+
+bool koleos_board_write_sd_can_log(bool (*writer)(FILE *f, void *ctx), void *ctx,
+                                   char *saved_path, size_t saved_path_len)
+{
+    if (saved_path != NULL && saved_path_len > 0) {
+        saved_path[0] = '\0';
+    }
+    if (writer == NULL) {
+        return false;
+    }
+#ifdef BSP_SD_MOUNT_POINT
+    if (s_sd_mux != NULL && xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(2000)) != pdTRUE) {
+        ESP_LOGW(TAG, "SD mutex timeout; skipping CAN log save");
+        return false;
+    }
+    bool ok = false;
+    FILE *f = NULL;
+    char path[64];
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        ESP_LOGW(TAG, "SD card mount failed while saving CAN log");
+        goto cleanup;
+    }
+    atomic_store(&s_sd_detected, true);
+    bool found = false;
+    for (int idx = 1; idx <= 99; ++idx) {
+        int n = snprintf(path, sizeof(path), "%.48s/CAN%03d.CSV", BSP_SD_MOUNT_POINT, idx);
+        if (n <= 0 || (size_t)n >= sizeof(path)) {
+            goto cleanup;
+        }
+        FILE *probe = fopen(path, "rb");
+        if (probe != NULL) {
+            fclose(probe);
+            continue;
+        }
+        found = true;
+        break;
+    }
+    if (!found) {
+        snprintf(path, sizeof(path), "%.48s/CAN099.CSV", BSP_SD_MOUNT_POINT);
+    }
+    f = fopen(path, "wb");
+    if (f == NULL) {
+        ESP_LOGW(TAG, "Failed to open %s for CAN log", path);
+        goto cleanup;
+    }
+    (void)setvbuf(f, NULL, _IOFBF, 4096);
+    ok = writer(f, ctx);
+    if (fflush(f) != 0 || ferror(f)) {
+        ok = false;
+    }
+    if (fclose(f) != 0) {
+        ok = false;
+    }
+    f = NULL;
+    if (ok && saved_path != NULL && saved_path_len > 0) {
+        snprintf(saved_path, saved_path_len, "%s", path);
+    }
+cleanup:
+    if (f != NULL) {
+        (void)fclose(f);
+    }
+    /* Unmount right after saving to reclaim ~20 KB internal SRAM for Wi-Fi OTA / audio. */
+    (void)bsp_sdcard_unmount();
+    if (s_sd_mux != NULL) {
+        xSemaphoreGive(s_sd_mux);
+    }
+    return ok;
+#else
+    (void)ctx;
+    (void)s_sd_mux;
+    return false;
+#endif
 }
 
 void koleos_board_free_boot_anim(koleos_boot_anim_t *anim)
@@ -621,6 +714,9 @@ bool koleos_board_init(void)
     }
     if (s_rtc_mux == NULL) {
         s_rtc_mux = xSemaphoreCreateMutex();
+    }
+    if (s_sd_mux == NULL) {
+        s_sd_mux = xSemaphoreCreateMutex();
     }
 
     if (bsp_i2c_init() != ESP_OK) {

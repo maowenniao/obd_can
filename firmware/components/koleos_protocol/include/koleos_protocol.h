@@ -41,6 +41,8 @@ extern "C" {
 #define KOLEOS_UDS_BCM_RSP       0x765u
 #define KOLEOS_UDS_USM_REQ       0x74Du
 #define KOLEOS_UDS_USM_RSP       0x76Du
+#define KOLEOS_UDS_CLUSTER_REQ   0x743u
+#define KOLEOS_UDS_CLUSTER_RSP   0x763u
 
 #define KOLEOS_UDS_SID_READ      0x22u
 #define KOLEOS_UDS_SID_POS       0x62u
@@ -67,6 +69,7 @@ extern "C" {
 #define KOLEOS_DID_ECM_TORQUE      0x2004u
 #define KOLEOS_DID_ECM_SOC         0x2958u
 #define KOLEOS_DID_ECM_SPEED       0x121Au
+#define KOLEOS_DID_CLUSTER_ODO     0x0207u
 
 #define KOLEOS_TPMS_OFFLINE_RAW  0xFFu
 #define KOLEOS_TIRE_FL 0
@@ -206,6 +209,7 @@ typedef struct {
     uint64_t passive_torque_us;
     uint64_t passive_speed_us;
     uint64_t passive_coolant_us;
+    uint64_t passive_odo_us;
     uint64_t passive_soc_us;
     uint64_t passive_volt_us;
     uint64_t passive_cvt_us;

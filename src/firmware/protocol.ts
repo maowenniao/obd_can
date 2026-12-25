@@ -33,6 +33,8 @@ export const KOLEOS_UDS_BCM_REQ = 0x745;
 export const KOLEOS_UDS_BCM_RSP = 0x765;
 export const KOLEOS_UDS_USM_REQ = 0x74d;
 export const KOLEOS_UDS_USM_RSP = 0x76d;
+export const KOLEOS_UDS_CLUSTER_REQ = 0x743;
+export const KOLEOS_UDS_CLUSTER_RSP = 0x763;
 
 export const KOLEOS_UDS_SID_READ = 0x22;
 export const KOLEOS_UDS_SID_POS = 0x62;
@@ -59,6 +61,7 @@ export const KOLEOS_DID_ECM_PEDAL = 0x117c;
 export const KOLEOS_DID_ECM_TORQUE = 0x2004;
 export const KOLEOS_DID_ECM_SOC = 0x2958;
 export const KOLEOS_DID_ECM_SPEED = 0x121a;
+export const KOLEOS_DID_CLUSTER_ODO = 0x0207;
 
 export const KOLEOS_TPMS_OFFLINE_RAW = 0xff;
 export const KOLEOS_TIRE_FL = 0;
@@ -197,6 +200,7 @@ export interface VehicleTelemetry {
   passiveTorqueUs: number;
   passiveSpeedUs: number;
   passiveCoolantUs: number;
+  passiveOdoUs: number;
   passiveSocUs: number;
   passiveVoltUs: number;
   passiveCvtUs: number;
@@ -240,6 +244,7 @@ export const KOLEOS_UDS_JOBS: readonly UdsJob[] = [
   { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_TORQUE, minPayload: 2, ecu: 'ECM', desc: 'Torque fallback' },
   { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_SOC, minPayload: 1, ecu: 'ECM', desc: 'SOC fallback' },
   { reqId: KOLEOS_UDS_ECM_REQ, rspId: KOLEOS_UDS_ECM_RSP, did: KOLEOS_DID_ECM_SPEED, minPayload: 2, ecu: 'ECM', desc: 'Speed fallback' },
+  { reqId: KOLEOS_UDS_CLUSTER_REQ, rspId: KOLEOS_UDS_CLUSTER_RSP, did: KOLEOS_DID_CLUSTER_ODO, minPayload: 3, ecu: 'CLUSTER', desc: 'Odometer fallback' },
 ];
 
 const emptySigF = (): SigFloat => ({ valid: false, value: 0 });
@@ -319,6 +324,7 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     passiveTorqueUs: 0,
     passiveSpeedUs: 0,
     passiveCoolantUs: 0,
+    passiveOdoUs: 0,
     passiveSocUs: 0,
     passiveVoltUs: 0,
     passiveCvtUs: 0,
@@ -551,8 +557,11 @@ export function decodePassive(
     }
     case KOLEOS_ID_ODOMETER: {
       if (dlc < 3) return false;
+      const km = ((data[0] << 16) | (data[1] << 8) | data[2]) >>> 0;
+      if (km === 0xffffff) return false;
       t.odometerKm.valid = true;
-      t.odometerKm.value = ((data[0] << 16) | (data[1] << 8) | data[2]) >>> 0;
+      t.odometerKm.value = km;
+      t.passiveOdoUs = now;
       return true;
     }
     case KOLEOS_ID_FUEL: {
@@ -800,6 +809,21 @@ export function udsApplyPayload(
       if (!passiveFresh(t, t.passiveVoltUs)) {
         setF(t.moduleVoltageV, be16(payload, 0) * 0.001);
         t.usmVoltUs = stampOf(t);
+        return { applied: true, overriddenByPassive: false };
+      }
+      return { applied: true, overriddenByPassive: true };
+    }
+    return { applied: false, overriddenByPassive: false };
+  }
+
+  if (rspId === KOLEOS_UDS_CLUSTER_RSP) {
+    if (did === KOLEOS_DID_CLUSTER_ODO) {
+      if (len < 3) return { applied: false, overriddenByPassive: false };
+      const km = ((payload[0] << 16) | (payload[1] << 8) | payload[2]) >>> 0;
+      if (km === 0xffffff) return { applied: false, overriddenByPassive: false };
+      if (!passiveFresh(t, t.passiveOdoUs)) {
+        t.odometerKm.valid = true;
+        t.odometerKm.value = km;
         return { applied: true, overriddenByPassive: false };
       }
       return { applied: true, overriddenByPassive: true };
