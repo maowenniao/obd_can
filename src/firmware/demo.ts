@@ -63,16 +63,18 @@ export function demoFill(t: VehicleTelemetry, imuFilter: ImuFilter, nowMs: numbe
   // Periodically cross the CVT warning threshold so the P1 badge can be tapped.
   t.cvtOilC = { valid: true, value: Math.floor(nowMs / 10000) % 2 === 1 ? 124.0 : 86.0 };
 
-  // Cycle theme, ambient accent, day/night sensor, and dimmer dial every 10 s.
-  // Phase 0 preserves the classic NORMAL Koleos look on startup.
-  const phase = Math.floor(nowMs / 10000) % 4;
+  // Cycle all 5 Multi-Sense drive modes, skins, ambient colors, day/night sensor, and dimmer every 10 s.
+  const phase = Math.floor(nowMs / 10000) % 5;
   const demoThemes = [
-    { skin: 0, ambi: 1, night: false, dimmer: 80 }, // Style 1 ECO + Green
-    { skin: 1, ambi: 3, night: false, dimmer: 85 }, // Style 2 COMFORT + Blue
-    { skin: 2, ambi: 4, night: true, dimmer: 65 },  // Style 3 NORMAL + Purple
-    { skin: 3, ambi: 2, night: true, dimmer: 90 },  // Style 4 DYNAMIC + Red
+    { mode: 1 as const, skin: 0, ambi: 1, night: false, dimmer: 80 }, // ECO: S1 + Green
+    { mode: 2 as const, skin: 1, ambi: 3, night: false, dimmer: 85 }, // COMFORT: S2 + Blue
+    { mode: 3 as const, skin: 2, ambi: 5, night: false, dimmer: 80 }, // NEUTRAL: S3 + Gold
+    { mode: 4 as const, skin: 3, ambi: 2, night: true, dimmer: 90 },  // SPORT: S4 + Red
+    { mode: 5 as const, skin: 2, ambi: 4, night: true, dimmer: 65 },  // PERSO: S3 + Purple
   ];
   const th = demoThemes[phase];
+  t.driveModeValid = true;
+  t.driveMode = th.mode;
   t.clusterSkinValid = true;
   t.clusterSkin = th.skin;
   t.ambiColorValid = th.ambi !== 0;
@@ -93,6 +95,12 @@ export function demoFill(t: VehicleTelemetry, imuFilter: ImuFilter, nowMs: numbe
   t.turnLeftOn = Math.floor(nowMs / 4000) % 4 === 0;
   t.turnRightValid = true;
   t.turnRightOn = Math.floor(nowMs / 4000) % 4 === 2;
+
+  const cruisePhase = Math.floor(nowMs / 6000) % 3;
+  t.cruiseValid = true;
+  t.cruiseMode = cruisePhase === 0 ? 1 : cruisePhase === 1 ? 2 : 0;
+  t.startStopValid = true;
+  t.startStopOff = Math.floor(nowMs / 5000) % 2 === 1;
 
   const [lat, lon] = imuDemoG(nowMs);
   imuFilterPushVehicle(imuFilter, lat, lon);

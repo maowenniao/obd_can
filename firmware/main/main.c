@@ -107,13 +107,7 @@ static void enter_deep_sleep(void)
     save_stats_nvs(false);
     save_stats_sd(s_sd_reset_pending);
     koleos_can_stop();
-#if !CONFIG_KOLEOS_DEMO_MODE
-    if (koleos_can_log_has_data()) {
-        char dt[32] = {0};
-        (void)koleos_board_get_datetime_str(dt, sizeof(dt));
-        (void)koleos_can_log_flush_sd(dt, true);
-    }
-#endif
+    koleos_ble_stop();
     koleos_board_pmu_prepare_sleep();
 
     configure_rtc_wake_input(can_rx);
@@ -164,9 +158,6 @@ static void ui_task(void *arg)
     bool sd_flush_engine_off = false;
     koleos_tl_phase_t prev_tl_phase = KOLEOS_TL_PHASE_NONE;
     uint16_t prev_tl_sec = 0u;
-#if !CONFIG_KOLEOS_DEMO_MODE
-    bool can_log_armed = false;
-#endif
 
     while (1) {
         uint32_t t = now_ms();
@@ -316,25 +307,10 @@ static void ui_task(void *arg)
         }
         was_engine_off = engine_off;
 
-#if !CONFIG_KOLEOS_DEMO_MODE
-        /* Defer 2 MB PSRAM CAN logger allocation until after boot splash
-         * releases any SD boot.kba buffer to lower peak boot PSRAM usage. */
-        if (!can_log_armed && !s_input_busy && koleos_ui_boot_done()) {
-            can_log_armed = true;
-            if (koleos_board_sd_detected()) {
-                koleos_can_log_enable();
-            }
-        }
-        if (!s_input_busy && !ota.active && !ota.wifi_on && koleos_can_log_ready()) {
-            char dt[32] = {0};
-            (void)koleos_board_get_datetime_str(dt, sizeof(dt));
-            (void)koleos_can_log_flush_sd(dt, false);
-        }
-#endif
-
-        if (!s_input_busy && koleos_board_lock()) {
+        bool tl_urgent = tl.preempt || tl.phase != KOLEOS_TL_PHASE_NONE;
+        if ((!s_input_busy || tl_urgent) && koleos_board_lock()) {
             s_input_busy = koleos_ui_input_busy();
-            if (!s_input_busy) {
+            if (!s_input_busy || tl_urgent) {
                 koleos_ui_tick(&snap, &s_fsm, &ota, &s_stats, &tl,
                                att.roll_deg, att.pitch_deg, imu_ok && att.valid, hour, rtc_str);
             }
@@ -405,7 +381,7 @@ void app_main(void)
         ESP_LOGE(TAG, "TWAI start failed");
     }
 #else
-    /* Demo still brings TWAI up so a live bus can be logged if present. */
+    /* Demo still brings TWAI up so live bus diagnostics remain available if present. */
     (void)koleos_can_start();
 #endif
 

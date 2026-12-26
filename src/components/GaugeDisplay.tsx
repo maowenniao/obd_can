@@ -29,12 +29,14 @@ import {
   TimeSyncSrc,
 } from '../firmware/ota';
 import {
+  evalShiftAdvice,
   gearLabel,
   KOLEOS_TIRE_FL,
   KOLEOS_TIRE_FR,
   KOLEOS_TIRE_RL,
   KOLEOS_TIRE_RR,
   KOLEOS_TPMS_OFFLINE_RAW,
+  KoleosShiftHint,
   VehicleTelemetry,
 } from '../firmware/protocol';
 import {
@@ -45,36 +47,6 @@ import {
   statsWeekTotals,
 } from '../firmware/stats';
 import { computeTargetBrightness, resolveTheme, ResolvedTheme } from '../firmware/theme';
-
-const WIZ_MAX_FRAMES = 262144;
-const WIZ_STEPS = [
-  { tag: 'baseline', title: 'BASELINE', hint: 'P, belt ON, EPB ON, off' },
-  { tag: 'seatbelt_off', title: 'UNBUCKLE BELT', hint: 'Driver belt OFF (3s)' },
-  { tag: 'seatbelt_on', title: 'BUCKLE BELT', hint: 'Driver belt ON (2s)' },
-  { tag: 'epb_off', title: 'RELEASE EPB', hint: 'Brake + EPB OFF (3s)' },
-  { tag: 'epb_on', title: 'ENGAGE EPB', hint: 'Pull EPB ON (2s)' },
-  { tag: 'turn_left', title: 'LEFT TURN', hint: 'Left blinker ON (3s)' },
-  { tag: 'turn_right', title: 'RIGHT TURN', hint: 'Right blinker ON (3s)' },
-  { tag: 'hazard_on', title: 'HAZARD ON', hint: 'Press HAZARD btn (3s)' },
-  { tag: 'hazard_off', title: 'HAZARD OFF', hint: 'Turn HAZARD OFF (2s)' },
-  { tag: 'light_auto', title: 'LIGHT: AUTO', hint: 'Lights to AUTO (2s)' },
-  { tag: 'light_low', title: 'LIGHT: LOW', hint: 'Low beam ON (2s)' },
-  { tag: 'light_high', title: 'LIGHT: HIGH', hint: 'High beam ON (2s)' },
-  { tag: 'light_pos', title: 'LIGHT: POS', hint: 'Position/marker ON (2s)' },
-  { tag: 'light_off', title: 'LIGHT: OFF', hint: 'Turn lights OFF (2s)' },
-  { tag: 'cruise_on', title: 'CRUISE ON', hint: 'Switch to CRUISE (2s)' },
-  { tag: 'limiter_on', title: 'LIMITER ON', hint: 'Switch to LIMITER (2s)' },
-  { tag: 'cruise_off', title: 'CRUISE OFF', hint: 'Turn CC/SL OFF (2s)' },
-  { tag: 'ss_off', title: 'START-STOP OFF', hint: 'Disable Auto S&S (2s)' },
-  { tag: 'ss_on', title: 'START-STOP ON', hint: 'Enable Auto S&S (2s)' },
-  { tag: 'screen_min', title: 'SCREEN MIN', hint: 'Center screen bright MIN' },
-  { tag: 'screen_max', title: 'SCREEN MAX', hint: 'Center screen bright MAX' },
-  { tag: 'mode_eco', title: 'MODE: ECO', hint: 'Switch to ECO (2s)' },
-  { tag: 'mode_comfort', title: 'MODE: COMFORT', hint: 'Switch to COMFORT (2s)' },
-  { tag: 'mode_neutral', title: 'MODE: NEUTRAL', hint: 'Switch to NEUTRAL (2s)' },
-  { tag: 'mode_sport', title: 'MODE: SPORT', hint: 'Switch to SPORT (2s)' },
-  { tag: 'mode_perso', title: 'MODE: PERSO', hint: 'Switch to PERSO (2s)' },
-] as const;
 
 const COL = {
   bg: '#000000',
@@ -279,39 +251,13 @@ export function GaugeDisplay({
   const [statsResetArmed, setStatsResetArmed] = useState<boolean>(false);
   const [attOffset, setAttOffset] = useState<{ pitch: number; roll: number }>({ pitch: 0, roll: 0 });
   const [attCalOk, setAttCalOk] = useState<boolean>(false);
-  const [wizPhase, setWizPhase] = useState<'idle' | 'active' | 'saving' | 'saved'>('idle');
-  const [wizStepIdx, setWizStepIdx] = useState<number>(0);
-  const [wizStepMs, setWizStepMs] = useState<number>(0);
-  const [wizElapsedMs, setWizElapsedMs] = useState<number>(0);
-  const [wizFrames, setWizFrames] = useState<number>(0);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
   const attCalTimerRef = useRef<number | null>(null);
   const statsResetTimerRef = useRef<number | null>(null);
   const overspeedActiveRef = useRef<boolean>(false);
-
-  useEffect(() => {
-    if (wizPhase !== 'active') return;
-    const id = window.setInterval(() => {
-      setWizStepMs((v) => v + 100);
-      setWizElapsedMs((v) => v + 100);
-      setWizFrames((v) => {
-        const next = Math.min(WIZ_MAX_FRAMES, v + 190);
-        if (next >= WIZ_MAX_FRAMES) {
-          setWizPhase('saving');
-        }
-        return next;
-      });
-    }, 100);
-    return () => window.clearInterval(id);
-  }, [wizPhase]);
-
-  useEffect(() => {
-    if (wizPhase !== 'saving') return;
-    const id = window.setTimeout(() => setWizPhase('saved'), 1200);
-    return () => window.clearTimeout(id);
-  }, [wizPhase]);
+  const shiftHintRef = useRef<KoleosShiftHint>(KoleosShiftHint.NONE);
 
   const theme = resolveTheme(t);
   const briInfo = computeTargetBrightness(t, hourLocal);
@@ -408,7 +354,7 @@ export function GaugeDisplay({
     !fsm.showSummary &&
     !fsm.fadeActive &&
     fsm.state !== FsmState.SLEEP;
-  const statusText = isDemoMode ? theme.name : !canAlive ? 'NO LINK' : theme.name;
+  const statusText = isDemoMode ? theme.modeLabel : !canAlive ? 'NO LINK' : theme.modeLabel;
   const statusColor = isDemoMode ? COL.amber : !canAlive ? COL.red : COL.ok;
 
   const coolantColor =
@@ -573,8 +519,12 @@ export function GaugeDisplay({
                 const showBrakeWarn = t.brakeValid && t.brakePressed;
                 const showSeatbeltWarn = t.seatbeltValid && t.seatbeltUnfastened;
                 const showEpbWarn = t.epbValid && t.epbApplied;
-                const showTurnLeft = t.turnLeftValid && t.turnLeftOn && turnBlinkOn;
-                const showTurnRight = t.turnRightValid && t.turnRightOn && turnBlinkOn;
+                const cruiseMode = t.cruiseValid ? t.cruiseMode : 0;
+                const showCruiseWarn = cruiseMode === 1 || cruiseMode === 2;
+                const showStartStopWarn = t.startStopValid;
+                const hazOn = t.hazardValid && t.hazardOn;
+                const showTurnLeft = (hazOn || (t.turnLeftValid && t.turnLeftOn)) && turnBlinkOn;
+                const showTurnRight = (hazOn || (t.turnRightValid && t.turnRightOn)) && turnBlinkOn;
 
                 return (
                   <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
@@ -611,26 +561,30 @@ export function GaugeDisplay({
                         />
                       )}
 
-                      {/* Fuel track & indicator */}
-                      <path
-                        d={describeArc(233, 233, 186, fuelStart, fuelSweep)}
-                        fill="none"
-                        stroke={theme.fuelBg}
-                        strokeWidth={fuelWidth}
-                        strokeLinecap="round"
-                      />
-                      {fuelPct > 0.5 && (() => {
-                        const fillSweep = (fuelPct / 100) * fuelSweep;
-                        return (
+                      {/* Fuel track & indicator (hidden in Sport/Dynamic theme so bottom icons stay clear) */}
+                      {!isDynamic && (
+                        <>
                           <path
-                            d={describeArc(233, 233, 186, fuelStart + fuelSweep - fillSweep, fillSweep)}
+                            d={describeArc(233, 233, 186, fuelStart, fuelSweep)}
                             fill="none"
-                            stroke={fuelColor}
+                            stroke={theme.fuelBg}
                             strokeWidth={fuelWidth}
                             strokeLinecap="round"
                           />
-                        );
-                      })()}
+                          {fuelPct > 0.5 && (() => {
+                            const fillSweep = (fuelPct / 100) * fuelSweep;
+                            return (
+                              <path
+                                d={describeArc(233, 233, 186, fuelStart + fuelSweep - fillSweep, fillSweep)}
+                                fill="none"
+                                stroke={fuelColor}
+                                strokeWidth={fuelWidth}
+                                strokeLinecap="round"
+                              />
+                            );
+                          })()}
+                        </>
+                      )}
                     </svg>
 
                     {/* Status line */}
@@ -815,6 +769,48 @@ export function GaugeDisplay({
                       </div>
                     )}
 
+                    {/* Cruise Control (0x412 0x58) / Speed Limiter (0x412 0x28) mutually exclusive icon left of EPB */}
+                    {showCruiseWarn && (
+                      <div
+                        className="pointer-events-none absolute flex h-[34px] w-[34px] -translate-x-1/2 items-center justify-center"
+                        style={{
+                          bottom: epbBottom,
+                          left: 'calc(50% - 46px)',
+                          filter:
+                            cruiseMode === 2
+                              ? 'drop-shadow(0 0 6px rgba(245,158,11,0.55))'
+                              : 'drop-shadow(0 0 6px rgba(24,217,122,0.55))',
+                        }}
+                        title={cruiseMode === 2 ? 'Speed Limiter Active (0x412 0x28)' : 'Cruise Control Active (0x412 0x58)'}
+                      >
+                        {cruiseMode === 2 ? (
+                          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                            <path d="M5.2 12.9A12 12 0 0 1 28.8 12.9" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" />
+                            <line x1="6" y1="15" x2="28" y2="15" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" />
+                            <line x1="15" y1="15" x2="22" y2="8" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" />
+                            <text
+                              x="17"
+                              y="29"
+                              textAnchor="middle"
+                              fill="#F59E0B"
+                              fontSize="11"
+                              fontWeight="700"
+                              fontFamily="system-ui, sans-serif"
+                            >
+                              LIM
+                            </text>
+                          </svg>
+                        ) : (
+                          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                            <path d="M7.2 24.9A12 12 0 1 1 26.8 24.9" stroke="#18D97A" strokeWidth="2" strokeLinecap="round" />
+                            <line x1="17" y1="18" x2="24" y2="11" stroke="#18D97A" strokeWidth="2" strokeLinecap="round" />
+                            <circle cx="17" cy="18" r="2" fill="#18D97A" />
+                            <polygon points="24,11 31,7 28,14" fill="#18D97A" />
+                          </svg>
+                        )}
+                      </div>
+                    )}
+
                     {/* Electronic Parking Brake (EPB) warning icon (below odometer) */}
                     {showEpbWarn && (
                       <div
@@ -840,6 +836,43 @@ export function GaugeDisplay({
                         </svg>
                       </div>
                     )}
+
+                    {/* Auto Start-Stop (0x411 B4 bit7) icon right of EPB */}
+                    {showStartStopWarn && (() => {
+                      const ssCol = t.startStopOff ? '#F59E0B' : '#18D97A';
+                      return (
+                        <div
+                          className="pointer-events-none absolute flex h-[34px] w-[34px] -translate-x-1/2 items-center justify-center"
+                          style={{
+                            bottom: epbBottom,
+                            left: 'calc(50% + 46px)',
+                            filter: t.startStopOff
+                              ? 'drop-shadow(0 0 6px rgba(245,158,11,0.55))'
+                              : 'drop-shadow(0 0 6px rgba(24,217,122,0.55))',
+                          }}
+                          title={t.startStopOff ? 'Auto Start-Stop Disabled (0x411 0x80)' : 'Auto Start-Stop Enabled (0x411 0x00)'}
+                        >
+                          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                            <path d="M27.4 23.0A12 12 0 1 1 23.9 7.2" stroke={ssCol} strokeWidth="2" strokeLinecap="round" />
+                            <polygon points="28,10 25,4 21,10" fill={ssCol} />
+                            <text
+                              x="17"
+                              y="22"
+                              textAnchor="middle"
+                              fill={ssCol}
+                              fontSize="14"
+                              fontWeight="700"
+                              fontFamily="system-ui, sans-serif"
+                            >
+                              A
+                            </text>
+                            {t.startStopOff && (
+                              <line x1="28" y1="6" x2="6" y2="28" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" />
+                            )}
+                          </svg>
+                        </div>
+                      );
+                    })()}
 
                     {/* Left turn signal icon (below brake icon) */}
                     {showTurnLeft && (
@@ -1888,237 +1921,180 @@ export function GaugeDisplay({
                 })()}
               </div>
 
-              {/* ================= P8: CAN CAPTURE WIZARD (TEMP) ================= */}
+              {/* ================= P8: MANUAL SHIFT ADVISOR ================= */}
               {(() => {
-                const isActive = wizPhase === 'active';
-                const isSaving = wizPhase === 'saving';
-                const isSaved = wizPhase === 'saved';
-                const step = WIZ_STEPS[wizStepIdx] ?? WIZ_STEPS[0];
-                const stepNum = wizStepIdx + 1;
-                const isLast = stepNum >= WIZ_STEPS.length;
-                const barPct = Math.min(100, (wizFrames / WIZ_MAX_FRAMES) * 100);
-                const nearFull = barPct >= 85;
-
-                let badgeText = 'READY';
-                let badgeColor: string = COL.info;
-                let titleText = 'PARK IN P';
-                let titleColor: string = COL.white;
-                let hintText = `${WIZ_STEPS.length}-step CAN capture to SD`;
-                let metaText = 'PSRAM ~135s raw log';
-                let metaColor: string = COL.info;
-                let barColor: string = COL.info;
-                let footText = 'TEMP CALIB WIZARD';
-                let footColor: string = COL.sec;
-
-                if (isActive) {
-                  badgeText = `STEP ${stepNum} / ${WIZ_STEPS.length}`;
-                  badgeColor = COL.ok;
-                  titleText = step.title;
-                  titleColor = COL.white;
-                  hintText = step.hint;
-                  metaText = `${(wizStepMs / 1000).toFixed(1)}s | ${(wizFrames / 1000).toFixed(1)}k / ${(WIZ_MAX_FRAMES / 1000).toFixed(0)}k`;
-                  metaColor = nearFull ? COL.amber : COL.info;
-                  barColor = nearFull ? COL.amber : COL.ok;
-                  if (wizStepIdx >= WIZ_STEPS.length - 5) {
-                    footText = 'SWITCH ON R-LINK / CONSOLE';
-                    footColor = COL.info;
-                  } else if (wizStepIdx >= WIZ_STEPS.length - 7) {
-                    footText = 'USE R-LINK SCREEN BRIGHTNESS';
-                    footColor = COL.info;
-                  } else if (wizStepIdx >= WIZ_STEPS.length - 9) {
-                    footText = 'PRESS AUTO STOP-START BTN';
-                    footColor = COL.info;
-                  } else if (wizStepIdx >= WIZ_STEPS.length - 12) {
-                    footText = 'TOGGLE CRUISE / LIMITER SW';
-                    footColor = COL.info;
-                  } else {
-                    footText = 'DO ACTION THEN TAP NEXT';
-                    footColor = COL.sec;
-                  }
-                } else if (isSaving) {
-                  badgeText = 'SAVING...';
-                  badgeColor = COL.amber;
-                  titleText = 'WRITING SD';
-                  titleColor = COL.amber;
-                  hintText = 'Do not power off';
-                  metaText = `${(wizFrames / 1000).toFixed(1)}k frames (${(wizElapsedMs / 1000).toFixed(1)}s)`;
-                  metaColor = COL.amber;
-                  barColor = COL.amber;
-                  footText = 'FLUSHING PSRAM TO SD';
-                  footColor = COL.amber;
-                } else if (isSaved) {
-                  badgeText = 'SAVED TO SD';
-                  badgeColor = COL.ok;
-                  titleText = 'ALL DONE';
-                  titleColor = COL.ok;
-                  hintText = 'Upload CANxxx.CSV from SD';
-                  metaText = `Saved ${(wizFrames / 1000).toFixed(1)}k (${(wizElapsedMs / 1000).toFixed(1)}s)`;
-                  metaColor = COL.ok;
-                  barColor = COL.ok;
-                  footText = 'TAP START FOR NEW CAPTURE';
-                  footColor = COL.sec;
-                } else if (!canAlive) {
-                  badgeText = 'NO CAN';
-                  badgeColor = COL.amber;
-                  titleText = 'WAIT FOR CAR';
-                  titleColor = COL.white;
-                  hintText = 'Turn IGN ON, stay in P';
-                  metaText = 'No CAN frames yet';
-                  metaColor = COL.amber;
-                }
-
-                const startWiz = () => {
-                  setWizStepIdx(0);
-                  setWizStepMs(0);
-                  setWizElapsedMs(0);
-                  setWizFrames(0);
-                  setWizPhase('active');
-                };
-
-                const nextWiz = () => {
-                  if (isLast) {
-                    setWizPhase('saving');
-                    return;
-                  }
-                  setWizStepIdx((i) => Math.min(WIZ_STEPS.length - 1, i + 1));
-                  setWizStepMs(0);
-                };
+                const adv = evalShiftAdvice(t, shiftHintRef.current);
+                shiftHintRef.current = adv.hint;
+                const flashOn = (Date.now() % 300) < 150;
+                const p8Color =
+                  adv.hint === KoleosShiftHint.UP_URGENT
+                    ? COL.red
+                    : adv.hint === KoleosShiftHint.UP
+                      ? COL.amber
+                      : adv.hint === KoleosShiftHint.DOWN
+                        ? COL.info
+                        : adv.hint === KoleosShiftHint.HOLD
+                          ? COL.ok
+                          : theme.accent;
+                const bannerBg =
+                  adv.hint === KoleosShiftHint.UP_URGENT
+                    ? flashOn
+                      ? COL.red
+                      : '#3B0A0A'
+                    : adv.hint === KoleosShiftHint.UP
+                      ? '#2B1B05'
+                      : adv.hint === KoleosShiftHint.DOWN
+                        ? '#082233'
+                        : adv.hint === KoleosShiftHint.HOLD
+                          ? '#072617'
+                          : '#0D1117';
+                const bannerBorder =
+                  adv.hint === KoleosShiftHint.NONE ? '#1F2937' : p8Color;
+                const bannerTextColor =
+                  adv.hint === KoleosShiftHint.UP_URGENT && flashOn
+                    ? COL.white
+                    : adv.hint === KoleosShiftHint.NONE
+                      ? COL.sec
+                      : p8Color;
+                const bannerLabel =
+                  adv.hint === KoleosShiftHint.UP_URGENT || adv.hint === KoleosShiftHint.UP
+                    ? adv.targetGearNum > 0
+                      ? `SHIFT +  M${adv.targetGearNum}`
+                      : 'UPSHIFT +'
+                    : adv.hint === KoleosShiftHint.DOWN
+                      ? adv.targetGearNum > 0
+                        ? `SHIFT -  M${adv.targetGearNum}`
+                        : 'DOWNSHIFT -'
+                      : adv.hint === KoleosShiftHint.HOLD
+                        ? 'OPTIMAL BAND'
+                        : 'SHIFT TO M';
+                const bandHint =
+                  adv.hint === KoleosShiftHint.NONE
+                    ? 'AUTO SHIFT ADVISOR'
+                    : adv.currentGearNum >= 7
+                      ? `TOP GEAR  |  DN ${Math.round(adv.downRpm)}`
+                      : adv.currentGearNum === 1
+                        ? `UP ${Math.round(adv.upRpm)}  |  1ST GEAR`
+                        : adv.currentGearNum >= 2
+                          ? `UP ${Math.round(adv.upRpm)}  |  DN ${Math.round(adv.downRpm)}`
+                          : `UP ${Math.round(adv.upRpm)} RPM`;
+                const showArrow =
+                  adv.hint === KoleosShiftHint.UP ||
+                  adv.hint === KoleosShiftHint.UP_URGENT ||
+                  adv.hint === KoleosShiftHint.DOWN;
+                const isDown = adv.hint === KoleosShiftHint.DOWN;
 
                 return (
                   <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
-                    <div className="absolute left-0 right-0 top-[32px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
-                      CAN CAPTURE
-                    </div>
+                    <svg className="pointer-events-none absolute inset-0" width="466" height="466" viewBox="0 0 466 466">
+                      <path
+                        d={describeArc(233, 233, 208, 135, 270)}
+                        fill="none"
+                        stroke={theme.track}
+                        strokeWidth={16}
+                        strokeLinecap="round"
+                      />
+                      {rpmFraction > 0.005 && (
+                        <path
+                          d={describeArc(233, 233, 208, 135, rpmFraction * 270)}
+                          fill="none"
+                          stroke={p8Color}
+                          strokeWidth={16}
+                          strokeLinecap="round"
+                          style={{ filter: `drop-shadow(0 0 7px ${p8Color}66)` }}
+                        />
+                      )}
+                    </svg>
 
-                    {/* Step badge (176x28, y=62) */}
                     <div
-                      className="absolute left-1/2 top-[62px] flex h-[28px] w-[176px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-200"
-                      style={{
-                        backgroundColor: theme.cardBg,
-                        borderColor: badgeColor,
-                        color: badgeColor,
-                      }}
-                    >
-                      {badgeText}
-                    </div>
-
-                    {/* Current step title (28px, y=112) */}
-                    <div
-                      className="absolute left-1/2 top-[112px] w-[340px] -translate-x-1/2 truncate text-center font-sans text-[28px] font-bold tracking-wide"
-                      style={{ color: titleColor }}
-                    >
-                      {titleText}
-                    </div>
-
-                    {/* Action hint (16px, y=156) */}
-                    <div
-                      className="absolute left-1/2 top-[156px] w-[340px] -translate-x-1/2 text-center font-sans text-[16px] leading-snug"
+                      className="absolute left-0 right-0 top-[44px] text-center font-sans text-[18px] font-bold tracking-wider"
                       style={{ color: COL.sec }}
                     >
-                      {hintText}
+                      MANUAL SHIFT
                     </div>
 
-                    {/* Buffer fill bar (252x14, y=206) */}
+                    {/* Shift Prompt Banner */}
                     <div
-                      className="absolute left-1/2 top-[206px] h-[14px] w-[252px] -translate-x-1/2 overflow-hidden rounded-[7px]"
-                      style={{ backgroundColor: theme.track }}
+                      className="absolute left-1/2 top-[74px] flex h-[54px] w-[232px] -translate-x-1/2 items-center justify-between rounded-[16px] border-2 px-4 transition-colors duration-100"
+                      style={{
+                        backgroundColor: bannerBg,
+                        borderColor: bannerBorder,
+                        boxShadow:
+                          adv.hint !== KoleosShiftHint.NONE && adv.hint !== KoleosShiftHint.HOLD
+                            ? `0 0 18px ${p8Color}44`
+                            : 'none',
+                      }}
                     >
-                      <div
-                        className="h-full rounded-[7px] transition-all duration-100"
-                        style={{
-                          width: `${barPct}%`,
-                          backgroundColor: barColor,
-                        }}
-                      />
-                    </div>
-
-                    {/* Meta readout (14px, y=230) */}
-                    <div
-                      className="absolute left-1/2 top-[230px] w-[340px] -translate-x-1/2 text-center font-mono text-[14px] tabular-nums"
-                      style={{ color: metaColor }}
-                    >
-                      {metaText}
-                    </div>
-
-                    {/* Controls */}
-                    {!isActive && !isSaving && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          startWiz();
-                        }}
-                        className="absolute left-1/2 top-[286px] flex h-[48px] w-[180px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
-                        style={{
-                          backgroundColor: theme.cardBg,
-                          borderColor: COL.ok,
-                          color: COL.ok,
-                        }}
+                      <svg width="18" height="18" viewBox="0 0 18 18" className={showArrow ? 'opacity-100' : 'opacity-0'}>
+                        <polygon
+                          points={isDown ? '9,16 1,3 17,3' : '9,2 1,15 17,15'}
+                          fill={bannerTextColor}
+                        />
+                      </svg>
+                      <span
+                        className="font-sans text-[17px] font-extrabold tracking-wider"
+                        style={{ color: bannerTextColor }}
                       >
-                        START
-                      </button>
-                    )}
+                        {bannerLabel}
+                      </span>
+                      <svg width="18" height="18" viewBox="0 0 18 18" className={showArrow ? 'opacity-100' : 'opacity-0'}>
+                        <polygon
+                          points={isDown ? '9,16 1,3 17,3' : '9,2 1,15 17,15'}
+                          fill={bannerTextColor}
+                        />
+                      </svg>
+                    </div>
 
-                    {isActive && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            nextWiz();
-                          }}
-                          className="absolute left-1/2 top-[276px] flex h-[48px] w-[128px] -translate-x-[138px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
-                          style={{
-                            backgroundColor: theme.cardBg,
-                            borderColor: COL.ok,
-                            color: COL.ok,
-                          }}
-                        >
-                          {isLast ? 'FINISH' : 'NEXT'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setWizPhase('saving');
-                          }}
-                          className="absolute left-1/2 top-[276px] flex h-[48px] w-[128px] translate-x-[10px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
-                          style={{
-                            backgroundColor: theme.cardBg,
-                            borderColor: COL.amber,
-                            color: COL.amber,
-                          }}
-                        >
-                          SAVE
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setWizPhase('idle');
-                            setWizStepIdx(0);
-                            setWizStepMs(0);
-                            setWizElapsedMs(0);
-                            setWizFrames(0);
-                          }}
-                          className="absolute left-1/2 top-[340px] flex h-[38px] w-[128px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
-                          style={{
-                            backgroundColor: theme.cardBg,
-                            borderColor: COL.red,
-                            color: COL.red,
-                          }}
-                        >
-                          CANCEL
-                        </button>
-                      </>
-                    )}
-
-                    {/* Bottom hint (12px, y=396) */}
+                    {/* Hero Current Gear Card */}
                     <div
-                      className="absolute left-0 right-0 top-[396px] text-center font-sans text-[12px] font-semibold tracking-wider"
-                      style={{ color: footColor }}
+                      className="absolute left-1/2 top-[144px] flex h-[84px] w-[134px] -translate-x-1/2 items-center justify-center rounded-[18px] border-[3px] transition-colors duration-150"
+                      style={{
+                        backgroundColor: theme.cardBg,
+                        borderColor: p8Color,
+                        boxShadow: `0 0 20px ${p8Color}33`,
+                      }}
                     >
-                      {footText}
+                      <span className="font-sans text-[48px] font-extrabold leading-none text-white">
+                        {t.gearValid ? gearLabel(t.gear) : '-'}
+                      </span>
+                    </div>
+
+                    {/* Speed & Torque Split */}
+                    <div className="absolute left-1/2 top-[248px] flex w-[296px] -translate-x-1/2 items-center justify-between">
+                      <div className="w-[136px] text-center">
+                        <div className="font-sans text-[32px] font-bold leading-none text-white tabular-nums">
+                          {t.speedKmh.valid ? Math.round(t.speedKmh.value) : '--'}
+                        </div>
+                        <div className="mt-1 font-sans text-[13px] font-semibold tracking-wider" style={{ color: COL.sec }}>
+                          SPEED km/h
+                        </div>
+                      </div>
+                      <div className="h-[46px] w-[2px]" style={{ backgroundColor: theme.track }} />
+                      <div className="w-[136px] text-center">
+                        <div
+                          className="font-sans text-[32px] font-bold leading-none tabular-nums"
+                          style={{ color: theme.accent }}
+                        >
+                          {t.torqueNm.valid ? Math.round(t.torqueNm.value) : '--'}
+                        </div>
+                        <div className="mt-1 font-sans text-[13px] font-semibold tracking-wider" style={{ color: COL.sec }}>
+                          TORQUE Nm
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom RPM & Dynamic Band Hint */}
+                    <div
+                      className="absolute left-0 right-0 top-[326px] text-center font-sans text-[24px] font-bold tabular-nums"
+                      style={{ color: p8Color }}
+                    >
+                      {t.rpm.valid ? `${Math.round(t.rpm.value)} RPM` : '-- RPM'}
+                    </div>
+                    <div
+                      className="absolute left-0 right-0 top-[360px] text-center font-mono text-[13px] font-semibold tracking-wider tabular-nums"
+                      style={{ color: COL.sec }}
+                    >
+                      {bandHint}
                     </div>
                   </div>
                 );
@@ -2366,7 +2342,7 @@ export function GaugeDisplay({
 
       {/* Subtle page switcher underneath bezel */}
       <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 lg:mt-5">
-        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 FUN', 'P6 TRIP', 'P7 OTA', 'P8 CAP'].map((label, i) => (
+        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 FUN', 'P6 TRIP', 'P7 OTA', 'P8 SHIFT'].map((label, i) => (
           <button
             key={label}
             type="button"

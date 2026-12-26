@@ -1,5 +1,6 @@
 #include "koleos_protocol.h"
 
+#include <math.h>
 #include <string.h>
 
 static uint16_t be16(const uint8_t *p)
@@ -310,6 +311,11 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         }
         set_f(&t->coolant_c, (float)data[0] - 40.0f);
         t->passive_coolant_us = now;
+        /* CAN005.CSV: 0x411 B4 bit7 (0x80) = Auto Start-Stop disabled (1=OFF, 0=ON). */
+        if (dlc >= 5) {
+            t->start_stop_valid = true;
+            t->start_stop_off = ((data[4] & 0x80u) != 0u);
+        }
         return true;
 
     case KOLEOS_ID_FUEL_INJ:
@@ -317,6 +323,20 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
             return false;
         }
         set_f(&t->fuel_inj_mm3, (float)data[0] * 80.0f);
+        /* CAN005.CSV: 0x412 B3 carries cruise/limiter standby mode
+         * (0x08=OFF, 0x58=CRUISE, 0x28=LIMITER). */
+        if (dlc >= 4) {
+            if (data[3] == 0x58u) {
+                t->cruise_valid = true;
+                t->cruise_mode = KOLEOS_CRUISE_ON;
+            } else if (data[3] == 0x28u) {
+                t->cruise_valid = true;
+                t->cruise_mode = KOLEOS_CRUISE_LIMITER;
+            } else if (data[3] == 0x08u) {
+                t->cruise_valid = true;
+                t->cruise_mode = KOLEOS_CRUISE_OFF;
+            }
+        }
         /* Real-car CAN002.CSV: B0 is a modulo-256 cumulative fuel injection
          * counter (80 mm3/LSB). Integrate over >=1 s windows for smooth L/h. */
         if (!t->fuel_inj_prev_valid || now <= t->fuel_inj_prev_us ||
@@ -448,23 +468,29 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
     }
 
     case KOLEOS_ID_LIGHT_STATUS:
-        /* Real-car CAN002.CSV: 0x453 B1 carries solid turn-signal active bits
-         * (0x08 / bit3, 0x10 / bit4) plus synced flash bits (0x01, 0x02 also
-         * mirrored on 0x458 B3). Use the solid active bits so the UI's own
-         * blink timer never aliases. Group A (0x08/0x01) fired while exiting
-         * a right turn (ang -257 -> -15 deg) -> mapped to right; verify polarity. */
+        /* Real-car CAN005.CSV (verified step-by-step):
+         * 0x453 B1 solid bits: 0x08=LEFT, 0x10=RIGHT, 0x40=HIGH BEAM, 0x80=LOW BEAM.
+         * Flash pulse bits 0x01 (L) / 0x02 (R) are mirrored on 0x458 B3.
+         * 0x453 B2 bit7 (0x80): 0 = lights on (pos/low/high), 1 = lights off. */
         if (dlc < 2) {
             return false;
         }
-        t->turn_right_valid = true;
-        t->turn_right_on = ((data[1] & 0x08u) != 0u);
         t->turn_left_valid = true;
-        t->turn_left_on = ((data[1] & 0x10u) != 0u);
+        t->turn_left_on = ((data[1] & 0x08u) != 0u);
+        t->turn_right_valid = true;
+        t->turn_right_on = ((data[1] & 0x10u) != 0u);
+        if (dlc >= 3) {
+            t->lights_valid = true;
+            t->light_pos_on = ((data[2] & 0x80u) == 0u);
+            t->light_low_on = ((data[1] & 0x80u) != 0u);
+            t->light_high_on = ((data[1] & 0x40u) != 0u);
+        }
         return true;
 
     case KOLEOS_ID_BRAKE_STATUS:
-        /* Real-car CAN002.CSV: 0x454 B2 = 0x20 released, 0x40 debounce
-         * transition (10-40 ms), 0x80 pressed (0 frames overlapped accel > 0). */
+        /* Real-car CAN002.CSV + CAN005.CSV:
+         * 0x454 B2 = 0x20 released, 0x40 debounce transition, 0x80 pressed.
+         * 0x454 B7 = 0x08 EPB released, 0x10 EPB applied (backup for 0x5D9). */
         if (dlc < 3) {
             return false;
         }
@@ -479,16 +505,63 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         } else if (data[2] == 0x40u && t->brake_valid) {
             t->passive_brake_us = now;
         }
+        if (dlc >= 8 && !passive_fresh(t, t->passive_epb_us)) {
+            if (data[7] == 0x10u) {
+                t->epb_valid = true;
+                t->epb_applied = true;
+            } else if (data[7] == 0x08u) {
+                t->epb_valid = true;
+                t->epb_applied = false;
+            }
+        }
         return true;
 
-    case KOLEOS_ID_BCM_STATUS_R1:
-        if (!extract_bits(data, dlc, 7, 1, 1, &raw)) {
+    case KOLEOS_ID_BCM_STATUS_R1: {
+        if (dlc < 8) {
             return false;
         }
-        if (!passive_fresh(t, t->passive_daynight_cluster_us)) {
+        /* CAN005.CSV: 0x459 B4 bit0 (0x01) = solid hazard active. */
+        t->hazard_valid = true;
+        t->hazard_on = ((data[4] & 0x01u) != 0u);
+        if (extract_bits(data, dlc, 7, 1, 1, &raw) &&
+            !passive_fresh(t, t->passive_daynight_cluster_us)) {
             t->day_night_valid = true;
             t->is_night = (raw != 0u);
         }
+        return true;
+    }
+
+    case KOLEOS_ID_DRIVE_MODE: {
+        /* CAN005.CSV: 0x45A B2[2:0] = 1:ECO, 2:COMFORT, 3:NEUTRAL, 4:SPORT, 5:PERSO. */
+        if (dlc < 3) {
+            return false;
+        }
+        uint8_t mode = (uint8_t)(data[2] & 0x07u);
+        if (mode >= 1u && mode <= 5u) {
+            t->drive_mode_valid = true;
+            t->drive_mode = (koleos_drive_mode_t)mode;
+            return true;
+        }
+        return false;
+    }
+
+    case KOLEOS_ID_SEATBELT:
+        /* CAN005.CSV: 0x583 B1 bit6 (0x40) = 1 driver belt unfastened, 0 fastened. */
+        if (dlc < 2) {
+            return false;
+        }
+        t->seatbelt_valid = true;
+        t->seatbelt_unfastened = ((data[1] & 0x40u) != 0u);
+        return true;
+
+    case KOLEOS_ID_EPB:
+        /* CAN005.CSV: 0x5D9 B0 bit4 (0x10) = 1 EPB applied, 0 EPB released. */
+        if (dlc < 1) {
+            return false;
+        }
+        t->epb_valid = true;
+        t->epb_applied = ((data[0] & 0x10u) != 0u);
+        t->passive_epb_us = now;
         return true;
 
     case KOLEOS_ID_USER_PREF_R2: {
@@ -904,4 +977,227 @@ const char *koleos_gear_label(koleos_gear_t gear)
     case KOLEOS_GEAR_M8: return "M8";
     default: return "-";
     }
+}
+
+const char *koleos_drive_mode_label(koleos_drive_mode_t mode)
+{
+    switch (mode) {
+    case KOLEOS_DRIVE_MODE_ECO:     return "ECO";
+    case KOLEOS_DRIVE_MODE_COMFORT: return "COMFORT";
+    case KOLEOS_DRIVE_MODE_NEUTRAL: return "NEUTRAL";
+    case KOLEOS_DRIVE_MODE_SPORT:   return "SPORT";
+    case KOLEOS_DRIVE_MODE_PERSO:   return "PERSO";
+    default:                        return "UNKNOWN";
+    }
+}
+
+koleos_cluster_skin_t koleos_resolve_p1_skin(const vehicle_telemetry_t *t)
+{
+    if (t != NULL && t->cluster_skin_valid &&
+        (uint32_t)t->cluster_skin <= (uint32_t)KOLEOS_SKIN_DYNAMIC) {
+        return t->cluster_skin;
+    }
+    if (t != NULL && t->drive_mode_valid) {
+        switch (t->drive_mode) {
+        case KOLEOS_DRIVE_MODE_ECO:     return KOLEOS_SKIN_ECO;
+        case KOLEOS_DRIVE_MODE_COMFORT: return KOLEOS_SKIN_COMFORT;
+        case KOLEOS_DRIVE_MODE_NEUTRAL: return KOLEOS_SKIN_NORMAL;
+        case KOLEOS_DRIVE_MODE_SPORT:   return KOLEOS_SKIN_DYNAMIC;
+        case KOLEOS_DRIVE_MODE_PERSO:   return KOLEOS_SKIN_NORMAL;
+        default: break;
+        }
+    }
+    return KOLEOS_SKIN_COMFORT;
+}
+
+uint8_t koleos_resolve_p1_color(const vehicle_telemetry_t *t)
+{
+    if (t != NULL && t->ambi_color_valid &&
+        t->ambi_color >= 1u && t->ambi_color <= KOLEOS_AMBI_COLOR_COUNT) {
+        return t->ambi_color;
+    }
+    if (t != NULL && t->drive_mode_valid) {
+        switch (t->drive_mode) {
+        case KOLEOS_DRIVE_MODE_ECO:     return 1u; /* Green */
+        case KOLEOS_DRIVE_MODE_COMFORT: return 3u; /* Blue */
+        case KOLEOS_DRIVE_MODE_NEUTRAL: return 5u; /* Gold */
+        case KOLEOS_DRIVE_MODE_SPORT:   return 2u; /* Red */
+        case KOLEOS_DRIVE_MODE_PERSO:   return 4u; /* Purple */
+        default: break;
+        }
+    }
+    switch (koleos_resolve_p1_skin(t)) {
+    case KOLEOS_SKIN_ECO:     return 1u; /* Green */
+    case KOLEOS_SKIN_NORMAL:  return 4u; /* Purple */
+    case KOLEOS_SKIN_DYNAMIC: return 2u; /* Red */
+    case KOLEOS_SKIN_COMFORT:
+    default:                  return 3u; /* Blue */
+    }
+}
+
+const char *koleos_p1_status_label(const vehicle_telemetry_t *t)
+{
+    if (t != NULL && t->drive_mode_valid &&
+        (uint32_t)t->drive_mode >= (uint32_t)KOLEOS_DRIVE_MODE_ECO &&
+        (uint32_t)t->drive_mode <= (uint32_t)KOLEOS_DRIVE_MODE_PERSO) {
+        return koleos_drive_mode_label(t->drive_mode);
+    }
+    switch (koleos_resolve_p1_skin(t)) {
+    case KOLEOS_SKIN_ECO:     return "ECO";
+    case KOLEOS_SKIN_NORMAL:  return "NORMAL";
+    case KOLEOS_SKIN_DYNAMIC: return "SPORT";
+    case KOLEOS_SKIN_COMFORT:
+    default:                  return "COMFORT";
+    }
+}
+
+bool koleos_gear_is_manual(koleos_gear_t gear)
+{
+    return gear == KOLEOS_GEAR_M ||
+           (gear >= KOLEOS_GEAR_M1 && gear <= KOLEOS_GEAR_M8);
+}
+
+void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hint,
+                       koleos_shift_advice_t *out)
+{
+    if (out == NULL) {
+        return;
+    }
+    memset(out, 0, sizeof(*out));
+    out->hint = KOLEOS_SHIFT_NONE;
+
+    if (t == NULL || !t->gear_valid || !koleos_gear_is_manual(t->gear) ||
+        !t->rpm.valid || !isfinite(t->rpm.value)) {
+        return;
+    }
+
+    uint8_t gnum = 0u;
+    if (t->gear >= KOLEOS_GEAR_M1 && t->gear <= KOLEOS_GEAR_M8) {
+        gnum = (uint8_t)((uint8_t)t->gear - (uint8_t)KOLEOS_GEAR_M1 + 1u);
+    }
+    out->current_gear_num = gnum;
+
+    float accel = (t->accel_pct.valid && isfinite(t->accel_pct.value)) ? t->accel_pct.value : 25.0f;
+    if (accel < 0.0f) {
+        accel = 0.0f;
+    }
+    if (accel > 100.0f) {
+        accel = 100.0f;
+    }
+
+    /* Dynamic Koleos II 2.0L MR20DD shift points scaled by throttle demand. */
+    float up_rpm = (accel >= 70.0f) ? 5500.0f
+                 : (accel >= 35.0f) ? 4300.0f
+                                    : 3200.0f;
+    const float urgent_rpm = 5800.0f;
+    float down_rpm = (accel >= 65.0f && t->speed_kmh.valid && t->speed_kmh.value >= 20.0f)
+                   ? 2300.0f
+                   : 1350.0f;
+    out->up_rpm = up_rpm;
+    out->down_rpm = down_rpm;
+
+    float rpm = t->rpm.value;
+    bool can_up = (gnum == 0u || gnum < 7u);
+    bool can_down = (gnum >= 2u);
+    float spd = (t->speed_kmh.valid && isfinite(t->speed_kmh.value)) ? t->speed_kmh.value : 0.0f;
+    float min_down_spd = (prev_hint == KOLEOS_SHIFT_DOWN) ? 8.0f : 10.0f;
+
+    if (can_up && (rpm >= urgent_rpm ||
+                   (prev_hint == KOLEOS_SHIFT_UP_URGENT && rpm >= (urgent_rpm - 250.0f)))) {
+        out->hint = KOLEOS_SHIFT_UP_URGENT;
+        out->target_gear_num = (gnum >= 1u && gnum < 7u) ? (uint8_t)(gnum + 1u) : 0u;
+        return;
+    }
+
+    if (can_up && (rpm >= up_rpm ||
+                   (prev_hint == KOLEOS_SHIFT_UP && rpm >= (up_rpm - 250.0f)))) {
+        out->hint = KOLEOS_SHIFT_UP;
+        out->target_gear_num = (gnum >= 1u && gnum < 7u) ? (uint8_t)(gnum + 1u) : 0u;
+        return;
+    }
+
+    if (can_down && t->speed_kmh.valid && spd >= min_down_spd && rpm < (up_rpm - 400.0f) &&
+        (rpm < down_rpm ||
+         (prev_hint == KOLEOS_SHIFT_DOWN && rpm < (down_rpm + 220.0f)))) {
+        out->hint = KOLEOS_SHIFT_DOWN;
+        out->target_gear_num = (uint8_t)(gnum - 1u);
+        return;
+    }
+
+    out->hint = KOLEOS_SHIFT_HOLD;
+}
+
+void koleos_auto_page_init(koleos_auto_page_t *state)
+{
+    if (state != NULL) {
+        memset(state, 0, sizeof(*state));
+    }
+}
+
+int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *t,
+                          bool in_summary, bool ota_active, bool boot_done,
+                          uint32_t now_ms)
+{
+    if (state == NULL || t == NULL || !boot_done || ota_active) {
+        return -1;
+    }
+
+    int target_page = -1;
+    bool is_manual = t->gear_valid && koleos_gear_is_manual(t->gear);
+    bool rpm_ok = t->rpm.valid && isfinite(t->rpm.value);
+    bool eng_running = rpm_ok && t->rpm.value >= 350.0f;
+
+    /* 1. Manual <-> D gear auto switching (P8 index 7 <-> P1 index 0) */
+    if (!state->initialized) {
+        state->initialized = true;
+        state->prev_manual = is_manual;
+        if (is_manual) {
+            target_page = 7;
+        }
+    } else if (is_manual && !state->prev_manual) {
+        state->prev_manual = true;
+        state->auto_p6_active = false;
+        target_page = 7;
+    } else if (!is_manual && state->prev_manual) {
+        state->prev_manual = false;
+        if (t->gear_valid && t->gear == KOLEOS_GEAR_D) {
+            target_page = 0;
+        }
+    }
+
+    /* 2. Engine shutdown -> P6 Trip Stats (index 5); engine restart -> P1 (or P8 if manual) */
+    if (eng_running) {
+        state->saw_engine_running = true;
+        state->engine_off_since_ms = 0u;
+        if (state->auto_p6_active) {
+            state->auto_p6_active = false;
+            target_page = is_manual ? 7 : 0;
+        }
+    } else if (state->saw_engine_running && rpm_ok && t->rpm.value < 200.0f) {
+        bool stationary = !t->speed_kmh.valid || !isfinite(t->speed_kmh.value) || t->speed_kmh.value < 2.0f;
+        bool parked_or_ss_off = !t->gear_valid ||
+                                t->gear == KOLEOS_GEAR_P ||
+                                t->gear == KOLEOS_GEAR_N ||
+                                (t->start_stop_valid && t->start_stop_off);
+        if (stationary && parked_or_ss_off) {
+            if (state->engine_off_since_ms == 0u) {
+                state->engine_off_since_ms = now_ms ? now_ms : 1u;
+            } else if (!state->auto_p6_active && (now_ms - state->engine_off_since_ms) >= 400u) {
+                state->auto_p6_active = true;
+                target_page = 5;
+            }
+        } else {
+            state->engine_off_since_ms = 0u;
+        }
+    } else {
+        state->engine_off_since_ms = 0u;
+    }
+
+    /* 3. CAN silence SUMMARY transition -> also ensure underlying page is P6 (index 5) */
+    if (in_summary && !state->prev_summary) {
+        target_page = 5;
+    }
+    state->prev_summary = in_summary;
+
+    return target_page;
 }

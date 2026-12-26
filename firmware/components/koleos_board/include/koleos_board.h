@@ -84,8 +84,6 @@ typedef struct {
 bool koleos_board_load_boot_anim(koleos_boot_anim_t *out);
 void koleos_board_free_boot_anim(koleos_boot_anim_t *anim);
 bool koleos_board_sd_detected(void);
-bool koleos_board_write_sd_can_log(bool (*writer)(FILE *f, void *ctx), void *ctx,
-                                   char *saved_path, size_t saved_path_len);
 bool koleos_board_load_sd_stats(koleos_stats_t *stats, bool *out_needs_sd_sync);
 bool koleos_board_save_sd_stats(const koleos_stats_t *stats, uint32_t reset_ymd, bool has_reset);
 

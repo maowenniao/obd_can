@@ -36,6 +36,10 @@ extern "C" {
 #define KOLEOS_ID_USER_PREF_R2    0x503u
 #define KOLEOS_ID_MM_MMI_R1       0x529u
 #define KOLEOS_ID_DISTANCE_TOTAL  0x573u
+#define KOLEOS_ID_DRIVE_MODE      0x45Au
+#define KOLEOS_ID_START_STOP      0x460u
+#define KOLEOS_ID_SEATBELT        0x583u
+#define KOLEOS_ID_EPB             0x5D9u
 
 #define KOLEOS_UDS_ECM_REQ       0x7E0u
 #define KOLEOS_UDS_ECM_RSP       0x7E8u
@@ -121,6 +125,21 @@ typedef enum {
     KOLEOS_SKIN_DYNAMIC = 3
 } koleos_cluster_skin_t;
 
+typedef enum {
+    KOLEOS_DRIVE_MODE_UNKNOWN = 0,
+    KOLEOS_DRIVE_MODE_ECO = 1,
+    KOLEOS_DRIVE_MODE_COMFORT = 2,
+    KOLEOS_DRIVE_MODE_NEUTRAL = 3,
+    KOLEOS_DRIVE_MODE_SPORT = 4,
+    KOLEOS_DRIVE_MODE_PERSO = 5
+} koleos_drive_mode_t;
+
+typedef enum {
+    KOLEOS_CRUISE_OFF = 0,
+    KOLEOS_CRUISE_ON = 1,
+    KOLEOS_CRUISE_LIMITER = 2
+} koleos_cruise_mode_t;
+
 /* Actual Koleos II R-Link 2 instrument screen provides 5 selectable colors:
  * 1 Green, 2 Red, 3 Blue, 4 Purple, 5 Gold. Raw 0x529 values 1..15 are kept
  * intact in telemetry so on-car captures remain unambiguous. */
@@ -190,10 +209,12 @@ typedef struct {
     bool day_night_valid;
     bool is_night;
 
-    /* P1 telltale warning states (left/right of speed & below odometer).
-     * Brake (0x454 B2 + 0x194 B5) and turn signals (0x453 B1, mirrored on
-     * 0x458 B3) are verified from real-car CAN002.CSV; seatbelt & EPB remain
-     * invalid/hidden until captured on-car. */
+    /* P1 telltale warning states (all verified from real-car CAN002.CSV + CAN005.CSV).
+     * Brake: 0x454 B2 (0x20/0x40/0x80) + 0x194 B5 echo.
+     * Seatbelt: 0x583 B1 (0x40 unfastened).
+     * EPB: 0x5D9 B0 (0x10 applied) + 0x454 B7 backup (0x08/0x10).
+     * Turn signals: 0x453 B1 (0x08 left, 0x10 right, solid bits; flash mirrored on 0x458 B3).
+     * Hazard: 0x459 B4 (0x01 solid active). */
     bool brake_valid;
     bool brake_pressed;
     bool seatbelt_valid;
@@ -204,6 +225,21 @@ typedef struct {
     bool turn_left_on;
     bool turn_right_valid;
     bool turn_right_on;
+    bool hazard_valid;
+    bool hazard_on;
+
+    /* Exterior lights (0x453 B1/B2), cruise/limiter (0x412 B3),
+     * auto start-stop (0x411 B4), and 5 Multi-Sense drive modes (0x45A B2[2:0]). */
+    bool lights_valid;
+    bool light_pos_on;
+    bool light_low_on;
+    bool light_high_on;
+    bool cruise_valid;
+    koleos_cruise_mode_t cruise_mode;
+    bool start_stop_valid;
+    bool start_stop_off;
+    bool drive_mode_valid;
+    koleos_drive_mode_t drive_mode;
 
     koleos_tire_t tire[KOLEOS_TIRE_COUNT];
     koleos_tpms_slot_t tpms_slot[KOLEOS_TPMS_SLOT_COUNT];
@@ -247,6 +283,7 @@ typedef struct {
     uint64_t passive_dimmer_status_us;
     uint64_t passive_daynight_cluster_us;
     uint64_t passive_brake_us;
+    uint64_t passive_epb_us;
     bool fuel_inj_prev_valid;
     uint8_t fuel_inj_prev_raw;
     uint32_t fuel_inj_acc_raw;
@@ -290,6 +327,43 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
 
 const koleos_uds_job_t *koleos_uds_jobs(size_t *count);
 const char *koleos_gear_label(koleos_gear_t gear);
+const char *koleos_drive_mode_label(koleos_drive_mode_t mode);
+koleos_cluster_skin_t koleos_resolve_p1_skin(const vehicle_telemetry_t *t);
+uint8_t koleos_resolve_p1_color(const vehicle_telemetry_t *t);
+const char *koleos_p1_status_label(const vehicle_telemetry_t *t);
+
+typedef enum {
+    KOLEOS_SHIFT_NONE = 0,
+    KOLEOS_SHIFT_HOLD = 1,
+    KOLEOS_SHIFT_UP = 2,
+    KOLEOS_SHIFT_UP_URGENT = 3,
+    KOLEOS_SHIFT_DOWN = 4
+} koleos_shift_hint_t;
+
+typedef struct {
+    koleos_shift_hint_t hint;
+    uint8_t current_gear_num; /* 1..8 when M1..M8, 0 otherwise */
+    uint8_t target_gear_num;  /* Suggested target gear 1..7, 0 if N/A */
+    float up_rpm;
+    float down_rpm;
+} koleos_shift_advice_t;
+
+typedef struct {
+    bool initialized;
+    bool prev_manual;
+    bool saw_engine_running;
+    bool auto_p6_active;
+    uint32_t engine_off_since_ms;
+    bool prev_summary;
+} koleos_auto_page_t;
+
+bool koleos_gear_is_manual(koleos_gear_t gear);
+void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hint,
+                       koleos_shift_advice_t *out);
+void koleos_auto_page_init(koleos_auto_page_t *state);
+int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *t,
+                          bool in_summary, bool ota_active, bool boot_done,
+                          uint32_t now_ms);
 
 #ifdef __cplusplus
 }

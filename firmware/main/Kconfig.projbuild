@@ -15,15 +15,6 @@ config KOLEOS_DIAG_HEX_LOG
         0x7E1/0x7E9, 0x7E0/0x7E8 and 0x74D/0x76D, including BCM 22 41 02
         slot-position bytes.
 
-config KOLEOS_CALIB_WIZARD
-    bool "Temporary guided CAN capture wizard page"
-    default y
-    help
-        Adds a temporary touch-guided CAN capture page (P8) that records
-        step-tagged stationary actions (seatbelt, EPB, left/right turn,
-        hazard lights, R/N/D/M gears, center screen brightness min/max)
-        into SD card CANxxx.CSV logs. Disable once all IDs are verified.
-
 config KOLEOS_TANK_CAPACITY_L
     int "Fuel tank capacity (litres)"
     default 58

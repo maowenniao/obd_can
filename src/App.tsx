@@ -41,11 +41,13 @@ import {
   TimeSyncSrc,
 } from './firmware/ota';
 import {
+  createAutoPageState,
   createVehicleTelemetry,
   decodePassive,
   formatHexBytes,
   KOLEOS_ID_BCM_STATUS_R1,
   KOLEOS_ID_CLUSTER_R4,
+  KOLEOS_ID_DRIVE_MODE,
   KOLEOS_ID_FUEL,
   KOLEOS_ID_MM_MMI_R1,
   KOLEOS_ID_USER_PREF_R2,
@@ -55,6 +57,7 @@ import {
   KoleosUdsStatus,
   noteTelemetryRx,
   parseHexBytes,
+  stepAutoPage,
   udsApplyPayload,
   udsParseReadResponse,
   updateTripMax,
@@ -101,6 +104,8 @@ const INITIAL_MANUAL: ManualState = {
   epbApplied: false,
   turnLeftOn: false,
   turnRightOn: false,
+  cruiseMode: 0,
+  startStopOff: false,
 };
 
 function playChime880() {
@@ -214,6 +219,7 @@ export function App() {
   const [devBattCharging, setDevBattCharging] = useState(false);
   const [devBattPct, setDevBattPct] = useState(84);
   const [themeOverride, setThemeOverride] = useState<ThemeOverrideState>({
+    driveMode: 'auto',
     skin: 'auto',
     ambi: 'auto',
     light: 'auto',
@@ -260,6 +266,7 @@ export function App() {
   const companionRef = useRef(createCompanion());
   const bootStartRef = useRef<number>(performance.now());
   const bootSkippedRef = useRef<boolean>(false);
+  const autoPageRef = useRef(createAutoPageState());
   const statsRef = useRef<DrivingStatsState>(createDrivingStats(true));
   const lastStatsSaveRef = useRef<number>(0);
   const tlRef = useRef(createTrafficLightState());
@@ -376,6 +383,10 @@ export function App() {
           t.turnLeftOn = m.turnLeftOn;
           t.turnRightValid = true;
           t.turnRightOn = m.turnRightOn;
+          t.cruiseValid = true;
+          t.cruiseMode = m.cruiseMode;
+          t.startStopValid = true;
+          t.startStopOff = m.startStopOff;
 
           for (let i = 0; i < 4; i++) {
             if (i === KOLEOS_TIRE_RL && m.rlOffline) {
@@ -421,8 +432,22 @@ export function App() {
         fuelTick(fuel, nowMs);
       }
 
-      // Apply manual theme / ambient / light-sensor / dimmer overrides across Demo & Manual modes
+      // Apply manual theme / drive-mode / ambient / light-sensor / dimmer overrides across Demo & Manual modes
       const ov = themeOverrideRef.current;
+      if (ov.driveMode !== 'auto') {
+        t.driveModeValid = true;
+        t.driveMode = ov.driveMode;
+        if (ov.skin === 'auto') {
+          t.clusterSkinValid = false;
+        }
+        if (ov.ambi === 'auto') {
+          t.ambiColorValid = false;
+          t.ambiColor = 0;
+        }
+      } else if (mode === 'manual' && !injectedHoldRef.current) {
+        t.driveModeValid = false;
+        t.driveMode = 0;
+      }
       if (ov.skin !== 'auto') {
         t.clusterSkinValid = true;
         t.clusterSkin = ov.skin;
@@ -451,6 +476,21 @@ export function App() {
       }
 
       fsmTick(fsm, nowMs);
+
+      const bootDoneNow =
+        bootSkippedRef.current || performance.now() - bootStartRef.current >= KOLEOS_BOOT_DURATION_MS;
+      const otaBusyNow = otaRef.current.active || otaRef.current.wifiOn;
+      const autoPg = stepAutoPage(
+        autoPageRef.current,
+        t,
+        fsm.showSummary,
+        otaBusyNow,
+        bootDoneNow,
+        nowMs,
+      );
+      if (autoPg !== null) {
+        setPage(autoPg);
+      }
 
       // Update P6 buddy / hydro water ball spring physics at 20 Hz
       stepCompanion(
@@ -745,7 +785,9 @@ export function App() {
       fuelPush(fuelRef.current, nowMs, true, telemRef.current.fuelRawL.value);
     }
     if (ok) {
-      if (canId === KOLEOS_ID_CLUSTER_R4 || canId === KOLEOS_ID_USER_PREF_R2) {
+      if (canId === KOLEOS_ID_DRIVE_MODE) {
+        setThemeOverride((prev) => ({ ...prev, driveMode: 'auto' }));
+      } else if (canId === KOLEOS_ID_CLUSTER_R4 || canId === KOLEOS_ID_USER_PREF_R2) {
         setThemeOverride((prev) => ({ ...prev, skin: 'auto', dimmer: 'auto' }));
       } else if (canId === KOLEOS_ID_MM_MMI_R1) {
         setThemeOverride((prev) => ({ ...prev, ambi: 'auto' }));

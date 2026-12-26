@@ -175,6 +175,9 @@ static int gap_event_cb(struct ble_gap_event *event, void *arg)
 
 static void start_advertising(void)
 {
+    if (!atomic_load(&s_inited)) {
+        return;
+    }
     struct ble_hs_adv_fields fields;
     struct ble_gap_adv_params adv_params;
     const char *name = ble_svc_gap_device_name();
@@ -285,9 +288,23 @@ bool koleos_ble_init(void)
         return false;
     }
 
-    nimble_port_freertos_init(nimble_host_task);
     atomic_store(&s_inited, true);
+    nimble_port_freertos_init(nimble_host_task);
     return true;
+}
+
+void koleos_ble_stop(void)
+{
+    if (!atomic_exchange(&s_inited, false)) {
+        return;
+    }
+    atomic_store(&s_connected, false);
+    atomic_store(&s_disconnect_pending, false);
+    (void)ble_gap_adv_stop();
+    int rc = nimble_port_stop();
+    if (rc != 0) {
+        ESP_LOGW(TAG, "nimble_port_stop failed: %d", rc);
+    }
 }
 
 #else
@@ -302,6 +319,10 @@ bool koleos_ble_init(void)
     atomic_store(&s_disconnect_pending, false);
     ESP_LOGW(TAG, "BLE disabled in sdkconfig (ESP32-S2 has no BT hardware)");
     return false;
+}
+
+void koleos_ble_stop(void)
+{
 }
 
 #endif

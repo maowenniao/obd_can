@@ -5,7 +5,6 @@
 #include "axp2101_decode.h"
 #include "koleos_ble.h"
 #include "koleos_board.h"
-#include "koleos_can.h"
 #include "koleos_companion.h"
 #include "koleos_demo.h"
 #include "koleos_fuel.h"
@@ -61,46 +60,16 @@ typedef struct {
     lv_color_t spd_red;
 } koleos_theme_t;
 
-/* Exact 5 selectable colors from the Koleos II R-Link 2 Instrument Panel screen:
- * 1 Green, 2 Red, 3 Blue, 4 Purple, 5 Gold. */
-static const uint32_t k_ambi_palette[KOLEOS_AMBI_COLOR_COUNT] = {
-    0x8FD929u, /* 1: Green (Lime) */
-    0xF43F3Eu, /* 2: Red (Sport) */
-    0x2E9BFFu, /* 3: Blue (Electric) */
-    0xC44DFFu, /* 4: Purple (Violet) */
-    0xE2C04Fu, /* 5: Gold (Sepia) */
-};
-
-static const char *cluster_skin_name(const vehicle_telemetry_t *t)
-{
-    koleos_cluster_skin_t skin = KOLEOS_SKIN_COMFORT;
-    if (t != NULL && t->cluster_skin_valid) {
-        skin = t->cluster_skin;
-    }
-    switch (skin) {
-    case KOLEOS_SKIN_ECO:
-        return "ECO";
-    case KOLEOS_SKIN_NORMAL:
-        return "NORMAL";
-    case KOLEOS_SKIN_DYNAMIC:
-        return "SPORT";
-    case KOLEOS_SKIN_COMFORT:
-    default:
-        return "COMFORT";
-    }
-}
-
+/* Complete harmonized 5-color palettes (1 Green, 2 Red, 3 Blue, 4 Purple, 5 Gold).
+ * Style (0x2BE/0x503 or 0x45A) drives layout geometry; Color (0x529 or 0x45A)
+ * drives the cohesive accent, card background, tracks, and speed/RPM arc ramp. */
 static koleos_theme_t resolve_theme(const vehicle_telemetry_t *t)
 {
-    koleos_cluster_skin_t skin = KOLEOS_SKIN_COMFORT;
+    uint8_t color_idx = koleos_resolve_p1_color(t);
     koleos_theme_t th;
 
-    if (t != NULL && t->cluster_skin_valid) {
-        skin = t->cluster_skin;
-    }
-
-    switch (skin) {
-    case KOLEOS_SKIN_ECO:
+    switch (color_idx) {
+    case 1u: /* 1: Green (ECO) */
         th.accent   = lv_color_hex(0x8FD929u);
         th.card_bg  = lv_color_hex(0x091408u);
         th.track    = lv_color_hex(0x192917u);
@@ -110,17 +79,7 @@ static koleos_theme_t resolve_theme(const vehicle_telemetry_t *t)
         th.spd_high = lv_color_hex(0xEAB308u);
         th.spd_red  = lv_color_hex(0xFF3B30u);
         break;
-    case KOLEOS_SKIN_NORMAL:
-        th.accent   = lv_color_hex(0xC44DFFu);
-        th.card_bg  = lv_color_hex(0x110D19u);
-        th.track    = lv_color_hex(0x231D30u);
-        th.fuel_bg  = lv_color_hex(0x201A2Cu);
-        th.spd_low  = lv_color_hex(0x38BDF8u);
-        th.spd_mid  = lv_color_hex(0x818CF8u);
-        th.spd_high = lv_color_hex(0xF5D000u);
-        th.spd_red  = lv_color_hex(0xFF3B30u);
-        break;
-    case KOLEOS_SKIN_DYNAMIC:
+    case 2u: /* 2: Red (SPORT) */
         th.accent   = lv_color_hex(0xF43F3Eu);
         th.card_bg  = lv_color_hex(0x170C0Cu);
         th.track    = lv_color_hex(0x2E1818u);
@@ -130,7 +89,27 @@ static koleos_theme_t resolve_theme(const vehicle_telemetry_t *t)
         th.spd_high = lv_color_hex(0xF43F3Eu);
         th.spd_red  = lv_color_hex(0xFF3B30u);
         break;
-    case KOLEOS_SKIN_COMFORT:
+    case 4u: /* 4: Purple (PERSO / NORMAL) */
+        th.accent   = lv_color_hex(0xC44DFFu);
+        th.card_bg  = lv_color_hex(0x110D19u);
+        th.track    = lv_color_hex(0x231D30u);
+        th.fuel_bg  = lv_color_hex(0x201A2Cu);
+        th.spd_low  = lv_color_hex(0x38BDF8u);
+        th.spd_mid  = lv_color_hex(0x818CF8u);
+        th.spd_high = lv_color_hex(0xF5D000u);
+        th.spd_red  = lv_color_hex(0xFF3B30u);
+        break;
+    case 5u: /* 5: Gold (NEUTRAL) */
+        th.accent   = lv_color_hex(0xE2C04Fu);
+        th.card_bg  = lv_color_hex(0x151209u);
+        th.track    = lv_color_hex(0x2B2514u);
+        th.fuel_bg  = lv_color_hex(0x272112u);
+        th.spd_low  = lv_color_hex(0xE2C04Fu);
+        th.spd_mid  = lv_color_hex(0xF59E0Bu);
+        th.spd_high = lv_color_hex(0xF97316u);
+        th.spd_red  = lv_color_hex(0xFF3B30u);
+        break;
+    case 3u: /* 3: Blue (COMFORT) */
     default:
         th.accent   = lv_color_hex(0x2E9BFFu);
         th.card_bg  = lv_color_hex(0x0D1117u);
@@ -143,11 +122,6 @@ static koleos_theme_t resolve_theme(const vehicle_telemetry_t *t)
         break;
     }
 
-    /* Color selection ONLY overrides the theme accent inside whichever Style is active. */
-    if (t != NULL && t->ambi_color_valid &&
-        t->ambi_color >= 1u && t->ambi_color <= KOLEOS_AMBI_COLOR_COUNT) {
-        th.accent = lv_color_hex(k_ambi_palette[t->ambi_color - 1u]);
-    }
     return th;
 }
 
@@ -157,11 +131,7 @@ static uint32_t s_last_skin = 0xFFFFFFFFu;
 static float s_disp_bri = -1.0f;
 static int s_last_bri_sent = -1;
 
-#if CONFIG_KOLEOS_CALIB_WIZARD
 #define KOLEOS_PAGE_COUNT 8
-#else
-#define KOLEOS_PAGE_COUNT 7
-#endif
 
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
@@ -202,6 +172,12 @@ static lv_obj_t *s_footer;
 static lv_obj_t *s_warn_brake;
 static lv_obj_t *s_warn_seatbelt;
 static lv_obj_t *s_warn_epb;
+static lv_obj_t *s_warn_cruise;
+static lv_obj_t *s_warn_cruise_lbl;
+static koleos_cruise_mode_t s_cruise_ui_mode = KOLEOS_CRUISE_OFF;
+static lv_obj_t *s_warn_start_stop;
+static lv_obj_t *s_warn_start_stop_lbl;
+static bool s_start_stop_ui_off;
 static lv_obj_t *s_turn_left;
 static lv_obj_t *s_turn_right;
 
@@ -324,6 +300,20 @@ static bool s_edge_drag_active;
 static int s_edge_drag_page;
 static lv_point_t s_edge_drag_pt;
 
+/* P8: Manual Mode Shift Advisor (auto on M1..M8 / M, back to P1 on D) */
+static koleos_auto_page_t s_auto_page;
+static koleos_shift_hint_t s_p8_shift_hint = KOLEOS_SHIFT_NONE;
+static lv_obj_t *s_p8_rpm_arc;
+static lv_obj_t *s_p8_title;
+static lv_obj_t *s_p8_banner;
+static lv_obj_t *s_p8_banner_lbl;
+static lv_obj_t *s_p8_gear_box;
+static lv_obj_t *s_p8_gear;
+static lv_obj_t *s_p8_spd_val;
+static lv_obj_t *s_p8_trq_val;
+static lv_obj_t *s_p8_rpm_val;
+static lv_obj_t *s_p8_band_lbl;
+
 static void build_p1(lv_obj_t *page);
 static void build_p2(lv_obj_t *page);
 static void build_p3(lv_obj_t *page);
@@ -331,22 +321,7 @@ static void build_p4(lv_obj_t *page);
 static void build_p5(lv_obj_t *page);
 static void build_p6(lv_obj_t *page);
 static void build_p7(lv_obj_t *page);
-#if CONFIG_KOLEOS_CALIB_WIZARD
-static lv_obj_t *s_wiz_badge;
-static lv_obj_t *s_wiz_step_lbl;
-static lv_obj_t *s_wiz_title;
-static lv_obj_t *s_wiz_hint;
-static lv_obj_t *s_wiz_bar;
-static lv_obj_t *s_wiz_meta;
-static lv_obj_t *s_wiz_foot;
-static lv_obj_t *s_wiz_start_btn;
-static lv_obj_t *s_wiz_next_btn;
-static lv_obj_t *s_wiz_save_btn;
-static lv_obj_t *s_wiz_cancel_btn;
-static const char *s_wiz_err_msg;
-static uint32_t s_wiz_err_until_ms;
-static void build_p_calib(lv_obj_t *page);
-#endif
+static void build_p8(lv_obj_t *page);
 
 /* Feature #5: 3.0 s Renault Nouvel'R boot welcome animation (procedural vector or SD boot.kba) */
 static lv_obj_t *s_boot_bg;
@@ -627,6 +602,7 @@ static void apply_p1_layout(uint32_t skin)
         lv_arc_set_bg_angles(s_rpm_arc, 150, 30);
         lv_obj_set_style_arc_width(s_rpm_arc, 10, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_rpm_arc, 10, LV_PART_INDICATOR);
+        set_obj_hidden(s_fuel_arc, false);
         lv_arc_set_bg_angles(s_fuel_arc, 48, 132);
         lv_obj_set_style_arc_width(s_fuel_arc, 14, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_fuel_arc, 14, LV_PART_INDICATOR);
@@ -667,6 +643,12 @@ static void apply_p1_layout(uint32_t skin)
         if (s_warn_epb) {
             lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -66);
         }
+        if (s_warn_cruise) {
+            lv_obj_align(s_warn_cruise, LV_ALIGN_BOTTOM_MID, -46, -66);
+        }
+        if (s_warn_start_stop) {
+            lv_obj_align(s_warn_start_stop, LV_ALIGN_BOTTOM_MID, 46, -66);
+        }
         if (s_turn_left) {
             lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -138, -35);
         }
@@ -686,6 +668,7 @@ static void apply_p1_layout(uint32_t skin)
         lv_arc_set_bg_angles(s_rpm_arc, 130, 50);
         lv_obj_set_style_arc_width(s_rpm_arc, 14, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_rpm_arc, 14, LV_PART_INDICATOR);
+        set_obj_hidden(s_fuel_arc, false);
         lv_arc_set_bg_angles(s_fuel_arc, 55, 125);
         lv_obj_set_style_arc_width(s_fuel_arc, 10, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_fuel_arc, 10, LV_PART_INDICATOR);
@@ -722,6 +705,12 @@ static void apply_p1_layout(uint32_t skin)
         if (s_warn_epb) {
             lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -56);
         }
+        if (s_warn_cruise) {
+            lv_obj_align(s_warn_cruise, LV_ALIGN_BOTTOM_MID, -46, -56);
+        }
+        if (s_warn_start_stop) {
+            lv_obj_align(s_warn_start_stop, LV_ALIGN_BOTTOM_MID, 46, -56);
+        }
         if (s_turn_left) {
             lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -130, -19);
         }
@@ -742,9 +731,8 @@ static void apply_p1_layout(uint32_t skin)
         lv_arc_set_bg_angles(s_rpm_arc, 125, 55);
         lv_obj_set_style_arc_width(s_rpm_arc, 30, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_rpm_arc, 30, LV_PART_INDICATOR);
-        lv_arc_set_bg_angles(s_fuel_arc, 62, 118);
-        lv_obj_set_style_arc_width(s_fuel_arc, 8, LV_PART_MAIN);
-        lv_obj_set_style_arc_width(s_fuel_arc, 8, LV_PART_INDICATOR);
+        /* Sport/Dynamic omits the bottom fuel arc so lower warning/status icons stay clear. */
+        set_obj_hidden(s_fuel_arc, true);
         set_obj_hidden(s_inner_ring, true);
         lv_obj_align(s_status, LV_ALIGN_CENTER, 0, -154);
         lv_obj_align(s_speed, LV_ALIGN_CENTER, 0, -64);
@@ -782,6 +770,12 @@ static void apply_p1_layout(uint32_t skin)
         if (s_warn_epb) {
             lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -49);
         }
+        if (s_warn_cruise) {
+            lv_obj_align(s_warn_cruise, LV_ALIGN_BOTTOM_MID, -46, -49);
+        }
+        if (s_warn_start_stop) {
+            lv_obj_align(s_warn_start_stop, LV_ALIGN_BOTTOM_MID, 46, -49);
+        }
         if (s_turn_left) {
             lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -128, -43);
         }
@@ -802,6 +796,7 @@ static void apply_p1_layout(uint32_t skin)
         lv_arc_set_bg_angles(s_rpm_arc, 135, 45);
         lv_obj_set_style_arc_width(s_rpm_arc, 22, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_rpm_arc, 22, LV_PART_INDICATOR);
+        set_obj_hidden(s_fuel_arc, false);
         lv_arc_set_bg_angles(s_fuel_arc, 55, 125);
         lv_obj_set_style_arc_width(s_fuel_arc, 12, LV_PART_MAIN);
         lv_obj_set_style_arc_width(s_fuel_arc, 12, LV_PART_INDICATOR);
@@ -832,6 +827,12 @@ static void apply_p1_layout(uint32_t skin)
         if (s_warn_epb) {
             lv_obj_align(s_warn_epb, LV_ALIGN_BOTTOM_MID, 0, -58);
         }
+        if (s_warn_cruise) {
+            lv_obj_align(s_warn_cruise, LV_ALIGN_BOTTOM_MID, -46, -58);
+        }
+        if (s_warn_start_stop) {
+            lv_obj_align(s_warn_start_stop, LV_ALIGN_BOTTOM_MID, 46, -58);
+        }
         if (s_turn_left) {
             lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -138, -29);
         }
@@ -850,12 +851,9 @@ static void apply_p1_layout(uint32_t skin)
 
 static void apply_theme(const vehicle_telemetry_t *t)
 {
-    uint32_t skin = (t != NULL && t->cluster_skin_valid) ? (uint32_t)t->cluster_skin : (uint32_t)KOLEOS_SKIN_COMFORT;
-    uint32_t ambi = (t != NULL && t->ambi_color_valid &&
-                     t->ambi_color >= 1u && t->ambi_color <= KOLEOS_AMBI_COLOR_COUNT)
-                        ? (uint32_t)t->ambi_color
-                        : 0u;
-    uint32_t key = (skin << 8) | ambi;
+    uint32_t skin = (uint32_t)koleos_resolve_p1_skin(t);
+    uint32_t color = (uint32_t)koleos_resolve_p1_color(t);
+    uint32_t key = (skin << 8) | color;
     if (key == s_last_theme_key) {
         return;
     }
@@ -975,6 +973,15 @@ static void apply_theme(const vehicle_telemetry_t *t)
     }
     if (s_boot_ring) {
         set_arc_color(s_boot_ring, s_theme.accent);
+    }
+    if (s_p8_rpm_arc) {
+        lv_obj_set_style_arc_color(s_p8_rpm_arc, s_theme.track, LV_PART_MAIN);
+    }
+    if (s_p8_gear_box) {
+        set_bg_color(s_p8_gear_box, s_theme.card_bg);
+    }
+    if (s_p8_trq_val) {
+        set_text_color(s_p8_trq_val, s_theme.accent);
     }
     if (s_boot_logo) {
         lv_obj_invalidate(s_boot_logo);
@@ -1232,6 +1239,141 @@ static void on_draw_warn_epb(lv_event_t *e)
     lv_draw_arc(draw_ctx, &arc, &ac, 15, 310, 50);
 }
 
+static void on_draw_warn_cruise(lv_event_t *e)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+
+    if (s_cruise_ui_mode == KOLEOS_CRUISE_LIMITER) {
+        /* Speed Limiter (0x412 B3 = 0x28): amber upper gauge arch + limit tick above "LIM" label */
+        lv_draw_arc_dsc_t arc;
+        lv_draw_arc_dsc_init(&arc);
+        arc.color = COL_AMBER;
+        arc.width = 2;
+        arc.rounded = 1;
+        arc.opa = LV_OPA_COVER;
+        lv_point_t ac = {cx, (lv_coord_t)(cy - 2)};
+        lv_draw_arc(draw_ctx, &arc, &ac, 12, 190, 350);
+
+        lv_draw_line_dsc_t ln;
+        lv_draw_line_dsc_init(&ln);
+        ln.color = COL_AMBER;
+        ln.width = 2;
+        ln.round_start = 1;
+        ln.round_end = 1;
+        ln.opa = LV_OPA_COVER;
+        lv_point_t bar0 = {(lv_coord_t)(cx - 11), (lv_coord_t)(cy - 2)};
+        lv_point_t bar1 = {(lv_coord_t)(cx + 11), (lv_coord_t)(cy - 2)};
+        lv_draw_line(draw_ctx, &ln, &bar0, &bar1);
+
+        lv_point_t nd0 = {(lv_coord_t)(cx - 2), (lv_coord_t)(cy - 2)};
+        lv_point_t nd1 = {(lv_coord_t)(cx + 5), (lv_coord_t)(cy - 9)};
+        lv_draw_line(draw_ctx, &ln, &nd0, &nd1);
+    } else if (s_cruise_ui_mode == KOLEOS_CRUISE_ON) {
+        /* Cruise Control (0x412 B3 = 0x58): green speedometer dial + needle + outer setpoint arrow */
+        lv_draw_arc_dsc_t arc;
+        lv_draw_arc_dsc_init(&arc);
+        arc.color = COL_OK;
+        arc.width = 2;
+        arc.rounded = 1;
+        arc.opa = LV_OPA_COVER;
+        lv_point_t ac = {cx, (lv_coord_t)(cy + 1)};
+        lv_draw_arc(draw_ctx, &arc, &ac, 12, 145, 35);
+
+        lv_draw_line_dsc_t ln;
+        lv_draw_line_dsc_init(&ln);
+        ln.color = COL_OK;
+        ln.width = 2;
+        ln.round_start = 1;
+        ln.round_end = 1;
+        ln.opa = LV_OPA_COVER;
+        lv_point_t nd0 = {cx, (lv_coord_t)(cy + 1)};
+        lv_point_t nd1 = {(lv_coord_t)(cx + 7), (lv_coord_t)(cy - 6)};
+        lv_draw_line(draw_ctx, &ln, &nd0, &nd1);
+
+        lv_draw_rect_dsc_t hub;
+        lv_draw_rect_dsc_init(&hub);
+        hub.bg_color = COL_OK;
+        hub.bg_opa = LV_OPA_COVER;
+        hub.border_width = 0;
+        hub.radius = LV_RADIUS_CIRCLE;
+        lv_area_t ha = {
+            (lv_coord_t)(cx - 2), (lv_coord_t)(cy - 1),
+            (lv_coord_t)(cx + 2), (lv_coord_t)(cy + 3)
+        };
+        lv_draw_rect(draw_ctx, &hub, &ha);
+
+        lv_draw_rect_dsc_t tri_dsc;
+        lv_draw_rect_dsc_init(&tri_dsc);
+        tri_dsc.bg_color = COL_OK;
+        tri_dsc.bg_opa = LV_OPA_COVER;
+        tri_dsc.border_width = 0;
+        lv_point_t tri[3] = {
+            {(lv_coord_t)(cx + 7), (lv_coord_t)(cy - 6)},
+            {(lv_coord_t)(cx + 14), (lv_coord_t)(cy - 10)},
+            {(lv_coord_t)(cx + 11), (lv_coord_t)(cy - 3)},
+        };
+        lv_draw_polygon(draw_ctx, &tri_dsc, tri, 3);
+    }
+}
+
+static void on_draw_warn_start_stop(lv_event_t *e)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cx = (lv_coord_t)((a.x1 + a.x2) / 2);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+    lv_color_t col = s_start_stop_ui_off ? COL_AMBER : COL_OK;
+
+    lv_draw_arc_dsc_t arc;
+    lv_draw_arc_dsc_init(&arc);
+    arc.color = col;
+    arc.width = 2;
+    arc.rounded = 1;
+    arc.opa = LV_OPA_COVER;
+    lv_point_t ac = {cx, cy};
+    lv_draw_arc(draw_ctx, &arc, &ac, 12, 30, 305);
+
+    /* Clockwise arrowhead at upper-right end of circular loop */
+    lv_draw_rect_dsc_t arrow;
+    lv_draw_rect_dsc_init(&arrow);
+    arrow.bg_color = col;
+    arrow.bg_opa = LV_OPA_COVER;
+    arrow.border_width = 0;
+    lv_point_t tri[3] = {
+        {(lv_coord_t)(cx + 11), (lv_coord_t)(cy - 7)},
+        {(lv_coord_t)(cx + 8), (lv_coord_t)(cy - 13)},
+        {(lv_coord_t)(cx + 4), (lv_coord_t)(cy - 7)},
+    };
+    lv_draw_polygon(draw_ctx, &arrow, tri, 3);
+
+    /* Diagonal slash when Auto Start-Stop is disabled (0x411 B4 = 0x80) */
+    if (s_start_stop_ui_off) {
+        lv_draw_line_dsc_t ln;
+        lv_draw_line_dsc_init(&ln);
+        ln.color = COL_AMBER;
+        ln.width = 2;
+        ln.round_start = 1;
+        ln.round_end = 1;
+        ln.opa = LV_OPA_COVER;
+        lv_point_t s0 = {(lv_coord_t)(cx + 11), (lv_coord_t)(cy - 11)};
+        lv_point_t s1 = {(lv_coord_t)(cx - 11), (lv_coord_t)(cy + 11)};
+        lv_draw_line(draw_ctx, &ln, &s0, &s1);
+    }
+}
+
 static void draw_turn_arrow(lv_event_t *e, int dir)
 {
     lv_obj_t *obj = lv_event_get_target(e);
@@ -1393,6 +1535,19 @@ static void build_p1(lv_obj_t *page)
         lv_label_set_text(epb_p, "P");
         lv_obj_center(epb_p);
     }
+
+    s_warn_cruise = make_warn_icon(page, 34, on_draw_warn_cruise);
+    lv_obj_align(s_warn_cruise, LV_ALIGN_BOTTOM_MID, -46, -58);
+    s_warn_cruise_lbl = make_label(s_warn_cruise, &lv_font_montserrat_12, COL_AMBER);
+    lv_label_set_text(s_warn_cruise_lbl, "LIM");
+    lv_obj_align(s_warn_cruise_lbl, LV_ALIGN_CENTER, 0, 7);
+    lv_obj_add_flag(s_warn_cruise_lbl, LV_OBJ_FLAG_HIDDEN);
+
+    s_warn_start_stop = make_warn_icon(page, 34, on_draw_warn_start_stop);
+    lv_obj_align(s_warn_start_stop, LV_ALIGN_BOTTOM_MID, 46, -58);
+    s_warn_start_stop_lbl = make_label(s_warn_start_stop, &lv_font_montserrat_14, COL_OK);
+    lv_label_set_text(s_warn_start_stop_lbl, "A");
+    lv_obj_center(s_warn_start_stop_lbl);
 
     s_turn_left = make_warn_icon(page, 34, on_draw_turn_left);
     lv_obj_align(s_turn_left, LV_ALIGN_CENTER, -138, -29);
@@ -1921,297 +2076,6 @@ static void build_p5(lv_obj_t *page)
     lv_label_set_text(s_ota_rtc_val, "----/--/-- --:--:--");
     lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 380);
 }
-
-#if CONFIG_KOLEOS_CALIB_WIZARD
-static void on_wiz_start(lv_event_t *e)
-{
-    (void)e;
-    if (!koleos_board_sd_detected()) {
-        s_wiz_err_msg = "NO SD CARD";
-        s_wiz_err_until_ms = lv_tick_get() + 2500u;
-        return;
-    }
-    if (!koleos_can_wizard_start()) {
-        s_wiz_err_msg = "START FAILED";
-        s_wiz_err_until_ms = lv_tick_get() + 2500u;
-        return;
-    }
-    s_wiz_err_msg = NULL;
-    s_wiz_err_until_ms = 0u;
-}
-
-static void on_wiz_next(lv_event_t *e)
-{
-    (void)e;
-    (void)koleos_can_wizard_next();
-}
-
-static void on_wiz_save(lv_event_t *e)
-{
-    (void)e;
-    (void)koleos_can_wizard_finish();
-}
-
-static void on_wiz_cancel(lv_event_t *e)
-{
-    (void)e;
-    koleos_can_wizard_cancel();
-    s_wiz_err_msg = NULL;
-    s_wiz_err_until_ms = 0u;
-}
-
-static void build_p_calib(lv_obj_t *page)
-{
-    lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
-    lv_label_set_text(title, "CAN CAPTURE");
-    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 32);
-
-    s_wiz_badge = lv_obj_create(page);
-    lv_obj_set_size(s_wiz_badge, 176, 28);
-    lv_obj_align(s_wiz_badge, LV_ALIGN_TOP_MID, 0, 62);
-    lv_obj_set_style_bg_color(s_wiz_badge, COL_CARD, 0);
-    lv_obj_set_style_border_color(s_wiz_badge, COL_INFO, 0);
-    lv_obj_set_style_border_width(s_wiz_badge, 2, 0);
-    lv_obj_set_style_radius(s_wiz_badge, 14, 0);
-    lv_obj_set_style_pad_all(s_wiz_badge, 0, 0);
-    lv_obj_clear_flag(s_wiz_badge, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_clear_flag(s_wiz_badge, LV_OBJ_FLAG_CLICKABLE);
-    s_wiz_step_lbl = make_label(s_wiz_badge, &lv_font_montserrat_14, COL_INFO);
-    lv_label_set_text(s_wiz_step_lbl, "READY");
-    lv_obj_center(s_wiz_step_lbl);
-
-    s_wiz_title = make_label(page, &lv_font_montserrat_28, COL_WHITE);
-    lv_label_set_text(s_wiz_title, "PARK IN P");
-    lv_obj_set_width(s_wiz_title, 340);
-    lv_obj_set_style_text_align(s_wiz_title, LV_TEXT_ALIGN_CENTER, 0);
-    lv_label_set_long_mode(s_wiz_title, LV_LABEL_LONG_DOT);
-    lv_obj_align(s_wiz_title, LV_ALIGN_TOP_MID, 0, 112);
-
-    s_wiz_hint = make_label(page, &lv_font_montserrat_16, COL_SEC);
-    lv_label_set_text(s_wiz_hint, "26-step CAN capture to SD");
-    lv_obj_set_width(s_wiz_hint, 340);
-    lv_obj_set_style_text_align(s_wiz_hint, LV_TEXT_ALIGN_CENTER, 0);
-    lv_label_set_long_mode(s_wiz_hint, LV_LABEL_LONG_WRAP);
-    lv_obj_align(s_wiz_hint, LV_ALIGN_TOP_MID, 0, 156);
-
-    s_wiz_bar = lv_bar_create(page);
-    lv_obj_set_size(s_wiz_bar, 252, 14);
-    lv_obj_align(s_wiz_bar, LV_ALIGN_TOP_MID, 0, 206);
-    lv_bar_set_range(s_wiz_bar, 0, 1000);
-    lv_bar_set_value(s_wiz_bar, 0, LV_ANIM_OFF);
-    lv_obj_set_style_bg_color(s_wiz_bar, COL_TRACK, LV_PART_MAIN);
-    lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
-    lv_obj_set_style_radius(s_wiz_bar, 7, LV_PART_MAIN);
-    lv_obj_set_style_radius(s_wiz_bar, 7, LV_PART_INDICATOR);
-
-    s_wiz_meta = make_label(page, &lv_font_montserrat_14, COL_INFO);
-    lv_label_set_text(s_wiz_meta, "PSRAM ~135s raw log");
-    lv_obj_set_width(s_wiz_meta, 340);
-    lv_obj_set_style_text_align(s_wiz_meta, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(s_wiz_meta, LV_ALIGN_TOP_MID, 0, 230);
-
-    s_wiz_start_btn = make_ota_btn(page, "START", COL_OK, 0, 286, on_wiz_start);
-    lv_obj_set_size(s_wiz_start_btn, 180, 48);
-
-    s_wiz_next_btn = make_ota_btn(page, "NEXT", COL_OK, -74, 276, on_wiz_next);
-    lv_obj_set_size(s_wiz_next_btn, 128, 48);
-    set_obj_hidden(s_wiz_next_btn, true);
-
-    s_wiz_save_btn = make_ota_btn(page, "SAVE", COL_AMBER, 74, 276, on_wiz_save);
-    lv_obj_set_size(s_wiz_save_btn, 128, 48);
-    set_obj_hidden(s_wiz_save_btn, true);
-
-    s_wiz_cancel_btn = make_ota_btn(page, "CANCEL", COL_RED, 0, 340, on_wiz_cancel);
-    lv_obj_set_size(s_wiz_cancel_btn, 128, 38);
-    set_obj_hidden(s_wiz_cancel_btn, true);
-
-    s_wiz_foot = make_label(page, &lv_font_montserrat_12, COL_SEC);
-    lv_label_set_text(s_wiz_foot, "TEMP CALIB WIZARD");
-    lv_obj_align(s_wiz_foot, LV_ALIGN_TOP_MID, 0, 396);
-}
-
-static void update_p_calib(bool can_alive)
-{
-    koleos_can_wizard_status_t ws;
-    char buf[64];
-    uint32_t now_ms = lv_tick_get();
-    bool sd_ok = koleos_board_sd_detected();
-
-    koleos_can_wizard_status(&ws);
-
-    int32_t bar_val = 0;
-    if (ws.max_frames > 0u) {
-        bar_val = (int32_t)(((uint64_t)ws.frames * 1000ull) / ws.max_frames);
-        if (bar_val > 1000) {
-            bar_val = 1000;
-        }
-    }
-    lv_bar_set_value(s_wiz_bar, bar_val, LV_ANIM_OFF);
-
-    if (s_wiz_err_msg != NULL && (int32_t)(s_wiz_err_until_ms - now_ms) <= 0) {
-        s_wiz_err_msg = NULL;
-        s_wiz_err_until_ms = 0u;
-    }
-
-    if (ws.active) {
-        uint8_t step_num = (uint8_t)(ws.step_idx + 1u);
-        bool is_last = (step_num >= ws.step_total);
-        snprintf(buf, sizeof(buf), "STEP %u / %u", (unsigned)step_num, (unsigned)ws.step_total);
-        set_label_text(s_wiz_step_lbl, buf);
-        set_text_color(s_wiz_step_lbl, COL_OK);
-        set_border_color(s_wiz_badge, COL_OK);
-
-        set_label_text(s_wiz_title, koleos_can_wizard_step_title(ws.step_idx));
-        set_text_color(s_wiz_title, COL_WHITE);
-        set_label_text(s_wiz_hint, koleos_can_wizard_step_hint(ws.step_idx));
-        set_text_color(s_wiz_hint, COL_SEC);
-
-        snprintf(buf, sizeof(buf), "%u.%us | %.1fk / %.0fk",
-                 (unsigned)(ws.step_ms / 1000u),
-                 (unsigned)((ws.step_ms % 1000u) / 100u),
-                 (double)ws.frames / 1000.0,
-                 (double)ws.max_frames / 1000.0);
-        set_label_text(s_wiz_meta, buf);
-        set_text_color(s_wiz_meta, bar_val >= 850 ? COL_AMBER : COL_INFO);
-        lv_obj_set_style_bg_color(s_wiz_bar, bar_val >= 850 ? COL_AMBER : COL_OK, LV_PART_INDICATOR);
-
-        set_obj_hidden(s_wiz_start_btn, true);
-        set_obj_hidden(s_wiz_next_btn, false);
-        set_obj_hidden(s_wiz_save_btn, false);
-        set_obj_hidden(s_wiz_cancel_btn, false);
-
-        set_label_text(btn_label(s_wiz_next_btn), is_last ? "FINISH" : "NEXT");
-        if (ws.step_total >= 5u && ws.step_idx >= (uint8_t)(ws.step_total - 5u)) {
-            set_label_text(s_wiz_foot, "SWITCH ON R-LINK / CONSOLE");
-            set_text_color(s_wiz_foot, COL_INFO);
-        } else if (ws.step_total >= 7u && ws.step_idx >= (uint8_t)(ws.step_total - 7u)) {
-            set_label_text(s_wiz_foot, "USE R-LINK SCREEN BRIGHTNESS");
-            set_text_color(s_wiz_foot, COL_INFO);
-        } else if (ws.step_total >= 9u && ws.step_idx >= (uint8_t)(ws.step_total - 9u)) {
-            set_label_text(s_wiz_foot, "PRESS AUTO STOP-START BTN");
-            set_text_color(s_wiz_foot, COL_INFO);
-        } else if (ws.step_total >= 12u && ws.step_idx >= (uint8_t)(ws.step_total - 12u)) {
-            set_label_text(s_wiz_foot, "TOGGLE CRUISE / LIMITER SW");
-            set_text_color(s_wiz_foot, COL_INFO);
-        } else {
-            set_label_text(s_wiz_foot, "DO ACTION THEN TAP NEXT");
-            set_text_color(s_wiz_foot, COL_SEC);
-        }
-        return;
-    }
-
-    set_obj_hidden(s_wiz_next_btn, true);
-    set_obj_hidden(s_wiz_save_btn, true);
-    set_obj_hidden(s_wiz_cancel_btn, true);
-
-    if (ws.ready || ws.flushing) {
-        set_obj_hidden(s_wiz_start_btn, true);
-        set_label_text(s_wiz_step_lbl, "SAVING...");
-        set_text_color(s_wiz_step_lbl, COL_AMBER);
-        set_border_color(s_wiz_badge, COL_AMBER);
-        set_label_text(s_wiz_title, "WRITING SD");
-        set_text_color(s_wiz_title, COL_AMBER);
-        set_label_text(s_wiz_hint, "Do not power off");
-        set_text_color(s_wiz_hint, COL_SEC);
-        snprintf(buf, sizeof(buf), "%.1fk frames (%u.%us)",
-                 (double)ws.frames / 1000.0,
-                 (unsigned)(ws.elapsed_ms / 1000u),
-                 (unsigned)((ws.elapsed_ms % 1000u) / 100u));
-        set_label_text(s_wiz_meta, buf);
-        set_text_color(s_wiz_meta, COL_AMBER);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_AMBER, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "FLUSHING PSRAM TO SD");
-        set_text_color(s_wiz_foot, COL_AMBER);
-        return;
-    }
-
-    set_obj_hidden(s_wiz_start_btn, false);
-    if (s_wiz_err_msg != NULL) {
-        set_label_text(s_wiz_step_lbl, "ERROR");
-        set_text_color(s_wiz_step_lbl, COL_RED);
-        set_border_color(s_wiz_badge, COL_RED);
-        set_label_text(s_wiz_title, s_wiz_err_msg);
-        set_text_color(s_wiz_title, COL_RED);
-        set_label_text(s_wiz_hint, sd_ok ? "Check PSRAM and retry" : "Insert FAT32 SD card");
-        set_text_color(s_wiz_hint, COL_SEC);
-        set_label_text(s_wiz_meta, "Tap START to retry");
-        set_text_color(s_wiz_meta, COL_SEC);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_RED, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
-        set_text_color(s_wiz_foot, COL_SEC);
-    } else if (ws.saved_done && ws.saved_ok) {
-        set_label_text(s_wiz_step_lbl, "SAVED TO SD");
-        set_text_color(s_wiz_step_lbl, COL_OK);
-        set_border_color(s_wiz_badge, COL_OK);
-        set_label_text(s_wiz_title, "ALL DONE");
-        set_text_color(s_wiz_title, COL_OK);
-        set_label_text(s_wiz_hint, "Upload CANxxx.CSV from SD");
-        set_text_color(s_wiz_hint, COL_SEC);
-        snprintf(buf, sizeof(buf), "Saved %.1fk (%u.%us)",
-                 (double)ws.frames / 1000.0,
-                 (unsigned)(ws.elapsed_ms / 1000u),
-                 (unsigned)((ws.elapsed_ms % 1000u) / 100u));
-        set_label_text(s_wiz_meta, buf);
-        set_text_color(s_wiz_meta, COL_OK);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_OK, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "TAP START FOR NEW CAPTURE");
-        set_text_color(s_wiz_foot, COL_SEC);
-    } else if (ws.saved_done && !ws.saved_ok) {
-        set_label_text(s_wiz_step_lbl, "SAVE FAILED");
-        set_text_color(s_wiz_step_lbl, COL_RED);
-        set_border_color(s_wiz_badge, COL_RED);
-        set_label_text(s_wiz_title, "SD SAVE FAIL");
-        set_text_color(s_wiz_title, COL_RED);
-        set_label_text(s_wiz_hint, "Check SD card free space");
-        set_text_color(s_wiz_hint, COL_SEC);
-        set_label_text(s_wiz_meta, "Tap START to retry");
-        set_text_color(s_wiz_meta, COL_RED);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_RED, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
-        set_text_color(s_wiz_foot, COL_SEC);
-    } else if (!sd_ok) {
-        set_label_text(s_wiz_step_lbl, "NO SD CARD");
-        set_text_color(s_wiz_step_lbl, COL_RED);
-        set_border_color(s_wiz_badge, COL_RED);
-        set_label_text(s_wiz_title, "INSERT SD");
-        set_text_color(s_wiz_title, COL_AMBER);
-        set_label_text(s_wiz_hint, "SD card needed to save CSV");
-        set_text_color(s_wiz_hint, COL_SEC);
-        set_label_text(s_wiz_meta, "FAT32 microSD");
-        set_text_color(s_wiz_meta, COL_SEC);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
-        set_text_color(s_wiz_foot, COL_SEC);
-    } else if (!can_alive) {
-        set_label_text(s_wiz_step_lbl, "NO CAN");
-        set_text_color(s_wiz_step_lbl, COL_AMBER);
-        set_border_color(s_wiz_badge, COL_AMBER);
-        set_label_text(s_wiz_title, "WAIT FOR CAR");
-        set_text_color(s_wiz_title, COL_WHITE);
-        set_label_text(s_wiz_hint, "Turn IGN ON, stay in P");
-        set_text_color(s_wiz_hint, COL_SEC);
-        set_label_text(s_wiz_meta, "No CAN frames yet");
-        set_text_color(s_wiz_meta, COL_AMBER);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
-        set_text_color(s_wiz_foot, COL_SEC);
-    } else {
-        set_label_text(s_wiz_step_lbl, "READY");
-        set_text_color(s_wiz_step_lbl, COL_INFO);
-        set_border_color(s_wiz_badge, COL_INFO);
-        set_label_text(s_wiz_title, "PARK IN P");
-        set_text_color(s_wiz_title, COL_WHITE);
-        snprintf(buf, sizeof(buf), "%u-step CAN capture to SD", (unsigned)ws.step_total);
-        set_label_text(s_wiz_hint, buf);
-        set_text_color(s_wiz_hint, COL_SEC);
-        set_label_text(s_wiz_meta, "PSRAM ~135s raw log");
-        set_text_color(s_wiz_meta, COL_INFO);
-        lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
-        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
-        set_text_color(s_wiz_foot, COL_SEC);
-    }
-}
-#endif
 
 static void on_fun_toggle(lv_event_t *e)
 {
@@ -3229,12 +3093,8 @@ void koleos_ui_init(void)
     s_pages[3] = lv_tileview_add_tile(s_tv, 3, 0, LV_DIR_HOR);
     s_pages[4] = lv_tileview_add_tile(s_tv, 4, 0, LV_DIR_HOR);
     s_pages[5] = lv_tileview_add_tile(s_tv, 5, 0, LV_DIR_HOR);
-#if CONFIG_KOLEOS_CALIB_WIZARD
     s_pages[6] = lv_tileview_add_tile(s_tv, 6, 0, LV_DIR_HOR);
     s_pages[7] = lv_tileview_add_tile(s_tv, 7, 0, LV_DIR_LEFT);
-#else
-    s_pages[6] = lv_tileview_add_tile(s_tv, 6, 0, LV_DIR_LEFT);
-#endif
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         style_plain(s_pages[i]);
         lv_obj_add_flag(s_pages[i], LV_OBJ_FLAG_CLICKABLE);
@@ -3249,9 +3109,8 @@ void koleos_ui_init(void)
     build_p6(s_pages[4]); /* P5: Ponyo / Hydro Ball */
     build_p7(s_pages[5]); /* P6: Daily Trip Stats */
     build_p5(s_pages[6]); /* P7: OTA Update */
-#if CONFIG_KOLEOS_CALIB_WIZARD
-    build_p_calib(s_pages[7]); /* P8: Temporary CAN Capture Wizard */
-#endif
+    build_p8(s_pages[7]); /* P8: Manual Shift Advisor */
+    koleos_auto_page_init(&s_auto_page);
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
         lv_obj_set_size(s_dots[i], 8, 8);
@@ -3794,6 +3653,250 @@ static void update_p7(const koleos_stats_t *st)
     }
 }
 
+static void on_draw_p8_banner(lv_event_t *e)
+{
+    lv_obj_t *obj = lv_event_get_target(e);
+    lv_draw_ctx_t *draw_ctx = lv_event_get_draw_ctx(e);
+    if (!obj || !draw_ctx) {
+        return;
+    }
+    if (s_p8_shift_hint != KOLEOS_SHIFT_UP &&
+        s_p8_shift_hint != KOLEOS_SHIFT_UP_URGENT &&
+        s_p8_shift_hint != KOLEOS_SHIFT_DOWN) {
+        return;
+    }
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_coord_t cy = (lv_coord_t)((a.y1 + a.y2) / 2);
+    lv_coord_t lx = (lv_coord_t)(a.x1 + 24);
+    lv_coord_t rx = (lv_coord_t)(a.x2 - 24);
+
+    lv_color_t col = COL_INFO;
+    if (s_p8_shift_hint == KOLEOS_SHIFT_UP_URGENT) {
+        col = ((lv_tick_get() % 300u) < 150u) ? COL_WHITE : COL_RED;
+    } else if (s_p8_shift_hint == KOLEOS_SHIFT_UP) {
+        col = COL_AMBER;
+    }
+
+    lv_draw_rect_dsc_t dsc;
+    lv_draw_rect_dsc_init(&dsc);
+    dsc.bg_color = col;
+    dsc.bg_opa = LV_OPA_COVER;
+    dsc.border_width = 0;
+
+    lv_coord_t xs[2] = {lx, rx};
+    for (int i = 0; i < 2; ++i) {
+        lv_coord_t cx = xs[i];
+        lv_point_t tri[3];
+        if (s_p8_shift_hint == KOLEOS_SHIFT_DOWN) {
+            tri[0].x = cx;
+            tri[0].y = (lv_coord_t)(cy + 9);
+            tri[1].x = (lv_coord_t)(cx - 9);
+            tri[1].y = (lv_coord_t)(cy - 7);
+            tri[2].x = (lv_coord_t)(cx + 9);
+            tri[2].y = (lv_coord_t)(cy - 7);
+        } else {
+            tri[0].x = cx;
+            tri[0].y = (lv_coord_t)(cy - 9);
+            tri[1].x = (lv_coord_t)(cx - 9);
+            tri[1].y = (lv_coord_t)(cy + 7);
+            tri[2].x = (lv_coord_t)(cx + 9);
+            tri[2].y = (lv_coord_t)(cy + 7);
+        }
+        lv_draw_polygon(draw_ctx, &dsc, tri, 3);
+    }
+}
+
+static void build_p8(lv_obj_t *page)
+{
+    s_p8_rpm_arc = make_arc(page, 438, 135, 45, COL_RPM_BG, COL_INFO, 16);
+    lv_arc_set_range(s_p8_rpm_arc, 0, 6500);
+
+    s_p8_title = make_label(page, &lv_font_montserrat_18, COL_SEC);
+    lv_label_set_text(s_p8_title, "MANUAL SHIFT");
+    lv_obj_align(s_p8_title, LV_ALIGN_TOP_MID, 0, 44);
+
+    s_p8_banner = lv_obj_create(page);
+    lv_obj_set_size(s_p8_banner, 232, 54);
+    lv_obj_align(s_p8_banner, LV_ALIGN_TOP_MID, 0, 74);
+    lv_obj_set_style_bg_color(s_p8_banner, lv_color_hex(0x0D1117), 0);
+    lv_obj_set_style_bg_opa(s_p8_banner, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_color(s_p8_banner, COL_TRACK, 0);
+    lv_obj_set_style_border_width(s_p8_banner, 2, 0);
+    lv_obj_set_style_radius(s_p8_banner, 16, 0);
+    lv_obj_set_style_pad_all(s_p8_banner, 0, 0);
+    lv_obj_clear_flag(s_p8_banner, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(s_p8_banner, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_p8_banner, on_draw_p8_banner, LV_EVENT_DRAW_MAIN, NULL);
+    s_p8_banner_lbl = make_label(s_p8_banner, &lv_font_montserrat_18, COL_SEC);
+    lv_label_set_text(s_p8_banner_lbl, "SHIFT TO M");
+    lv_obj_center(s_p8_banner_lbl);
+
+    s_p8_gear_box = lv_obj_create(page);
+    lv_obj_set_size(s_p8_gear_box, 134, 84);
+    lv_obj_align(s_p8_gear_box, LV_ALIGN_TOP_MID, 0, 144);
+    lv_obj_set_style_bg_color(s_p8_gear_box, COL_CARD, 0);
+    lv_obj_set_style_border_color(s_p8_gear_box, COL_INFO, 0);
+    lv_obj_set_style_border_width(s_p8_gear_box, 3, 0);
+    lv_obj_set_style_radius(s_p8_gear_box, 18, 0);
+    lv_obj_set_style_pad_all(s_p8_gear_box, 0, 0);
+    lv_obj_clear_flag(s_p8_gear_box, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(s_p8_gear_box, LV_OBJ_FLAG_SCROLLABLE);
+    s_p8_gear = make_label(s_p8_gear_box, &lv_font_montserrat_48, COL_WHITE);
+    lv_label_set_text(s_p8_gear, "-");
+    lv_obj_center(s_p8_gear);
+
+    /* Dual Speed & Torque columns */
+    s_p8_spd_val = make_label(page, &lv_font_montserrat_32, COL_WHITE);
+    lv_label_set_text(s_p8_spd_val, "--");
+    lv_obj_set_width(s_p8_spd_val, 128);
+    lv_obj_set_style_text_align(s_p8_spd_val, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_p8_spd_val, LV_ALIGN_TOP_MID, -84, 248);
+    lv_obj_t *spd_cap = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(spd_cap, "SPEED km/h");
+    lv_obj_align(spd_cap, LV_ALIGN_TOP_MID, -84, 286);
+
+    lv_obj_t *div = lv_obj_create(page);
+    lv_obj_set_size(div, 2, 48);
+    lv_obj_align(div, LV_ALIGN_TOP_MID, 0, 252);
+    lv_obj_set_style_bg_color(div, COL_TRACK, 0);
+    lv_obj_set_style_bg_opa(div, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(div, 0, 0);
+    lv_obj_clear_flag(div, LV_OBJ_FLAG_CLICKABLE);
+
+    s_p8_trq_val = make_label(page, &lv_font_montserrat_32, COL_INFO);
+    lv_label_set_text(s_p8_trq_val, "--");
+    lv_obj_set_width(s_p8_trq_val, 128);
+    lv_obj_set_style_text_align(s_p8_trq_val, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_p8_trq_val, LV_ALIGN_TOP_MID, 84, 248);
+    lv_obj_t *trq_cap = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(trq_cap, "TORQUE Nm");
+    lv_obj_align(trq_cap, LV_ALIGN_TOP_MID, 84, 286);
+
+    s_p8_rpm_val = make_label(page, &lv_font_montserrat_24, COL_INFO);
+    lv_label_set_text(s_p8_rpm_val, "-- RPM");
+    lv_obj_align(s_p8_rpm_val, LV_ALIGN_TOP_MID, 0, 326);
+
+    s_p8_band_lbl = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_p8_band_lbl, "AUTO SHIFT ADVISOR");
+    lv_obj_align(s_p8_band_lbl, LV_ALIGN_TOP_MID, 0, 360);
+}
+
+static void update_p8(const vehicle_telemetry_t *t, const koleos_shift_advice_t *adv, int rpm_i)
+{
+    char buf[48];
+    if (t == NULL || adv == NULL) {
+        return;
+    }
+
+    lv_arc_set_value(s_p8_rpm_arc, rpm_i);
+    set_label_text(s_p8_gear, t->gear_valid ? koleos_gear_label(t->gear) : "-");
+
+    if (t->speed_kmh.valid && isfinite(t->speed_kmh.value)) {
+        snprintf(buf, sizeof(buf), "%d", (int)(s_disp_speed + 0.5f));
+    } else {
+        snprintf(buf, sizeof(buf), "--");
+    }
+    set_label_text(s_p8_spd_val, buf);
+
+    if (t->torque_nm.valid && isfinite(t->torque_nm.value)) {
+        snprintf(buf, sizeof(buf), "%ld", (long)lroundf(t->torque_nm.value));
+    } else {
+        snprintf(buf, sizeof(buf), "--");
+    }
+    set_label_text(s_p8_trq_val, buf);
+
+    if (t->rpm.valid && isfinite(t->rpm.value)) {
+        snprintf(buf, sizeof(buf), "%ld RPM", (long)lroundf(t->rpm.value));
+    } else {
+        snprintf(buf, sizeof(buf), "-- RPM");
+    }
+    set_label_text(s_p8_rpm_val, buf);
+
+    lv_color_t hint_col = s_theme.accent;
+    lv_color_t banner_bg = lv_color_hex(0x0D1117);
+    lv_color_t banner_bd = COL_TRACK;
+    lv_color_t banner_fg = COL_SEC;
+
+    switch (adv->hint) {
+    case KOLEOS_SHIFT_UP_URGENT: {
+        bool flash = ((lv_tick_get() % 300u) < 150u);
+        hint_col = COL_RED;
+        banner_bg = flash ? COL_RED : lv_color_hex(0x3B0A0A);
+        banner_bd = COL_RED;
+        banner_fg = flash ? COL_WHITE : COL_RED;
+        if (adv->target_gear_num > 0u) {
+            snprintf(buf, sizeof(buf), "SHIFT +  M%u", (unsigned)adv->target_gear_num);
+        } else {
+            snprintf(buf, sizeof(buf), "UPSHIFT +");
+        }
+        break;
+    }
+    case KOLEOS_SHIFT_UP:
+        hint_col = COL_AMBER;
+        banner_bg = lv_color_hex(0x2B1B05);
+        banner_bd = COL_AMBER;
+        banner_fg = COL_AMBER;
+        if (adv->target_gear_num > 0u) {
+            snprintf(buf, sizeof(buf), "SHIFT +  M%u", (unsigned)adv->target_gear_num);
+        } else {
+            snprintf(buf, sizeof(buf), "UPSHIFT +");
+        }
+        break;
+    case KOLEOS_SHIFT_DOWN:
+        hint_col = COL_INFO;
+        banner_bg = lv_color_hex(0x082233);
+        banner_bd = COL_INFO;
+        banner_fg = COL_INFO;
+        if (adv->target_gear_num > 0u) {
+            snprintf(buf, sizeof(buf), "SHIFT -  M%u", (unsigned)adv->target_gear_num);
+        } else {
+            snprintf(buf, sizeof(buf), "DOWNSHIFT -");
+        }
+        break;
+    case KOLEOS_SHIFT_HOLD:
+        hint_col = COL_OK;
+        banner_bg = lv_color_hex(0x072617);
+        banner_bd = COL_OK;
+        banner_fg = COL_OK;
+        snprintf(buf, sizeof(buf), "OPTIMAL BAND");
+        break;
+    case KOLEOS_SHIFT_NONE:
+    default:
+        hint_col = s_theme.accent;
+        banner_bg = lv_color_hex(0x0D1117);
+        banner_bd = COL_TRACK;
+        banner_fg = COL_SEC;
+        snprintf(buf, sizeof(buf), "SHIFT TO M");
+        break;
+    }
+
+    set_arc_color(s_p8_rpm_arc, hint_col);
+    set_border_color(s_p8_gear_box, hint_col);
+    set_text_color(s_p8_rpm_val, hint_col);
+    set_bg_color(s_p8_banner, banner_bg);
+    set_border_color(s_p8_banner, banner_bd);
+    set_text_color(s_p8_banner_lbl, banner_fg);
+    set_label_text(s_p8_banner_lbl, buf);
+    lv_obj_invalidate(s_p8_banner);
+
+    if (adv->hint != KOLEOS_SHIFT_NONE) {
+        if (adv->current_gear_num >= 7u) {
+            snprintf(buf, sizeof(buf), "TOP GEAR  |  DN %u", (unsigned)lroundf(adv->down_rpm));
+        } else if (adv->current_gear_num == 1u) {
+            snprintf(buf, sizeof(buf), "UP %u  |  1ST GEAR", (unsigned)lroundf(adv->up_rpm));
+        } else if (adv->current_gear_num >= 2u) {
+            snprintf(buf, sizeof(buf), "UP %u  |  DN %u",
+                     (unsigned)lroundf(adv->up_rpm), (unsigned)lroundf(adv->down_rpm));
+        } else {
+            snprintf(buf, sizeof(buf), "UP %u RPM", (unsigned)lroundf(adv->up_rpm));
+        }
+    } else {
+        snprintf(buf, sizeof(buf), "AUTO SHIFT ADVISOR");
+    }
+    set_label_text(s_p8_band_lbl, buf);
+}
+
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                     const koleos_ota_snapshot_t *ota, const koleos_stats_t *stats,
                     const koleos_tl_view_t *tl,
@@ -3820,6 +3923,14 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (!(fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP)) {
         apply_day_night(t, hour_local);
     }
+    {
+        bool ota_busy = (ota != NULL && (ota->active || ota->wifi_on));
+        int auto_pg = koleos_auto_page_step(&s_auto_page, t, fsm->show_summary, ota_busy,
+                                            atomic_load(&s_boot_done), lv_tick_get());
+        if (auto_pg >= 0 && auto_pg != s_page) {
+            show_page(auto_pg);
+        }
+    }
 
     float rpm = t->rpm.valid ? t->rpm.value : 0.0f;
     float spd = t->speed_kmh.valid ? t->speed_kmh.value : 0.0f;
@@ -3844,16 +3955,16 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         lv_arc_set_value(s_rpm_arc, rpm_i);
         set_arc_color(s_rpm_arc, rpm_arc_color_for_speed(s_disp_speed));
 
-        const char *skin_name = cluster_skin_name(t);
+        const char *mode_name = koleos_p1_status_label(t);
 #if CONFIG_KOLEOS_DEMO_MODE
-        set_label_text(s_status, skin_name);
+        set_label_text(s_status, mode_name);
         set_text_color(s_status, COL_AMBER);
 #else
         if (!snap->can_alive) {
             set_label_text(s_status, "NO LINK");
             set_text_color(s_status, COL_RED);
         } else {
-            set_label_text(s_status, skin_name);
+            set_label_text(s_status, mode_name);
             set_text_color(s_status, COL_OK);
         }
 #endif
@@ -3899,7 +4010,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
 
         /* Update style-specific extra metric & bar without rebuilding widgets. */
         {
-            koleos_cluster_skin_t active_skin = (t->cluster_skin_valid) ? t->cluster_skin : KOLEOS_SKIN_COMFORT;
+            koleos_cluster_skin_t active_skin = koleos_resolve_p1_skin(t);
             int pedal_i = t->accel_pct.valid ? (int)lroundf(t->accel_pct.value) : 0;
             if (pedal_i < 0) {
                 pedal_i = 0;
@@ -3955,9 +4066,36 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         set_obj_hidden(s_warn_seatbelt, !(t->seatbelt_valid && t->seatbelt_unfastened));
         set_obj_hidden(s_warn_epb, !(t->epb_valid && t->epb_applied));
         {
+            koleos_cruise_mode_t cm = t->cruise_valid ? t->cruise_mode : KOLEOS_CRUISE_OFF;
+            bool show_cruise = (cm == KOLEOS_CRUISE_ON || cm == KOLEOS_CRUISE_LIMITER);
+            if (cm != s_cruise_ui_mode) {
+                s_cruise_ui_mode = cm;
+                set_obj_hidden(s_warn_cruise_lbl, cm != KOLEOS_CRUISE_LIMITER);
+                if (s_warn_cruise) {
+                    lv_obj_invalidate(s_warn_cruise);
+                }
+            }
+            set_obj_hidden(s_warn_cruise, !show_cruise);
+        }
+        {
+            bool show_ss = t->start_stop_valid;
+            bool ss_off = t->start_stop_off;
+            if (ss_off != s_start_stop_ui_off) {
+                s_start_stop_ui_off = ss_off;
+                set_text_color(s_warn_start_stop_lbl, ss_off ? COL_AMBER : COL_OK);
+                if (s_warn_start_stop) {
+                    lv_obj_invalidate(s_warn_start_stop);
+                }
+            }
+            set_obj_hidden(s_warn_start_stop, !show_ss);
+        }
+        {
             bool blink_on = ((lv_tick_get() % 700u) < 350u);
-            set_obj_hidden(s_turn_left, !(t->turn_left_valid && t->turn_left_on && blink_on));
-            set_obj_hidden(s_turn_right, !(t->turn_right_valid && t->turn_right_on && blink_on));
+            bool haz = (t->hazard_valid && t->hazard_on);
+            bool left_active = haz || (t->turn_left_valid && t->turn_left_on);
+            bool right_active = haz || (t->turn_right_valid && t->turn_right_on);
+            set_obj_hidden(s_turn_left, !(left_active && blink_on));
+            set_obj_hidden(s_turn_right, !(right_active && blink_on));
         }
     }
 
@@ -4020,11 +4158,14 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (s_page == 6) {
         update_p5(ota, rtc_time_str);
     }
-#if CONFIG_KOLEOS_CALIB_WIZARD
-    if (s_page == 7) {
-        update_p_calib(snap->can_alive);
+    {
+        koleos_shift_advice_t adv;
+        koleos_eval_shift(t, s_p8_shift_hint, &adv);
+        s_p8_shift_hint = adv.hint;
+        if (s_page == 7) {
+            update_p8(t, &adv, rpm_i);
+        }
     }
-#endif
 
     if (imu_valid) {
         if (!isfinite(pitch_deg)) {

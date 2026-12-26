@@ -28,6 +28,10 @@ export const KOLEOS_ID_BCM_STATUS_R1 = 0x459;
 export const KOLEOS_ID_USER_PREF_R2 = 0x503;
 export const KOLEOS_ID_MM_MMI_R1 = 0x529;
 export const KOLEOS_ID_DISTANCE_TOTAL = 0x573;
+export const KOLEOS_ID_DRIVE_MODE = 0x45a;
+export const KOLEOS_ID_START_STOP = 0x460;
+export const KOLEOS_ID_SEATBELT = 0x583;
+export const KOLEOS_ID_EPB = 0x5d9;
 
 export const KOLEOS_UDS_ECM_REQ = 0x7e0;
 export const KOLEOS_UDS_ECM_RSP = 0x7e8;
@@ -111,6 +115,17 @@ export enum KoleosClusterSkin {
   DYNAMIC = 3,
 }
 
+export enum KoleosDriveMode {
+  UNKNOWN = 0,
+  ECO = 1,
+  COMFORT = 2,
+  NEUTRAL = 3,
+  SPORT = 4,
+  PERSO = 5,
+}
+
+export const KOLEOS_AMBI_COLOR_COUNT = 5;
+
 export enum KoleosUdsStatus {
   OK = 'OK',
   NEGATIVE = 'NEGATIVE',
@@ -190,6 +205,18 @@ export interface VehicleTelemetry {
   turnLeftOn: boolean;
   turnRightValid: boolean;
   turnRightOn: boolean;
+  hazardValid: boolean;
+  hazardOn: boolean;
+  lightsValid: boolean;
+  lightPosOn: boolean;
+  lightLowOn: boolean;
+  lightHighOn: boolean;
+  cruiseValid: boolean;
+  cruiseMode: 0 | 1 | 2;
+  startStopValid: boolean;
+  startStopOff: boolean;
+  driveModeValid: boolean;
+  driveMode: 0 | 1 | 2 | 3 | 4 | 5;
 
   tire: [KoleosTire, KoleosTire, KoleosTire, KoleosTire];
   tpmsSlot: [KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot];
@@ -232,6 +259,7 @@ export interface VehicleTelemetry {
   passiveDimmerStatusUs: number;
   passiveDaynightClusterUs: number;
   passiveBrakeUs: number;
+  passiveEpbUs: number;
   fuelInjPrevValid: boolean;
   fuelInjPrevRaw: number;
   fuelInjAccRaw: number;
@@ -334,6 +362,18 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     turnLeftOn: false,
     turnRightValid: false,
     turnRightOn: false,
+    hazardValid: false,
+    hazardOn: false,
+    lightsValid: false,
+    lightPosOn: false,
+    lightLowOn: false,
+    lightHighOn: false,
+    cruiseValid: false,
+    cruiseMode: 0,
+    startStopValid: false,
+    startStopOff: false,
+    driveModeValid: false,
+    driveMode: 0,
     tire: [emptyTire(), emptyTire(), emptyTire(), emptyTire()],
     tpmsSlot: [emptySlot(), emptySlot(), emptySlot(), emptySlot()],
     tpmsStateValid: false,
@@ -371,6 +411,7 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     passiveDimmerStatusUs: 0,
     passiveDaynightClusterUs: 0,
     passiveBrakeUs: 0,
+    passiveEpbUs: 0,
     fuelInjPrevValid: false,
     fuelInjPrevRaw: 0,
     fuelInjAccRaw: 0,
@@ -626,11 +667,27 @@ export function decodePassive(
       if (dlc < 1) return false;
       setF(t.coolantC, data[0] - 40.0);
       t.passiveCoolantUs = now;
+      if (dlc >= 5) {
+        t.startStopValid = true;
+        t.startStopOff = (data[4] & 0x80) !== 0;
+      }
       return true;
     }
     case KOLEOS_ID_FUEL_INJ: {
       if (dlc < 1) return false;
       setF(t.fuelInjMm3, data[0] * 80.0);
+      if (dlc >= 4) {
+        if (data[3] === 0x58) {
+          t.cruiseValid = true;
+          t.cruiseMode = 1;
+        } else if (data[3] === 0x28) {
+          t.cruiseValid = true;
+          t.cruiseMode = 2;
+        } else if (data[3] === 0x08) {
+          t.cruiseValid = true;
+          t.cruiseMode = 0;
+        }
+      }
       if (
         !t.fuelInjPrevValid ||
         now <= t.fuelInjPrevUs ||
@@ -737,10 +794,16 @@ export function decodePassive(
     }
     case KOLEOS_ID_LIGHT_STATUS: {
       if (dlc < 2) return false;
-      t.turnRightValid = true;
-      t.turnRightOn = (data[1] & 0x08) !== 0;
       t.turnLeftValid = true;
-      t.turnLeftOn = (data[1] & 0x10) !== 0;
+      t.turnLeftOn = (data[1] & 0x08) !== 0;
+      t.turnRightValid = true;
+      t.turnRightOn = (data[1] & 0x10) !== 0;
+      if (dlc >= 3) {
+        t.lightsValid = true;
+        t.lightPosOn = (data[2] & 0x80) === 0;
+        t.lightLowOn = (data[1] & 0x80) !== 0;
+        t.lightHighOn = (data[1] & 0x40) !== 0;
+      }
       return true;
     }
     case KOLEOS_ID_BRAKE_STATUS: {
@@ -756,15 +819,49 @@ export function decodePassive(
       } else if (data[2] === 0x40 && t.brakeValid) {
         t.passiveBrakeUs = now;
       }
+      if (dlc >= 8 && !passiveFresh(t, t.passiveEpbUs)) {
+        if (data[7] === 0x10) {
+          t.epbValid = true;
+          t.epbApplied = true;
+        } else if (data[7] === 0x08) {
+          t.epbValid = true;
+          t.epbApplied = false;
+        }
+      }
       return true;
     }
     case KOLEOS_ID_BCM_STATUS_R1: {
+      if (dlc < 8) return false;
+      t.hazardValid = true;
+      t.hazardOn = (data[4] & 0x01) !== 0;
       const dn = extractBits(data, dlc, 7, 1, 1);
-      if (dn === null) return false;
-      if (!passiveFresh(t, t.passiveDaynightClusterUs)) {
+      if (dn !== null && !passiveFresh(t, t.passiveDaynightClusterUs)) {
         t.dayNightValid = true;
         t.isNight = dn !== 0;
       }
+      return true;
+    }
+    case KOLEOS_ID_DRIVE_MODE: {
+      if (dlc < 3) return false;
+      const mode = data[2] & 0x07;
+      if (mode >= 1 && mode <= 5) {
+        t.driveModeValid = true;
+        t.driveMode = mode as 1 | 2 | 3 | 4 | 5;
+        return true;
+      }
+      return false;
+    }
+    case KOLEOS_ID_SEATBELT: {
+      if (dlc < 2) return false;
+      t.seatbeltValid = true;
+      t.seatbeltUnfastened = (data[1] & 0x40) !== 0;
+      return true;
+    }
+    case KOLEOS_ID_EPB: {
+      if (dlc < 1) return false;
+      t.epbValid = true;
+      t.epbApplied = (data[0] & 0x10) !== 0;
+      t.passiveEpbUs = now;
       return true;
     }
     case KOLEOS_ID_USER_PREF_R2: {
@@ -1060,6 +1157,68 @@ export function gearLabel(gear: KoleosGear): string {
   }
 }
 
+export function driveModeLabel(mode: number): string {
+  switch (mode) {
+    case KoleosDriveMode.ECO: return 'ECO';
+    case KoleosDriveMode.COMFORT: return 'COMFORT';
+    case KoleosDriveMode.NEUTRAL: return 'NEUTRAL';
+    case KoleosDriveMode.SPORT: return 'SPORT';
+    case KoleosDriveMode.PERSO: return 'PERSO';
+    default: return 'UNKNOWN';
+  }
+}
+
+export function resolveP1Skin(t: VehicleTelemetry): KoleosClusterSkin {
+  if (t.clusterSkinValid && t.clusterSkin >= 0 && t.clusterSkin <= KoleosClusterSkin.DYNAMIC) {
+    return t.clusterSkin;
+  }
+  if (t.driveModeValid) {
+    switch (t.driveMode) {
+      case KoleosDriveMode.ECO: return KoleosClusterSkin.ECO;
+      case KoleosDriveMode.COMFORT: return KoleosClusterSkin.COMFORT;
+      case KoleosDriveMode.NEUTRAL: return KoleosClusterSkin.NORMAL;
+      case KoleosDriveMode.SPORT: return KoleosClusterSkin.DYNAMIC;
+      case KoleosDriveMode.PERSO: return KoleosClusterSkin.NORMAL;
+    }
+  }
+  return KoleosClusterSkin.COMFORT;
+}
+
+export function resolveP1Color(t: VehicleTelemetry): number {
+  if (t.ambiColorValid && t.ambiColor >= 1 && t.ambiColor <= KOLEOS_AMBI_COLOR_COUNT) {
+    return t.ambiColor;
+  }
+  if (t.driveModeValid) {
+    switch (t.driveMode) {
+      case KoleosDriveMode.ECO: return 1; // Green
+      case KoleosDriveMode.COMFORT: return 3; // Blue
+      case KoleosDriveMode.NEUTRAL: return 5; // Gold
+      case KoleosDriveMode.SPORT: return 2; // Red
+      case KoleosDriveMode.PERSO: return 4; // Purple
+    }
+  }
+  switch (resolveP1Skin(t)) {
+    case KoleosClusterSkin.ECO: return 1;
+    case KoleosClusterSkin.NORMAL: return 4;
+    case KoleosClusterSkin.DYNAMIC: return 2;
+    case KoleosClusterSkin.COMFORT:
+    default: return 3;
+  }
+}
+
+export function p1StatusLabel(t: VehicleTelemetry): string {
+  if (t.driveModeValid && t.driveMode >= KoleosDriveMode.ECO && t.driveMode <= KoleosDriveMode.PERSO) {
+    return driveModeLabel(t.driveMode);
+  }
+  switch (resolveP1Skin(t)) {
+    case KoleosClusterSkin.ECO: return 'ECO';
+    case KoleosClusterSkin.NORMAL: return 'NORMAL';
+    case KoleosClusterSkin.DYNAMIC: return 'SPORT';
+    case KoleosClusterSkin.COMFORT:
+    default: return 'COMFORT';
+  }
+}
+
 export function parseHexBytes(input: string): Uint8Array | null {
   const cleaned = input.replace(/[^0-9a-fA-F]/g, '');
   if (cleaned.length === 0 || cleaned.length % 2 !== 0 || cleaned.length > 16) {
@@ -1076,4 +1235,175 @@ export function formatHexBytes(bytes: Uint8Array): string {
   return Array.from(bytes)
     .map((b) => b.toString(16).toUpperCase().padStart(2, '0'))
     .join(' ');
+}
+
+export enum KoleosShiftHint {
+  NONE = 0,
+  HOLD = 1,
+  UP = 2,
+  UP_URGENT = 3,
+  DOWN = 4,
+}
+
+export interface ShiftAdvice {
+  hint: KoleosShiftHint;
+  currentGearNum: number; // 1..8 when M1..M8, 0 otherwise
+  targetGearNum: number;  // 1..7 suggested target gear, 0 if N/A
+  upRpm: number;
+  downRpm: number;
+}
+
+export interface AutoPageState {
+  initialized: boolean;
+  prevManual: boolean;
+  sawEngineRunning: boolean;
+  autoP6Active: boolean;
+  engineOffSinceMs: number;
+  prevSummary: boolean;
+}
+
+export function gearIsManual(gear: KoleosGear): boolean {
+  return gear === KoleosGear.M || (gear >= KoleosGear.M1 && gear <= KoleosGear.M8);
+}
+
+export function evalShiftAdvice(
+  t: VehicleTelemetry,
+  prevHint: KoleosShiftHint = KoleosShiftHint.NONE,
+): ShiftAdvice {
+  const out: ShiftAdvice = {
+    hint: KoleosShiftHint.NONE,
+    currentGearNum: 0,
+    targetGearNum: 0,
+    upRpm: 0,
+    downRpm: 0,
+  };
+  if (!t.gearValid || !gearIsManual(t.gear) || !t.rpm.valid || !Number.isFinite(t.rpm.value)) {
+    return out;
+  }
+
+  const gnum = t.gear >= KoleosGear.M1 && t.gear <= KoleosGear.M8 ? t.gear - KoleosGear.M1 + 1 : 0;
+  out.currentGearNum = gnum;
+
+  let accel = t.accelPct.valid && Number.isFinite(t.accelPct.value) ? t.accelPct.value : 25;
+  accel = Math.max(0, Math.min(100, accel));
+
+  const upRpm = accel >= 70 ? 5500 : accel >= 35 ? 4300 : 3200;
+  const urgentRpm = 5800;
+  const downRpm = accel >= 65 && t.speedKmh.valid && t.speedKmh.value >= 20 ? 2300 : 1350;
+  out.upRpm = upRpm;
+  out.downRpm = downRpm;
+
+  const rpm = t.rpm.value;
+  const canUp = gnum === 0 || gnum < 7;
+  const canDown = gnum >= 2;
+  const spd = t.speedKmh.valid && Number.isFinite(t.speedKmh.value) ? t.speedKmh.value : 0;
+  const minDownSpd = prevHint === KoleosShiftHint.DOWN ? 8 : 10;
+
+  if (canUp && (rpm >= urgentRpm || (prevHint === KoleosShiftHint.UP_URGENT && rpm >= urgentRpm - 250))) {
+    out.hint = KoleosShiftHint.UP_URGENT;
+    out.targetGearNum = gnum >= 1 && gnum < 7 ? gnum + 1 : 0;
+    return out;
+  }
+
+  if (canUp && (rpm >= upRpm || (prevHint === KoleosShiftHint.UP && rpm >= upRpm - 250))) {
+    out.hint = KoleosShiftHint.UP;
+    out.targetGearNum = gnum >= 1 && gnum < 7 ? gnum + 1 : 0;
+    return out;
+  }
+
+  if (
+    canDown &&
+    t.speedKmh.valid &&
+    spd >= minDownSpd &&
+    rpm < upRpm - 400 &&
+    (rpm < downRpm || (prevHint === KoleosShiftHint.DOWN && rpm < downRpm + 220))
+  ) {
+    out.hint = KoleosShiftHint.DOWN;
+    out.targetGearNum = gnum - 1;
+    return out;
+  }
+
+  out.hint = KoleosShiftHint.HOLD;
+  return out;
+}
+
+export function createAutoPageState(): AutoPageState {
+  return {
+    initialized: false,
+    prevManual: false,
+    sawEngineRunning: false,
+    autoP6Active: false,
+    engineOffSinceMs: 0,
+    prevSummary: false,
+  };
+}
+
+export function stepAutoPage(
+  state: AutoPageState,
+  t: VehicleTelemetry,
+  inSummary: boolean,
+  otaActive: boolean,
+  bootDone: boolean,
+  nowMs: number,
+): number | null {
+  if (!bootDone || otaActive) {
+    return null;
+  }
+
+  let targetPage: number | null = null;
+  const isManual = t.gearValid && gearIsManual(t.gear);
+  const rpmOk = t.rpm.valid && Number.isFinite(t.rpm.value);
+  const engRunning = rpmOk && t.rpm.value >= 350;
+
+  if (!state.initialized) {
+    state.initialized = true;
+    state.prevManual = isManual;
+    if (isManual) {
+      targetPage = 7;
+    }
+  } else if (isManual && !state.prevManual) {
+    state.prevManual = true;
+    state.autoP6Active = false;
+    targetPage = 7;
+  } else if (!isManual && state.prevManual) {
+    state.prevManual = false;
+    if (t.gearValid && t.gear === KoleosGear.D) {
+      targetPage = 0;
+    }
+  }
+
+  if (engRunning) {
+    state.sawEngineRunning = true;
+    state.engineOffSinceMs = 0;
+    if (state.autoP6Active) {
+      state.autoP6Active = false;
+      targetPage = isManual ? 7 : 0;
+    }
+  } else if (state.sawEngineRunning && rpmOk && t.rpm.value < 200) {
+    const stationary = !t.speedKmh.valid || !Number.isFinite(t.speedKmh.value) || t.speedKmh.value < 2;
+    const parkedOrSsOff =
+      !t.gearValid ||
+      t.gear === KoleosGear.P ||
+      t.gear === KoleosGear.N ||
+      (t.startStopValid && t.startStopOff);
+    if (stationary && parkedOrSsOff) {
+      if (state.engineOffSinceMs === 0) {
+        state.engineOffSinceMs = nowMs || 1;
+      } else if (!state.autoP6Active && nowMs - state.engineOffSinceMs >= 400) {
+        state.autoP6Active = true;
+        targetPage = 5;
+      }
+    } else {
+      state.engineOffSinceMs = 0;
+    }
+  } else {
+    state.engineOffSinceMs = 0;
+  }
+
+  if (inSummary && !state.prevSummary) {
+    targetPage = 5;
+  }
+  state.prevSummary = inSummary;
+
+  return targetPage;
 }

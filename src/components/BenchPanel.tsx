@@ -44,6 +44,7 @@ import {
   KOLEOS_ID_CLUSTER_R4,
   KOLEOS_ID_COOLANT,
   KOLEOS_ID_CVT_OIL,
+  KOLEOS_ID_DRIVE_MODE,
   KOLEOS_ID_ENGINE,
   KOLEOS_ID_FUEL,
   KOLEOS_ID_GEAR_DISPLAY,
@@ -61,7 +62,13 @@ import {
   KOLEOS_UDS_USM_RSP,
   VehicleTelemetry,
 } from '../firmware/protocol';
-import { AMBI_COLORS, computeTargetBrightness, resolveTheme, SKIN_THEMES } from '../firmware/theme';
+import {
+  AMBI_COLORS,
+  computeTargetBrightness,
+  DRIVE_MODES,
+  resolveTheme,
+  SKIN_THEMES,
+} from '../firmware/theme';
 import {
   KOLEOS_BLE_DEVICE_NAME,
   KOLEOS_BLE_RX_CHAR_UUID,
@@ -74,6 +81,7 @@ import {
 } from '../firmware/trafficLight';
 
 export interface ThemeOverrideState {
+  driveMode: 'auto' | 1 | 2 | 3 | 4 | 5;
   skin: 'auto' | KoleosClusterSkin;
   ambi: 'auto' | number; // 0 = style default, 1..5 = R-Link 2 colors
   light: 'auto' | 'day' | 'night';
@@ -104,6 +112,8 @@ export interface ManualState {
   epbApplied: boolean;
   turnLeftOn: boolean;
   turnRightOn: boolean;
+  cruiseMode: 0 | 1 | 2;
+  startStopOff: boolean;
 }
 
 export interface FrameLogEntry {
@@ -120,9 +130,14 @@ const PASSIVE_PRESETS: { id: number; label: string; hex: string }[] = [
   { id: KOLEOS_ID_ENGINE, label: '0x15C Engine (RPM/Trq/Acc)', hex: '46 50 3E 80 00 1E 00 00' },
   { id: KOLEOS_ID_WHEEL_FRONT, label: '0x29A Front Wheels & Speed', hex: '06 40 06 40 27 10 00 00' },
   { id: KOLEOS_ID_GEAR_DISPLAY, label: '0x41F Gear Display (D=4)', hex: '20 00 00 00 00 00 00 00' },
-  { id: KOLEOS_ID_COOLANT, label: '0x411 Coolant (92°C)', hex: '84 00 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_GEAR_DISPLAY, label: '0x41F Gear Display (M2=17)', hex: '88 00 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_COOLANT, label: '0x411 Coolant (92°C) + A-Stop ON', hex: '84 00 00 00 00 00 00 00' },
+  { id: KOLEOS_ID_COOLANT, label: '0x411 Coolant (92°C) + A-Stop OFF (0x80)', hex: '84 00 00 00 80 00 00 00' },
+  { id: 0x412, label: '0x412 Cruise ON (0x58)', hex: '00 00 00 58 00 00 00 00' },
+  { id: 0x412, label: '0x412 Speed Limiter (0x28)', hex: '00 00 00 28 00 00 00 00' },
   { id: KOLEOS_ID_CVT_OIL, label: '0x3A8 CVT Oil (112°C)', hex: '98 00 00 00 00 00 00 00' },
   { id: KOLEOS_ID_FUEL, label: '0x44E Fuel 42L + Night', hex: '00 00 00 00 2A 02 00' },
+  { id: KOLEOS_ID_DRIVE_MODE, label: '0x45A DriveMode NEUTRAL (0x3B)', hex: '00 00 3B 00 00' },
   { id: KOLEOS_ID_CLUSTER_R4, label: '0x2BE Skin DYNAMIC + Dim 75%', hex: 'C0 3C 00' },
   { id: KOLEOS_ID_USER_PREF_R2, label: '0x503 SkinReq COMFORT + Dim 40%', hex: '20 00 00 00 00 08 00' },
   { id: KOLEOS_ID_MM_MMI_R1, label: '0x529 Ambi #5 Gold + Int 70%', hex: '00 00 00 2B 80' },
@@ -417,14 +432,53 @@ export function BenchPanel({
                 <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10px] tracking-widest text-[#8E9299]">
-                      SKIN · AMBIENT · BRIGHTNESS
+                      MODE · SKIN · AMBIENT · BRIGHTNESS
                     </span>
                     <span
                       className="font-mono text-[10px] font-bold tabular-nums"
                       style={{ color: resolved.accent }}
                     >
-                      {resolved.label} · {briInfo.isNight ? 'NIGHT' : 'DAY'} {Math.round(brightnessPct)}%
+                      {resolved.modeLabel} · {resolved.label} · {briInfo.isNight ? 'NIGHT' : 'DAY'} {Math.round(brightnessPct)}%
                     </span>
+                  </div>
+
+                  {/* Multi-Sense Drive Mode (0x45A) */}
+                  <div className="grid grid-cols-6 gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onThemeOverrideChange({ driveMode: 'auto' })}
+                      className={`rounded py-1 font-mono text-[9px] font-semibold cursor-pointer ${
+                        themeOverride.driveMode === 'auto'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-white/5 text-[#8E9299] hover:text-white'
+                      }`}
+                    >
+                      AUTO
+                    </button>
+                    {DRIVE_MODES.map((dm) => {
+                      const active =
+                        themeOverride.driveMode === dm.mode ||
+                        (themeOverride.driveMode === 'auto' && resolved.driveMode === dm.mode);
+                      const col = AMBI_COLORS[dm.defaultColor - 1].hex;
+                      return (
+                        <button
+                          key={dm.mode}
+                          type="button"
+                          onClick={() => onThemeOverrideChange({ driveMode: dm.mode })}
+                          title={`${dm.label} (0x45A=${dm.mode})`}
+                          className={`rounded py-1 font-mono text-[9px] font-bold transition cursor-pointer ${
+                            active ? 'text-white ring-1' : 'bg-white/5 text-[#8E9299] hover:text-white'
+                          }`}
+                          style={
+                            active
+                              ? { backgroundColor: `${col}28`, borderColor: col, boxShadow: `0 0 0 1px ${col}99` }
+                              : undefined
+                          }
+                        >
+                          {dm.short}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {/* ClusterSkin (0x2BE / 0x503) */}
@@ -473,9 +527,12 @@ export function BenchPanel({
                     <div className="flex items-center justify-between font-mono text-[10px]">
                       <span className="text-[#8E9299]">Color (0x529 · 5 presets)</span>
                       <span className="text-white/80">
-                        {resolved.ambiIndex === 0
-                          ? 'Style default'
-                          : `#${resolved.ambiIndex} ${AMBI_COLORS[resolved.ambiIndex - 1].name}`}
+                        #{resolved.ambiIndex} {AMBI_COLORS[resolved.ambiIndex - 1].name}
+                        {resolved.accentSource === 'driveMode'
+                          ? ' (mode)'
+                          : resolved.accentSource === 'skin'
+                            ? ' (style)'
+                            : ''}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -700,30 +757,76 @@ export function BenchPanel({
                     onChange={(v) => onManualChange({ rpm: v })}
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-[#8E9299]">Gear</span>
-                  <div className="flex gap-1">
-                    {[
-                      KoleosGear.P,
-                      KoleosGear.R,
-                      KoleosGear.N,
-                      KoleosGear.D,
-                      KoleosGear.S,
-                      KoleosGear.M2,
-                    ].map((g) => (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] text-[#8E9299]">Gear / Ign</span>
+                    <div className="flex flex-wrap gap-1">
+                      {[
+                        KoleosGear.P,
+                        KoleosGear.R,
+                        KoleosGear.N,
+                        KoleosGear.D,
+                        KoleosGear.S,
+                      ].map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => onManualChange({ gear: g })}
+                          className={`h-7 min-w-[30px] rounded px-1.5 font-mono text-[11px] font-bold cursor-pointer ${
+                            manual.gear === g
+                              ? 'bg-[#38BDF8]/25 text-[#38BDF8] ring-1 ring-[#38BDF8]/60'
+                              : 'bg-white/5 text-[#8E9299] hover:text-white'
+                          }`}
+                        >
+                          {gearLabel(g)}
+                        </button>
+                      ))}
                       <button
-                        key={g}
                         type="button"
-                        onClick={() => onManualChange({ gear: g })}
-                        className={`h-7 min-w-[30px] rounded px-1.5 font-mono text-[11px] font-bold cursor-pointer ${
-                          manual.gear === g
-                            ? 'bg-[#38BDF8]/25 text-[#38BDF8] ring-1 ring-[#38BDF8]/60'
-                            : 'bg-white/5 text-[#8E9299] hover:text-white'
+                        onClick={() =>
+                          onManualChange(
+                            manual.rpm < 200
+                              ? { rpm: 850, speedKmh: 0, gear: KoleosGear.D }
+                              : { rpm: 0, speedKmh: 0, gear: KoleosGear.P },
+                          )
+                        }
+                        className={`h-7 rounded px-2 font-mono text-[11px] font-bold cursor-pointer ring-1 transition ${
+                          manual.rpm < 200
+                            ? 'bg-[#18D97A]/20 text-[#18D97A] ring-[#18D97A]/50'
+                            : 'bg-[#FF3B30]/20 text-[#FF3B30] ring-[#FF3B30]/50'
                         }`}
+                        title="Toggle engine shutdown (RPM 0 + P -> P6) or restart (RPM 850 + D -> P1)"
                       >
-                        {gearLabel(g)}
+                        {manual.rpm < 200 ? '点火 Start' : '熄火 Stop'}
                       </button>
-                    ))}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] text-[#8E9299]">Manual (P8)</span>
+                    <div className="flex flex-wrap gap-1">
+                      {[
+                        KoleosGear.M1,
+                        KoleosGear.M2,
+                        KoleosGear.M3,
+                        KoleosGear.M4,
+                        KoleosGear.M5,
+                        KoleosGear.M6,
+                        KoleosGear.M7,
+                      ].map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => onManualChange({ gear: g })}
+                          className={`h-7 min-w-[30px] rounded px-1.5 font-mono text-[11px] font-bold cursor-pointer ${
+                            manual.gear === g
+                              ? 'bg-[#F59E0B]/25 text-[#F59E0B] ring-1 ring-[#F59E0B]/60'
+                              : 'bg-white/5 text-[#8E9299] hover:text-white'
+                          }`}
+                        >
+                          {gearLabel(g)}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -833,6 +936,41 @@ export function BenchPanel({
                     }`}
                   >
                     {manual.turnRightOn ? 'Right ON ->' : 'Right Turn ->'}
+                  </button>
+                </div>
+                <div className="grid grid-cols-4 gap-2">
+                  {([
+                    { mode: 0 as const, label: 'Cruise OFF' },
+                    { mode: 1 as const, label: 'Cruise ON' },
+                    { mode: 2 as const, label: 'Limiter' },
+                  ]).map((opt) => (
+                    <button
+                      key={opt.mode}
+                      type="button"
+                      onClick={() => onManualChange({ cruiseMode: opt.mode })}
+                      className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                        manual.cruiseMode === opt.mode
+                          ? opt.mode === 1
+                            ? 'bg-[#18D97A]/20 text-[#18D97A] ring-[#18D97A]/50'
+                            : opt.mode === 2
+                              ? 'bg-[#F59E0B]/20 text-[#F59E0B] ring-[#F59E0B]/50'
+                              : 'bg-white/15 text-white ring-white/30'
+                          : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => onManualChange({ startStopOff: !manual.startStopOff })}
+                    className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer ${
+                      manual.startStopOff
+                        ? 'bg-[#F59E0B]/20 text-[#F59E0B] ring-[#F59E0B]/50'
+                        : 'bg-[#18D97A]/20 text-[#18D97A] ring-[#18D97A]/50'
+                    }`}
+                  >
+                    {manual.startStopOff ? 'A-Stop OFF' : 'A-Stop ON'}
                   </button>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -82,21 +82,24 @@ void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
     /* Periodically cross the CVT warning threshold so the P1 badge can be tapped. */
     t->cvt_oil_c.value = (((now_ms / 10000u) % 2u) == 1u) ? 124.0f : 86.0f;
 
-    /* Cycle theme, ambient accent, day/night sensor, and dimmer dial every 10 s.
-     * Phase 0 preserves the classic NORMAL Koleos look on startup. */
+    /* Cycle all 5 Multi-Sense drive modes, skins, ambient colors, day/night, and dimmer every 10 s. */
     {
         static const struct {
+            koleos_drive_mode_t mode;
             koleos_cluster_skin_t skin;
             uint8_t ambi;
             bool night;
             float dimmer;
-        } k_demo_themes[4] = {
-            {KOLEOS_SKIN_ECO,     1u, false, 80.0f}, /* Style 1 ECO + Green */
-            {KOLEOS_SKIN_COMFORT, 3u, false, 85.0f}, /* Style 2 COMFORT + Blue */
-            {KOLEOS_SKIN_NORMAL,  4u, true,  65.0f}, /* Style 3 NORMAL + Purple */
-            {KOLEOS_SKIN_DYNAMIC, 2u, true,  90.0f}, /* Style 4 DYNAMIC + Red */
+        } k_demo_themes[5] = {
+            {KOLEOS_DRIVE_MODE_ECO,     KOLEOS_SKIN_ECO,     1u, false, 80.0f}, /* ECO: S1 + Green */
+            {KOLEOS_DRIVE_MODE_COMFORT, KOLEOS_SKIN_COMFORT, 3u, false, 85.0f}, /* COMFORT: S2 + Blue */
+            {KOLEOS_DRIVE_MODE_NEUTRAL, KOLEOS_SKIN_NORMAL,  5u, false, 80.0f}, /* NEUTRAL: S3 + Gold */
+            {KOLEOS_DRIVE_MODE_SPORT,   KOLEOS_SKIN_DYNAMIC, 2u, true,  90.0f}, /* SPORT: S4 + Red */
+            {KOLEOS_DRIVE_MODE_PERSO,   KOLEOS_SKIN_NORMAL,  4u, true,  65.0f}, /* PERSO: S3 + Purple */
         };
-        uint32_t phase = (now_ms / 10000u) % 4u;
+        uint32_t phase = (now_ms / 10000u) % 5u;
+        t->drive_mode_valid = true;
+        t->drive_mode = k_demo_themes[phase].mode;
         t->cluster_skin_valid = true;
         t->cluster_skin = k_demo_themes[phase].skin;
         t->ambi_color_valid = (k_demo_themes[phase].ambi != 0u);
@@ -120,6 +123,18 @@ void koleos_demo_fill(vehicle_telemetry_t *t, uint32_t now_ms)
     t->turn_left_on = (((now_ms / 4000u) % 4u) == 0u);
     t->turn_right_valid = true;
     t->turn_right_on = (((now_ms / 4000u) % 4u) == 2u);
+
+    /* Mutually exclusive Cruise (0x58) / Speed Limiter (0x28) / OFF (0x08),
+     * plus Auto Start-Stop enabled (0x00) / disabled (0x80). */
+    {
+        uint32_t cruise_phase = (now_ms / 6000u) % 3u;
+        t->cruise_valid = true;
+        t->cruise_mode = (cruise_phase == 0u) ? KOLEOS_CRUISE_ON
+                       : (cruise_phase == 1u) ? KOLEOS_CRUISE_LIMITER
+                                              : KOLEOS_CRUISE_OFF;
+    }
+    t->start_stop_valid = true;
+    t->start_stop_off = (((now_ms / 5000u) % 2u) == 1u);
 
     if (!s_demo_g_ready) {
         koleos_imu_filter_init(&s_demo_g);

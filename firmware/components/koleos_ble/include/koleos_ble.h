@@ -16,6 +16,7 @@ extern "C" {
  * TX Status   : 7a8c0003-4b3e-4d1a-9f5c-0b1d2e3f4a5b  (Read / Notify)
  */
 bool koleos_ble_init(void);
+void koleos_ble_stop(void);
 void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *out);
 void koleos_ble_dismiss_alert(void);
 bool koleos_ble_is_connected(void);
