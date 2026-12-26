@@ -52,6 +52,8 @@ import {
   KOLEOS_ID_MM_MMI_R1,
   KOLEOS_ID_USER_PREF_R2,
   KoleosGear,
+  evalShiftAdvice,
+  KoleosShiftHint,
   KOLEOS_TIRE_RL,
   KOLEOS_TPMS_OFFLINE_RAW,
   KoleosUdsStatus,
@@ -209,12 +211,97 @@ function playTlGo() {
   }
 }
 
+function playBootChime() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const t0 = ctx.currentTime;
+    const playSeg = (freq: number, startOffset: number, dur: number, vol: number) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const s = t0 + startOffset;
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, s);
+      gain.gain.linearRampToValueAtTime(vol, s + 0.008);
+      gain.gain.setValueAtTime(vol, s + dur - 0.01);
+      gain.gain.linearRampToValueAtTime(0.0001, s + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(s);
+      osc.stop(s + dur + 0.01);
+      return osc;
+    };
+    playSeg(587.33, 0, 0.075, 0.075);
+    const second = playSeg(880, 0.1, 0.13, 0.08);
+    second.onended = () => ctx.close();
+  } catch {
+    // Audio playback blocked before user interaction
+  }
+}
+
+function playShutdownChime() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const t0 = ctx.currentTime;
+    const playSeg = (freq: number, startOffset: number, dur: number, vol: number) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const s = t0 + startOffset;
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, s);
+      gain.gain.linearRampToValueAtTime(vol, s + 0.008);
+      gain.gain.setValueAtTime(vol, s + dur - 0.01);
+      gain.gain.linearRampToValueAtTime(0.0001, s + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(s);
+      osc.stop(s + dur + 0.01);
+      return osc;
+    };
+    playSeg(880, 0, 0.075, 0.07);
+    playSeg(739.99, 0.095, 0.075, 0.065);
+    const third = playSeg(587.33, 0.19, 0.11, 0.06);
+    third.onended = () => ctx.close();
+  } catch {
+    // Audio playback blocked before user interaction
+  }
+}
+
+function playShiftBeep() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const t0 = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 1174.66;
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(0.075, t0 + 0.006);
+    gain.gain.setValueAtTime(0.075, t0 + 0.07 - 0.008);
+    gain.gain.linearRampToValueAtTime(0.0001, t0 + 0.07);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.08);
+    osc.onended = () => ctx.close();
+  } catch {
+    // Audio playback blocked before user interaction
+  }
+}
+
 export function App() {
   const [page, setPage] = useState(0);
   const [simMode, setSimMode] = useState<SimMode>('demo');
   const [manual, setManual] = useState<ManualState>(INITIAL_MANUAL);
   const [hourLocal, setHourLocal] = useState(14);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [devBattPresent, setDevBattPresent] = useState(true);
   const [devBattCharging, setDevBattCharging] = useState(false);
   const [devBattPct, setDevBattPct] = useState(84);
@@ -248,7 +335,6 @@ export function App() {
 
   const [frameLog, setFrameLog] = useState<FrameLogEntry[]>([]);
   const [bleConnected, setBleConnected] = useState<boolean>(true);
-  const [showDemoVideo, setShowDemoVideo] = useState<boolean>(false);
 
   // Mutable simulation refs so the 20 Hz loop stays zero-overhead and faithful to C firmware
   const telemRef = useRef<VehicleTelemetry>(createVehicleTelemetry());
@@ -283,6 +369,9 @@ export function App() {
   manualRef.current = manual;
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
+  const lastBootDoneRef = useRef<boolean>(false);
+  const lastShutdownRef = useRef<boolean>(false);
+  const lastShiftHintRef = useRef<KoleosShiftHint>(KoleosShiftHint.NONE);
   const otaRef = useRef(ota);
   otaRef.current = ota;
   const hourRef = useRef(hourLocal);
@@ -479,6 +568,31 @@ export function App() {
 
       const bootDoneNow =
         bootSkippedRef.current || performance.now() - bootStartRef.current >= KOLEOS_BOOT_DURATION_MS;
+      if (!lastBootDoneRef.current && bootDoneNow) {
+        if (soundRef.current) playBootChime();
+        lastBootDoneRef.current = true;
+      }
+
+      const isShutdownNow = fsm.state === FsmState.SUMMARY || fsm.state === FsmState.SLEEP;
+      if (!lastShutdownRef.current && isShutdownNow) {
+        if (soundRef.current) playShutdownChime();
+        lastShutdownRef.current = true;
+      } else if (!isShutdownNow) {
+        lastShutdownRef.current = false;
+      }
+
+      const shiftAdv = evalShiftAdvice(t, lastShiftHintRef.current);
+      if (shiftAdv.hint !== lastShiftHintRef.current) {
+        if (
+          shiftAdv.hint === KoleosShiftHint.UP ||
+          shiftAdv.hint === KoleosShiftHint.UP_URGENT ||
+          shiftAdv.hint === KoleosShiftHint.DOWN
+        ) {
+          if (soundRef.current) playShiftBeep();
+        }
+        lastShiftHintRef.current = shiftAdv.hint;
+      }
+
       const otaBusyNow = otaRef.current.active || otaRef.current.wifiOn;
       const autoPg = stepAutoPage(
         autoPageRef.current,
@@ -880,6 +994,10 @@ export function App() {
   const bootAnim = evalBootAnim(bootElapsed);
 
   const handleBootSkip = () => {
+    if (!lastBootDoneRef.current && soundRef.current) {
+      playBootChime();
+    }
+    lastBootDoneRef.current = true;
     bootSkippedRef.current = true;
     setTick((n) => (n + 1) % 1000000);
   };
@@ -887,6 +1005,7 @@ export function App() {
   const handleReplayBoot = () => {
     bootSkippedRef.current = false;
     bootStartRef.current = performance.now();
+    lastBootDoneRef.current = false;
     setPage(0);
     setTick((n) => (n + 1) % 1000000);
   };
@@ -995,52 +1114,12 @@ export function App() {
             </div>
           </div>
           <div className="flex items-center gap-3 font-mono text-[10px] text-[#8E9299]">
-            <button
-              type="button"
-              onClick={() => setShowDemoVideo(true)}
-              className="rounded-md bg-[#38BDF8]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#38BDF8] ring-1 ring-[#38BDF8]/40 hover:bg-[#38BDF8]/25 transition cursor-pointer"
-            >
-              Demo Video (21s)
-            </button>
             <span className="hidden sm:inline">Swipe or ←/→ keys</span>
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Double-tap → P1</span>
           </div>
         </div>
       </header>
-
-      {showDemoVideo && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setShowDemoVideo(false)}
-        >
-          <div
-            className="flex flex-col items-center gap-3 rounded-2xl border border-white/15 bg-[#0A0E14] p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex w-full items-center justify-between gap-4">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-white">
-                UI &amp; Traffic Light Demo (21.4s)
-              </span>
-              <button
-                type="button"
-                onClick={() => setShowDemoVideo(false)}
-                className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/80 hover:bg-white/20 cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
-            <video
-              src="/assets/ui_demo.mp4"
-              controls
-              autoPlay
-              loop
-              playsInline
-              className="max-h-[75vh] rounded-xl bg-[#05070A]"
-            />
-          </div>
-        </div>
-      )}
 
       {/* Main layout: sticky gauge on narrow viewports, viewport-locked side-by-side on desktop */}
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center lg:flex-row lg:items-center lg:justify-center lg:gap-10 lg:px-6 lg:py-4 lg:min-h-0 lg:overflow-hidden">

@@ -2548,6 +2548,7 @@ static void finish_boot_anim(void)
         return;
     }
     atomic_store(&s_boot_done, true);
+    koleos_board_play_boot_chime();
     if (s_boot_bg) {
         set_obj_hidden(s_boot_bg, true);
     }
@@ -4161,6 +4162,11 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     {
         koleos_shift_advice_t adv;
         koleos_eval_shift(t, s_p8_shift_hint, &adv);
+        if (adv.hint != s_p8_shift_hint) {
+            if (adv.hint == KOLEOS_SHIFT_UP || adv.hint == KOLEOS_SHIFT_DOWN) {
+                koleos_board_play_shift_beep();
+            }
+        }
         s_p8_shift_hint = adv.hint;
         if (s_page == 7) {
             update_p8(t, &adv, rpm_i);

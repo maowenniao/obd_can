@@ -104,6 +104,8 @@ static void enter_deep_sleep(void)
 
     ESP_LOGI(TAG, "Preparing deep sleep, EXT1 dual wake: GPIO %d (CAN RX) + GPIO %d (Touch INT)",
              (int)can_rx, (int)tp_int);
+    koleos_board_play_shutdown_chime();
+    vTaskDelay(pdMS_TO_TICKS(350));
     save_stats_nvs(false);
     save_stats_sd(s_sd_reset_pending);
     koleos_can_stop();

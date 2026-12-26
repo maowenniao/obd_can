@@ -50,6 +50,9 @@ typedef enum {
     KOLEOS_SND_TL_TICK,
     KOLEOS_SND_TL_TICK_FINAL,
     KOLEOS_SND_TL_GO,
+    KOLEOS_SND_BOOT,
+    KOLEOS_SND_SHUTDOWN,
+    KOLEOS_SND_SHIFT,
 } koleos_sound_id_t;
 
 #ifndef M_PI
@@ -159,6 +162,30 @@ static void chime_task(void *arg)
         (void)esp_codec_dev_set_out_mute(s_spk, false);
 
         switch (snd) {
+        case KOLEOS_SND_BOOT:
+            /* Renault dual-tone boot welcome chime: D5 (587Hz) -> A5 (880Hz) */
+            if (write_tone(sample_rate, 587.3f, 75, 8, 11000.0f) &&
+                write_silence(sample_rate, 25) &&
+                write_tone(sample_rate, 880.0f, 130, 10, 12000.0f)) {
+                (void)write_silence(sample_rate, 30);
+            }
+            break;
+        case KOLEOS_SND_SHUTDOWN:
+            /* Gentle descending shut-off chime: A5 (880Hz) -> F#5 (740Hz) -> D5 (587Hz) */
+            if (write_tone(sample_rate, 880.0f, 75, 8, 10000.0f) &&
+                write_silence(sample_rate, 20) &&
+                write_tone(sample_rate, 739.9f, 75, 8, 9500.0f) &&
+                write_silence(sample_rate, 20) &&
+                write_tone(sample_rate, 587.3f, 110, 10, 9000.0f)) {
+                (void)write_silence(sample_rate, 40);
+            }
+            break;
+        case KOLEOS_SND_SHIFT:
+            /* Crisp high shift reminder beep: D6 (1175Hz) */
+            if (write_tone(sample_rate, 1174.7f, 70, 6, 11500.0f)) {
+                (void)write_silence(sample_rate, 25);
+            }
+            break;
         case KOLEOS_SND_TL_TICK:
             if (write_tone(sample_rate, 660.0f, 80, 8, 10500.0f)) {
                 (void)write_silence(sample_rate, 30);
@@ -869,6 +896,21 @@ static void trigger_sound(koleos_sound_id_t snd)
 void koleos_board_chime(void)
 {
     trigger_sound(KOLEOS_SND_CVT);
+}
+
+void koleos_board_play_boot_chime(void)
+{
+    trigger_sound(KOLEOS_SND_BOOT);
+}
+
+void koleos_board_play_shutdown_chime(void)
+{
+    trigger_sound(KOLEOS_SND_SHUTDOWN);
+}
+
+void koleos_board_play_shift_beep(void)
+{
+    trigger_sound(KOLEOS_SND_SHIFT);
 }
 
 void koleos_board_play_tl_tick(bool final_sec)
