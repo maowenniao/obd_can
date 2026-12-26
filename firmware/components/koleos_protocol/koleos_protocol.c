@@ -142,6 +142,30 @@ static void apply_tpms_wheel(koleos_tire_t *tire, uint8_t status, uint8_t raw)
     tire->pressure_bar = (float)raw * 0.03f; /* raw * 30 mbar */
 }
 
+/* CAN002.CSV confirmed 22 41 02 maps slot -> KOLEOS_TIRE_* directly
+ * (slot 1 -> pos 3 = RL: 0x549 B4=0x4C 2.28 bar matched 8012=0x0131 2.2875 bar). */
+static void sync_tpms_slot_to_tire(vehicle_telemetry_t *t, int slot)
+{
+    if (!t->tpms_pos_valid || slot < 0 || slot >= KOLEOS_TPMS_SLOT_COUNT) {
+        return;
+    }
+    uint8_t pos = t->tpms_pos[slot];
+    if (pos >= KOLEOS_TIRE_COUNT) {
+        return;
+    }
+    const koleos_tpms_slot_t *s = &t->tpms_slot[slot];
+    koleos_tire_t *tire = &t->tire[pos];
+    if (s->temp_valid) {
+        tire->temp_valid = true;
+        tire->temp_c = s->temp_c;
+    }
+    if (s->pressure_valid && (!passive_fresh(t, t->passive_tpms_us) || !tire->pressure_valid)) {
+        tire->online = true;
+        tire->pressure_valid = true;
+        tire->pressure_bar = s->pressure_bar;
+    }
+}
+
 bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_t *data, uint8_t dlc)
 {
     if (t == NULL || data == NULL) {
@@ -239,6 +263,19 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         if (!extract_bits(data, dlc, 4, 5, 3, &raw)) {
             return false;
         }
+        /* Real-car CAN002.CSV: 0x194 B5 top 2 bits echo brake switch 1:1 with
+         * 0x454 B2 (0b11 / 0xD0 = released, 0b00 / 0x10 = pressed). Keep
+         * optional so legacy 5-byte frames still decode cleanly. */
+        if (dlc >= 6 && !passive_fresh(t, t->passive_brake_us)) {
+            uint8_t brk = (uint8_t)((data[5] >> 6) & 0x03u);
+            if (brk == 0x00u) {
+                t->brake_valid = true;
+                t->brake_pressed = true;
+            } else if (brk == 0x03u) {
+                t->brake_valid = true;
+                t->brake_pressed = false;
+            }
+        }
         if (passive_fresh(t, t->passive_gear_us) &&
             (t->gear == KOLEOS_GEAR_S || t->gear == KOLEOS_GEAR_L ||
              (t->gear >= KOLEOS_GEAR_M1 && t->gear <= KOLEOS_GEAR_M8))) {
@@ -280,7 +317,30 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
             return false;
         }
         set_f(&t->fuel_inj_mm3, (float)data[0] * 80.0f);
-        t->fuel_rate_lph.valid = false;
+        /* Real-car CAN002.CSV: B0 is a modulo-256 cumulative fuel injection
+         * counter (80 mm3/LSB). Integrate over >=1 s windows for smooth L/h. */
+        if (!t->fuel_inj_prev_valid || now <= t->fuel_inj_prev_us ||
+            (now - t->fuel_inj_prev_us) > KOLEOS_FUEL_INJ_GAP_US) {
+            t->fuel_inj_prev_valid = true;
+            t->fuel_inj_prev_raw = data[0];
+            t->fuel_inj_acc_raw = 0u;
+            t->fuel_inj_prev_us = now;
+            t->fuel_rate_lph.valid = false;
+        } else {
+            uint8_t delta = (uint8_t)(data[0] - t->fuel_inj_prev_raw);
+            t->fuel_inj_prev_raw = data[0];
+            t->fuel_inj_acc_raw += delta;
+            uint64_t dt_us = now - t->fuel_inj_prev_us;
+            if (dt_us >= KOLEOS_FUEL_INJ_WINDOW_US) {
+                float dt_s = (float)dt_us * 1e-6f;
+                float lph = (float)t->fuel_inj_acc_raw * KOLEOS_FUEL_INJ_LSB_TO_LPH / dt_s;
+                if (lph >= 0.0f && lph <= 80.0f) {
+                    set_f(&t->fuel_rate_lph, lph);
+                }
+                t->fuel_inj_acc_raw = 0u;
+                t->fuel_inj_prev_us = now;
+            }
+        }
         return true;
 
     case KOLEOS_ID_ODOMETER: {
@@ -386,6 +446,40 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         }
         return true;
     }
+
+    case KOLEOS_ID_LIGHT_STATUS:
+        /* Real-car CAN002.CSV: 0x453 B1 carries solid turn-signal active bits
+         * (0x08 / bit3, 0x10 / bit4) plus synced flash bits (0x01, 0x02 also
+         * mirrored on 0x458 B3). Use the solid active bits so the UI's own
+         * blink timer never aliases. Group A (0x08/0x01) fired while exiting
+         * a right turn (ang -257 -> -15 deg) -> mapped to right; verify polarity. */
+        if (dlc < 2) {
+            return false;
+        }
+        t->turn_right_valid = true;
+        t->turn_right_on = ((data[1] & 0x08u) != 0u);
+        t->turn_left_valid = true;
+        t->turn_left_on = ((data[1] & 0x10u) != 0u);
+        return true;
+
+    case KOLEOS_ID_BRAKE_STATUS:
+        /* Real-car CAN002.CSV: 0x454 B2 = 0x20 released, 0x40 debounce
+         * transition (10-40 ms), 0x80 pressed (0 frames overlapped accel > 0). */
+        if (dlc < 3) {
+            return false;
+        }
+        if (data[2] == 0x80u) {
+            t->brake_valid = true;
+            t->brake_pressed = true;
+            t->passive_brake_us = now;
+        } else if (data[2] == 0x20u) {
+            t->brake_valid = true;
+            t->brake_pressed = false;
+            t->passive_brake_us = now;
+        } else if (data[2] == 0x40u && t->brake_valid) {
+            t->passive_brake_us = now;
+        }
+        return true;
 
     case KOLEOS_ID_BCM_STATUS_R1:
         if (!extract_bits(data, dlc, 7, 1, 1, &raw)) {
@@ -603,6 +697,7 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
             } else {
                 t->tpms_slot[slot].pressure_valid = true;
                 t->tpms_slot[slot].pressure_bar = (float)raw * 0.0075f; /* raw * 7.5 mBar */
+                sync_tpms_slot_to_tire(t, slot);
             }
             return true;
         }
@@ -619,6 +714,7 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
             } else {
                 t->tpms_slot[slot].temp_valid = true;
                 t->tpms_slot[slot].temp_c = (float)payload[0] - 30.0f;
+                sync_tpms_slot_to_tire(t, slot);
             }
             return true;
         }
@@ -636,6 +732,9 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
             }
             memcpy(t->tpms_pos, payload, 4);
             t->tpms_pos_valid = true;
+            for (int i = 0; i < KOLEOS_TPMS_SLOT_COUNT; ++i) {
+                sync_tpms_slot_to_tire(t, i);
+            }
             return true;
         }
         return false;

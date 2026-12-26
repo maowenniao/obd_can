@@ -1889,6 +1889,137 @@ static void test_real_car_can001_log(void)
           t.tpms_pos[2] == 1 && t.tpms_pos[3] == 2);
 }
 
+static void test_real_car_can002_log(void)
+{
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    rx(&t, 10000);
+
+    /* 0x15C engine: 34 75 38 93 88 2C F6 00 -> rpm=1678.6, trq=52.5 Nm, pedal=22.375% */
+    uint8_t e15c[] = {0x34, 0x75, 0x38, 0x93, 0x88, 0x2C, 0xF6, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_ENGINE, e15c, 8));
+    CHECK_NEAR(t.rpm.value, 1678.625f, 0.01f);
+    CHECK_NEAR(t.torque_nm.value, 52.5f, 0.01f);
+    CHECK_NEAR(t.accel_pct.value, 22.375f, 0.01f);
+
+    /* 0x15A powertrain setpoint: 46 80 10 D8 00 00 -> 8.375% */
+    uint8_t p15a[] = {0x46, 0x80, 0x10, 0xD8, 0x00, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_PT_SETPOINT, p15a, 6));
+    CHECK_NEAR(t.pt_setpoint_pct.value, 8.375f, 0.01f);
+
+    /* 0x0E1 real steering: 7F D9 7F FF ... -> -3.8 deg, 0.0 dps */
+    uint8_t s0e1[] = {0x7F, 0xD9, 0x7F, 0xFF, 0x7F, 0xD7, 0xA2, 0x31};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_STEERING, s0e1, 8));
+    CHECK(t.steer_deg.valid && t.steer_rate_dps.valid);
+    CHECK_NEAR(t.steer_deg.value, -3.8f, 0.05f);
+    CHECK_NEAR(t.steer_rate_dps.value, 0.0f, 0.05f);
+
+    /* 0x41F gear display: 20 00 00 -> i0 bo0 bl5 = 4 (D) */
+    uint8_t g41f[] = {0x20, 0x00, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_GEAR_DISPLAY, g41f, 3));
+    CHECK(t.gear_valid && t.gear == KOLEOS_GEAR_D);
+
+    /* 0x411 coolant 70 -> 30 C, 0x3A8 CVT oil 0x44 -> 28 C */
+    uint8_t c411[] = {0x46, 0x16, 0x1F, 0x02, 0x00, 0x00, 0x00, 0x39};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_COOLANT, c411, 8));
+    CHECK_NEAR(t.coolant_c.value, 30.0f, 0.01f);
+    uint8_t cvt3a8[] = {0x44, 0x00, 0x00, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_CVT_OIL, cvt3a8, 4));
+    CHECK_NEAR(t.cvt_oil_c.value, 28.0f, 0.01f);
+
+    /* 0x412 rolling fuel injection counter (with uint8 wraparound 0xF3 -> 0x02 = +15 LSB) */
+    uint8_t f0 = 0xF3;
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL_INJ, &f0, 1));
+    CHECK(!t.fuel_rate_lph.valid);
+    rx(&t, 10000 + 500000);
+    uint8_t f1 = 0xFF;
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL_INJ, &f1, 1));
+    CHECK(!t.fuel_rate_lph.valid);
+    rx(&t, 10000 + 1000000);
+    uint8_t f2 = 0x02;
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL_INJ, &f2, 1));
+    CHECK(t.fuel_rate_lph.valid);
+    CHECK_NEAR(t.fuel_rate_lph.value, 15.0f * 0.288f, 0.01f);
+
+    /* 0x454 brake switch: 0x20 released, 0x40 debounce hold, 0x80 pressed */
+    uint8_t b_rel[] = {0xEA, 0x0F, 0x20, 0x00, 0x86, 0x55, 0x04, 0x08};
+    uint8_t b_mid[] = {0xEA, 0x0F, 0x40, 0x00, 0x86, 0x55, 0x04, 0x08};
+    uint8_t b_on[]  = {0xEA, 0x0F, 0x80, 0x00, 0x86, 0x55, 0x04, 0x08};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BRAKE_STATUS, b_rel, 8));
+    CHECK(t.brake_valid && !t.brake_pressed);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BRAKE_STATUS, b_mid, 8));
+    CHECK(t.brake_valid && !t.brake_pressed);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BRAKE_STATUS, b_on, 8));
+    CHECK(t.brake_valid && t.brake_pressed);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BRAKE_STATUS, b_mid, 8));
+    CHECK(t.brake_valid && t.brake_pressed);
+    /* After 0x454 expires, 0x194 B5 echo updates brake state (0xD0 = released, 0x10 = pressed) */
+    rx(&t, 10000 + 1000000 + KOLEOS_PASSIVE_HOLD_US + 1);
+    uint8_t r194_rel[] = {0xFE, 0x32, 0x24, 0x08, 0x03, 0xD0};
+    uint8_t r194_on[]  = {0xFE, 0x32, 0x1F, 0x08, 0x03, 0x10};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_RANGE, r194_rel, 6));
+    CHECK(t.brake_valid && !t.brake_pressed);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_RANGE, r194_on, 6));
+    CHECK(t.brake_valid && t.brake_pressed);
+
+    /* 0x453 turn signals: solid active bits (0x08 right, 0x10 left) */
+    uint8_t l_off[] = {0xE5, 0x80, 0x00, 0x02, 0xC0, 0x00};
+    uint8_t l_r_solid[] = {0xE5, 0x88, 0x00, 0x02, 0xC0, 0x00};
+    uint8_t l_r_flash[] = {0xE5, 0x89, 0x00, 0x02, 0xC0, 0x00};
+    uint8_t l_l_solid[] = {0xE5, 0x90, 0x00, 0x02, 0xC0, 0x00};
+    uint8_t l_l_flash[] = {0xE5, 0x92, 0x00, 0x02, 0xC0, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_LIGHT_STATUS, l_off, 6));
+    CHECK(t.turn_right_valid && !t.turn_right_on && t.turn_left_valid && !t.turn_left_on);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_LIGHT_STATUS, l_r_solid, 6));
+    CHECK(t.turn_right_on && !t.turn_left_on);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_LIGHT_STATUS, l_r_flash, 6));
+    CHECK(t.turn_right_on && !t.turn_left_on);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_LIGHT_STATUS, l_l_solid, 6));
+    CHECK(!t.turn_right_on && t.turn_left_on);
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_LIGHT_STATUS, l_l_flash, 6));
+    CHECK(!t.turn_right_on && t.turn_left_on);
+
+    /* TPMS real-car slot->wheel mapping: slot 1 -> pos 3 (KOLEOS_TIRE_RL)
+     * 0x549 B4=0x4C (2.28 bar) matched UDS 765 8012=0x0131 (2.2875 bar) + 8013=0x21 (3 C). */
+    uint8_t p549[] = {0x80, 0x00, 0xFF, 0xFF, 0x4C, 0xFF};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_TPMS, p549, 6));
+    CHECK(t.tire[KOLEOS_TIRE_RL].online && t.tire[KOLEOS_TIRE_RL].pressure_valid);
+    CHECK_NEAR(t.tire[KOLEOS_TIRE_RL].pressure_bar, 2.28f, 0.01f);
+    CHECK(!t.tire[KOLEOS_TIRE_FL].online && !t.tire[KOLEOS_TIRE_FR].online &&
+          !t.tire[KOLEOS_TIRE_RR].online);
+    uint8_t pos_map[] = {0x00, 0x03, 0x01, 0x02};
+    uint8_t slot1_p[] = {0x01, 0x31};
+    uint8_t slot1_t[] = {0x21};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_1, slot1_p, 2));
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_1, slot1_t, 1));
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_POS, pos_map, 4));
+    CHECK(t.tire[KOLEOS_TIRE_RL].temp_valid);
+    CHECK_NEAR(t.tire[KOLEOS_TIRE_RL].temp_c, 3.0f, 0.01f);
+    CHECK(!t.tire[KOLEOS_TIRE_FL].temp_valid);
+
+    /* 0x529 all 5 ambient colors: 0x08 -> 1, 0x10 -> 2, 0x18 -> 3, 0x20 -> 4, 0x28 -> 5 */
+    for (uint8_t c = 1; c <= 5; ++c) {
+        uint8_t m529[] = {0x00, 0x00, 0x05, (uint8_t)(c << 3), 0x00, 0x00, 0x00};
+        CHECK(koleos_decode_passive(&t, KOLEOS_ID_MM_MMI_R1, m529, 7));
+        CHECK(t.ambi_color_valid && t.ambi_color == c);
+    }
+
+    /* 0x2BE all 4 skins + 80% dimmer */
+    for (uint8_t s = 0; s < 4; ++s) {
+        uint8_t c2be[] = {(uint8_t)((s << 6) | 0x0Du), 0x41, 0x00};
+        CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, c2be, 3));
+        CHECK(t.cluster_skin_valid && t.cluster_skin == (koleos_cluster_skin_t)s);
+        CHECK_NEAR(t.dimmer_pct.value, 80.0f, 0.01f);
+    }
+
+    /* TCM NRC 0x7F negative response must be rejected cleanly */
+    uint8_t tcm_nrc[] = {0x03, 0x7F, 0x22, 0x7F, 0xFF, 0xFF, 0xFF, 0xFF};
+    uint8_t pay[8];
+    uint8_t plen = 0;
+    CHECK(koleos_uds_parse_read_response(tcm_nrc, 8, KOLEOS_DID_TCM_CVT_OIL,
+                                         pay, sizeof(pay), &plen) == KOLEOS_UDS_NEGATIVE);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -1914,6 +2045,7 @@ int main(void)
     test_traffic_light_preemption();
     test_ota_sd_helpers();
     test_real_car_can001_log();
+    test_real_car_can002_log();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

@@ -29,6 +29,9 @@ extern "C" {
 #define KOLEOS_ID_BATT_VOLT       0x450u
 #define KOLEOS_ID_CVT_OIL         0x3A8u
 #define KOLEOS_ID_CLUSTER_R4      0x2BEu
+#define KOLEOS_ID_LIGHT_STATUS    0x453u
+#define KOLEOS_ID_BRAKE_STATUS    0x454u
+#define KOLEOS_ID_TURN_FLASH      0x458u
 #define KOLEOS_ID_BCM_STATUS_R1   0x459u
 #define KOLEOS_ID_USER_PREF_R2    0x503u
 #define KOLEOS_ID_MM_MMI_R1       0x529u
@@ -86,6 +89,11 @@ extern "C" {
 
 /* Passive sample stays preferred over UDS fallback for this long. */
 #define KOLEOS_PASSIVE_HOLD_US 1000000ull
+/* 0x412 B0 is a modulo-256 cumulative fuel injection counter (80 mm3/LSB).
+ * 80 mm3/s * 3600 s/h / 1,000,000 mm3/L = 0.288 L/h per LSB/s. */
+#define KOLEOS_FUEL_INJ_WINDOW_US  1000000ull
+#define KOLEOS_FUEL_INJ_GAP_US     5000000ull
+#define KOLEOS_FUEL_INJ_LSB_TO_LPH 0.288f
 
 typedef enum {
     KOLEOS_GEAR_P = 0,
@@ -167,7 +175,7 @@ typedef struct {
     koleos_gear_t gear;
     koleos_sig_f_t coolant_c;
     koleos_sig_f_t fuel_inj_mm3;
-    /* Instantaneous L/h is not broadcast on the 15-40 matrix. Always invalid. */
+    /* Derived from 0x412 B0 rolling counter (80 mm3/LSB) over >=1 s window. */
     koleos_sig_f_t fuel_rate_lph;
     koleos_sig_u32_t odometer_km;
     koleos_sig_f_t fuel_raw_l;
@@ -183,7 +191,9 @@ typedef struct {
     bool is_night;
 
     /* P1 telltale warning states (left/right of speed & below odometer).
-     * Stay invalid/hidden on live CAN until verified from on-car SD logs. */
+     * Brake (0x454 B2 + 0x194 B5) and turn signals (0x453 B1, mirrored on
+     * 0x458 B3) are verified from real-car CAN002.CSV; seatbelt & EPB remain
+     * invalid/hidden until captured on-car. */
     bool brake_valid;
     bool brake_pressed;
     bool seatbelt_valid;
@@ -236,6 +246,11 @@ typedef struct {
     uint64_t passive_skin_status_us;
     uint64_t passive_dimmer_status_us;
     uint64_t passive_daynight_cluster_us;
+    uint64_t passive_brake_us;
+    bool fuel_inj_prev_valid;
+    uint8_t fuel_inj_prev_raw;
+    uint32_t fuel_inj_acc_raw;
+    uint64_t fuel_inj_prev_us;
     uint64_t usm_soc_us;
     uint64_t usm_volt_us;
 } vehicle_telemetry_t;

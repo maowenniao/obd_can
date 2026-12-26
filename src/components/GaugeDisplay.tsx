@@ -46,6 +46,36 @@ import {
 } from '../firmware/stats';
 import { computeTargetBrightness, resolveTheme, ResolvedTheme } from '../firmware/theme';
 
+const WIZ_MAX_FRAMES = 262144;
+const WIZ_STEPS = [
+  { tag: 'baseline', title: 'BASELINE', hint: 'P, belt ON, EPB ON, off' },
+  { tag: 'seatbelt_off', title: 'UNBUCKLE BELT', hint: 'Driver belt OFF (3s)' },
+  { tag: 'seatbelt_on', title: 'BUCKLE BELT', hint: 'Driver belt ON (2s)' },
+  { tag: 'epb_off', title: 'RELEASE EPB', hint: 'Brake + EPB OFF (3s)' },
+  { tag: 'epb_on', title: 'ENGAGE EPB', hint: 'Pull EPB ON (2s)' },
+  { tag: 'turn_left', title: 'LEFT TURN', hint: 'Left blinker ON (3s)' },
+  { tag: 'turn_right', title: 'RIGHT TURN', hint: 'Right blinker ON (3s)' },
+  { tag: 'hazard_on', title: 'HAZARD ON', hint: 'Press HAZARD btn (3s)' },
+  { tag: 'hazard_off', title: 'HAZARD OFF', hint: 'Turn HAZARD OFF (2s)' },
+  { tag: 'light_auto', title: 'LIGHT: AUTO', hint: 'Lights to AUTO (2s)' },
+  { tag: 'light_low', title: 'LIGHT: LOW', hint: 'Low beam ON (2s)' },
+  { tag: 'light_high', title: 'LIGHT: HIGH', hint: 'High beam ON (2s)' },
+  { tag: 'light_pos', title: 'LIGHT: POS', hint: 'Position/marker ON (2s)' },
+  { tag: 'light_off', title: 'LIGHT: OFF', hint: 'Turn lights OFF (2s)' },
+  { tag: 'cruise_on', title: 'CRUISE ON', hint: 'Switch to CRUISE (2s)' },
+  { tag: 'limiter_on', title: 'LIMITER ON', hint: 'Switch to LIMITER (2s)' },
+  { tag: 'cruise_off', title: 'CRUISE OFF', hint: 'Turn CC/SL OFF (2s)' },
+  { tag: 'ss_off', title: 'START-STOP OFF', hint: 'Disable Auto S&S (2s)' },
+  { tag: 'ss_on', title: 'START-STOP ON', hint: 'Enable Auto S&S (2s)' },
+  { tag: 'screen_min', title: 'SCREEN MIN', hint: 'Center screen bright MIN' },
+  { tag: 'screen_max', title: 'SCREEN MAX', hint: 'Center screen bright MAX' },
+  { tag: 'mode_eco', title: 'MODE: ECO', hint: 'Switch to ECO (2s)' },
+  { tag: 'mode_comfort', title: 'MODE: COMFORT', hint: 'Switch to COMFORT (2s)' },
+  { tag: 'mode_neutral', title: 'MODE: NEUTRAL', hint: 'Switch to NEUTRAL (2s)' },
+  { tag: 'mode_sport', title: 'MODE: SPORT', hint: 'Switch to SPORT (2s)' },
+  { tag: 'mode_perso', title: 'MODE: PERSO', hint: 'Switch to PERSO (2s)' },
+] as const;
+
 const COL = {
   bg: '#000000',
   card: '#0D1117',
@@ -249,12 +279,39 @@ export function GaugeDisplay({
   const [statsResetArmed, setStatsResetArmed] = useState<boolean>(false);
   const [attOffset, setAttOffset] = useState<{ pitch: number; roll: number }>({ pitch: 0, roll: 0 });
   const [attCalOk, setAttCalOk] = useState<boolean>(false);
+  const [wizPhase, setWizPhase] = useState<'idle' | 'active' | 'saving' | 'saved'>('idle');
+  const [wizStepIdx, setWizStepIdx] = useState<number>(0);
+  const [wizStepMs, setWizStepMs] = useState<number>(0);
+  const [wizElapsedMs, setWizElapsedMs] = useState<number>(0);
+  const [wizFrames, setWizFrames] = useState<number>(0);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
   const attCalTimerRef = useRef<number | null>(null);
   const statsResetTimerRef = useRef<number | null>(null);
   const overspeedActiveRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (wizPhase !== 'active') return;
+    const id = window.setInterval(() => {
+      setWizStepMs((v) => v + 100);
+      setWizElapsedMs((v) => v + 100);
+      setWizFrames((v) => {
+        const next = Math.min(WIZ_MAX_FRAMES, v + 190);
+        if (next >= WIZ_MAX_FRAMES) {
+          setWizPhase('saving');
+        }
+        return next;
+      });
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [wizPhase]);
+
+  useEffect(() => {
+    if (wizPhase !== 'saving') return;
+    const id = window.setTimeout(() => setWizPhase('saved'), 1200);
+    return () => window.clearTimeout(id);
+  }, [wizPhase]);
 
   const theme = resolveTheme(t);
   const briInfo = computeTargetBrightness(t, hourLocal);
@@ -274,9 +331,9 @@ export function GaugeDisplay({
     const dy = e.clientY - start.y;
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       if (dx < 0) {
-        onPageChange((page + 1) % 7);
+        onPageChange((page + 1) % 8);
       } else {
-        onPageChange((page + 6) % 7);
+        onPageChange((page + 7) % 8);
       }
       return;
     }
@@ -455,9 +512,9 @@ export function GaugeDisplay({
             className="gauge-scale-layer absolute left-1/2 top-1/2 h-[466px] w-[466px] origin-center touch-pan-y cursor-grab active:cursor-grabbing bg-black"
           >
 
-            {/* Sliding 7-page tileview */}
+            {/* Sliding 8-page tileview */}
             <div
-              className="flex h-[466px] w-[3262px] transition-transform duration-300 ease-out"
+              className="flex h-[466px] w-[3728px] transition-transform duration-300 ease-out"
               style={{ transform: `translateX(-${page * 466}px)` }}
             >
               {/* ================= P1: MAIN (4 distinct Styles x 5 independent colors) ================= */}
@@ -1830,11 +1887,247 @@ export function GaugeDisplay({
                   );
                 })()}
               </div>
+
+              {/* ================= P8: CAN CAPTURE WIZARD (TEMP) ================= */}
+              {(() => {
+                const isActive = wizPhase === 'active';
+                const isSaving = wizPhase === 'saving';
+                const isSaved = wizPhase === 'saved';
+                const step = WIZ_STEPS[wizStepIdx] ?? WIZ_STEPS[0];
+                const stepNum = wizStepIdx + 1;
+                const isLast = stepNum >= WIZ_STEPS.length;
+                const barPct = Math.min(100, (wizFrames / WIZ_MAX_FRAMES) * 100);
+                const nearFull = barPct >= 85;
+
+                let badgeText = 'READY';
+                let badgeColor: string = COL.info;
+                let titleText = 'PARK IN P';
+                let titleColor: string = COL.white;
+                let hintText = `${WIZ_STEPS.length}-step CAN capture to SD`;
+                let metaText = 'PSRAM ~135s raw log';
+                let metaColor: string = COL.info;
+                let barColor: string = COL.info;
+                let footText = 'TEMP CALIB WIZARD';
+                let footColor: string = COL.sec;
+
+                if (isActive) {
+                  badgeText = `STEP ${stepNum} / ${WIZ_STEPS.length}`;
+                  badgeColor = COL.ok;
+                  titleText = step.title;
+                  titleColor = COL.white;
+                  hintText = step.hint;
+                  metaText = `${(wizStepMs / 1000).toFixed(1)}s | ${(wizFrames / 1000).toFixed(1)}k / ${(WIZ_MAX_FRAMES / 1000).toFixed(0)}k`;
+                  metaColor = nearFull ? COL.amber : COL.info;
+                  barColor = nearFull ? COL.amber : COL.ok;
+                  if (wizStepIdx >= WIZ_STEPS.length - 5) {
+                    footText = 'SWITCH ON R-LINK / CONSOLE';
+                    footColor = COL.info;
+                  } else if (wizStepIdx >= WIZ_STEPS.length - 7) {
+                    footText = 'USE R-LINK SCREEN BRIGHTNESS';
+                    footColor = COL.info;
+                  } else if (wizStepIdx >= WIZ_STEPS.length - 9) {
+                    footText = 'PRESS AUTO STOP-START BTN';
+                    footColor = COL.info;
+                  } else if (wizStepIdx >= WIZ_STEPS.length - 12) {
+                    footText = 'TOGGLE CRUISE / LIMITER SW';
+                    footColor = COL.info;
+                  } else {
+                    footText = 'DO ACTION THEN TAP NEXT';
+                    footColor = COL.sec;
+                  }
+                } else if (isSaving) {
+                  badgeText = 'SAVING...';
+                  badgeColor = COL.amber;
+                  titleText = 'WRITING SD';
+                  titleColor = COL.amber;
+                  hintText = 'Do not power off';
+                  metaText = `${(wizFrames / 1000).toFixed(1)}k frames (${(wizElapsedMs / 1000).toFixed(1)}s)`;
+                  metaColor = COL.amber;
+                  barColor = COL.amber;
+                  footText = 'FLUSHING PSRAM TO SD';
+                  footColor = COL.amber;
+                } else if (isSaved) {
+                  badgeText = 'SAVED TO SD';
+                  badgeColor = COL.ok;
+                  titleText = 'ALL DONE';
+                  titleColor = COL.ok;
+                  hintText = 'Upload CANxxx.CSV from SD';
+                  metaText = `Saved ${(wizFrames / 1000).toFixed(1)}k (${(wizElapsedMs / 1000).toFixed(1)}s)`;
+                  metaColor = COL.ok;
+                  barColor = COL.ok;
+                  footText = 'TAP START FOR NEW CAPTURE';
+                  footColor = COL.sec;
+                } else if (!canAlive) {
+                  badgeText = 'NO CAN';
+                  badgeColor = COL.amber;
+                  titleText = 'WAIT FOR CAR';
+                  titleColor = COL.white;
+                  hintText = 'Turn IGN ON, stay in P';
+                  metaText = 'No CAN frames yet';
+                  metaColor = COL.amber;
+                }
+
+                const startWiz = () => {
+                  setWizStepIdx(0);
+                  setWizStepMs(0);
+                  setWizElapsedMs(0);
+                  setWizFrames(0);
+                  setWizPhase('active');
+                };
+
+                const nextWiz = () => {
+                  if (isLast) {
+                    setWizPhase('saving');
+                    return;
+                  }
+                  setWizStepIdx((i) => Math.min(WIZ_STEPS.length - 1, i + 1));
+                  setWizStepMs(0);
+                };
+
+                return (
+                  <div className="relative h-[466px] w-[466px] shrink-0 bg-black">
+                    <div className="absolute left-0 right-0 top-[32px] text-center font-sans text-[16px] font-bold tracking-wider text-white">
+                      CAN CAPTURE
+                    </div>
+
+                    {/* Step badge (176x28, y=62) */}
+                    <div
+                      className="absolute left-1/2 top-[62px] flex h-[28px] w-[176px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-200"
+                      style={{
+                        backgroundColor: theme.cardBg,
+                        borderColor: badgeColor,
+                        color: badgeColor,
+                      }}
+                    >
+                      {badgeText}
+                    </div>
+
+                    {/* Current step title (28px, y=112) */}
+                    <div
+                      className="absolute left-1/2 top-[112px] w-[340px] -translate-x-1/2 truncate text-center font-sans text-[28px] font-bold tracking-wide"
+                      style={{ color: titleColor }}
+                    >
+                      {titleText}
+                    </div>
+
+                    {/* Action hint (16px, y=156) */}
+                    <div
+                      className="absolute left-1/2 top-[156px] w-[340px] -translate-x-1/2 text-center font-sans text-[16px] leading-snug"
+                      style={{ color: COL.sec }}
+                    >
+                      {hintText}
+                    </div>
+
+                    {/* Buffer fill bar (252x14, y=206) */}
+                    <div
+                      className="absolute left-1/2 top-[206px] h-[14px] w-[252px] -translate-x-1/2 overflow-hidden rounded-[7px]"
+                      style={{ backgroundColor: theme.track }}
+                    >
+                      <div
+                        className="h-full rounded-[7px] transition-all duration-100"
+                        style={{
+                          width: `${barPct}%`,
+                          backgroundColor: barColor,
+                        }}
+                      />
+                    </div>
+
+                    {/* Meta readout (14px, y=230) */}
+                    <div
+                      className="absolute left-1/2 top-[230px] w-[340px] -translate-x-1/2 text-center font-mono text-[14px] tabular-nums"
+                      style={{ color: metaColor }}
+                    >
+                      {metaText}
+                    </div>
+
+                    {/* Controls */}
+                    {!isActive && !isSaving && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          startWiz();
+                        }}
+                        className="absolute left-1/2 top-[286px] flex h-[48px] w-[180px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
+                        style={{
+                          backgroundColor: theme.cardBg,
+                          borderColor: COL.ok,
+                          color: COL.ok,
+                        }}
+                      >
+                        START
+                      </button>
+                    )}
+
+                    {isActive && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            nextWiz();
+                          }}
+                          className="absolute left-1/2 top-[276px] flex h-[48px] w-[128px] -translate-x-[138px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
+                          style={{
+                            backgroundColor: theme.cardBg,
+                            borderColor: COL.ok,
+                            color: COL.ok,
+                          }}
+                        >
+                          {isLast ? 'FINISH' : 'NEXT'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setWizPhase('saving');
+                          }}
+                          className="absolute left-1/2 top-[276px] flex h-[48px] w-[128px] translate-x-[10px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
+                          style={{
+                            backgroundColor: theme.cardBg,
+                            borderColor: COL.amber,
+                            color: COL.amber,
+                          }}
+                        >
+                          SAVE
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setWizPhase('idle');
+                            setWizStepIdx(0);
+                            setWizStepMs(0);
+                            setWizElapsedMs(0);
+                            setWizFrames(0);
+                          }}
+                          className="absolute left-1/2 top-[340px] flex h-[38px] w-[128px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition active:scale-95 cursor-pointer"
+                          style={{
+                            backgroundColor: theme.cardBg,
+                            borderColor: COL.red,
+                            color: COL.red,
+                          }}
+                        >
+                          CANCEL
+                        </button>
+                      </>
+                    )}
+
+                    {/* Bottom hint (12px, y=396) */}
+                    <div
+                      className="absolute left-0 right-0 top-[396px] text-center font-sans text-[12px] font-semibold tracking-wider"
+                      style={{ color: footColor }}
+                    >
+                      {footText}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
 
-            {/* Bottom page indicator dots (7 pages) */}
+            {/* Bottom page indicator dots (8 pages) */}
             <div className="pointer-events-none absolute bottom-[14px] left-1/2 flex -translate-x-1/2 gap-[6px]">
-              {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
                 <span
                   key={i}
                   className="h-[8px] w-[8px] rounded-full transition-colors duration-300"
@@ -2073,7 +2366,7 @@ export function GaugeDisplay({
 
       {/* Subtle page switcher underneath bezel */}
       <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 lg:mt-5">
-        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 FUN', 'P6 TRIP', 'P7 OTA'].map((label, i) => (
+        {['P1 MAIN', 'P2 TPMS', 'P3 PWR', 'P4 G', 'P5 FUN', 'P6 TRIP', 'P7 OTA', 'P8 CAP'].map((label, i) => (
           <button
             key={label}
             type="button"

@@ -5,6 +5,7 @@
 #include "axp2101_decode.h"
 #include "koleos_ble.h"
 #include "koleos_board.h"
+#include "koleos_can.h"
 #include "koleos_companion.h"
 #include "koleos_demo.h"
 #include "koleos_fuel.h"
@@ -156,7 +157,11 @@ static uint32_t s_last_skin = 0xFFFFFFFFu;
 static float s_disp_bri = -1.0f;
 static int s_last_bri_sent = -1;
 
+#if CONFIG_KOLEOS_CALIB_WIZARD
+#define KOLEOS_PAGE_COUNT 8
+#else
 #define KOLEOS_PAGE_COUNT 7
+#endif
 
 static lv_obj_t *s_root;
 static lv_obj_t *s_tv;
@@ -326,6 +331,22 @@ static void build_p4(lv_obj_t *page);
 static void build_p5(lv_obj_t *page);
 static void build_p6(lv_obj_t *page);
 static void build_p7(lv_obj_t *page);
+#if CONFIG_KOLEOS_CALIB_WIZARD
+static lv_obj_t *s_wiz_badge;
+static lv_obj_t *s_wiz_step_lbl;
+static lv_obj_t *s_wiz_title;
+static lv_obj_t *s_wiz_hint;
+static lv_obj_t *s_wiz_bar;
+static lv_obj_t *s_wiz_meta;
+static lv_obj_t *s_wiz_foot;
+static lv_obj_t *s_wiz_start_btn;
+static lv_obj_t *s_wiz_next_btn;
+static lv_obj_t *s_wiz_save_btn;
+static lv_obj_t *s_wiz_cancel_btn;
+static const char *s_wiz_err_msg;
+static uint32_t s_wiz_err_until_ms;
+static void build_p_calib(lv_obj_t *page);
+#endif
 
 /* Feature #5: 3.0 s Renault Nouvel'R boot welcome animation (procedural vector or SD boot.kba) */
 static lv_obj_t *s_boot_bg;
@@ -1901,6 +1922,297 @@ static void build_p5(lv_obj_t *page)
     lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 380);
 }
 
+#if CONFIG_KOLEOS_CALIB_WIZARD
+static void on_wiz_start(lv_event_t *e)
+{
+    (void)e;
+    if (!koleos_board_sd_detected()) {
+        s_wiz_err_msg = "NO SD CARD";
+        s_wiz_err_until_ms = lv_tick_get() + 2500u;
+        return;
+    }
+    if (!koleos_can_wizard_start()) {
+        s_wiz_err_msg = "START FAILED";
+        s_wiz_err_until_ms = lv_tick_get() + 2500u;
+        return;
+    }
+    s_wiz_err_msg = NULL;
+    s_wiz_err_until_ms = 0u;
+}
+
+static void on_wiz_next(lv_event_t *e)
+{
+    (void)e;
+    (void)koleos_can_wizard_next();
+}
+
+static void on_wiz_save(lv_event_t *e)
+{
+    (void)e;
+    (void)koleos_can_wizard_finish();
+}
+
+static void on_wiz_cancel(lv_event_t *e)
+{
+    (void)e;
+    koleos_can_wizard_cancel();
+    s_wiz_err_msg = NULL;
+    s_wiz_err_until_ms = 0u;
+}
+
+static void build_p_calib(lv_obj_t *page)
+{
+    lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
+    lv_label_set_text(title, "CAN CAPTURE");
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 32);
+
+    s_wiz_badge = lv_obj_create(page);
+    lv_obj_set_size(s_wiz_badge, 176, 28);
+    lv_obj_align(s_wiz_badge, LV_ALIGN_TOP_MID, 0, 62);
+    lv_obj_set_style_bg_color(s_wiz_badge, COL_CARD, 0);
+    lv_obj_set_style_border_color(s_wiz_badge, COL_INFO, 0);
+    lv_obj_set_style_border_width(s_wiz_badge, 2, 0);
+    lv_obj_set_style_radius(s_wiz_badge, 14, 0);
+    lv_obj_set_style_pad_all(s_wiz_badge, 0, 0);
+    lv_obj_clear_flag(s_wiz_badge, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_clear_flag(s_wiz_badge, LV_OBJ_FLAG_CLICKABLE);
+    s_wiz_step_lbl = make_label(s_wiz_badge, &lv_font_montserrat_14, COL_INFO);
+    lv_label_set_text(s_wiz_step_lbl, "READY");
+    lv_obj_center(s_wiz_step_lbl);
+
+    s_wiz_title = make_label(page, &lv_font_montserrat_28, COL_WHITE);
+    lv_label_set_text(s_wiz_title, "PARK IN P");
+    lv_obj_set_width(s_wiz_title, 340);
+    lv_obj_set_style_text_align(s_wiz_title, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(s_wiz_title, LV_LABEL_LONG_DOT);
+    lv_obj_align(s_wiz_title, LV_ALIGN_TOP_MID, 0, 112);
+
+    s_wiz_hint = make_label(page, &lv_font_montserrat_16, COL_SEC);
+    lv_label_set_text(s_wiz_hint, "26-step CAN capture to SD");
+    lv_obj_set_width(s_wiz_hint, 340);
+    lv_obj_set_style_text_align(s_wiz_hint, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(s_wiz_hint, LV_LABEL_LONG_WRAP);
+    lv_obj_align(s_wiz_hint, LV_ALIGN_TOP_MID, 0, 156);
+
+    s_wiz_bar = lv_bar_create(page);
+    lv_obj_set_size(s_wiz_bar, 252, 14);
+    lv_obj_align(s_wiz_bar, LV_ALIGN_TOP_MID, 0, 206);
+    lv_bar_set_range(s_wiz_bar, 0, 1000);
+    lv_bar_set_value(s_wiz_bar, 0, LV_ANIM_OFF);
+    lv_obj_set_style_bg_color(s_wiz_bar, COL_TRACK, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(s_wiz_bar, 7, LV_PART_MAIN);
+    lv_obj_set_style_radius(s_wiz_bar, 7, LV_PART_INDICATOR);
+
+    s_wiz_meta = make_label(page, &lv_font_montserrat_14, COL_INFO);
+    lv_label_set_text(s_wiz_meta, "PSRAM ~135s raw log");
+    lv_obj_set_width(s_wiz_meta, 340);
+    lv_obj_set_style_text_align(s_wiz_meta, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_wiz_meta, LV_ALIGN_TOP_MID, 0, 230);
+
+    s_wiz_start_btn = make_ota_btn(page, "START", COL_OK, 0, 286, on_wiz_start);
+    lv_obj_set_size(s_wiz_start_btn, 180, 48);
+
+    s_wiz_next_btn = make_ota_btn(page, "NEXT", COL_OK, -74, 276, on_wiz_next);
+    lv_obj_set_size(s_wiz_next_btn, 128, 48);
+    set_obj_hidden(s_wiz_next_btn, true);
+
+    s_wiz_save_btn = make_ota_btn(page, "SAVE", COL_AMBER, 74, 276, on_wiz_save);
+    lv_obj_set_size(s_wiz_save_btn, 128, 48);
+    set_obj_hidden(s_wiz_save_btn, true);
+
+    s_wiz_cancel_btn = make_ota_btn(page, "CANCEL", COL_RED, 0, 340, on_wiz_cancel);
+    lv_obj_set_size(s_wiz_cancel_btn, 128, 38);
+    set_obj_hidden(s_wiz_cancel_btn, true);
+
+    s_wiz_foot = make_label(page, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(s_wiz_foot, "TEMP CALIB WIZARD");
+    lv_obj_align(s_wiz_foot, LV_ALIGN_TOP_MID, 0, 396);
+}
+
+static void update_p_calib(bool can_alive)
+{
+    koleos_can_wizard_status_t ws;
+    char buf[64];
+    uint32_t now_ms = lv_tick_get();
+    bool sd_ok = koleos_board_sd_detected();
+
+    koleos_can_wizard_status(&ws);
+
+    int32_t bar_val = 0;
+    if (ws.max_frames > 0u) {
+        bar_val = (int32_t)(((uint64_t)ws.frames * 1000ull) / ws.max_frames);
+        if (bar_val > 1000) {
+            bar_val = 1000;
+        }
+    }
+    lv_bar_set_value(s_wiz_bar, bar_val, LV_ANIM_OFF);
+
+    if (s_wiz_err_msg != NULL && (int32_t)(s_wiz_err_until_ms - now_ms) <= 0) {
+        s_wiz_err_msg = NULL;
+        s_wiz_err_until_ms = 0u;
+    }
+
+    if (ws.active) {
+        uint8_t step_num = (uint8_t)(ws.step_idx + 1u);
+        bool is_last = (step_num >= ws.step_total);
+        snprintf(buf, sizeof(buf), "STEP %u / %u", (unsigned)step_num, (unsigned)ws.step_total);
+        set_label_text(s_wiz_step_lbl, buf);
+        set_text_color(s_wiz_step_lbl, COL_OK);
+        set_border_color(s_wiz_badge, COL_OK);
+
+        set_label_text(s_wiz_title, koleos_can_wizard_step_title(ws.step_idx));
+        set_text_color(s_wiz_title, COL_WHITE);
+        set_label_text(s_wiz_hint, koleos_can_wizard_step_hint(ws.step_idx));
+        set_text_color(s_wiz_hint, COL_SEC);
+
+        snprintf(buf, sizeof(buf), "%u.%us | %.1fk / %.0fk",
+                 (unsigned)(ws.step_ms / 1000u),
+                 (unsigned)((ws.step_ms % 1000u) / 100u),
+                 (double)ws.frames / 1000.0,
+                 (double)ws.max_frames / 1000.0);
+        set_label_text(s_wiz_meta, buf);
+        set_text_color(s_wiz_meta, bar_val >= 850 ? COL_AMBER : COL_INFO);
+        lv_obj_set_style_bg_color(s_wiz_bar, bar_val >= 850 ? COL_AMBER : COL_OK, LV_PART_INDICATOR);
+
+        set_obj_hidden(s_wiz_start_btn, true);
+        set_obj_hidden(s_wiz_next_btn, false);
+        set_obj_hidden(s_wiz_save_btn, false);
+        set_obj_hidden(s_wiz_cancel_btn, false);
+
+        set_label_text(btn_label(s_wiz_next_btn), is_last ? "FINISH" : "NEXT");
+        if (ws.step_total >= 5u && ws.step_idx >= (uint8_t)(ws.step_total - 5u)) {
+            set_label_text(s_wiz_foot, "SWITCH ON R-LINK / CONSOLE");
+            set_text_color(s_wiz_foot, COL_INFO);
+        } else if (ws.step_total >= 7u && ws.step_idx >= (uint8_t)(ws.step_total - 7u)) {
+            set_label_text(s_wiz_foot, "USE R-LINK SCREEN BRIGHTNESS");
+            set_text_color(s_wiz_foot, COL_INFO);
+        } else if (ws.step_total >= 9u && ws.step_idx >= (uint8_t)(ws.step_total - 9u)) {
+            set_label_text(s_wiz_foot, "PRESS AUTO STOP-START BTN");
+            set_text_color(s_wiz_foot, COL_INFO);
+        } else if (ws.step_total >= 12u && ws.step_idx >= (uint8_t)(ws.step_total - 12u)) {
+            set_label_text(s_wiz_foot, "TOGGLE CRUISE / LIMITER SW");
+            set_text_color(s_wiz_foot, COL_INFO);
+        } else {
+            set_label_text(s_wiz_foot, "DO ACTION THEN TAP NEXT");
+            set_text_color(s_wiz_foot, COL_SEC);
+        }
+        return;
+    }
+
+    set_obj_hidden(s_wiz_next_btn, true);
+    set_obj_hidden(s_wiz_save_btn, true);
+    set_obj_hidden(s_wiz_cancel_btn, true);
+
+    if (ws.ready || ws.flushing) {
+        set_obj_hidden(s_wiz_start_btn, true);
+        set_label_text(s_wiz_step_lbl, "SAVING...");
+        set_text_color(s_wiz_step_lbl, COL_AMBER);
+        set_border_color(s_wiz_badge, COL_AMBER);
+        set_label_text(s_wiz_title, "WRITING SD");
+        set_text_color(s_wiz_title, COL_AMBER);
+        set_label_text(s_wiz_hint, "Do not power off");
+        set_text_color(s_wiz_hint, COL_SEC);
+        snprintf(buf, sizeof(buf), "%.1fk frames (%u.%us)",
+                 (double)ws.frames / 1000.0,
+                 (unsigned)(ws.elapsed_ms / 1000u),
+                 (unsigned)((ws.elapsed_ms % 1000u) / 100u));
+        set_label_text(s_wiz_meta, buf);
+        set_text_color(s_wiz_meta, COL_AMBER);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_AMBER, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "FLUSHING PSRAM TO SD");
+        set_text_color(s_wiz_foot, COL_AMBER);
+        return;
+    }
+
+    set_obj_hidden(s_wiz_start_btn, false);
+    if (s_wiz_err_msg != NULL) {
+        set_label_text(s_wiz_step_lbl, "ERROR");
+        set_text_color(s_wiz_step_lbl, COL_RED);
+        set_border_color(s_wiz_badge, COL_RED);
+        set_label_text(s_wiz_title, s_wiz_err_msg);
+        set_text_color(s_wiz_title, COL_RED);
+        set_label_text(s_wiz_hint, sd_ok ? "Check PSRAM and retry" : "Insert FAT32 SD card");
+        set_text_color(s_wiz_hint, COL_SEC);
+        set_label_text(s_wiz_meta, "Tap START to retry");
+        set_text_color(s_wiz_meta, COL_SEC);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_RED, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
+        set_text_color(s_wiz_foot, COL_SEC);
+    } else if (ws.saved_done && ws.saved_ok) {
+        set_label_text(s_wiz_step_lbl, "SAVED TO SD");
+        set_text_color(s_wiz_step_lbl, COL_OK);
+        set_border_color(s_wiz_badge, COL_OK);
+        set_label_text(s_wiz_title, "ALL DONE");
+        set_text_color(s_wiz_title, COL_OK);
+        set_label_text(s_wiz_hint, "Upload CANxxx.CSV from SD");
+        set_text_color(s_wiz_hint, COL_SEC);
+        snprintf(buf, sizeof(buf), "Saved %.1fk (%u.%us)",
+                 (double)ws.frames / 1000.0,
+                 (unsigned)(ws.elapsed_ms / 1000u),
+                 (unsigned)((ws.elapsed_ms % 1000u) / 100u));
+        set_label_text(s_wiz_meta, buf);
+        set_text_color(s_wiz_meta, COL_OK);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_OK, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "TAP START FOR NEW CAPTURE");
+        set_text_color(s_wiz_foot, COL_SEC);
+    } else if (ws.saved_done && !ws.saved_ok) {
+        set_label_text(s_wiz_step_lbl, "SAVE FAILED");
+        set_text_color(s_wiz_step_lbl, COL_RED);
+        set_border_color(s_wiz_badge, COL_RED);
+        set_label_text(s_wiz_title, "SD SAVE FAIL");
+        set_text_color(s_wiz_title, COL_RED);
+        set_label_text(s_wiz_hint, "Check SD card free space");
+        set_text_color(s_wiz_hint, COL_SEC);
+        set_label_text(s_wiz_meta, "Tap START to retry");
+        set_text_color(s_wiz_meta, COL_RED);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_RED, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
+        set_text_color(s_wiz_foot, COL_SEC);
+    } else if (!sd_ok) {
+        set_label_text(s_wiz_step_lbl, "NO SD CARD");
+        set_text_color(s_wiz_step_lbl, COL_RED);
+        set_border_color(s_wiz_badge, COL_RED);
+        set_label_text(s_wiz_title, "INSERT SD");
+        set_text_color(s_wiz_title, COL_AMBER);
+        set_label_text(s_wiz_hint, "SD card needed to save CSV");
+        set_text_color(s_wiz_hint, COL_SEC);
+        set_label_text(s_wiz_meta, "FAT32 microSD");
+        set_text_color(s_wiz_meta, COL_SEC);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
+        set_text_color(s_wiz_foot, COL_SEC);
+    } else if (!can_alive) {
+        set_label_text(s_wiz_step_lbl, "NO CAN");
+        set_text_color(s_wiz_step_lbl, COL_AMBER);
+        set_border_color(s_wiz_badge, COL_AMBER);
+        set_label_text(s_wiz_title, "WAIT FOR CAR");
+        set_text_color(s_wiz_title, COL_WHITE);
+        set_label_text(s_wiz_hint, "Turn IGN ON, stay in P");
+        set_text_color(s_wiz_hint, COL_SEC);
+        set_label_text(s_wiz_meta, "No CAN frames yet");
+        set_text_color(s_wiz_meta, COL_AMBER);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
+        set_text_color(s_wiz_foot, COL_SEC);
+    } else {
+        set_label_text(s_wiz_step_lbl, "READY");
+        set_text_color(s_wiz_step_lbl, COL_INFO);
+        set_border_color(s_wiz_badge, COL_INFO);
+        set_label_text(s_wiz_title, "PARK IN P");
+        set_text_color(s_wiz_title, COL_WHITE);
+        snprintf(buf, sizeof(buf), "%u-step CAN capture to SD", (unsigned)ws.step_total);
+        set_label_text(s_wiz_hint, buf);
+        set_text_color(s_wiz_hint, COL_SEC);
+        set_label_text(s_wiz_meta, "PSRAM ~135s raw log");
+        set_text_color(s_wiz_meta, COL_INFO);
+        lv_obj_set_style_bg_color(s_wiz_bar, COL_INFO, LV_PART_INDICATOR);
+        set_label_text(s_wiz_foot, "TEMP CALIB WIZARD");
+        set_text_color(s_wiz_foot, COL_SEC);
+    }
+}
+#endif
+
 static void on_fun_toggle(lv_event_t *e)
 {
     (void)e;
@@ -2917,7 +3229,12 @@ void koleos_ui_init(void)
     s_pages[3] = lv_tileview_add_tile(s_tv, 3, 0, LV_DIR_HOR);
     s_pages[4] = lv_tileview_add_tile(s_tv, 4, 0, LV_DIR_HOR);
     s_pages[5] = lv_tileview_add_tile(s_tv, 5, 0, LV_DIR_HOR);
+#if CONFIG_KOLEOS_CALIB_WIZARD
+    s_pages[6] = lv_tileview_add_tile(s_tv, 6, 0, LV_DIR_HOR);
+    s_pages[7] = lv_tileview_add_tile(s_tv, 7, 0, LV_DIR_LEFT);
+#else
     s_pages[6] = lv_tileview_add_tile(s_tv, 6, 0, LV_DIR_LEFT);
+#endif
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         style_plain(s_pages[i]);
         lv_obj_add_flag(s_pages[i], LV_OBJ_FLAG_CLICKABLE);
@@ -2931,7 +3248,10 @@ void koleos_ui_init(void)
     build_p4(s_pages[3]);
     build_p6(s_pages[4]); /* P5: Ponyo / Hydro Ball */
     build_p7(s_pages[5]); /* P6: Daily Trip Stats */
-    build_p5(s_pages[6]); /* P7: OTA Update (Last) */
+    build_p5(s_pages[6]); /* P7: OTA Update */
+#if CONFIG_KOLEOS_CALIB_WIZARD
+    build_p_calib(s_pages[7]); /* P8: Temporary CAN Capture Wizard */
+#endif
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
         lv_obj_set_size(s_dots[i], 8, 8);
@@ -2940,7 +3260,8 @@ void koleos_ui_init(void)
         lv_obj_set_style_bg_color(s_dots[i], COL_SEC, 0);
         lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_clear_flag(s_dots[i], LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID, (lv_coord_t)(i * 14 - 42), -16);
+        lv_obj_align(s_dots[i], LV_ALIGN_BOTTOM_MID,
+                     (lv_coord_t)(i * 14 - (KOLEOS_PAGE_COUNT - 1) * 7), -16);
     }
     show_page(0);
 
@@ -3699,6 +4020,11 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (s_page == 6) {
         update_p5(ota, rtc_time_str);
     }
+#if CONFIG_KOLEOS_CALIB_WIZARD
+    if (s_page == 7) {
+        update_p_calib(snap->can_alive);
+    }
+#endif
 
     if (imu_valid) {
         if (!isfinite(pitch_deg)) {

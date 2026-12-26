@@ -286,15 +286,15 @@ export function App() {
 
   const [, setTick] = useState(0);
 
-  // Keyboard arrow navigation between P1–P7
+  // Keyboard arrow navigation between P1–P8
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'SELECT') {
         return;
       }
-      if (e.key === 'ArrowRight') setPage((p) => (p + 1) % 7);
-      else if (e.key === 'ArrowLeft') setPage((p) => (p + 6) % 7);
-      else if (e.key >= '1' && e.key <= '7') setPage(Number(e.key) - 1);
+      if (e.key === 'ArrowRight') setPage((p) => (p + 1) % 8);
+      else if (e.key === 'ArrowLeft') setPage((p) => (p + 7) % 8);
+      else if (e.key >= '1' && e.key <= '8') setPage(Number(e.key) - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
