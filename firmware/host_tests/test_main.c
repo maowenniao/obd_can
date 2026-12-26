@@ -1663,6 +1663,84 @@ static void test_ota_sd_helpers(void)
     CHECK(!koleos_ota_sd_list_json(files, 3, true, json, 40));
 }
 
+static void test_real_car_can001_log(void)
+{
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    rx(&t, 1000);
+
+    /* 0x573 DistanceTotalizer: 07 AF 0C 61 00 -> 80570.30 km (matches 763 22 02 07 = 80570 km) */
+    uint8_t odo573[] = {0x07, 0xAF, 0x0C, 0x61, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_DISTANCE_TOTAL, odo573, 5));
+    CHECK(t.odometer_km.valid);
+    CHECK(t.odometer_km.value == 80570u);
+    uint8_t odo573_sna[] = {0xFF, 0xFF, 0xFF, 0xF0, 0x00};
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_DISTANCE_TOTAL, odo573_sna, 5));
+    CHECK(t.odometer_km.value == 80570u);
+    CHECK(!koleos_decode_passive(&t, KOLEOS_ID_DISTANCE_TOTAL, odo573, 3));
+
+    /* 0x0E1 steering uncalibrated/invalid sentinel: FF FF FF FF FF FF 68 9D */
+    uint8_t sas_ok[] = {0x80, 0x63, 0x7F, 0x9C, 0x00, 0x00, 0x00, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_STEERING, sas_ok, 8));
+    CHECK(t.steer_deg.valid && t.steer_rate_dps.valid);
+    uint8_t sas_sna[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x68, 0x9D};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_STEERING, sas_sna, 8));
+    CHECK(!t.steer_deg.valid);
+    CHECK(!t.steer_rate_dps.valid);
+
+    /* 0x549 parked TPMS: status 0 with raw 0xFF must be treated as offline/invalid */
+    uint8_t tpms_park[] = {0x80, 0x00, 0xFF, 0xFF, 0xFF, 0xFF};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_TPMS, tpms_park, 6));
+    for (int i = 0; i < KOLEOS_TIRE_COUNT; ++i) {
+        CHECK(!t.tire[i].online);
+        CHECK(!t.tire[i].pressure_valid);
+        CHECK(t.tire[i].pressure_raw == KOLEOS_TPMS_OFFLINE_RAW);
+    }
+
+    /* BCM UDS TPMS invalid sentinels: pressure 0x03FF, temp 0x7F */
+    uint8_t p_sna[] = {0x03, 0xFF};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_PRESS_0, p_sna, 2));
+    CHECK(!t.tpms_slot[0].pressure_valid);
+    CHECK(t.tpms_slot[0].pressure_raw == 0x03FFu);
+    CHECK_NEAR(t.tpms_slot[0].pressure_bar, 0.0f, 0.0001f);
+    uint8_t t_sna[] = {0x7F};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TEMP_0, t_sna, 1));
+    CHECK(!t.tpms_slot[0].temp_valid);
+    CHECK(t.tpms_slot[0].temp_raw == 0x7Fu);
+
+    /* Cross-checks from CAN001.CSV: 0x224 SOC = 74.0%, 0x450 volt = 12.18 V, 0x2BE/0x503 dimmer = 80% */
+    uint8_t soc224[] = {0x88, 0x4E, 0xCA, 0xFC, 0x00, 0x94, 0x0F, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_SOC, soc224, 8));
+    CHECK_NEAR(t.battery_soc_pct.value, 74.0f, 0.01f);
+    uint8_t v450[] = {0x40, 0x67, 0x88, 0x40};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_BATT_VOLT, v450, 4));
+    CHECK_NEAR(t.module_voltage_v.value, 12.18f, 0.01f);
+    uint8_t c2be[] = {0xCF, 0x41, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, c2be, 3));
+    CHECK(t.cluster_skin_valid && t.cluster_skin == KOLEOS_SKIN_DYNAMIC);
+    CHECK_NEAR(t.dimmer_pct.value, 80.0f, 0.01f);
+    /* After 0x2BE expires, 0x503 agrees on 80% dimmer */
+    rx(&t, 1000 + KOLEOS_PASSIVE_HOLD_US + 1);
+    uint8_t u503[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x40};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_USER_PREF_R2, u503, 7));
+    CHECK_NEAR(t.dimmer_pct.value, 80.0f, 0.01f);
+    /* 0x44E fuel 8 L + day=0, 0x459 day=0 */
+    uint8_t f44e[] = {0x86, 0x2C, 0xC8, 0xE1, 0x08, 0x40, 0x2C, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_FUEL, f44e, 8));
+    CHECK_NEAR(t.fuel_raw_l.value, 8.0f, 0.01f);
+    CHECK(t.day_night_valid && !t.is_night);
+    /* 0x529 color=1, intensity=0 */
+    uint8_t m529[] = {0x00, 0x00, 0x05, 0x08, 0x00, 0x00, 0x00};
+    CHECK(koleos_decode_passive(&t, KOLEOS_ID_MM_MMI_R1, m529, 7));
+    CHECK(t.ambi_color_valid && t.ambi_color == 1u);
+    CHECK_NEAR(t.ambi_intensity_pct.value, 0.0f, 0.01f);
+    /* BCM 22 41 02 slot map & 22 40 EE status */
+    uint8_t pos_map[] = {0x00, 0x03, 0x01, 0x02};
+    CHECK(koleos_uds_apply_payload(&t, KOLEOS_UDS_BCM_RSP, KOLEOS_DID_BCM_TPMS_POS, pos_map, 4));
+    CHECK(t.tpms_pos_valid && t.tpms_pos[0] == 0 && t.tpms_pos[1] == 3 &&
+          t.tpms_pos[2] == 1 && t.tpms_pos[3] == 2);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -1686,6 +1764,7 @@ int main(void)
     test_ota_time_sync_helpers();
     test_traffic_light_preemption();
     test_ota_sd_helpers();
+    test_real_car_can001_log();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

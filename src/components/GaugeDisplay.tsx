@@ -1663,9 +1663,9 @@ export function GaugeDisplay({
                   v{ota.version} - {ota.slot}
                 </div>
 
-                {/* Status badge (168x30, y=78) */}
+                {/* Status badge (168x28, y=74) */}
                 <div
-                  className="absolute left-1/2 top-[78px] flex h-[30px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
+                  className="absolute left-1/2 top-[74px] flex h-[28px] w-[168px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold tracking-wider transition-colors duration-300"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: otaStateColor(ota.state, theme.accent),
@@ -1675,17 +1675,25 @@ export function GaugeDisplay({
                   {otaStateLabel(ota.state)}
                 </div>
 
-                {/* Info line (w=296, y=118) */}
+                {/* Info line (w=296, y=108) */}
                 <div
-                  className="absolute left-1/2 top-[118px] w-[296px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
+                  className="absolute left-1/2 top-[108px] w-[296px] -translate-x-1/2 truncate text-center font-mono text-[14px]"
                   style={{ color: ota.wifiOn ? theme.accent : COL.sec }}
                 >
                   {ota.info || 'Wi-Fi off'}
                 </div>
 
-                {/* Progress bar (240x18, y=148) */}
+                {/* IP line (w=296, y=128) */}
                 <div
-                  className="absolute left-1/2 top-[148px] h-[18px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[9px]"
+                  className="absolute left-1/2 top-[128px] w-[296px] -translate-x-1/2 truncate text-center font-mono text-[14px] tabular-nums"
+                  style={{ color: ota.wifiOn && ota.ip ? COL.ok : COL.sec }}
+                >
+                  {ota.wifiOn && ota.ip ? `IP: ${ota.ip}` : 'IP: --'}
+                </div>
+
+                {/* Progress bar (240x16, y=150) */}
+                <div
+                  className="absolute left-1/2 top-[150px] h-[16px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[8px]"
                   style={{ backgroundColor: theme.track }}
                 >
                   <div

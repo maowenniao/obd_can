@@ -278,7 +278,7 @@ static void ui_task(void *arg)
         koleos_ota_snapshot(&ota);
 
 #if !CONFIG_KOLEOS_DEMO_MODE
-        /* Defer 512 KB PSRAM CAN logger allocation until after boot splash
+        /* Defer 2 MB PSRAM CAN logger allocation until after boot splash
          * releases any SD boot.kba buffer to lower peak boot PSRAM usage. */
         if (!can_log_armed && !s_input_busy && koleos_ui_boot_done()) {
             can_log_armed = true;

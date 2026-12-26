@@ -24,8 +24,9 @@ static const char *TAG = "koleos_can";
 #define KOLEOS_CAN_UDS_EXIT_BIT  BIT1
 #define KOLEOS_CAN_STOP_WAIT_MS  600
 
-#define KOLEOS_CAN_LOG_MAX_FRAMES  32768u
-#define KOLEOS_CAN_LOG_WINDOW_US   30000000ull /* 30 s from first real RX frame */
+#define KOLEOS_CAN_LOG_MAX_FRAMES  131072u /* 128K frames = 2 MB PSRAM */
+#define KOLEOS_CAN_LOG_WINDOW_US   60000000ull /* 60 s from speed > 5 km/h */
+#define KOLEOS_CAN_LOG_TRIGGER_KMH 5.0f
 #define KOLEOS_CAN_LOG_FLAG_TX     0x01u
 #define KOLEOS_CAN_LOG_MAX_RETRIES 2u
 
@@ -70,6 +71,7 @@ static bool diag_id(uint32_t id)
     case KOLEOS_ID_WHEEL_FRONT:
     case KOLEOS_ID_COOLANT:
     case KOLEOS_ID_ODOMETER:
+    case KOLEOS_ID_DISTANCE_TOTAL:
     case KOLEOS_ID_FUEL:
     case KOLEOS_ID_TPMS:
     case KOLEOS_UDS_BCM_REQ:
@@ -107,33 +109,36 @@ static void log_hex(const char *dir, uint32_t id, const uint8_t *data, uint8_t d
     ESP_LOGI(TAG, "%s", line);
 }
 
-static void log_record_locked(bool is_tx, uint32_t id, const uint8_t *data,
+static bool log_record_locked(bool is_tx, uint32_t id, const uint8_t *data,
                               uint8_t dlc, uint64_t now_us)
 {
+    bool triggered = false;
     if (s_log_buf == NULL || data == NULL) {
-        return;
+        return false;
     }
     if (s_log_state == KOLEOS_CAN_LOG_ARMED) {
-        if (is_tx) {
-            return; /* Start the 30 s window on the first real bus RX frame. */
+        if (is_tx || !s_telem.speed_kmh.valid ||
+            s_telem.speed_kmh.value <= KOLEOS_CAN_LOG_TRIGGER_KMH) {
+            return false; /* Start the 60 s window once speed exceeds 5 km/h. */
         }
         s_log_start_us = now_us;
         s_log_end_us = now_us;
         s_log_state = KOLEOS_CAN_LOG_RECORDING;
+        triggered = true;
     }
     if (s_log_state != KOLEOS_CAN_LOG_RECORDING) {
-        return;
+        return false;
     }
     if ((now_us >= s_log_start_us) && ((now_us - s_log_start_us) >= KOLEOS_CAN_LOG_WINDOW_US)) {
         s_log_end_us = now_us;
         s_log_state = KOLEOS_CAN_LOG_READY;
-        return;
+        return triggered;
     }
     if (s_log_count >= KOLEOS_CAN_LOG_MAX_FRAMES) {
         s_log_dropped++;
         s_log_end_us = now_us;
         s_log_state = KOLEOS_CAN_LOG_READY;
-        return;
+        return triggered;
     }
     koleos_can_log_rec_t *r = &s_log_buf[s_log_count++];
     r->t_ms = (now_us >= s_log_start_us) ? (uint32_t)((now_us - s_log_start_us) / 1000ull) : 0u;
@@ -148,6 +153,7 @@ static void log_record_locked(bool is_tx, uint32_t id, const uint8_t *data,
     if (s_log_count >= KOLEOS_CAN_LOG_MAX_FRAMES) {
         s_log_state = KOLEOS_CAN_LOG_READY;
     }
+    return triggered;
 }
 
 static void apply_fuel_locked(uint32_t now_ms)
@@ -227,11 +233,16 @@ static void rx_task(void *arg)
 
         uint8_t tpms_pos[4] = {0};
         bool have_tpms = false;
+        bool log_triggered = false;
+        float trigger_kmh = 0.0f;
         xSemaphoreTake(s_mux, portMAX_DELAY);
         vehicle_telemetry_note_rx(&s_telem, rx_now_us);
-        log_record_locked(false, msg.identifier, msg.data, dlc, rx_now_us);
         if (!koleos_decode_passive(&s_telem, msg.identifier, msg.data, dlc)) {
             have_tpms = handle_uds_response_locked(msg.identifier, msg.data, dlc, tpms_pos);
+        }
+        log_triggered = log_record_locked(false, msg.identifier, msg.data, dlc, rx_now_us);
+        if (log_triggered) {
+            trigger_kmh = s_telem.speed_kmh.value;
         }
         if (msg.identifier == KOLEOS_ID_FUEL) {
             apply_fuel_locked(now_ms);
@@ -241,6 +252,10 @@ static void rx_task(void *arg)
         vehicle_telemetry_update_trip_max(&s_telem);
         xSemaphoreGive(s_mux);
 
+        if (log_triggered) {
+            ESP_LOGI(TAG, "SD CAN logger triggered at %.1f km/h (recording 60 s)",
+                     (double)trigger_kmh);
+        }
         if (have_tpms) {
             ESP_LOGI(TAG, "TPMS 22 41 02 slot positions %02X %02X %02X %02X",
                      tpms_pos[0], tpms_pos[1], tpms_pos[2], tpms_pos[3]);
@@ -266,7 +281,7 @@ static void uds_task(void *arg)
         if (twai_transmit(&tx, pdMS_TO_TICKS(20)) == ESP_OK && s_mux) {
             uint64_t tx_now_us = (uint64_t)esp_timer_get_time();
             xSemaphoreTake(s_mux, portMAX_DELAY);
-            log_record_locked(true, tx.identifier, tx.data, tx.data_length_code, tx_now_us);
+            (void)log_record_locked(true, tx.identifier, tx.data, tx.data_length_code, tx_now_us);
             xSemaphoreGive(s_mux);
         }
         idx = (idx + 1u) % n;
@@ -559,7 +574,8 @@ void koleos_can_log_enable(void)
             s_log_end_us = 0;
             s_log_flush_retries = 0;
             s_log_state = KOLEOS_CAN_LOG_ARMED;
-            ESP_LOGI(TAG, "SD CAN logger armed (%u frames max, %u KB PSRAM)",
+            ESP_LOGI(TAG, "SD CAN logger armed (speed > %.0f km/h, 60 s, %u frames max, %u KB PSRAM)",
+                     (double)KOLEOS_CAN_LOG_TRIGGER_KMH,
                      (unsigned)KOLEOS_CAN_LOG_MAX_FRAMES, (unsigned)(bytes / 1024u));
         } else {
             s_log_state = KOLEOS_CAN_LOG_DONE;

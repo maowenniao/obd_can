@@ -240,6 +240,7 @@ static lv_obj_t *s_ota_ver;
 static lv_obj_t *s_ota_badge;
 static lv_obj_t *s_ota_status;
 static lv_obj_t *s_ota_info;
+static lv_obj_t *s_ota_ip;
 static lv_obj_t *s_ota_bar;
 static lv_obj_t *s_ota_pct;
 static lv_obj_t *s_ota_src;
@@ -1800,8 +1801,8 @@ static void build_p5(lv_obj_t *page)
     lv_obj_align(s_ota_ver, LV_ALIGN_TOP_MID, 0, 52);
 
     s_ota_badge = lv_obj_create(page);
-    lv_obj_set_size(s_ota_badge, 168, 30);
-    lv_obj_align(s_ota_badge, LV_ALIGN_TOP_MID, 0, 78);
+    lv_obj_set_size(s_ota_badge, 168, 28);
+    lv_obj_align(s_ota_badge, LV_ALIGN_TOP_MID, 0, 74);
     lv_obj_set_style_bg_color(s_ota_badge, COL_CARD, 0);
     lv_obj_set_style_border_color(s_ota_badge, COL_INFO, 0);
     lv_obj_set_style_border_width(s_ota_badge, 2, 0);
@@ -1818,17 +1819,23 @@ static void build_p5(lv_obj_t *page)
     lv_obj_set_style_text_align(s_ota_info, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_width(s_ota_info, 296);
     lv_label_set_long_mode(s_ota_info, LV_LABEL_LONG_DOT);
-    lv_obj_align(s_ota_info, LV_ALIGN_TOP_MID, 0, 118);
+    lv_obj_align(s_ota_info, LV_ALIGN_TOP_MID, 0, 108);
+
+    s_ota_ip = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_ota_ip, "IP: --");
+    lv_obj_set_style_text_align(s_ota_ip, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_width(s_ota_ip, 296);
+    lv_obj_align(s_ota_ip, LV_ALIGN_TOP_MID, 0, 128);
 
     s_ota_bar = lv_bar_create(page);
-    lv_obj_set_size(s_ota_bar, 240, 18);
-    lv_obj_align(s_ota_bar, LV_ALIGN_TOP_MID, 0, 148);
+    lv_obj_set_size(s_ota_bar, 240, 16);
+    lv_obj_align(s_ota_bar, LV_ALIGN_TOP_MID, 0, 150);
     lv_bar_set_range(s_ota_bar, 0, 100);
     lv_bar_set_value(s_ota_bar, 0, LV_ANIM_OFF);
     lv_obj_set_style_bg_color(s_ota_bar, COL_TRACK, LV_PART_MAIN);
     lv_obj_set_style_bg_color(s_ota_bar, COL_INFO, LV_PART_INDICATOR);
-    lv_obj_set_style_radius(s_ota_bar, 9, LV_PART_MAIN);
-    lv_obj_set_style_radius(s_ota_bar, 9, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(s_ota_bar, 8, LV_PART_MAIN);
+    lv_obj_set_style_radius(s_ota_bar, 8, LV_PART_INDICATOR);
 
     s_ota_pct = make_label(page, &lv_font_montserrat_16, COL_WHITE);
     lv_label_set_text(s_ota_pct, "0%");
@@ -2570,6 +2577,17 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
         set_label_text(s_ota_info, "Wi-Fi off");
     }
     set_text_color(s_ota_info, ota->wifi_on ? s_theme.accent : COL_SEC);
+
+    if (s_ota_ip) {
+        if (ota->wifi_on && ota->ip[0] != '\0') {
+            snprintf(buf, sizeof(buf), "IP: %.15s", ota->ip);
+            set_label_text(s_ota_ip, buf);
+            set_text_color(s_ota_ip, COL_OK);
+        } else {
+            set_label_text(s_ota_ip, "IP: --");
+            set_text_color(s_ota_ip, COL_SEC);
+        }
+    }
 
     if (lv_bar_get_value(s_ota_bar) != (int32_t)ota->progress) {
         lv_bar_set_value(s_ota_bar, ota->progress, LV_ANIM_OFF);

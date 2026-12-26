@@ -116,6 +116,7 @@ export interface OtaSnapshot {
   version: string;
   slot: 'ota_0' | 'ota_1';
   info: string;
+  ip?: string;
   progress: number;
   wifiOn: boolean;
   active: boolean;

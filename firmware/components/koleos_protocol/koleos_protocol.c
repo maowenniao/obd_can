@@ -127,8 +127,9 @@ static bool decode_gear_display(uint8_t raw, koleos_gear_t *gear)
 static void apply_tpms_wheel(koleos_tire_t *tire, uint8_t status, uint8_t raw)
 {
     tire->status = status;
-    /* 0x549 status 1 = no pressure information. */
-    if (status == 1) {
+    /* 0x549 status 1 = no pressure information; real-car parked frames also
+     * send status 0 with raw 0xFF (unavailable/offline). */
+    if (status == 1 || raw == KOLEOS_TPMS_OFFLINE_RAW) {
         tire->online = false;
         tire->pressure_valid = false;
         tire->pressure_bar = 0.0f;
@@ -177,13 +178,24 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         set_f(&t->pt_setpoint_pct, (float)raw * 0.125f);
         return true;
 
-    case KOLEOS_ID_STEERING:
+    case KOLEOS_ID_STEERING: {
         if (dlc < 4) {
             return false;
         }
-        set_f(&t->steer_deg, (float)be16(&data[0]) * 0.1f - 3276.7f);
-        set_f(&t->steer_rate_dps, (float)be16(&data[2]) * 0.1f - 3276.7f);
+        uint16_t angle_raw = be16(&data[0]);
+        uint16_t rate_raw = be16(&data[2]);
+        if (angle_raw == KOLEOS_STEER_INVALID_RAW) {
+            t->steer_deg.valid = false;
+        } else {
+            set_f(&t->steer_deg, (float)angle_raw * 0.1f - 3276.7f);
+        }
+        if (rate_raw == KOLEOS_STEER_INVALID_RAW) {
+            t->steer_rate_dps.valid = false;
+        } else {
+            set_f(&t->steer_rate_dps, (float)rate_raw * 0.1f - 3276.7f);
+        }
         return true;
+    }
 
     case KOLEOS_ID_WHEEL_FRONT:
         if (dlc < 6) {
@@ -281,6 +293,19 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         }
         t->odometer_km.valid = true;
         t->odometer_km.value = km;
+        t->passive_odo_us = now;
+        return true;
+    }
+
+    case KOLEOS_ID_DISTANCE_TOTAL: {
+        /* Real-car verified (CAN001.CSV): 07 AF 0C 61 00 -> i0 bo0 bl28 = 8057030 (*0.01 = 80570.30 km),
+         * matching UDS 0x763 22 02 07 = 0x013ABA (80570 km). */
+        if (!extract_bits(data, dlc, 0, 0, 28, &raw) ||
+            raw == KOLEOS_DISTANCE_TOTAL_INVALID) {
+            return false;
+        }
+        t->odometer_km.valid = true;
+        t->odometer_km.value = raw / 100u;
         t->passive_odo_us = now;
         return true;
     }
@@ -571,8 +596,14 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
             }
             uint16_t raw = be16(payload);
             t->tpms_slot[slot].pressure_raw = raw;
-            t->tpms_slot[slot].pressure_valid = true;
-            t->tpms_slot[slot].pressure_bar = (float)raw * 0.0075f; /* raw * 7.5 mBar */
+            /* Real-car BCM returns 0x03FF (10-bit max) when no valid reading is stored. */
+            if (raw == KOLEOS_TPMS_UDS_PRESS_INVALID || raw == 0xFFFFu) {
+                t->tpms_slot[slot].pressure_valid = false;
+                t->tpms_slot[slot].pressure_bar = 0.0f;
+            } else {
+                t->tpms_slot[slot].pressure_valid = true;
+                t->tpms_slot[slot].pressure_bar = (float)raw * 0.0075f; /* raw * 7.5 mBar */
+            }
             return true;
         }
         slot = bcm_temp_slot(did);
@@ -581,8 +612,14 @@ bool koleos_uds_apply_payload(vehicle_telemetry_t *t, uint16_t rsp_id, uint16_t 
                 return false;
             }
             t->tpms_slot[slot].temp_raw = payload[0];
-            t->tpms_slot[slot].temp_valid = true;
-            t->tpms_slot[slot].temp_c = (float)payload[0] - 30.0f;
+            /* Real-car BCM returns 0x7F (127 -> 97 C) when no valid reading is stored. */
+            if (payload[0] == KOLEOS_TPMS_UDS_TEMP_INVALID || payload[0] == 0xFFu) {
+                t->tpms_slot[slot].temp_valid = false;
+                t->tpms_slot[slot].temp_c = 0.0f;
+            } else {
+                t->tpms_slot[slot].temp_valid = true;
+                t->tpms_slot[slot].temp_c = (float)payload[0] - 30.0f;
+            }
             return true;
         }
         if (did == KOLEOS_DID_BCM_TPMS_STATE) {
