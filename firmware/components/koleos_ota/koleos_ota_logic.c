@@ -657,3 +657,187 @@ bool koleos_ota_time_is_synced(koleos_time_sync_state_t st)
            st == KOLEOS_TIME_SYNCED_NTP ||
            st == KOLEOS_TIME_SYNCED_AP;
 }
+
+static int sd_hex_nibble(char c)
+{
+    if (c >= '0' && c <= '9') {
+        return c - '0';
+    }
+    if (c >= 'a' && c <= 'f') {
+        return c - 'a' + 10;
+    }
+    if (c >= 'A' && c <= 'F') {
+        return c - 'A' + 10;
+    }
+    return -1;
+}
+
+static bool ascii_ieq(const char *a, const char *b)
+{
+    if (a == NULL || b == NULL) {
+        return false;
+    }
+    while (*a != '\0' && *b != '\0') {
+        unsigned char ca = (unsigned char)*a;
+        unsigned char cb = (unsigned char)*b;
+        if (ca >= 'A' && ca <= 'Z') {
+            ca = (unsigned char)(ca - 'A' + 'a');
+        }
+        if (cb >= 'A' && cb <= 'Z') {
+            cb = (unsigned char)(cb - 'A' + 'a');
+        }
+        if (ca != cb) {
+            return false;
+        }
+        a++;
+        b++;
+    }
+    return *a == '\0' && *b == '\0';
+}
+
+bool koleos_ota_sd_name_valid(const char *name)
+{
+    size_t n;
+    if (name == NULL || name[0] == '\0' || name[0] == '.') {
+        return false;
+    }
+    if (strstr(name, "..") != NULL) {
+        return false;
+    }
+    n = strlen(name);
+    if (n == 0 || n > KOLEOS_OTA_SD_NAME_MAX) {
+        return false;
+    }
+    for (size_t i = 0; i < n; ++i) {
+        unsigned char c = (unsigned char)name[i];
+        bool ok = (c >= 'A' && c <= 'Z') ||
+                  (c >= 'a' && c <= 'z') ||
+                  (c >= '0' && c <= '9') ||
+                  c == '.' || c == '_' || c == '-';
+        if (!ok) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool koleos_ota_url_decode_strict(const char *in, char *out, size_t out_len)
+{
+    size_t w = 0;
+    if (in == NULL || out == NULL || out_len == 0) {
+        if (out != NULL && out_len > 0) {
+            out[0] = '\0';
+        }
+        return false;
+    }
+    out[0] = '\0';
+    for (size_t r = 0; in[r] != '\0'; ++r) {
+        unsigned char c;
+        if (in[r] == '%') {
+            int hi = sd_hex_nibble(in[r + 1]);
+            int lo = (hi >= 0) ? sd_hex_nibble(in[r + 2]) : -1;
+            if (hi < 0 || lo < 0) {
+                out[0] = '\0';
+                return false;
+            }
+            c = (unsigned char)((hi << 4) | lo);
+            if (c == 0x00) {
+                out[0] = '\0';
+                return false;
+            }
+            r += 2;
+        } else {
+            c = (unsigned char)in[r];
+        }
+        if (w + 1 >= out_len) {
+            out[0] = '\0';
+            return false;
+        }
+        out[w++] = (char)c;
+    }
+    out[w] = '\0';
+    return true;
+}
+
+const char *koleos_ota_sd_content_type(const char *name)
+{
+    const char *dot;
+    if (name == NULL) {
+        return "application/octet-stream";
+    }
+    dot = strrchr(name, '.');
+    if (dot == NULL) {
+        return "application/octet-stream";
+    }
+    if (ascii_ieq(dot, ".csv")) {
+        return "text/csv; charset=utf-8";
+    }
+    if (ascii_ieq(dot, ".txt") || ascii_ieq(dot, ".log") || ascii_ieq(dot, ".md")) {
+        return "text/plain; charset=utf-8";
+    }
+    if (ascii_ieq(dot, ".json")) {
+        return "application/json; charset=utf-8";
+    }
+    return "application/octet-stream";
+}
+
+void koleos_ota_sd_sort_desc(koleos_ota_sd_file_t *files, size_t count)
+{
+    if (files == NULL || count < 2) {
+        return;
+    }
+    for (size_t i = 1; i < count; ++i) {
+        koleos_ota_sd_file_t key = files[i];
+        size_t j = i;
+        while (j > 0 && strcmp(files[j - 1].name, key.name) < 0) {
+            files[j] = files[j - 1];
+            --j;
+        }
+        files[j] = key;
+    }
+}
+
+bool koleos_ota_sd_list_json(const koleos_ota_sd_file_t *files, size_t count,
+                             bool sd_ok, char *out, size_t out_len)
+{
+    size_t used = 0;
+    int n;
+
+    if (out == NULL || out_len < 32) {
+        return false;
+    }
+    out[0] = '\0';
+    if (count > 0 && files == NULL) {
+        return false;
+    }
+    n = snprintf(out, out_len, "{\"ok\":%s,\"files\":[", sd_ok ? "true" : "false");
+    if (n < 0 || (size_t)n >= out_len) {
+        out[0] = '\0';
+        return false;
+    }
+    used = (size_t)n;
+    for (size_t i = 0; i < count; ++i) {
+        char esc[KOLEOS_OTA_SD_NAME_MAX * 6 + 1];
+        char item[KOLEOS_OTA_SD_NAME_MAX * 6 + 64];
+        if (!koleos_ota_json_escape(files[i].name, esc, sizeof(esc))) {
+            out[0] = '\0';
+            return false;
+        }
+        n = snprintf(item, sizeof(item), "%s{\"name\":\"%s\",\"size\":%lu}",
+                     i == 0 ? "" : ",", esc, (unsigned long)files[i].size);
+        if (n < 0 || (size_t)n >= sizeof(item) || used + (size_t)n + 3 > out_len) {
+            out[0] = '\0';
+            return false;
+        }
+        memcpy(out + used, item, (size_t)n);
+        used += (size_t)n;
+    }
+    if (used + 3 > out_len) {
+        out[0] = '\0';
+        return false;
+    }
+    out[used++] = ']';
+    out[used++] = '}';
+    out[used] = '\0';
+    return true;
+}

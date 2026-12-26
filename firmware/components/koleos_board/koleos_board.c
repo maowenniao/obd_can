@@ -12,11 +12,15 @@
 #include "koleos_imu.h"
 #include "pcf85063a.h"
 
+#include <dirent.h>
+#include <limits.h>
 #include <math.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 static const char *TAG = "koleos_board";
 
@@ -366,6 +370,282 @@ cleanup:
     (void)ctx;
     (void)s_sd_mux;
     return false;
+#endif
+}
+
+#ifdef BSP_SD_MOUNT_POINT
+static bool sd_name_is_safe(const char *name)
+{
+    size_t n;
+    if (name == NULL || name[0] == '\0' || name[0] == '.') {
+        return false;
+    }
+    if (strstr(name, "..") != NULL) {
+        return false;
+    }
+    n = strlen(name);
+    if (n == 0 || n > KOLEOS_SD_NAME_MAX) {
+        return false;
+    }
+    for (size_t i = 0; i < n; ++i) {
+        unsigned char c = (unsigned char)name[i];
+        bool ok = (c >= 'A' && c <= 'Z') ||
+                  (c >= 'a' && c <= 'z') ||
+                  (c >= '0' && c <= '9') ||
+                  c == '.' || c == '_' || c == '-';
+        if (!ok) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static bool sd_join_path(const char *mount, const char *name, char *out, size_t out_len)
+{
+    size_t mlen;
+    size_t nlen;
+    if (mount == NULL || name == NULL || out == NULL || out_len == 0) {
+        return false;
+    }
+    if (!sd_name_is_safe(name)) {
+        return false;
+    }
+    mlen = strlen(mount);
+    nlen = strlen(name);
+    if (mlen == 0 || mlen + 1u + nlen + 1u > out_len) {
+        return false;
+    }
+    memcpy(out, mount, mlen);
+    out[mlen] = '/';
+    memcpy(out + mlen + 1u, name, nlen);
+    out[mlen + 1u + nlen] = '\0';
+    return true;
+}
+#endif
+
+koleos_sd_status_t koleos_board_list_sd_files(koleos_sd_file_info_t *out, size_t max_count,
+                                              size_t *out_count)
+{
+    if (out_count != NULL) {
+        *out_count = 0;
+    }
+    if (out == NULL || max_count == 0 || out_count == NULL) {
+        return KOLEOS_SD_ERR_IO;
+    }
+#ifdef BSP_SD_MOUNT_POINT
+    if (s_sd_mux == NULL) {
+        return KOLEOS_SD_ERR_NO_CARD;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(3000)) != pdTRUE) {
+        return KOLEOS_SD_ERR_BUSY;
+    }
+    koleos_sd_status_t res = KOLEOS_SD_OK;
+    bool mounted = false;
+    DIR *dir = NULL;
+    size_t count = 0;
+
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        res = KOLEOS_SD_ERR_NO_CARD;
+        goto cleanup;
+    }
+    mounted = true;
+    atomic_store(&s_sd_detected, true);
+
+    dir = opendir(BSP_SD_MOUNT_POINT);
+    if (dir == NULL) {
+        res = KOLEOS_SD_ERR_IO;
+        goto cleanup;
+    }
+    struct dirent *ent;
+    while ((ent = readdir(dir)) != NULL) {
+        char path[128];
+        struct stat st;
+        if (!sd_name_is_safe(ent->d_name)) {
+            continue;
+        }
+        if (!sd_join_path(BSP_SD_MOUNT_POINT, ent->d_name, path, sizeof(path))) {
+            continue;
+        }
+        if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) {
+            continue;
+        }
+        if (st.st_size < 0 || (uint64_t)st.st_size > UINT32_MAX) {
+            continue;
+        }
+        size_t slot = count;
+        if (count >= max_count) {
+            /* Keep the lexicographically highest names (e.g. newest CANxxx.CSV). */
+            size_t min_idx = 0;
+            for (size_t i = 1; i < count; ++i) {
+                if (strcmp(out[i].name, out[min_idx].name) < 0) {
+                    min_idx = i;
+                }
+            }
+            if (strcmp(ent->d_name, out[min_idx].name) <= 0) {
+                continue;
+            }
+            slot = min_idx;
+        } else {
+            count++;
+        }
+        size_t nlen = strlen(ent->d_name);
+        memcpy(out[slot].name, ent->d_name, nlen);
+        out[slot].name[nlen] = '\0';
+        out[slot].size = (uint32_t)st.st_size;
+    }
+    *out_count = count;
+
+cleanup:
+    if (dir != NULL) {
+        (void)closedir(dir);
+    }
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
+    }
+    xSemaphoreGive(s_sd_mux);
+    return res;
+#else
+    return KOLEOS_SD_ERR_NO_CARD;
+#endif
+}
+
+koleos_sd_status_t koleos_board_stream_sd_file(const char *name,
+                                               bool (*begin_cb)(uint32_t file_size, void *ctx),
+                                               bool (*send_cb)(const uint8_t *buf, size_t len, void *ctx),
+                                               void *ctx)
+{
+    if (send_cb == NULL) {
+        return KOLEOS_SD_ERR_IO;
+    }
+#ifdef BSP_SD_MOUNT_POINT
+    char path[128];
+    if (!sd_join_path(BSP_SD_MOUNT_POINT, name, path, sizeof(path))) {
+        return KOLEOS_SD_ERR_BAD_NAME;
+    }
+    if (s_sd_mux == NULL) {
+        return KOLEOS_SD_ERR_NO_CARD;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(3000)) != pdTRUE) {
+        return KOLEOS_SD_ERR_BUSY;
+    }
+    koleos_sd_status_t res = KOLEOS_SD_OK;
+    bool mounted = false;
+    FILE *f = NULL;
+    uint8_t *buf = NULL;
+    size_t buf_cap = 4096u;
+    struct stat st;
+
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        res = KOLEOS_SD_ERR_NO_CARD;
+        goto cleanup;
+    }
+    mounted = true;
+    atomic_store(&s_sd_detected, true);
+
+    if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) {
+        res = KOLEOS_SD_ERR_NOT_FOUND;
+        goto cleanup;
+    }
+    if (st.st_size < 0 || (uint64_t)st.st_size > UINT32_MAX) {
+        res = KOLEOS_SD_ERR_IO;
+        goto cleanup;
+    }
+    f = fopen(path, "rb");
+    if (f == NULL) {
+        res = KOLEOS_SD_ERR_NOT_FOUND;
+        goto cleanup;
+    }
+    buf = (uint8_t *)heap_caps_malloc(buf_cap, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (buf == NULL) {
+        buf_cap = 1024u;
+        buf = (uint8_t *)malloc(buf_cap);
+        if (buf == NULL) {
+            res = KOLEOS_SD_ERR_IO;
+            goto cleanup;
+        }
+    }
+    if (begin_cb != NULL && !begin_cb((uint32_t)st.st_size, ctx)) {
+        res = KOLEOS_SD_ERR_IO;
+        goto cleanup;
+    }
+    while (1) {
+        size_t got = fread(buf, 1, buf_cap, f);
+        if (got > 0) {
+            if (!send_cb(buf, got, ctx)) {
+                res = KOLEOS_SD_ERR_IO;
+                break;
+            }
+        }
+        if (got < buf_cap) {
+            if (ferror(f)) {
+                res = KOLEOS_SD_ERR_IO;
+            }
+            break;
+        }
+    }
+
+cleanup:
+    free(buf);
+    if (f != NULL) {
+        (void)fclose(f);
+    }
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
+    }
+    xSemaphoreGive(s_sd_mux);
+    return res;
+#else
+    (void)name;
+    (void)begin_cb;
+    (void)ctx;
+    return KOLEOS_SD_ERR_NO_CARD;
+#endif
+}
+
+koleos_sd_status_t koleos_board_delete_sd_file(const char *name)
+{
+#ifdef BSP_SD_MOUNT_POINT
+    char path[128];
+    if (!sd_join_path(BSP_SD_MOUNT_POINT, name, path, sizeof(path))) {
+        return KOLEOS_SD_ERR_BAD_NAME;
+    }
+    if (s_sd_mux == NULL) {
+        return KOLEOS_SD_ERR_NO_CARD;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(3000)) != pdTRUE) {
+        return KOLEOS_SD_ERR_BUSY;
+    }
+    koleos_sd_status_t res = KOLEOS_SD_OK;
+    bool mounted = false;
+    struct stat st;
+
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        res = KOLEOS_SD_ERR_NO_CARD;
+        goto cleanup;
+    }
+    mounted = true;
+    atomic_store(&s_sd_detected, true);
+
+    if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) {
+        res = KOLEOS_SD_ERR_NOT_FOUND;
+        goto cleanup;
+    }
+    if (unlink(path) != 0) {
+        res = KOLEOS_SD_ERR_IO;
+    }
+
+cleanup:
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
+    }
+    xSemaphoreGive(s_sd_mux);
+    return res;
+#else
+    (void)name;
+    return KOLEOS_SD_ERR_NO_CARD;
 #endif
 }
 

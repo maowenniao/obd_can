@@ -1597,6 +1597,72 @@ static void test_traffic_light_preemption(void)
     CHECK(v.phase == KOLEOS_TL_PHASE_NONE && !v.preempt);
 }
 
+static void test_ota_sd_helpers(void)
+{
+    char dec[80];
+    char json[512];
+    koleos_ota_sd_file_t files[3];
+
+    CHECK(koleos_ota_sd_name_valid("CAN001.CSV"));
+    CHECK(koleos_ota_sd_name_valid("boot.kba"));
+    CHECK(koleos_ota_sd_name_valid("log-2026_12-25.txt"));
+    CHECK(!koleos_ota_sd_name_valid(NULL));
+    CHECK(!koleos_ota_sd_name_valid(""));
+    CHECK(!koleos_ota_sd_name_valid("."));
+    CHECK(!koleos_ota_sd_name_valid(".."));
+    CHECK(!koleos_ota_sd_name_valid(".hidden"));
+    CHECK(!koleos_ota_sd_name_valid("../CAN001.CSV"));
+    CHECK(!koleos_ota_sd_name_valid("dir/CAN001.CSV"));
+    CHECK(!koleos_ota_sd_name_valid("dir\\CAN001.CSV"));
+    CHECK(!koleos_ota_sd_name_valid("a..b.csv"));
+    CHECK(!koleos_ota_sd_name_valid("bad name.csv"));
+    CHECK(!koleos_ota_sd_name_valid("bad\"name.csv"));
+    CHECK(!koleos_ota_sd_name_valid("bad\nname.csv"));
+    CHECK(!koleos_ota_sd_name_valid("bad:name.csv"));
+    /* 65 chars exceeds KOLEOS_OTA_SD_NAME_MAX (64) */
+    CHECK(!koleos_ota_sd_name_valid(
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"));
+
+    CHECK(koleos_ota_url_decode_strict("CAN001.CSV", dec, sizeof(dec)));
+    CHECK(strcmp(dec, "CAN001.CSV") == 0);
+    CHECK(koleos_ota_url_decode_strict("CAN%30%301.CSV", dec, sizeof(dec)));
+    CHECK(strcmp(dec, "CAN001.CSV") == 0);
+    CHECK(koleos_ota_url_decode_strict("..%2Fsecret", dec, sizeof(dec)));
+    CHECK(!koleos_ota_sd_name_valid(dec));
+    CHECK(!koleos_ota_url_decode_strict("CAN001.CSV%00.txt", dec, sizeof(dec)));
+    CHECK(!koleos_ota_url_decode_strict("CAN%2", dec, sizeof(dec)));
+    CHECK(!koleos_ota_url_decode_strict("CAN%ZZ.CSV", dec, sizeof(dec)));
+    CHECK(!koleos_ota_url_decode_strict("CAN001.CSV", dec, 5));
+
+    CHECK(strcmp(koleos_ota_sd_content_type("CAN001.CSV"), "text/csv; charset=utf-8") == 0);
+    CHECK(strcmp(koleos_ota_sd_content_type("note.TXT"), "text/plain; charset=utf-8") == 0);
+    CHECK(strcmp(koleos_ota_sd_content_type("cfg.json"), "application/json; charset=utf-8") == 0);
+    CHECK(strcmp(koleos_ota_sd_content_type("boot.kba"), "application/octet-stream") == 0);
+    CHECK(strcmp(koleos_ota_sd_content_type("NOEXT"), "application/octet-stream") == 0);
+
+    memset(files, 0, sizeof(files));
+    strcpy(files[0].name, "CAN001.CSV");
+    files[0].size = 100u;
+    strcpy(files[1].name, "CAN012.CSV");
+    files[1].size = 2048u;
+    strcpy(files[2].name, "boot.kba");
+    files[2].size = 65536u;
+    koleos_ota_sd_sort_desc(files, 3);
+    CHECK(strcmp(files[0].name, "boot.kba") == 0);
+    CHECK(strcmp(files[1].name, "CAN012.CSV") == 0);
+    CHECK(strcmp(files[2].name, "CAN001.CSV") == 0);
+
+    CHECK(koleos_ota_sd_list_json(files, 3, true, json, sizeof(json)));
+    CHECK(strcmp(json,
+                 "{\"ok\":true,\"files\":["
+                 "{\"name\":\"boot.kba\",\"size\":65536},"
+                 "{\"name\":\"CAN012.CSV\",\"size\":2048},"
+                 "{\"name\":\"CAN001.CSV\",\"size\":100}]}") == 0);
+    CHECK(koleos_ota_sd_list_json(NULL, 0, false, json, sizeof(json)));
+    CHECK(strcmp(json, "{\"ok\":false,\"files\":[]}") == 0);
+    CHECK(!koleos_ota_sd_list_json(files, 3, true, json, 40));
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -1619,6 +1685,7 @@ int main(void)
     test_daily_driving_stats();
     test_ota_time_sync_helpers();
     test_traffic_light_preemption();
+    test_ota_sd_helpers();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

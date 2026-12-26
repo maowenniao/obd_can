@@ -85,6 +85,31 @@ void koleos_board_free_boot_anim(koleos_boot_anim_t *anim);
 bool koleos_board_sd_detected(void);
 bool koleos_board_write_sd_can_log(bool (*writer)(FILE *f, void *ctx), void *ctx,
                                    char *saved_path, size_t saved_path_len);
+
+#define KOLEOS_SD_NAME_MAX 64
+
+typedef struct {
+    char name[KOLEOS_SD_NAME_MAX + 1];
+    uint32_t size;
+} koleos_sd_file_info_t;
+
+typedef enum {
+    KOLEOS_SD_OK = 0,
+    KOLEOS_SD_ERR_BUSY,
+    KOLEOS_SD_ERR_NO_CARD,
+    KOLEOS_SD_ERR_NOT_FOUND,
+    KOLEOS_SD_ERR_BAD_NAME,
+    KOLEOS_SD_ERR_IO,
+} koleos_sd_status_t;
+
+koleos_sd_status_t koleos_board_list_sd_files(koleos_sd_file_info_t *out, size_t max_count,
+                                              size_t *out_count);
+koleos_sd_status_t koleos_board_stream_sd_file(const char *name,
+                                               bool (*begin_cb)(uint32_t file_size, void *ctx),
+                                               bool (*send_cb)(const uint8_t *buf, size_t len, void *ctx),
+                                               void *ctx);
+koleos_sd_status_t koleos_board_delete_sd_file(const char *name);
+
 bool koleos_board_lock(void);
 void koleos_board_unlock(void);
 

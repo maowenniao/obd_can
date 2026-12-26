@@ -20,6 +20,9 @@ extern "C" {
 #define KOLEOS_OTA_SCAN_KEEP_MAX 20
 #define KOLEOS_OTA_JSON_ESC_MAX  (KOLEOS_OTA_SSID_MAX * 6)
 #define KOLEOS_OTA_CANDIDATES_MAX 19
+#define KOLEOS_OTA_SD_NAME_MAX   64
+#define KOLEOS_OTA_SD_LIST_MAX   48
+#define KOLEOS_OTA_SD_JSON_MAX   6144
 
 #define KOLEOS_OTA_URL_EO_COM \
     "https://edgeone.gh-proxy.com/https://github.com/maowenniao/obd_can/releases/download/firmware-latest/koleos_obd_gauge.bin"
@@ -153,6 +156,18 @@ koleos_time_sync_state_t koleos_ota_resolve_time_sync(bool rtc_valid, bool time_
                                                       koleos_time_sync_src_t src);
 const char *koleos_ota_time_sync_label(koleos_time_sync_state_t st);
 bool koleos_ota_time_is_synced(koleos_time_sync_state_t st);
+
+typedef struct {
+    char name[KOLEOS_OTA_SD_NAME_MAX + 1];
+    uint32_t size;
+} koleos_ota_sd_file_t;
+
+bool koleos_ota_sd_name_valid(const char *name);
+bool koleos_ota_url_decode_strict(const char *in, char *out, size_t out_len);
+const char *koleos_ota_sd_content_type(const char *name);
+void koleos_ota_sd_sort_desc(koleos_ota_sd_file_t *files, size_t count);
+bool koleos_ota_sd_list_json(const koleos_ota_sd_file_t *files, size_t count,
+                             bool sd_ok, char *out, size_t out_len);
 
 #ifdef __cplusplus
 }

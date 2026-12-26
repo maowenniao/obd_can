@@ -114,6 +114,15 @@ static const char INDEX_HTML[] =
     "#bar{height:10px;background:#1F2937;border-radius:6px;overflow:hidden;}"
     "#fill{height:10px;width:0;background:#38BDF8;}"
     "#pct{color:#F59E0B;}"
+    ".frow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #1F2937;}"
+    ".finfo{flex:1;min-width:0;}"
+    ".fname{color:#E5E7EB;font-size:13px;word-break:break-all;}"
+    ".fsize{color:#8E9299;font-size:11px;}"
+    ".fbtn{width:auto;flex:0 0 auto;margin:0;padding:6px 10px;font-size:12px;border-radius:6px;text-decoration:none;font-weight:700;border:0;cursor:pointer;}"
+    ".fdl{background:#38BDF8;color:#000;}"
+    ".fdel{background:#374151;color:#F87171;}"
+    ".fdel.arm{background:#EF4444;color:#fff;}"
+    "#sdmsg{min-height:16px;margin:6px 0 0;}"
     "</style></head><body><main>"
     "<h1>KOLEOS OTA</h1>"
     "<p id='meta'>Loading...</p>"
@@ -123,6 +132,10 @@ static const char INDEX_HTML[] =
     "<input id='fw' type='file' accept='.bin'>"
     "<button onclick='upload()'>UPLOAD AND FLASH</button>"
     "<div id='bar'><div id='fill'></div></div><p id='pct'>0%</p></div>"
+    "<div class='card'><div class='row'>"
+    "<label style='flex:1;margin:0'>SD Card Files</label>"
+    "<button type='button' onclick='loadFiles()' style='margin:0;padding:6px 10px'>REFRESH</button></div>"
+    "<p id='sdmsg'>Loading...</p><div id='sdlist'></div></div>"
     "<div class='card'><label>Station SSID</label>"
     "<div class='row'><input id='ssid' maxlength='32'>"
     "<button type='button' onclick='scanWifi()'>SCAN WIFI</button></div>"
@@ -200,7 +213,38 @@ static const char INDEX_HTML[] =
     "b.set('src',document.getElementById('src').value);"
     "const r=await fetch('/config',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
     "document.getElementById('msg').textContent=r.ok?'SAVED':'SAVE FAILED';}"
-    "refresh();syncTime(true);scanWifi();"
+    "function fmtSz(n){if(n>=1048576)return(n/1048576).toFixed(2)+' MB';"
+    "if(n>=1024)return(n/1024).toFixed(1)+' KB';return n+' B';}"
+    "async function delFile(name,btn){if(!btn.dataset.arm){btn.dataset.arm='1';"
+    "btn.className='fbtn fdel arm';btn.textContent='CONFIRM';"
+    "setTimeout(function(){if(btn.isConnected&&btn.dataset.arm){delete btn.dataset.arm;"
+    "btn.className='fbtn fdel';btn.textContent='DEL';}},4000);return;}"
+    "const st=document.getElementById('sdmsg');btn.disabled=true;"
+    "try{const b=new URLSearchParams();b.set('name',name);"
+    "const r=await fetch('/sd/delete',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
+    "if(r.ok){await loadFiles();}else{st.textContent='Delete failed ('+r.status+')';btn.disabled=false;}}"
+    "catch(e){st.textContent='Delete failed';btn.disabled=false;}}"
+    "async function loadFiles(){const st=document.getElementById('sdmsg');"
+    "const box=document.getElementById('sdlist');st.textContent='Reading SD...';"
+    "try{const r=await fetch('/sd/list',{cache:'no-store'});"
+    "if(!r.ok){st.textContent=r.status==409?'SD busy, retry':'SD read failed';return;}"
+    "const j=await r.json();box.textContent='';"
+    "if(!j||!j.ok){st.textContent='No SD card detected';return;}"
+    "const list=Array.isArray(j.files)?j.files:[];"
+    "if(!list.length){st.textContent='SD card empty';return;}"
+    "st.textContent=list.length+' file(s)';"
+    "list.forEach(function(f){const row=document.createElement('div');row.className='frow';"
+    "const info=document.createElement('div');info.className='finfo';"
+    "const nm=document.createElement('div');nm.className='fname';nm.textContent=f.name;"
+    "const sz=document.createElement('div');sz.className='fsize';sz.textContent=fmtSz(f.size||0);"
+    "info.appendChild(nm);info.appendChild(sz);row.appendChild(info);"
+    "const a=document.createElement('a');a.className='fbtn fdl';"
+    "a.href='/sd/download?name='+encodeURIComponent(f.name);"
+    "a.setAttribute('download',f.name);a.textContent='DL';row.appendChild(a);"
+    "const d=document.createElement('button');d.type='button';d.className='fbtn fdel';"
+    "d.textContent='DEL';d.onclick=function(){delFile(f.name,d);};row.appendChild(d);"
+    "box.appendChild(row);});}catch(e){st.textContent='SD read failed';}}"
+    "refresh();loadFiles().then(function(){syncTime(true);scanWifi();});"
     "</script></main></body></html>";
 
 static void copy_trunc(char *dst, size_t dst_len, const char *src)
@@ -691,7 +735,7 @@ static void url_decode(char *s)
     *w = '\0';
 }
 
-static bool form_get(const char *body, const char *key, char *out, size_t out_len)
+static bool form_get_raw(const char *body, const char *key, char *out, size_t out_len)
 {
     size_t key_len;
     const char *p;
@@ -705,12 +749,15 @@ static bool form_get(const char *body, const char *key, char *out, size_t out_le
         if (strncmp(p, key, key_len) == 0 && p[key_len] == '=') {
             const char *v = p + key_len + 1;
             size_t n = 0;
-            while (v[n] != '\0' && v[n] != '&' && n + 1 < out_len) {
+            while (v[n] != '\0' && v[n] != '&') {
+                if (n + 1 >= out_len) {
+                    out[0] = '\0';
+                    return false;
+                }
                 out[n] = v[n];
                 n++;
             }
             out[n] = '\0';
-            url_decode(out);
             return true;
         }
         p = strchr(p, '&');
@@ -719,6 +766,15 @@ static bool form_get(const char *body, const char *key, char *out, size_t out_le
         }
     }
     return false;
+}
+
+static bool form_get(const char *body, const char *key, char *out, size_t out_len)
+{
+    if (!form_get_raw(body, key, out, out_len)) {
+        return false;
+    }
+    url_decode(out);
+    return true;
 }
 
 static bool content_type_is(httpd_req_t *req, const char *token)
@@ -1290,6 +1346,211 @@ static esp_err_t ota_post(httpd_req_t *req)
     return err;
 }
 
+static esp_err_t sd_send_status_err(httpd_req_t *req, koleos_sd_status_t st)
+{
+    switch (st) {
+    case KOLEOS_SD_ERR_BAD_NAME:
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid filename");
+    case KOLEOS_SD_ERR_NOT_FOUND:
+        return httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "File not found");
+    case KOLEOS_SD_ERR_BUSY:
+        httpd_resp_set_status(req, "409 Conflict");
+        httpd_resp_set_type(req, "text/plain");
+        return httpd_resp_send(req, "SD busy", HTTPD_RESP_USE_STRLEN);
+    case KOLEOS_SD_ERR_NO_CARD:
+        httpd_resp_set_status(req, "503 Service Unavailable");
+        httpd_resp_set_type(req, "text/plain");
+        return httpd_resp_send(req, "No SD card", HTTPD_RESP_USE_STRLEN);
+    case KOLEOS_SD_ERR_IO:
+    default:
+        return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "SD I/O error");
+    }
+}
+
+static esp_err_t sd_list_get(httpd_req_t *req)
+{
+    if (atomic_load(&s_flashing) || atomic_load(&s_abort)) {
+        return scan_busy(req);
+    }
+
+    koleos_sd_file_info_t *raw = (koleos_sd_file_info_t *)ota_psram_calloc(
+        (size_t)KOLEOS_OTA_SD_LIST_MAX * sizeof(koleos_sd_file_info_t));
+    koleos_ota_sd_file_t *items = (koleos_ota_sd_file_t *)ota_psram_calloc(
+        (size_t)KOLEOS_OTA_SD_LIST_MAX * sizeof(koleos_ota_sd_file_t));
+    char *json = (char *)ota_psram_calloc(KOLEOS_OTA_SD_JSON_MAX);
+    if (raw == NULL || items == NULL || json == NULL) {
+        free(raw);
+        free(items);
+        free(json);
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Out of memory");
+        return ESP_ERR_NO_MEM;
+    }
+
+    size_t count = 0;
+    koleos_sd_status_t st = koleos_board_list_sd_files(raw, KOLEOS_OTA_SD_LIST_MAX, &count);
+    esp_err_t err;
+    if (st == KOLEOS_SD_ERR_BUSY) {
+        free(raw);
+        free(items);
+        free(json);
+        return scan_busy(req);
+    }
+    if (st == KOLEOS_SD_ERR_NO_CARD) {
+        httpd_resp_set_type(req, "application/json");
+        httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+        httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
+        err = httpd_resp_send(req, "{\"ok\":false,\"files\":[]}", HTTPD_RESP_USE_STRLEN);
+        free(raw);
+        free(items);
+        free(json);
+        return err;
+    }
+    if (st != KOLEOS_SD_OK) {
+        free(raw);
+        free(items);
+        free(json);
+        return sd_send_status_err(req, st);
+    }
+
+    size_t kept = 0;
+    for (size_t i = 0; i < count && kept < KOLEOS_OTA_SD_LIST_MAX; ++i) {
+        if (!koleos_ota_sd_name_valid(raw[i].name)) {
+            continue;
+        }
+        copy_trunc(items[kept].name, sizeof(items[kept].name), raw[i].name);
+        items[kept].size = raw[i].size;
+        kept++;
+    }
+    koleos_ota_sd_sort_desc(items, kept);
+
+    if (!koleos_ota_sd_list_json(items, kept, true, json, KOLEOS_OTA_SD_JSON_MAX)) {
+        free(raw);
+        free(items);
+        free(json);
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Encode failed");
+        return ESP_FAIL;
+    }
+
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
+    err = httpd_resp_send(req, json, HTTPD_RESP_USE_STRLEN);
+    free(raw);
+    free(items);
+    free(json);
+    return err;
+}
+
+typedef struct {
+    httpd_req_t *req;
+    const char *name;
+    char disp[KOLEOS_OTA_SD_NAME_MAX + 40];
+    char size_str[24];
+    bool started;
+} sd_dl_ctx_t;
+
+static bool sd_dl_begin(uint32_t file_size, void *arg)
+{
+    sd_dl_ctx_t *ctx = (sd_dl_ctx_t *)arg;
+    int n = snprintf(ctx->disp, sizeof(ctx->disp), "attachment; filename=\"%s\"", ctx->name);
+    if (n <= 0 || (size_t)n >= sizeof(ctx->disp)) {
+        return false;
+    }
+    snprintf(ctx->size_str, sizeof(ctx->size_str), "%lu", (unsigned long)file_size);
+    httpd_resp_set_type(ctx->req, koleos_ota_sd_content_type(ctx->name));
+    httpd_resp_set_hdr(ctx->req, "Content-Disposition", ctx->disp);
+    httpd_resp_set_hdr(ctx->req, "X-Content-Type-Options", "nosniff");
+    httpd_resp_set_hdr(ctx->req, "Cache-Control", "no-store");
+    httpd_resp_set_hdr(ctx->req, "X-File-Size", ctx->size_str);
+    ctx->started = true;
+    return true;
+}
+
+static bool sd_dl_send(const uint8_t *buf, size_t len, void *arg)
+{
+    sd_dl_ctx_t *ctx = (sd_dl_ctx_t *)arg;
+    if (atomic_load(&s_abort) || atomic_load(&s_flashing)) {
+        return false;
+    }
+    return httpd_resp_send_chunk(ctx->req, (const char *)buf, (ssize_t)len) == ESP_OK;
+}
+
+static esp_err_t sd_download_get(httpd_req_t *req)
+{
+    if (atomic_load(&s_flashing) || atomic_load(&s_abort)) {
+        httpd_resp_set_status(req, "409 Conflict");
+        httpd_resp_set_type(req, "text/plain");
+        return httpd_resp_send(req, "Busy", HTTPD_RESP_USE_STRLEN);
+    }
+
+    size_t qlen = httpd_req_get_url_query_len(req);
+    if (qlen == 0 || qlen >= 256u) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad query");
+        return ESP_FAIL;
+    }
+    char query[256];
+    char raw_name[256];
+    char name[KOLEOS_OTA_SD_NAME_MAX + 1];
+    if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK ||
+        httpd_query_key_value(query, "name", raw_name, sizeof(raw_name)) != ESP_OK) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing filename");
+        return ESP_FAIL;
+    }
+    if (!koleos_ota_url_decode_strict(raw_name, name, sizeof(name)) ||
+        !koleos_ota_sd_name_valid(name)) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid filename");
+        return ESP_FAIL;
+    }
+
+    sd_dl_ctx_t ctx = {
+        .req = req,
+        .name = name,
+        .started = false,
+    };
+    koleos_sd_status_t st = koleos_board_stream_sd_file(name, sd_dl_begin, sd_dl_send, &ctx);
+    if (st != KOLEOS_SD_OK) {
+        if (!ctx.started) {
+            return sd_send_status_err(req, st);
+        }
+        return ESP_FAIL;
+    }
+    return httpd_resp_send_chunk(req, NULL, 0);
+}
+
+static esp_err_t sd_delete_post(httpd_req_t *req)
+{
+    if (atomic_load(&s_flashing) || atomic_load(&s_abort)) {
+        httpd_resp_set_status(req, "409 Conflict");
+        httpd_resp_set_type(req, "text/plain");
+        return httpd_resp_send(req, "Busy", HTTPD_RESP_USE_STRLEN);
+    }
+    char body[256];
+    char raw_name[256];
+    char name[KOLEOS_OTA_SD_NAME_MAX + 1];
+    if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad request");
+        return ESP_FAIL;
+    }
+    if (!recv_full_body(req, body, (size_t)req->content_len)) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Recv failed");
+        return ESP_FAIL;
+    }
+    if (!form_get_raw(body, "name", raw_name, sizeof(raw_name)) ||
+        !koleos_ota_url_decode_strict(raw_name, name, sizeof(name)) ||
+        !koleos_ota_sd_name_valid(name)) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid filename");
+        return ESP_FAIL;
+    }
+    koleos_sd_status_t st = koleos_board_delete_sd_file(name);
+    if (st != KOLEOS_SD_OK) {
+        return sd_send_status_err(req, st);
+    }
+    httpd_resp_set_type(req, "text/plain");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
+    return httpd_resp_send(req, "DELETED", HTTPD_RESP_USE_STRLEN);
+}
+
 static bool http_start(void)
 {
     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
@@ -1299,6 +1560,9 @@ static bool http_start(void)
     httpd_uri_t ota = {.uri = "/ota", .method = HTTP_POST, .handler = ota_post};
     httpd_uri_t config = {.uri = "/config", .method = HTTP_POST, .handler = config_post};
     httpd_uri_t time_uri = {.uri = "/time", .method = HTTP_POST, .handler = time_post};
+    httpd_uri_t sd_list = {.uri = "/sd/list", .method = HTTP_GET, .handler = sd_list_get};
+    httpd_uri_t sd_dl = {.uri = "/sd/download", .method = HTTP_GET, .handler = sd_download_get};
+    httpd_uri_t sd_del = {.uri = "/sd/delete", .method = HTTP_POST, .handler = sd_delete_post};
 
     cfg.server_port = 80;
     cfg.stack_size = 8192;
@@ -1320,7 +1584,10 @@ static bool http_start(void)
         httpd_register_uri_handler(s_httpd, &scan) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &ota) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &config) != ESP_OK ||
-        httpd_register_uri_handler(s_httpd, &time_uri) != ESP_OK) {
+        httpd_register_uri_handler(s_httpd, &time_uri) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &sd_list) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &sd_dl) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &sd_del) != ESP_OK) {
         http_stop();
         return false;
     }
