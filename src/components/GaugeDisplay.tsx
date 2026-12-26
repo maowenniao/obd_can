@@ -320,7 +320,11 @@ export function GaugeDisplay({
 
   // --- P1 computed values ---
   const rpmVal = t.rpm.valid ? Math.max(0, Math.min(6500, t.rpm.value)) : 0;
-  const spdVal = t.speedKmh.valid ? t.speedKmh.value : 0;
+  const targetSpd = t.speedKmh.valid ? t.speedKmh.value : 0;
+  // Keep speed damping synchronized with firmware damp_speed (0.32 factor)
+  const dispSpeedRef = useRef<number>(0);
+  dispSpeedRef.current = dispSpeedRef.current + (targetSpd - dispSpeedRef.current) * 0.32;
+  const spdVal = dispSpeedRef.current;
   const rpmFraction = rpmVal / 6500;
   const rpmColor = rpmArcColorForSpeed(spdVal, theme);
   const speedRgb = rpmArcRgbForSpeed(spdVal, theme);

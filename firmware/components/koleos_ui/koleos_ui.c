@@ -353,6 +353,11 @@ static float damp(float cur, float tgt)
     return cur + (tgt - cur) * 0.28f;
 }
 
+static float damp_speed(float cur, float tgt)
+{
+    return cur + (tgt - cur) * 0.32f;
+}
+
 static lv_obj_t *btn_label(lv_obj_t *btn)
 {
     return btn ? lv_obj_get_child(btn, 0) : NULL;
@@ -3440,7 +3445,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     float rpm = t->rpm.valid ? t->rpm.value : 0.0f;
     float spd = t->speed_kmh.valid ? t->speed_kmh.value : 0.0f;
     s_disp_rpm = damp(s_disp_rpm, rpm);
-    s_disp_speed = damp(s_disp_speed, spd);
+    s_disp_speed = damp_speed(s_disp_speed, spd);
     if (t->coolant_c.valid) {
         s_disp_cool = damp(s_disp_cool, t->coolant_c.value);
     }
