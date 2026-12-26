@@ -646,6 +646,55 @@ static void test_imu_peaks_and_clamp(void)
     CHECK_NEAR(clon, 0.3f, 0.0001f);
 }
 
+static void test_imu_attitude_calibration(void)
+{
+    koleos_imu_att_cal_t cal;
+    koleos_imu_att_cal_init(&cal);
+    CHECK(!cal.calibrated);
+
+    float roll = 0.0f, pitch = 0.0f;
+    koleos_imu_att_cal_apply(&cal, 0.0f, 0.0f, 1.0f, &roll, &pitch);
+    CHECK_NEAR(roll, 0.0f, 0.01f);
+    CHECK_NEAR(pitch, 0.0f, 0.01f);
+
+    /* Reject zero, out-of-range, and non-finite calibration inputs */
+    CHECK(!koleos_imu_att_cal_set(&cal, 0.0f, 0.0f, 0.0f));
+    CHECK(!koleos_imu_att_cal_set(&cal, 0.0f, 0.0f, 2.0f));
+    CHECK(!koleos_imu_att_cal_set(&cal, NAN, 0.0f, 1.0f));
+    CHECK(!cal.calibrated);
+
+    /* Mount tilted 28 deg backward (raw pitch ~ +28 deg) and 5 deg sideways */
+    const float rad28 = 28.0f * (3.14159265f / 180.0f);
+    const float rad5 = 5.0f * (3.14159265f / 180.0f);
+    float mx = -sinf(rad28);
+    float my = sinf(rad5) * cosf(rad28);
+    float mz = cosf(rad5) * cosf(rad28);
+
+    koleos_imu_att_cal_apply(&cal, mx, my, mz, &roll, &pitch);
+    CHECK_NEAR(pitch, 28.0f, 0.1f);
+    CHECK(fabsf(roll) > 4.5f);
+
+    CHECK(koleos_imu_att_cal_set(&cal, mx, my, mz));
+    CHECK(cal.calibrated);
+    koleos_imu_att_cal_apply(&cal, mx, my, mz, &roll, &pitch);
+    CHECK_NEAR(roll, 0.0f, 0.05f);
+    CHECK_NEAR(pitch, 0.0f, 0.05f);
+
+    /* Pure +10 deg vehicle pitch delta on a 30 deg tilted dashboard mount */
+    const float rad30 = 30.0f * (3.14159265f / 180.0f);
+    const float rad40 = 40.0f * (3.14159265f / 180.0f);
+    CHECK(koleos_imu_att_cal_set(&cal, -sinf(rad30), 0.0f, cosf(rad30)));
+    koleos_imu_att_cal_apply(&cal, -sinf(rad40), 0.0f, cosf(rad40), &roll, &pitch);
+    CHECK_NEAR(roll, 0.0f, 0.05f);
+    CHECK_NEAR(pitch, 10.0f, 0.1f);
+
+    /* Inverted 180 deg edge case: must remain finite and calibrated to 0/0 */
+    CHECK(koleos_imu_att_cal_set(&cal, 0.0f, 0.0f, -1.0f));
+    koleos_imu_att_cal_apply(&cal, 0.0f, 0.0f, -1.0f, &roll, &pitch);
+    CHECK_NEAR(roll, 0.0f, 0.05f);
+    CHECK_NEAR(pitch, 0.0f, 0.05f);
+}
+
 static void test_imu_demo_trajectory(void)
 {
     float lat0 = 0.0f, lon0 = 0.0f, lat1 = 0.0f, lon1 = 0.0f;
@@ -1453,6 +1502,105 @@ static void test_daily_driving_stats(void)
     koleos_stats_reset_today(&s, 20261231u);
     CHECK(koleos_stats_today(&s)->distance_m == 0u);
     CHECK(koleos_stats_today(&s)->drive_sec == 0u);
+    CHECK(s.sd_dirty);
+
+    /* SD CSV formatting & parsing round-trip */
+    {
+        koleos_day_stat_t d = {
+            .ymd = 20261226u,
+            .distance_m = 34520u,
+            .drive_sec = 2845u,
+            .max_speed_x10 = 1124u,
+            .trips = 2u,
+        };
+        char row_buf[96];
+        CHECK(koleos_stats_format_csv_row(&d, row_buf, sizeof(row_buf)));
+        CHECK(strcmp(row_buf, "2026-12-26,34.520,2845,43.7,112.4,2\n") == 0);
+
+        koleos_day_stat_t parsed;
+        CHECK(koleos_stats_parse_csv_row(row_buf, &parsed));
+        CHECK(parsed.ymd == 20261226u);
+        CHECK(parsed.distance_m == 34520u);
+        CHECK(parsed.drive_sec == 2845u);
+        CHECK(parsed.max_speed_x10 == 1124u);
+        CHECK(parsed.trips == 2u);
+
+        CHECK(!koleos_stats_parse_csv_row(KOLEOS_STATS_CSV_HEADER, &parsed));
+        CHECK(!koleos_stats_parse_csv_row("2026-13-01,1.0,10,1.0,1.0,1\n", &parsed));
+        CHECK(!koleos_stats_parse_csv_row("bad,1,2,3,4,5\n", &parsed));
+    }
+
+    /* SD CSV upsert preserves older dates (>7 days), merges matching days, handles reset */
+    {
+        const char *existing_csv =
+            "date,distance_km,drive_sec,avg_kmh,max_kmh,trips\n"
+            "2025-01-15,12.500,900,50.0,88.0,1\n"
+            "2026-12-20,40.000,3600,40.0,100.0,3\n"
+            "2026-12-26,10.000,1000,36.0,80.0,1\n"
+            "2026-12-27,5.000,500,36.0,70.0,1\n";
+        FILE *in_f = tmpfile();
+        FILE *out_f = tmpfile();
+        CHECK(in_f != NULL && out_f != NULL);
+        CHECK(fputs(existing_csv, in_f) != EOF);
+        rewind(in_f);
+
+        koleos_stats_t cur;
+        koleos_stats_init(&cur);
+        cur.count = 2;
+        cur.days[0] = (koleos_day_stat_t){ 20261226u, 18250u, 1500u, 950u, 2u };
+        cur.days[1] = (koleos_day_stat_t){ 20261228u, 7100u, 600u, 650u, 1u };
+
+        size_t rows = 0;
+        CHECK(koleos_stats_merge_csv_stream(&cur, 0u, false, in_f, out_f, &rows));
+        CHECK(rows == 5u);
+        fclose(in_f);
+
+        rewind(out_f);
+        char buf[1024];
+        size_t n = fread(buf, 1, sizeof(buf) - 1, out_f);
+        buf[n] = '\0';
+        const char *expected =
+            "date,distance_km,drive_sec,avg_kmh,max_kmh,trips\n"
+            "2025-01-15,12.500,900,50.0,88.0,1\n"
+            "2026-12-20,40.000,3600,40.0,100.0,3\n"
+            "2026-12-26,18.250,1500,43.8,95.0,2\n"
+            "2026-12-27,5.000,500,36.0,70.0,1\n"
+            "2026-12-28,7.100,600,42.6,65.0,1\n";
+        CHECK(strcmp(buf, expected) == 0);
+
+        /* Reset clears 2026-12-28 cleanly while keeping all prior rows */
+        rewind(out_f);
+        FILE *out2 = tmpfile();
+        CHECK(out2 != NULL);
+        koleos_stats_reset_today(&cur, 20261228u);
+        CHECK(koleos_stats_merge_csv_stream(&cur, 20261228u, true, out_f, out2, &rows));
+        CHECK(rows == 4u);
+        fclose(out_f);
+
+        /* Boot import restores latest days onto an empty stats struct and marks sd_dirty=false */
+        rewind(out2);
+        koleos_stats_t restored;
+        koleos_stats_init(&restored);
+        bool changed = false;
+        CHECK(koleos_stats_import_csv_stream(&restored, out2, &changed));
+        CHECK(changed);
+        CHECK(restored.count == 4u);
+        CHECK(restored.days[0].ymd == 20250115u);
+        CHECK(restored.days[2].ymd == 20261226u && restored.days[2].distance_m == 18250u);
+        CHECK(restored.days[3].ymd == 20261227u && restored.days[3].distance_m == 5000u);
+        CHECK(!restored.sd_dirty);
+
+        /* If NVS had newer mileage for 2026-12-27, import detects sd_behind -> sd_dirty */
+        rewind(out2);
+        koleos_stats_t nvs_ahead;
+        koleos_stats_init(&nvs_ahead);
+        nvs_ahead.count = 1;
+        nvs_ahead.days[0] = (koleos_day_stat_t){ 20261227u, 9000u, 800u, 850u, 2u };
+        CHECK(koleos_stats_import_csv_stream(&nvs_ahead, out2, &changed));
+        CHECK(nvs_ahead.days[3].distance_m == 9000u);
+        CHECK(nvs_ahead.sd_dirty);
+        fclose(out2);
+    }
 }
 
 static void test_ota_time_sync_helpers(void)
@@ -1752,6 +1900,7 @@ int main(void)
     test_imu_raw_scale();
     test_imu_tare_and_ema();
     test_imu_peaks_and_clamp();
+    test_imu_attitude_calibration();
     test_imu_demo_trajectory();
     test_demo_peak_reset_request();
     test_ota_logic();

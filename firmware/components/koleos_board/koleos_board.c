@@ -461,7 +461,8 @@ koleos_sd_status_t koleos_board_list_sd_files(koleos_sd_file_info_t *out, size_t
     while ((ent = readdir(dir)) != NULL) {
         char path[128];
         struct stat st;
-        if (!sd_name_is_safe(ent->d_name)) {
+        if (!sd_name_is_safe(ent->d_name) ||
+            strcmp(ent->d_name, KOLEOS_STATS_CSV_TMP) == 0) {
             continue;
         }
         if (!sd_join_path(BSP_SD_MOUNT_POINT, ent->d_name, path, sizeof(path))) {
@@ -474,15 +475,19 @@ koleos_sd_status_t koleos_board_list_sd_files(koleos_sd_file_info_t *out, size_t
             continue;
         }
         size_t slot = count;
+        bool is_drive_log = (strcmp(ent->d_name, KOLEOS_STATS_CSV_FILE) == 0);
         if (count >= max_count) {
-            /* Keep the lexicographically highest names (e.g. newest CANxxx.CSV). */
-            size_t min_idx = 0;
-            for (size_t i = 1; i < count; ++i) {
-                if (strcmp(out[i].name, out[min_idx].name) < 0) {
+            /* Keep DRIVE_LOG.CSV and the lexicographically highest names (e.g. newest CANxxx.CSV). */
+            size_t min_idx = max_count;
+            for (size_t i = 0; i < count; ++i) {
+                if (strcmp(out[i].name, KOLEOS_STATS_CSV_FILE) == 0) {
+                    continue;
+                }
+                if (min_idx == max_count || strcmp(out[i].name, out[min_idx].name) < 0) {
                     min_idx = i;
                 }
             }
-            if (strcmp(ent->d_name, out[min_idx].name) <= 0) {
+            if (min_idx == max_count || (!is_drive_log && strcmp(ent->d_name, out[min_idx].name) <= 0)) {
                 continue;
             }
             slot = min_idx;
@@ -646,6 +651,165 @@ cleanup:
 #else
     (void)name;
     return KOLEOS_SD_ERR_NO_CARD;
+#endif
+}
+
+bool koleos_board_load_sd_stats(koleos_stats_t *stats, bool *out_needs_sd_sync)
+{
+    if (out_needs_sd_sync != NULL) {
+        *out_needs_sd_sync = false;
+    }
+    if (stats == NULL) {
+        return false;
+    }
+#ifdef BSP_SD_MOUNT_POINT
+    if (s_sd_mux == NULL) {
+        return false;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(3000)) != pdTRUE) {
+        return false;
+    }
+    bool ok = false;
+    bool mounted = false;
+    FILE *f = NULL;
+    char csv_path[96];
+    char tmp_path[96];
+
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        goto cleanup;
+    }
+    mounted = true;
+    atomic_store(&s_sd_detected, true);
+
+    if (!sd_join_path(BSP_SD_MOUNT_POINT, KOLEOS_STATS_CSV_FILE, csv_path, sizeof(csv_path)) ||
+        !sd_join_path(BSP_SD_MOUNT_POINT, KOLEOS_STATS_CSV_TMP, tmp_path, sizeof(tmp_path))) {
+        goto cleanup;
+    }
+
+    f = fopen(csv_path, "rb");
+    if (f == NULL) {
+        f = fopen(tmp_path, "rb");
+    }
+    if (f == NULL) {
+        if (out_needs_sd_sync != NULL) {
+            *out_needs_sd_sync = koleos_stats_has_data(stats);
+        }
+        goto cleanup;
+    }
+
+    bool changed = false;
+    ok = koleos_stats_import_csv_stream(stats, f, &changed);
+    if (out_needs_sd_sync != NULL) {
+        *out_needs_sd_sync = !ok && koleos_stats_has_data(stats);
+    }
+    if (ok && changed) {
+        ESP_LOGI(TAG, "Restored daily driving stats from %s", KOLEOS_STATS_CSV_FILE);
+    }
+
+cleanup:
+    if (f != NULL) {
+        (void)fclose(f);
+    }
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
+    }
+    xSemaphoreGive(s_sd_mux);
+    return ok;
+#else
+    return false;
+#endif
+}
+
+bool koleos_board_save_sd_stats(const koleos_stats_t *stats, uint32_t reset_ymd, bool has_reset)
+{
+    if (stats == NULL) {
+        return false;
+    }
+#ifdef BSP_SD_MOUNT_POINT
+    if (s_sd_mux == NULL) {
+        return false;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(3000)) != pdTRUE) {
+        ESP_LOGW(TAG, "SD mutex timeout; skipping daily stats save");
+        return false;
+    }
+    bool ok = false;
+    bool mounted = false;
+    FILE *in_f = NULL;
+    FILE *tmp_f = NULL;
+    char csv_path[96];
+    char tmp_path[96];
+    struct stat st;
+
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        goto cleanup;
+    }
+    mounted = true;
+    atomic_store(&s_sd_detected, true);
+
+    if (!sd_join_path(BSP_SD_MOUNT_POINT, KOLEOS_STATS_CSV_FILE, csv_path, sizeof(csv_path)) ||
+        !sd_join_path(BSP_SD_MOUNT_POINT, KOLEOS_STATS_CSV_TMP, tmp_path, sizeof(tmp_path))) {
+        goto cleanup;
+    }
+
+    if (stat(csv_path, &st) != 0 && stat(tmp_path, &st) == 0 && st.st_size > 0) {
+        (void)rename(tmp_path, csv_path);
+    }
+
+    in_f = fopen(csv_path, "rb");
+    tmp_f = fopen(tmp_path, "wb");
+    if (tmp_f == NULL) {
+        ESP_LOGW(TAG, "Failed to open %s for daily stats", tmp_path);
+        goto cleanup;
+    }
+
+    size_t rows = 0u;
+    ok = koleos_stats_merge_csv_stream(stats, reset_ymd, has_reset, in_f, tmp_f, &rows);
+    if (in_f != NULL) {
+        (void)fclose(in_f);
+        in_f = NULL;
+    }
+    if (fflush(tmp_f) != 0 || ferror(tmp_f)) {
+        ok = false;
+    }
+    if (fclose(tmp_f) != 0) {
+        ok = false;
+    }
+    tmp_f = NULL;
+
+    if (!ok) {
+        (void)unlink(tmp_path);
+        goto cleanup;
+    }
+
+    (void)unlink(csv_path);
+    if (rename(tmp_path, csv_path) != 0) {
+        ESP_LOGW(TAG, "Failed to rename %s -> %s", tmp_path, csv_path);
+        ok = false;
+        goto cleanup;
+    }
+    ESP_LOGI(TAG, "Saved %u daily driving records to %s",
+             (unsigned)rows, KOLEOS_STATS_CSV_FILE);
+
+cleanup:
+    if (in_f != NULL) {
+        (void)fclose(in_f);
+    }
+    if (tmp_f != NULL) {
+        (void)fclose(tmp_f);
+        (void)unlink(tmp_path);
+    }
+    if (mounted) {
+        (void)bsp_sdcard_unmount();
+    }
+    xSemaphoreGive(s_sd_mux);
+    return ok;
+#else
+    (void)reset_ymd;
+    (void)has_reset;
+    return false;
 #endif
 }
 

@@ -72,6 +72,20 @@ void koleos_imu_filter_reading(const koleos_imu_filter_t *f, koleos_imu_reading_
 /* Smooth synthetic lat/lon trajectory for bench demo mode. */
 void koleos_imu_demo_g(uint32_t now_ms, float *lat_g, float *lon_g);
 
+/* 3D mounting-angle calibration for P3 pitch/roll attitude meter. */
+typedef struct {
+    float ref_x;
+    float ref_y;
+    float ref_z;
+    bool calibrated;
+} koleos_imu_att_cal_t;
+
+void koleos_imu_att_cal_init(koleos_imu_att_cal_t *cal);
+bool koleos_imu_att_cal_set(koleos_imu_att_cal_t *cal, float ax_g, float ay_g, float az_g);
+void koleos_imu_att_cal_apply(const koleos_imu_att_cal_t *cal,
+                              float ax_g, float ay_g, float az_g,
+                              float *out_roll_deg, float *out_pitch_deg);
+
 #ifdef __cplusplus
 }
 #endif

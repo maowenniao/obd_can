@@ -18,6 +18,9 @@ void koleos_imu_copy_reading(koleos_imu_reading_t *out);
 void koleos_imu_apply_to_telemetry(vehicle_telemetry_t *t);
 bool koleos_imu_read_accel_g(float *ax, float *ay, float *az);
 bool koleos_imu_read_attitude(float *roll_deg, float *pitch_deg);
+void koleos_imu_request_att_cal(void);
+void koleos_imu_request_att_clear(void);
+bool koleos_imu_att_calibrated(void);
 
 #ifdef __cplusplus
 }

@@ -247,9 +247,12 @@ export function GaugeDisplay({
   const [statsSelIdx, setStatsSelIdx] = useState<number>(-1);
   const [statsViewTime, setStatsViewTime] = useState<boolean>(false);
   const [statsResetArmed, setStatsResetArmed] = useState<boolean>(false);
+  const [attOffset, setAttOffset] = useState<{ pitch: number; roll: number }>({ pitch: 0, roll: 0 });
+  const [attCalOk, setAttCalOk] = useState<boolean>(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const lastTapRef = useRef<number>(0);
   const longPressTimerRef = useRef<number | null>(null);
+  const attCalTimerRef = useRef<number | null>(null);
   const statsResetTimerRef = useRef<number | null>(null);
   const overspeedActiveRef = useRef<boolean>(false);
 
@@ -398,10 +401,18 @@ export function GaugeDisplay({
   // --- P3 Attitude & Power ---
   const steerDeg = t.steerDeg.valid ? t.steerDeg.value : 0;
   const steerPct = Math.max(0, Math.min(100, ((steerDeg + 45) / 90) * 100));
-  const pitchDeg = t.imuValid ? Math.max(-20, Math.min(30, t.lonG * 18)) : 0;
-  const rollDeg = t.imuValid ? Math.max(-25, Math.min(25, t.latG * 22)) : 0;
+  const rawPitchDeg = t.imuValid ? Math.max(-20, Math.min(30, t.lonG * 18)) : 0;
+  const rawRollDeg = t.imuValid ? Math.max(-25, Math.min(25, t.latG * 22)) : 0;
+  const pitchDeg = t.imuValid ? Math.max(-20, Math.min(30, rawPitchDeg - attOffset.pitch)) : 0;
+  const rollDeg = t.imuValid ? Math.max(-25, Math.min(25, rawRollDeg - attOffset.roll)) : 0;
   const crossDx = Math.max(-28, Math.min(28, rollDeg * 1.6));
   const crossDy = Math.max(-28, Math.min(28, pitchDeg * 1.6));
+  const handleAttZero = () => {
+    setAttOffset({ pitch: rawPitchDeg, roll: rawRollDeg });
+    setAttCalOk(true);
+    if (attCalTimerRef.current) window.clearTimeout(attCalTimerRef.current);
+    attCalTimerRef.current = window.setTimeout(() => setAttCalOk(false), 1500);
+  };
 
   // --- P4 G-Meter ---
   const [cLat, cLon] = imuClampG(t.latG, t.lonG, KOLEOS_IMU_DIAL_MAX_G);
@@ -1020,6 +1031,23 @@ export function GaugeDisplay({
                     {t.cvtOilC.valid ? `CVT ${Math.round(t.cvtOilC.value)}°C` : 'CVT --°C'}
                   </div>
                 </div>
+
+                {/* Attitude ZERO calibration button */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleAttZero();
+                  }}
+                  className="absolute bottom-[40px] left-1/2 flex h-[28px] w-[88px] -translate-x-1/2 items-center justify-center rounded-full border-2 font-sans text-[13px] font-bold transition active:scale-95 cursor-pointer"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: attCalOk ? COL.ok : theme.accent,
+                    color: attCalOk ? COL.ok : COL.white,
+                  }}
+                >
+                  {attCalOk ? 'CAL OK' : 'ZERO'}
+                </button>
               </div>
 
               {/* ================= P4: G-METER ================= */}

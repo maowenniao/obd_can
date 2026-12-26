@@ -24,6 +24,8 @@ static const char *TAG = "koleos";
 
 static koleos_fsm_t s_fsm;
 static koleos_stats_t s_stats;
+static bool s_sd_reset_pending;
+static uint32_t s_sd_reset_ymd;
 static bool s_input_busy;
 
 static uint32_t now_ms(void)
@@ -66,6 +68,17 @@ static void save_stats_nvs(bool force)
     nvs_close(h);
 }
 
+static void save_stats_sd(bool force)
+{
+    if ((!force && !s_stats.sd_dirty) || !koleos_board_sd_detected()) {
+        return;
+    }
+    if (koleos_board_save_sd_stats(&s_stats, s_sd_reset_ymd, s_sd_reset_pending)) {
+        s_stats.sd_dirty = false;
+        s_sd_reset_pending = false;
+    }
+}
+
 static void configure_rtc_wake_input(gpio_num_t pin)
 {
     rtc_gpio_init(pin);
@@ -92,6 +105,7 @@ static void enter_deep_sleep(void)
     ESP_LOGI(TAG, "Preparing deep sleep, EXT1 dual wake: GPIO %d (CAN RX) + GPIO %d (Touch INT)",
              (int)can_rx, (int)tp_int);
     save_stats_nvs(false);
+    save_stats_sd(s_sd_reset_pending);
     koleos_can_stop();
 #if !CONFIG_KOLEOS_DEMO_MODE
     if (koleos_can_log_has_data()) {
@@ -147,6 +161,7 @@ static void ui_task(void *arg)
     bool batt_sampled = false;
     uint32_t last_stats_save_ms = 0;
     bool was_engine_off = false;
+    bool sd_flush_engine_off = false;
     koleos_tl_phase_t prev_tl_phase = KOLEOS_TL_PHASE_NONE;
     uint16_t prev_tl_sec = 0u;
 #if !CONFIG_KOLEOS_DEMO_MODE
@@ -268,14 +283,38 @@ static void ui_task(void *arg)
             koleos_stats_reset_today(&s_stats, date_ymd);
             save_stats_nvs(true);
             last_stats_save_ms = t;
+            s_sd_reset_pending = true;
+            s_sd_reset_ymd = date_ymd;
+            s_stats.sd_dirty = true;
         } else if ((engine_off && !was_engine_off) ||
                    (s_stats.dirty && (t - last_stats_save_ms) >= 30000u)) {
             save_stats_nvs(false);
             last_stats_save_ms = t;
         }
-        was_engine_off = engine_off;
 
         koleos_ota_snapshot(&ota);
+
+        if (engine_off && !was_engine_off) {
+            sd_flush_engine_off = true;
+        } else if (!engine_off) {
+            sd_flush_engine_off = false;
+        }
+
+        /* Sync daily driving records from NVS to SD card only after engine off
+         * (or on explicit manual reset), avoiding SD mount/I/O contention while driving. */
+        if (!s_input_busy && !ota.active && !ota.wifi_on &&
+            koleos_ui_boot_done() && s_stats.sd_dirty &&
+            koleos_board_sd_detected() &&
+            (s_sd_reset_pending || sd_flush_engine_off)) {
+            if (s_stats.dirty) {
+                save_stats_nvs(false);
+            }
+            save_stats_sd(s_sd_reset_pending);
+            if (!s_stats.sd_dirty) {
+                sd_flush_engine_off = false;
+            }
+        }
+        was_engine_off = engine_off;
 
 #if !CONFIG_KOLEOS_DEMO_MODE
         /* Defer 2 MB PSRAM CAN logger allocation until after boot splash
@@ -333,6 +372,20 @@ void app_main(void)
     if (!koleos_board_init()) {
         ESP_LOGE(TAG, "Board init failed");
         return;
+    }
+    {
+        bool need_sd_sync = false;
+        if (koleos_board_load_sd_stats(&s_stats, &need_sd_sync) && s_stats.dirty) {
+            save_stats_nvs(false);
+        }
+        if (need_sd_sync) {
+            s_stats.sd_dirty = true;
+        }
+        /* Flush any pre-existing NVS records missing from SD at boot before
+         * starting CAN/UI/BLE tasks so driving incurs zero SD I/O overhead. */
+        if (s_stats.sd_dirty) {
+            save_stats_sd(false);
+        }
     }
     (void)esp_ota_mark_app_valid_cancel_rollback();
     if (!koleos_ota_init()) {

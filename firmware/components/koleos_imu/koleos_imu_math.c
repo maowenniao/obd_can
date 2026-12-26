@@ -269,3 +269,71 @@ void koleos_imu_demo_g(uint32_t now_ms, float *lat_g, float *lon_g)
         *lon_g = lon;
     }
 }
+
+void koleos_imu_att_cal_init(koleos_imu_att_cal_t *cal)
+{
+    if (cal == NULL) {
+        return;
+    }
+    cal->ref_x = 0.0f;
+    cal->ref_y = 0.0f;
+    cal->ref_z = 1.0f;
+    cal->calibrated = false;
+}
+
+bool koleos_imu_att_cal_set(koleos_imu_att_cal_t *cal, float ax_g, float ay_g, float az_g)
+{
+    if (cal == NULL || !isfinite(ax_g) || !isfinite(ay_g) || !isfinite(az_g)) {
+        return false;
+    }
+    float mag = sqrtf(ax_g * ax_g + ay_g * ay_g + az_g * az_g);
+    if (!isfinite(mag) || mag < 0.5f || mag > 1.5f) {
+        return false;
+    }
+    cal->ref_x = ax_g / mag;
+    cal->ref_y = ay_g / mag;
+    cal->ref_z = az_g / mag;
+    cal->calibrated = true;
+    return true;
+}
+
+void koleos_imu_att_cal_apply(const koleos_imu_att_cal_t *cal,
+                              float ax_g, float ay_g, float az_g,
+                              float *out_roll_deg, float *out_pitch_deg)
+{
+    float rx = ax_g;
+    float ry = ay_g;
+    float rz = az_g;
+
+    if (cal != NULL && cal->calibrated &&
+        isfinite(cal->ref_x) && isfinite(cal->ref_y) && isfinite(cal->ref_z)) {
+        float ux = cal->ref_x;
+        float uy = cal->ref_y;
+        float uz = cal->ref_z;
+        float norm = sqrtf(ux * ux + uy * uy + uz * uz);
+        if (isfinite(norm) && norm > 0.5f) {
+            ux /= norm;
+            uy /= norm;
+            uz /= norm;
+            if (uz <= -0.9999f) {
+                /* 180° inverted mount around X axis. */
+                rx = ax_g;
+                ry = -ay_g;
+                rz = -az_g;
+            } else {
+                float k = 1.0f / (1.0f + uz);
+                float dot_xy = ux * ax_g + uy * ay_g;
+                rx = ax_g - ux * az_g - k * ux * dot_xy;
+                ry = ay_g - uy * az_g - k * uy * dot_xy;
+                rz = dot_xy + uz * az_g;
+            }
+        }
+    }
+
+    if (out_roll_deg != NULL) {
+        *out_roll_deg = atan2f(ry, rz) * (180.0f / (float)M_PI);
+    }
+    if (out_pitch_deg != NULL) {
+        *out_pitch_deg = atan2f(-rx, sqrtf(ry * ry + rz * rz)) * (180.0f / (float)M_PI);
+    }
+}

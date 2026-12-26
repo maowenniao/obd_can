@@ -222,6 +222,9 @@ static lv_obj_t *s_batt_line;
 static lv_obj_t *s_dev_batt;
 static lv_obj_t *s_cvt_card;
 static lv_obj_t *s_cvt_line;
+static lv_obj_t *s_att_zero;
+static bool s_att_zero_flashing;
+static uint32_t s_att_zero_flash_ms;
 
 static lv_obj_t *s_sum_title;
 static lv_obj_t *s_sum_cool;
@@ -889,6 +892,10 @@ static void apply_theme(const vehicle_telemetry_t *t)
         set_bg_color(s_cvt_card, s_theme.card_bg);
         set_border_color(s_cvt_card, s_theme.accent);
     }
+    if (s_att_zero && !s_att_zero_flashing) {
+        set_bg_color(s_att_zero, s_theme.card_bg);
+        set_border_color(s_att_zero, s_theme.accent);
+    }
     if (s_gm_lat) {
         set_text_color(s_gm_lat, s_theme.accent);
     }
@@ -1470,6 +1477,24 @@ static lv_obj_t *make_card(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_colo
     return card;
 }
 
+static void on_att_zero(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code != LV_EVENT_CLICKED && code != LV_EVENT_LONG_PRESSED) {
+        return;
+    }
+    koleos_imu_request_att_cal();
+    s_disp_pitch = 0.0f;
+    s_disp_roll = 0.0f;
+    s_att_zero_flashing = true;
+    s_att_zero_flash_ms = lv_tick_get();
+    if (s_att_zero) {
+        set_border_color(s_att_zero, COL_OK);
+        set_text_color(btn_label(s_att_zero), COL_OK);
+        set_label_text(btn_label(s_att_zero), "CAL OK");
+    }
+}
+
 static void build_p3(lv_obj_t *page)
 {
     lv_obj_t *title = make_label(page, &lv_font_montserrat_20, COL_WHITE);
@@ -1503,7 +1528,8 @@ static void build_p3(lv_obj_t *page)
     lv_obj_align(s_att_meter, LV_ALIGN_TOP_MID, 18, 58);
     lv_obj_set_style_bg_opa(s_att_meter, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(s_att_meter, 0, 0);
-    lv_obj_clear_flag(s_att_meter, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(s_att_meter, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(s_att_meter, on_att_zero, LV_EVENT_LONG_PRESSED, NULL);
     lv_obj_set_style_text_font(s_att_meter, &lv_font_montserrat_14, LV_PART_TICKS);
     lv_obj_set_style_text_color(s_att_meter, COL_SEC, LV_PART_TICKS);
     s_att_scale = lv_meter_add_scale(s_att_meter);
@@ -1555,6 +1581,20 @@ static void build_p3(lv_obj_t *page)
     s_cvt_line = make_label(s_cvt_card, &lv_font_montserrat_16, COL_OK);
     lv_label_set_text(s_cvt_line, "CVT --°C");
     lv_obj_center(s_cvt_line);
+
+    s_att_zero = lv_btn_create(page);
+    lv_obj_set_size(s_att_zero, 88, 28);
+    lv_obj_align(s_att_zero, LV_ALIGN_BOTTOM_MID, 0, -42);
+    lv_obj_set_style_bg_color(s_att_zero, COL_CARD, 0);
+    lv_obj_set_style_border_color(s_att_zero, COL_INFO, 0);
+    lv_obj_set_style_border_width(s_att_zero, 2, 0);
+    lv_obj_set_style_radius(s_att_zero, 14, 0);
+    lv_obj_t *azl = lv_label_create(s_att_zero);
+    lv_label_set_text(azl, "ZERO");
+    lv_obj_set_style_text_color(azl, COL_WHITE, 0);
+    lv_obj_set_style_text_font(azl, &lv_font_montserrat_14, 0);
+    lv_obj_center(azl);
+    lv_obj_add_event_cb(s_att_zero, on_att_zero, LV_EVENT_CLICKED, NULL);
 }
 
 static lv_color_t g_ball_color(float total_g)
@@ -3675,6 +3715,14 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
 
     if (s_page == 2) {
+        if (s_att_zero_flashing && (lv_tick_get() - s_att_zero_flash_ms) >= 1500u) {
+            s_att_zero_flashing = false;
+            if (s_att_zero) {
+                set_border_color(s_att_zero, s_theme.accent);
+                set_text_color(btn_label(s_att_zero), COL_WHITE);
+                set_label_text(btn_label(s_att_zero), "ZERO");
+            }
+        }
         if (imu_valid) {
             snprintf(buf, sizeof(buf), "PITCH %+.1f°", s_disp_pitch);
             set_label_text(s_pitch_lbl, buf);
