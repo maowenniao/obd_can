@@ -217,13 +217,6 @@ export interface VehicleTelemetry {
   startStopOff: boolean;
   driveModeValid: boolean;
   driveMode: 0 | 1 | 2 | 3 | 4 | 5;
-  swcValid: boolean;
-  swcPlus: boolean;
-  swcMinus: boolean;
-  swcSetValid: boolean;
-  swcSetKmh: number;
-  swcNextSeq: number;
-  swcPrevSeq: number;
   ecoBtnFlagValid: boolean;
   ecoBtnFlagOn: boolean;
   ecoBtnPulseSeq: number;
@@ -384,13 +377,6 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     startStopOff: false,
     driveModeValid: false,
     driveMode: 0,
-    swcValid: false,
-    swcPlus: false,
-    swcMinus: false,
-    swcSetValid: false,
-    swcSetKmh: 0,
-    swcNextSeq: 0,
-    swcPrevSeq: 0,
     ecoBtnFlagValid: false,
     ecoBtnFlagOn: false,
     ecoBtnPulseSeq: 0,
@@ -697,31 +683,15 @@ export function decodePassive(
       if (dlc < 1) return false;
       setF(t.fuelInjMm3, data[0] * 80.0);
       if (dlc >= 4) {
-        let isLimOrCc = false;
         if (data[3] === 0x58) {
           t.cruiseValid = true;
           t.cruiseMode = 1;
-          isLimOrCc = true;
         } else if (data[3] === 0x28 || data[3] === 0x18) {
           t.cruiseValid = true;
           t.cruiseMode = 2;
-          isLimOrCc = true;
         } else if (data[3] === 0x08) {
           t.cruiseValid = true;
           t.cruiseMode = 0;
-        }
-        if (isLimOrCc && data[2] < 0xf0) {
-          if (t.swcSetValid && data[2] !== t.swcSetKmh) {
-            if (data[2] > t.swcSetKmh) {
-              t.swcNextSeq += 1;
-            } else {
-              t.swcPrevSeq += 1;
-            }
-          }
-          t.swcSetKmh = data[2];
-          t.swcSetValid = true;
-        } else if (!isLimOrCc || data[2] >= 0xf0) {
-          t.swcSetValid = false;
         }
       }
       if (
@@ -1619,106 +1589,3 @@ export function stepAutoPage(
   return targetPage;
 }
 
-export const KOLEOS_SWC_DEBOUNCE_MS = 100;
-export const KOLEOS_SWC_LONG_MS = 500;
-
-export enum KoleosSwcAction {
-  NONE = 0,
-  NEXT_PAGE = 1,
-  PREV_PAGE = 2,
-  HOME_P1 = 3,
-}
-
-export interface SwcState {
-  initialized: boolean;
-  seqInitialized: boolean;
-  lastNextSeq: number;
-  lastPrevSeq: number;
-  pendingBtn: 0 | 1 | 2;
-  stableBtn: 0 | 1 | 2;
-  pendingSinceMs: number;
-  pressSinceMs: number;
-  longFired: boolean;
-}
-
-export function createSwcState(): SwcState {
-  return {
-    initialized: false,
-    seqInitialized: false,
-    lastNextSeq: 0,
-    lastPrevSeq: 0,
-    pendingBtn: 0,
-    stableBtn: 0,
-    pendingSinceMs: 0,
-    pressSinceMs: 0,
-    longFired: false,
-  };
-}
-
-export function stepSwc(
-  state: SwcState,
-  t: VehicleTelemetry,
-  blocked: boolean,
-  nowMs: number,
-): KoleosSwcAction {
-  if (!state.seqInitialized) {
-    state.seqInitialized = true;
-    state.lastNextSeq = t.swcNextSeq;
-    state.lastPrevSeq = t.swcPrevSeq;
-  } else if (blocked) {
-    state.lastNextSeq = t.swcNextSeq;
-    state.lastPrevSeq = t.swcPrevSeq;
-  } else {
-    if (t.swcNextSeq !== state.lastNextSeq) {
-      state.lastNextSeq = t.swcNextSeq;
-      state.lastPrevSeq = t.swcPrevSeq;
-      return KoleosSwcAction.NEXT_PAGE;
-    }
-    if (t.swcPrevSeq !== state.lastPrevSeq) {
-      state.lastPrevSeq = t.swcPrevSeq;
-      return KoleosSwcAction.PREV_PAGE;
-    }
-  }
-
-  if (blocked || !t.swcValid) {
-    state.pendingBtn = 0;
-    state.stableBtn = 0;
-    state.longFired = false;
-    state.pendingSinceMs = nowMs;
-    state.pressSinceMs = nowMs;
-    return KoleosSwcAction.NONE;
-  }
-
-  const raw: 0 | 1 | 2 = t.swcPlus && !t.swcMinus ? 1 : t.swcMinus && !t.swcPlus ? 2 : 0;
-
-  if (!state.initialized) {
-    state.initialized = true;
-    state.pendingBtn = raw;
-    state.stableBtn = raw;
-    state.pendingSinceMs = nowMs;
-    state.pressSinceMs = nowMs;
-    state.longFired = raw !== 0;
-    return KoleosSwcAction.NONE;
-  }
-
-  if (raw !== state.pendingBtn) {
-    state.pendingBtn = raw;
-    state.pendingSinceMs = nowMs;
-  } else if (raw !== state.stableBtn && nowMs - state.pendingSinceMs >= KOLEOS_SWC_DEBOUNCE_MS) {
-    const prev = state.stableBtn;
-    state.stableBtn = raw;
-    if (raw !== 0) {
-      state.pressSinceMs = nowMs;
-      state.longFired = false;
-    } else if (prev !== 0 && !state.longFired) {
-      return prev === 1 ? KoleosSwcAction.NEXT_PAGE : KoleosSwcAction.PREV_PAGE;
-    }
-  }
-
-  if (state.stableBtn !== 0 && !state.longFired && nowMs - state.pressSinceMs >= KOLEOS_SWC_LONG_MS) {
-    state.longFired = true;
-    return KoleosSwcAction.HOME_P1;
-  }
-
-  return KoleosSwcAction.NONE;
-}

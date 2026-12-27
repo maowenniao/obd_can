@@ -114,8 +114,6 @@ export interface ManualState {
   turnRightOn: boolean;
   cruiseMode: 0 | 1 | 2;
   startStopOff: boolean;
-  swcPlus: boolean;
-  swcMinus: boolean;
 }
 
 export interface FrameLogEntry {
@@ -978,38 +976,6 @@ export function BenchPanel({
                     }`}
                   >
                     {manual.startStopOff ? 'A-Stop OFF' : 'A-Stop ON'}
-                  </button>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onPointerDown={() => onManualChange({ swcMinus: true })}
-                    onPointerUp={() => window.setTimeout(() => onManualChange({ swcMinus: false }), 120)}
-                    onPointerLeave={() => onManualChange({ swcMinus: false })}
-                    onPointerCancel={() => onManualChange({ swcMinus: false })}
-                    className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer select-none ${
-                      manual.swcMinus
-                        ? 'bg-[#38BDF8]/25 text-[#38BDF8] ring-[#38BDF8]/60'
-                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
-                    }`}
-                    title="Short press: previous page · Long press (>=500ms): home P1"
-                  >
-                    SWC − 上一页
-                  </button>
-                  <button
-                    type="button"
-                    onPointerDown={() => onManualChange({ swcPlus: true })}
-                    onPointerUp={() => window.setTimeout(() => onManualChange({ swcPlus: false }), 120)}
-                    onPointerLeave={() => onManualChange({ swcPlus: false })}
-                    onPointerCancel={() => onManualChange({ swcPlus: false })}
-                    className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer select-none ${
-                      manual.swcPlus
-                        ? 'bg-[#18D97A]/25 text-[#18D97A] ring-[#18D97A]/60'
-                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
-                    }`}
-                    title="Short press: next page · Long press (>=500ms): home P1"
-                  >
-                    SWC + 下一页
                   </button>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -2403,85 +2403,17 @@ static void test_manual_shift_and_auto_pages(void)
     t.drive_mode = KOLEOS_DRIVE_MODE_ECO;
     CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 7800u) == 0);
 
-    /* Steering-wheel +/- button page switcher: debounce, short press, long press P1, blocked guard */
-    koleos_swc_state_t swc;
-    koleos_swc_init(&swc);
-    t.swc_valid = true;
-    t.swc_plus = false;
-    t.swc_minus = false;
-    CHECK(koleos_swc_step(&swc, &t, false, 1000u) == KOLEOS_SWC_NONE);
-
-    /* Glitch <100 ms must not trigger */
-    t.swc_plus = true;
-    CHECK(koleos_swc_step(&swc, &t, false, 1020u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 1080u) == KOLEOS_SWC_NONE);
-    t.swc_plus = false;
-    CHECK(koleos_swc_step(&swc, &t, false, 1100u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 1250u) == KOLEOS_SWC_NONE);
-
-    /* Short press + -> NEXT_PAGE on release */
-    t.swc_plus = true;
-    CHECK(koleos_swc_step(&swc, &t, false, 1300u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 1410u) == KOLEOS_SWC_NONE); /* debounced down */
-    t.swc_plus = false;
-    CHECK(koleos_swc_step(&swc, &t, false, 1450u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 1560u) == KOLEOS_SWC_NEXT_PAGE);
-
-    /* Short press - -> PREV_PAGE on release */
-    t.swc_minus = true;
-    CHECK(koleos_swc_step(&swc, &t, false, 1600u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 1710u) == KOLEOS_SWC_NONE);
-    t.swc_minus = false;
-    CHECK(koleos_swc_step(&swc, &t, false, 1760u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 1870u) == KOLEOS_SWC_PREV_PAGE);
-
-    /* Long press >=500 ms -> HOME_P1 once; release does not fire NEXT_PAGE */
-    t.swc_plus = true;
-    CHECK(koleos_swc_step(&swc, &t, false, 2000u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 2110u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 2500u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 2620u) == KOLEOS_SWC_HOME_P1);
-    CHECK(koleos_swc_step(&swc, &t, false, 2800u) == KOLEOS_SWC_NONE);
-    t.swc_plus = false;
-    CHECK(koleos_swc_step(&swc, &t, false, 2850u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 3000u) == KOLEOS_SWC_NONE);
-
-    /* Blocked state (OTA/summary/boot) suppresses actions */
-    t.swc_plus = true;
-    CHECK(koleos_swc_step(&swc, &t, true, 3100u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, true, 3300u) == KOLEOS_SWC_NONE);
-    t.swc_plus = false;
-    CHECK(koleos_swc_step(&swc, &t, true, 3400u) == KOLEOS_SWC_NONE);
-
-    /* Real-car SWC003.CSV: 0x412 B3 (0x28 standby, 0x18 active) + B2 set-speed delta */
+    /* Real-car SWC003.CSV: 0x412 B3 (0x08 OFF, 0x28 limiter standby, 0x18 limiter active) */
     vehicle_telemetry_init(&t);
-    koleos_swc_init(&swc);
     const uint8_t f_off[8]  = {0x40, 0x40, 0xFE, 0x08, 0x75, 0x30, 0x08, 0x00};
     const uint8_t f_stby[8] = {0x40, 0x40, 0xFE, 0x28, 0x75, 0x30, 0x08, 0x00};
     const uint8_t f_30[8]   = {0x40, 0x40, 0x1E, 0x18, 0x75, 0x30, 0x08, 0x00};
-    const uint8_t f_32[8]   = {0x40, 0x40, 0x20, 0x18, 0x75, 0x30, 0x08, 0x00};
-    const uint8_t f_34[8]   = {0x40, 0x40, 0x22, 0x18, 0x75, 0x30, 0x08, 0x00};
     CHECK(koleos_decode_passive(&t, 0x412u, f_off, 8));
-    CHECK(t.cruise_mode == KOLEOS_CRUISE_OFF && !t.swc_set_valid);
-    CHECK(koleos_swc_step(&swc, &t, false, 100u) == KOLEOS_SWC_NONE);
+    CHECK(t.cruise_valid && t.cruise_mode == KOLEOS_CRUISE_OFF);
     CHECK(koleos_decode_passive(&t, 0x412u, f_stby, 8));
-    CHECK(t.cruise_mode == KOLEOS_CRUISE_LIMITER && !t.swc_set_valid);
-    CHECK(koleos_decode_passive(&t, 0x412u, f_30, 8)); /* FE->1E sets baseline */
-    CHECK(t.cruise_mode == KOLEOS_CRUISE_LIMITER && t.swc_set_valid && t.swc_set_kmh == 30u);
-    CHECK(koleos_swc_step(&swc, &t, false, 200u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_decode_passive(&t, 0x412u, f_32, 8)); /* +: 30->32 */
-    CHECK(koleos_swc_step(&swc, &t, false, 300u) == KOLEOS_SWC_NEXT_PAGE);
-    CHECK(koleos_swc_step(&swc, &t, false, 350u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_decode_passive(&t, 0x412u, f_34, 8)); /* +: 32->34 */
-    CHECK(koleos_swc_step(&swc, &t, false, 400u) == KOLEOS_SWC_NEXT_PAGE);
-    CHECK(koleos_decode_passive(&t, 0x412u, f_32, 8)); /* -: 34->32 */
-    CHECK(koleos_swc_step(&swc, &t, false, 500u) == KOLEOS_SWC_PREV_PAGE);
-    CHECK(koleos_decode_passive(&t, 0x412u, f_30, 8)); /* -: 32->30 */
-    CHECK(koleos_swc_step(&swc, &t, false, 600u) == KOLEOS_SWC_PREV_PAGE);
-    /* Blocked swallows pending delta so it won't fire after unblock */
-    CHECK(koleos_decode_passive(&t, 0x412u, f_32, 8));
-    CHECK(koleos_swc_step(&swc, &t, true, 700u) == KOLEOS_SWC_NONE);
-    CHECK(koleos_swc_step(&swc, &t, false, 800u) == KOLEOS_SWC_NONE);
+    CHECK(t.cruise_valid && t.cruise_mode == KOLEOS_CRUISE_LIMITER);
+    CHECK(koleos_decode_passive(&t, 0x412u, f_30, 8));
+    CHECK(t.cruise_valid && t.cruise_mode == KOLEOS_CRUISE_LIMITER);
 
     /* Real-car SWC003.CSV: 0x459 B2 1.0 s ECO re-press pulse (0x50->0x60->0x50) jumps to P1 once */
     vehicle_telemetry_init(&t);

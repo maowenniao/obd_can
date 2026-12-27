@@ -305,7 +305,6 @@ static lv_point_t s_edge_drag_pt;
 
 /* P8: Manual Mode Shift Advisor (auto on M1..M8 / M, back to P1 on D) */
 static koleos_auto_page_t s_auto_page;
-static koleos_swc_state_t s_swc;
 static koleos_shift_hint_t s_p8_shift_hint = KOLEOS_SHIFT_NONE;
 static lv_obj_t *s_p8_rpm_arc;
 static lv_obj_t *s_p8_title;
@@ -361,14 +360,6 @@ static float damp(float cur, float tgt)
 static float damp_speed(float cur, float tgt)
 {
     return cur + (tgt - cur) * 0.32f;
-}
-
-static float display_speed_kmh(float raw_kmh)
-{
-    if (!isfinite(raw_kmh) || raw_kmh < 0.5f) {
-        return 0.0f;
-    }
-    return raw_kmh + 3.0f;
 }
 
 static lv_obj_t *btn_label(lv_obj_t *btn)
@@ -3214,7 +3205,6 @@ void koleos_ui_init(void)
     build_p5(s_pages[6]); /* P7: OTA Update */
     build_p8(s_pages[7]); /* P8: Manual Shift Advisor */
     koleos_auto_page_init(&s_auto_page);
-    koleos_swc_init(&s_swc);
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
         lv_obj_set_size(s_dots[i], 8, 8);
@@ -4090,24 +4080,10 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         if (auto_pg >= 0 && auto_pg != s_page) {
             show_page(auto_pg);
         }
-        koleos_swc_action_t swc_act = koleos_swc_step(
-            &s_swc, t, !boot_ok || ota_busy || fsm->show_summary, tick_ms);
-        if (swc_act == KOLEOS_SWC_NEXT_PAGE) {
-            show_page((s_page + 1) % KOLEOS_PAGE_COUNT);
-            koleos_board_play_shift_beep();
-        } else if (swc_act == KOLEOS_SWC_PREV_PAGE) {
-            show_page((s_page + KOLEOS_PAGE_COUNT - 1) % KOLEOS_PAGE_COUNT);
-            koleos_board_play_shift_beep();
-        } else if (swc_act == KOLEOS_SWC_HOME_P1) {
-            if (s_page != 0) {
-                show_page(0);
-            }
-            koleos_board_play_shift_beep();
-        }
     }
 
     float rpm = t->rpm.valid ? t->rpm.value : 0.0f;
-    float spd = t->speed_kmh.valid ? display_speed_kmh(t->speed_kmh.value) : 0.0f;
+    float spd = t->speed_kmh.valid ? t->speed_kmh.value : 0.0f;
     s_disp_rpm = damp(s_disp_rpm, rpm);
     s_disp_speed = damp_speed(s_disp_speed, spd);
     if (t->coolant_c.valid) {
@@ -4456,7 +4432,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             set_text_color(s_cvt_line, COL_OK);
         }
         if (t->speed_kmh.valid && isfinite(t->speed_kmh.value)) {
-            snprintf(buf, sizeof(buf), "%d km/h", (int)(display_speed_kmh(t->speed_kmh.value) + 0.5f));
+            snprintf(buf, sizeof(buf), "%d km/h", (int)(t->speed_kmh.value + 0.5f));
             set_label_text(s_cvt_spd_line, buf);
         } else {
             set_label_text(s_cvt_spd_line, "SPD --");
@@ -4490,10 +4466,9 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (!t->speed_kmh.valid || !isfinite(t->speed_kmh.value)) {
         s_overspeed_active = false;
     } else {
-        float disp_spd = display_speed_kmh(t->speed_kmh.value);
-        if (!s_overspeed_active && disp_spd > OVERSPEED_ON_KMH) {
+        if (!s_overspeed_active && t->speed_kmh.value > OVERSPEED_ON_KMH) {
             s_overspeed_active = true;
-        } else if (s_overspeed_active && disp_spd < OVERSPEED_OFF_KMH) {
+        } else if (s_overspeed_active && t->speed_kmh.value < OVERSPEED_OFF_KMH) {
             s_overspeed_active = false;
         }
     }
