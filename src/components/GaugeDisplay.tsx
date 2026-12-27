@@ -37,6 +37,7 @@ import {
   KOLEOS_TIRE_RR,
   KOLEOS_TPMS_OFFLINE_RAW,
   KoleosShiftHint,
+  KoleosShiftMode,
   VehicleTelemetry,
 } from '../firmware/protocol';
 import {
@@ -258,6 +259,36 @@ export function GaugeDisplay({
   const statsResetTimerRef = useRef<number | null>(null);
   const overspeedActiveRef = useRef<boolean>(false);
   const shiftHintRef = useRef<KoleosShiftHint>(KoleosShiftHint.NONE);
+  const [canLogActive, setCanLogActive] = useState<boolean>(false);
+  const [canLogSeq, setCanLogSeq] = useState<number>(0);
+  const [canLogFrames, setCanLogFrames] = useState<number>(0);
+  const canLogTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!canLogActive) {
+      if (canLogTimerRef.current) {
+        window.clearInterval(canLogTimerRef.current);
+        canLogTimerRef.current = null;
+      }
+      return;
+    }
+    const startedAt = performance.now();
+    canLogTimerRef.current = window.setInterval(() => {
+      if (performance.now() - startedAt >= 180000) {
+        setCanLogActive(false);
+        return;
+      }
+      setCanLogFrames((n) => n + 185);
+    }, 100);
+    return () => {
+      if (canLogTimerRef.current) {
+        window.clearInterval(canLogTimerRef.current);
+        canLogTimerRef.current = null;
+      }
+    };
+  }, [canLogActive]);
+
+  const canLogFilename = canLogSeq > 0 ? `SWC${String(canLogSeq).padStart(3, '0')}.CSV` : '';
 
   const theme = resolveTheme(t);
   const briInfo = computeTargetBrightness(t, hourLocal);
@@ -326,7 +357,7 @@ export function GaugeDisplay({
 
   // --- P1 computed values ---
   const rpmVal = t.rpm.valid ? Math.max(0, Math.min(6500, t.rpm.value)) : 0;
-  const targetSpd = t.speedKmh.valid ? t.speedKmh.value : 0;
+  const targetSpd = t.speedKmh.valid ? t.speedKmh.value + 3 : 0;
   // Keep speed damping synchronized with firmware damp_speed (0.32 factor)
   const dispSpeedRef = useRef<number>(0);
   dispSpeedRef.current = dispSpeedRef.current + (targetSpd - dispSpeedRef.current) * 0.32;
@@ -339,12 +370,13 @@ export function GaugeDisplay({
     t.speedKmh.valid && spdVal >= 80
       ? `0 0 ${spdVal >= 120 ? 24 : 14}px rgba(${speedRgb.join(', ')}, ${spdVal >= 120 ? 0.45 : 0.25})`
       : 'none';
+  const rawSpdForOverspeed = t.speedKmh.valid ? t.speedKmh.value + 3 : 0;
   const overspeedActive =
     !t.speedKmh.valid || !Number.isFinite(t.speedKmh.value)
       ? false
       : overspeedActiveRef.current
-        ? t.speedKmh.value >= OVERSPEED_OFF_KMH
-        : t.speedKmh.value > OVERSPEED_ON_KMH;
+        ? rawSpdForOverspeed >= OVERSPEED_OFF_KMH
+        : rawSpdForOverspeed > OVERSPEED_ON_KMH;
   useEffect(() => {
     overspeedActiveRef.current = overspeedActive;
   }, [overspeedActive]);
@@ -355,7 +387,7 @@ export function GaugeDisplay({
     !fsm.fadeActive &&
     fsm.state !== FsmState.SLEEP;
   const statusText = isDemoMode ? theme.modeLabel : !canAlive ? 'NO LINK' : theme.modeLabel;
-  const statusColor = isDemoMode ? COL.amber : !canAlive ? COL.red : COL.ok;
+  const statusColor = !isDemoMode && !canAlive ? COL.red : theme.accent;
 
   const coolantColor =
     t.coolantC.valid && t.coolantC.value >= COOLANT_CRIT_C
@@ -646,7 +678,7 @@ export function GaugeDisplay({
                         textShadow: speedTextShadow,
                       }}
                     >
-                      {t.speedKmh.valid ? Math.round(t.speedKmh.value) : '--'}
+                      {t.speedKmh.valid ? Math.round(t.speedKmh.value + 3) : '--'}
                     </div>
 
                     <div
@@ -1107,18 +1139,24 @@ export function GaugeDisplay({
                   </div>
                 </div>
 
-                {/* CVT card (x=240, y=300, 168x78 — CVT temp only per koleos_ui.c) */}
+                {/* CVT card (x=240, y=300, 168x78 — CVT temp & speed) */}
                 <div
-                  className="absolute left-[240px] top-[300px] flex h-[78px] w-[168px] flex-col items-center justify-center rounded-[14px] border-2 px-2 transition-colors duration-300"
+                  className="absolute left-[240px] top-[300px] flex h-[78px] w-[168px] flex-col items-center justify-between rounded-[14px] border-2 px-2 py-[12px] transition-colors duration-300"
                   style={{ backgroundColor: theme.cardBg, borderColor: theme.accent }}
                 >
                   <div
-                    className="font-mono text-[16px] font-bold tabular-nums"
+                    className="w-[148px] truncate font-mono text-[16px] font-bold tabular-nums text-center leading-tight"
                     style={{
                       color: t.cvtOilC.valid && t.cvtOilC.value >= CVT_ALERT_C ? COL.red : COL.ok,
                     }}
                   >
                     {t.cvtOilC.valid ? `CVT ${Math.round(t.cvtOilC.value)}°C` : 'CVT --°C'}
+                  </div>
+                  <div
+                    className="w-[148px] truncate text-center font-mono text-[14px] font-semibold tabular-nums leading-tight transition-colors duration-300"
+                    style={{ color: theme.accent }}
+                  >
+                    {t.speedKmh.valid ? `${Math.round(t.speedKmh.value + 3)} km/h` : 'SPD --'}
                   </div>
                 </div>
 
@@ -1878,7 +1916,7 @@ export function GaugeDisplay({
                     e.stopPropagation();
                     onOtaStop();
                   }}
-                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] -translate-x-1/2 items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: ota.active ? COL.red : COL.sec,
@@ -1887,8 +1925,43 @@ export function GaugeDisplay({
                 >
                   STOP
                 </button>
+                <button
+                  type="button"
+                  disabled={!canLogActive && ota.active}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (canLogActive) {
+                      setCanLogActive(false);
+                    } else {
+                      setCanLogSeq((s) => (s % 999) + 1);
+                      setCanLogFrames(0);
+                      setCanLogActive(true);
+                    }
+                  }}
+                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: canLogActive ? COL.red : ota.active ? COL.sec : COL.amber,
+                    color: canLogActive ? COL.red : ota.active ? COL.sec : COL.amber,
+                  }}
+                >
+                  {canLogActive ? 'STOP LOG' : 'CAN LOG'}
+                </button>
 
-                {/* Bottom RTC sync status + live clock (y=362 & y=380, clear above page dots) */}
+                <div
+                  className="absolute left-0 right-0 top-[350px] text-center font-sans text-[12px] font-bold tracking-wider tabular-nums"
+                  style={{
+                    color: canLogActive ? COL.red : canLogFilename ? COL.ok : COL.sec,
+                  }}
+                >
+                  {canLogActive
+                    ? `REC ${canLogFilename} ${canLogFrames}`
+                    : canLogFilename
+                      ? `SAVED ${canLogFilename} (${canLogFrames})`
+                      : 'TEMP SWC LOG (SD)'}
+                </div>
+
+                {/* Bottom RTC sync status + live clock (y=372 & y=390, clear above page dots) */}
                 {(() => {
                   const rtcOk = ota.timeSynced !== false;
                   const tState = otaResolveTimeSync(
@@ -1905,13 +1978,13 @@ export function GaugeDisplay({
                   return (
                     <>
                       <div
-                        className="absolute left-0 right-0 top-[362px] text-center font-sans text-[12px] font-bold tracking-wider"
+                        className="absolute left-0 right-0 top-[372px] text-center font-sans text-[12px] font-bold tracking-wider"
                         style={{ color: synced ? COL.ok : COL.amber }}
                       >
                         {otaTimeSyncLabel(tState)}
                       </div>
                       <div
-                        className="absolute left-0 right-0 top-[380px] text-center font-mono text-[16px] font-semibold tracking-wide tabular-nums"
+                        className="absolute left-0 right-0 top-[390px] text-center font-mono text-[16px] font-semibold tracking-wide tabular-nums"
                         style={{ color: rtcOk ? COL.white : COL.amber }}
                       >
                         {timeStr}
@@ -1968,16 +2041,52 @@ export function GaugeDisplay({
                       : adv.hint === KoleosShiftHint.HOLD
                         ? 'OPTIMAL BAND'
                         : 'SHIFT TO M';
+                const modeTag =
+                  adv.mode === KoleosShiftMode.CVT_PROT
+                    ? 'CVT HOT'
+                    : adv.mode === KoleosShiftMode.ENG_BRAKE
+                      ? 'ENG BRK'
+                      : adv.mode === KoleosShiftMode.POWER
+                        ? 'PWR'
+                        : adv.mode === KoleosShiftMode.NORM
+                          ? 'NORM'
+                          : 'ECO';
+                const bandColor =
+                  adv.hint === KoleosShiftHint.NONE
+                    ? COL.sec
+                    : adv.mode === KoleosShiftMode.CVT_PROT
+                      ? COL.red
+                      : adv.mode === KoleosShiftMode.ENG_BRAKE
+                        ? COL.info
+                        : adv.mode === KoleosShiftMode.POWER
+                          ? COL.amber
+                          : COL.sec;
                 const bandHint =
                   adv.hint === KoleosShiftHint.NONE
                     ? 'AUTO SHIFT ADVISOR'
+                    : adv.mode === KoleosShiftMode.CVT_PROT
+                      ? `${modeTag} | UP ${Math.round(adv.upRpm)}`
+                      : adv.mode === KoleosShiftMode.ENG_BRAKE
+                        ? `${modeTag} | HOLD <= ${Math.round(adv.upRpm)}`
+                        : adv.currentGearNum >= 7
+                          ? `${modeTag} | TOP  DN ${Math.round(adv.downRpm)}`
+                          : adv.currentGearNum === 1
+                            ? `${modeTag} | UP ${Math.round(adv.upRpm)}  1ST`
+                            : adv.currentGearNum >= 2
+                              ? `${modeTag} | UP ${Math.round(adv.upRpm)}  DN ${Math.round(adv.downRpm)}`
+                              : `${modeTag} | UP ${Math.round(adv.upRpm)} RPM`;
+                const refHint =
+                  adv.hint === KoleosShiftHint.NONE
+                    ? 'M5R 2.0L | JF016E'
                     : adv.currentGearNum >= 7
-                      ? `TOP GEAR  |  DN ${Math.round(adv.downRpm)}`
-                      : adv.currentGearNum === 1
-                        ? `UP ${Math.round(adv.upRpm)}  |  1ST GEAR`
-                        : adv.currentGearNum >= 2
-                          ? `UP ${Math.round(adv.upRpm)}  |  DN ${Math.round(adv.downRpm)}`
-                          : `UP ${Math.round(adv.upRpm)} RPM`;
+                      ? `REF ${adv.refSpdMinKmh}+ km/h${adv.tccLockedEst ? '  TCC' : ''}`
+                      : adv.currentGearNum >= 1
+                        ? `REF ${adv.refSpdMinKmh}-${adv.refSpdMaxKmh} km/h${adv.tccLockedEst ? '  TCC' : ''}`
+                        : adv.tccLockedEst
+                          ? 'TCC LOCKED'
+                          : 'TCC SLIP';
+                const refColor =
+                  adv.hint !== KoleosShiftHint.NONE && adv.tccLockedEst ? COL.ok : COL.sec;
                 const showArrow =
                   adv.hint === KoleosShiftHint.UP ||
                   adv.hint === KoleosShiftHint.UP_URGENT ||
@@ -2063,7 +2172,7 @@ export function GaugeDisplay({
                     <div className="absolute left-1/2 top-[248px] flex w-[296px] -translate-x-1/2 items-center justify-between">
                       <div className="w-[136px] text-center">
                         <div className="font-sans text-[32px] font-bold leading-none text-white tabular-nums">
-                          {t.speedKmh.valid ? Math.round(t.speedKmh.value) : '--'}
+                          {t.speedKmh.valid ? Math.round(t.speedKmh.value + 3) : '--'}
                         </div>
                         <div className="mt-1 font-sans text-[13px] font-semibold tracking-wider" style={{ color: COL.sec }}>
                           SPEED km/h
@@ -2091,10 +2200,16 @@ export function GaugeDisplay({
                       {t.rpm.valid ? `${Math.round(t.rpm.value)} RPM` : '-- RPM'}
                     </div>
                     <div
-                      className="absolute left-0 right-0 top-[360px] text-center font-mono text-[13px] font-semibold tracking-wider tabular-nums"
-                      style={{ color: COL.sec }}
+                      className="absolute left-0 right-0 top-[358px] text-center font-mono text-[13px] font-semibold tracking-wider tabular-nums"
+                      style={{ color: bandColor }}
                     >
                       {bandHint}
+                    </div>
+                    <div
+                      className="absolute left-0 right-0 top-[380px] text-center font-mono text-[13px] font-semibold tracking-wider tabular-nums"
+                      style={{ color: refColor }}
+                    >
+                      {refHint}
                     </div>
                   </div>
                 );

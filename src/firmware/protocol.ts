@@ -217,6 +217,9 @@ export interface VehicleTelemetry {
   startStopOff: boolean;
   driveModeValid: boolean;
   driveMode: 0 | 1 | 2 | 3 | 4 | 5;
+  swcValid: boolean;
+  swcPlus: boolean;
+  swcMinus: boolean;
 
   tire: [KoleosTire, KoleosTire, KoleosTire, KoleosTire];
   tpmsSlot: [KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot];
@@ -374,6 +377,9 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     startStopOff: false,
     driveModeValid: false,
     driveMode: 0,
+    swcValid: false,
+    swcPlus: false,
+    swcMinus: false,
     tire: [emptyTire(), emptyTire(), emptyTire(), emptyTire()],
     tpmsSlot: [emptySlot(), emptySlot(), emptySlot(), emptySlot()],
     tpmsStateValid: false,
@@ -785,8 +791,9 @@ export function decodePassive(
       const skinRaw = extractBits(data, dlc, 0, 0, 2);
       const dimRaw = extractBits(data, dlc, 1, 0, 6);
       if (skinRaw === null || dimRaw === null) return false;
+      // Real-car cluster swaps S1 (ECO) and S4 (DYNAMIC) raw trigger values.
       t.clusterSkinValid = true;
-      t.clusterSkin = (skinRaw & 0x03) as KoleosClusterSkin;
+      t.clusterSkin = mapSkinRaw(skinRaw);
       t.passiveSkinStatusUs = now;
       setF(t.dimmerPct, Math.min(100, dimRaw * 5.0));
       t.passiveDimmerStatusUs = now;
@@ -870,7 +877,7 @@ export function decodePassive(
       if (skinReq === null || dimReq === null) return false;
       if (skinReq >= 1 && skinReq <= 4 && !passiveFresh(t, t.passiveSkinStatusUs)) {
         t.clusterSkinValid = true;
-        t.clusterSkin = (skinReq - 1) as KoleosClusterSkin;
+        t.clusterSkin = mapSkinRaw(skinReq - 1);
       }
       if (!passiveFresh(t, t.passiveDimmerStatusUs)) {
         setF(t.dimmerPct, Math.min(100, dimReq * 5.0));
@@ -1245,21 +1252,81 @@ export enum KoleosShiftHint {
   DOWN = 4,
 }
 
+export enum KoleosShiftMode {
+  ECO = 0,
+  NORM = 1,
+  POWER = 2,
+  ENG_BRAKE = 3,
+  CVT_PROT = 4,
+}
+
 export interface ShiftAdvice {
   hint: KoleosShiftHint;
+  mode: KoleosShiftMode;
   currentGearNum: number; // 1..8 when M1..M8, 0 otherwise
   targetGearNum: number;  // 1..7 suggested target gear, 0 if N/A
+  refSpdMinKmh: number;   // Cruise/reference speed low end for current gear
+  refSpdMaxKmh: number;   // Reference speed high end (0 = top gear 90+)
+  cvtOvertemp: boolean;   // True when CVT oil temp >= 110 C
+  tccLockedEst: boolean;  // Estimated JF016E TCC lock-up (true when speed >= 25 km/h)
   upRpm: number;
   downRpm: number;
+}
+
+interface MGearRef {
+  upMinKmh: number;
+  upMaxKmh: number;
+  cruiseMinKmh: number;
+  cruiseMaxKmh: number;
+}
+
+// Renault Koleos II 2.0L (M5R 110kW/6000rpm, 200Nm/4400rpm) + Jatco JF016E
+// simulated 7-speed CVT manual (M) mode reference table.
+const M_GEAR_REF: readonly MGearRef[] = [
+  { upMinKmh: 15, upMaxKmh: 20, cruiseMinKmh: 0, cruiseMaxKmh: 20 },   // M1
+  { upMinKmh: 25, upMaxKmh: 35, cruiseMinKmh: 15, cruiseMaxKmh: 35 },  // M2
+  { upMinKmh: 40, upMaxKmh: 50, cruiseMinKmh: 30, cruiseMaxKmh: 50 },  // M3
+  { upMinKmh: 55, upMaxKmh: 65, cruiseMinKmh: 45, cruiseMaxKmh: 65 },  // M4
+  { upMinKmh: 70, upMaxKmh: 80, cruiseMinKmh: 60, cruiseMaxKmh: 80 },  // M5
+  { upMinKmh: 85, upMaxKmh: 95, cruiseMinKmh: 75, cruiseMaxKmh: 95 },  // M6
+  { upMinKmh: 0, upMaxKmh: 0, cruiseMinKmh: 90, cruiseMaxKmh: 250 },   // M7
+];
+
+function suggestDownGear(gnum: number, spd: number, isPower: boolean, severeLug: boolean): number {
+  if (gnum < 2) return 0;
+  if (!severeLug) return gnum - 1;
+  const minG = isPower && spd >= 20 ? 2 : 1;
+  const floorG = Math.max(minG, gnum > 2 ? gnum - 2 : minG);
+  for (let g = gnum - 1; g >= floorG; g--) {
+    if (spd >= M_GEAR_REF[g - 1].cruiseMinKmh) return g;
+  }
+  return floorG;
 }
 
 export interface AutoPageState {
   initialized: boolean;
   prevManual: boolean;
+  prevDriveModeValid: boolean;
+  prevDriveMode: number;
   sawEngineRunning: boolean;
   autoP6Active: boolean;
   engineOffSinceMs: number;
   prevSummary: boolean;
+}
+
+function mapSkinRaw(raw: number): KoleosClusterSkin {
+  switch (raw & 0x03) {
+    case 0:
+      return KoleosClusterSkin.DYNAMIC;
+    case 1:
+      return KoleosClusterSkin.COMFORT;
+    case 2:
+      return KoleosClusterSkin.NORMAL;
+    case 3:
+      return KoleosClusterSkin.ECO;
+    default:
+      return KoleosClusterSkin.COMFORT;
+  }
 }
 
 export function gearIsManual(gear: KoleosGear): boolean {
@@ -1272,8 +1339,13 @@ export function evalShiftAdvice(
 ): ShiftAdvice {
   const out: ShiftAdvice = {
     hint: KoleosShiftHint.NONE,
+    mode: KoleosShiftMode.ECO,
     currentGearNum: 0,
     targetGearNum: 0,
+    refSpdMinKmh: 0,
+    refSpdMaxKmh: 0,
+    cvtOvertemp: false,
+    tccLockedEst: false,
     upRpm: 0,
     downRpm: 0,
   };
@@ -1284,19 +1356,61 @@ export function evalShiftAdvice(
   const gnum = t.gear >= KoleosGear.M1 && t.gear <= KoleosGear.M8 ? t.gear - KoleosGear.M1 + 1 : 0;
   out.currentGearNum = gnum;
 
-  let accel = t.accelPct.valid && Number.isFinite(t.accelPct.value) ? t.accelPct.value : 25;
-  accel = Math.max(0, Math.min(100, accel));
+  const ref = gnum >= 1 && gnum <= 7 ? M_GEAR_REF[gnum - 1] : null;
+  if (ref) {
+    out.refSpdMinKmh = ref.cruiseMinKmh;
+    out.refSpdMaxKmh = gnum === 7 ? 0 : ref.cruiseMaxKmh;
+  }
 
-  const upRpm = accel >= 70 ? 5500 : accel >= 35 ? 4300 : 3200;
-  const urgentRpm = 5800;
-  const downRpm = accel >= 65 && t.speedKmh.valid && t.speedKmh.value >= 20 ? 2300 : 1350;
+  const spdValid = t.speedKmh.valid && Number.isFinite(t.speedKmh.value);
+  const spd = spdValid ? t.speedKmh.value : 0;
+  out.tccLockedEst = spdValid && spd >= 25;
+  out.cvtOvertemp = t.cvtOilC.valid && Number.isFinite(t.cvtOilC.value) && t.cvtOilC.value >= 110;
+
+  const accelValid = t.accelPct.valid && Number.isFinite(t.accelPct.value);
+  const accel = Math.max(0, Math.min(100, accelValid ? t.accelPct.value : 25));
+
+  const engBrake =
+    accelValid &&
+    accel <= 2 &&
+    spdValid &&
+    ((t.brakeValid && t.brakePressed && spd >= 20 && gnum >= 1 && gnum <= 4) ||
+      ((gnum === 2 || gnum === 3) && spd >= 25 && spd <= 55));
+
+  const urgentRpm = 5900; // Ahead of TCU forced upshift at 6000-6200 rpm
+  let mode: KoleosShiftMode;
+  let upRpm: number;
+  let downRpm: number;
+
+  if (out.cvtOvertemp) {
+    mode = KoleosShiftMode.CVT_PROT;
+    upRpm = accel < 35 ? 2250 : 2500;
+    downRpm = 1200;
+  } else if (engBrake) {
+    mode = KoleosShiftMode.ENG_BRAKE;
+    upRpm = 4500;
+    downRpm = 1200;
+  } else if (accel >= 65) {
+    mode = KoleosShiftMode.POWER;
+    upRpm = accel >= 85 ? 5200 : 4600;
+    downRpm = spdValid && spd >= 20 ? 3200 : 1200;
+  } else if (accel >= 35) {
+    mode = KoleosShiftMode.NORM;
+    upRpm = 2800;
+    downRpm = 1250;
+  } else {
+    mode = KoleosShiftMode.ECO;
+    upRpm = 2250;
+    downRpm = 1200;
+  }
+
+  out.mode = mode;
   out.upRpm = upRpm;
   out.downRpm = downRpm;
 
   const rpm = t.rpm.value;
   const canUp = gnum === 0 || gnum < 7;
   const canDown = gnum >= 2;
-  const spd = t.speedKmh.valid && Number.isFinite(t.speedKmh.value) ? t.speedKmh.value : 0;
   const minDownSpd = prevHint === KoleosShiftHint.DOWN ? 8 : 10;
 
   if (canUp && (rpm >= urgentRpm || (prevHint === KoleosShiftHint.UP_URGENT && rpm >= urgentRpm - 250))) {
@@ -1305,22 +1419,44 @@ export function evalShiftAdvice(
     return out;
   }
 
-  if (canUp && (rpm >= upRpm || (prevHint === KoleosShiftHint.UP && rpm >= upRpm - 250))) {
+  const rpmUpHit = rpm >= upRpm || (prevHint === KoleosShiftHint.UP && rpm >= upRpm - 250);
+  let spdUpHit = false;
+  if (
+    spdValid &&
+    ref &&
+    gnum < 7 &&
+    (mode === KoleosShiftMode.ECO || mode === KoleosShiftMode.CVT_PROT)
+  ) {
+    const spdTrig = ref.upMaxKmh;
+    spdUpHit =
+      (spd >= spdTrig && rpm >= 1950) ||
+      (prevHint === KoleosShiftHint.UP && spd >= spdTrig - 3 && rpm >= 1750);
+  }
+  if (canUp && (rpmUpHit || spdUpHit)) {
     out.hint = KoleosShiftHint.UP;
     out.targetGearNum = gnum >= 1 && gnum < 7 ? gnum + 1 : 0;
     return out;
   }
 
-  if (
-    canDown &&
-    t.speedKmh.valid &&
-    spd >= minDownSpd &&
-    rpm < upRpm - 400 &&
-    (rpm < downRpm || (prevHint === KoleosShiftHint.DOWN && rpm < downRpm + 220))
-  ) {
-    out.hint = KoleosShiftHint.DOWN;
-    out.targetGearNum = gnum - 1;
-    return out;
+  if (canDown && spdValid && spd >= minDownSpd && rpm < upRpm - 400) {
+    let lowRpmHit = rpm < downRpm || (prevHint === KoleosShiftHint.DOWN && rpm < downRpm + 200);
+    if (mode === KoleosShiftMode.POWER && gnum === 2 && spd >= 20 && rpm >= 1400) {
+      lowRpmHit = false;
+    }
+    let antiLugHit = false;
+    let severeLug = false;
+    if (ref && gnum >= 3 && mode !== KoleosShiftMode.CVT_PROT) {
+      const lugMargin = prevHint === KoleosShiftHint.DOWN ? 2 : 5;
+      if (spd < ref.cruiseMinKmh - lugMargin) {
+        antiLugHit = true;
+        severeLug = spd < ref.cruiseMinKmh - 12;
+      }
+    }
+    if (lowRpmHit || antiLugHit) {
+      out.hint = KoleosShiftHint.DOWN;
+      out.targetGearNum = suggestDownGear(gnum, spd, mode === KoleosShiftMode.POWER, severeLug);
+      return out;
+    }
   }
 
   out.hint = KoleosShiftHint.HOLD;
@@ -1331,6 +1467,8 @@ export function createAutoPageState(): AutoPageState {
   return {
     initialized: false,
     prevManual: false,
+    prevDriveModeValid: false,
+    prevDriveMode: 0,
     sawEngineRunning: false,
     autoP6Active: false,
     engineOffSinceMs: 0,
@@ -1352,23 +1490,40 @@ export function stepAutoPage(
 
   let targetPage: number | null = null;
   const isManual = t.gearValid && gearIsManual(t.gear);
+  const dmOk =
+    t.driveModeValid && t.driveMode >= KoleosDriveMode.ECO && t.driveMode <= KoleosDriveMode.PERSO;
   const rpmOk = t.rpm.valid && Number.isFinite(t.rpm.value);
   const engRunning = rpmOk && t.rpm.value >= 350;
 
   if (!state.initialized) {
     state.initialized = true;
     state.prevManual = isManual;
+    state.prevDriveModeValid = dmOk;
+    state.prevDriveMode = dmOk ? t.driveMode : 0;
     if (isManual) {
       targetPage = 7;
     }
-  } else if (isManual && !state.prevManual) {
-    state.prevManual = true;
-    state.autoP6Active = false;
-    targetPage = 7;
-  } else if (!isManual && state.prevManual) {
-    state.prevManual = false;
-    if (t.gearValid && t.gear === KoleosGear.D) {
-      targetPage = 0;
+  } else {
+    if (isManual && !state.prevManual) {
+      state.prevManual = true;
+      state.autoP6Active = false;
+      targetPage = 7;
+    } else if (!isManual && state.prevManual) {
+      state.prevManual = false;
+      if (t.gearValid && t.gear === KoleosGear.D) {
+        targetPage = 0;
+      }
+    }
+
+    if (dmOk) {
+      if (!state.prevDriveModeValid) {
+        state.prevDriveModeValid = true;
+        state.prevDriveMode = t.driveMode;
+      } else if (t.driveMode !== state.prevDriveMode) {
+        state.prevDriveMode = t.driveMode;
+        state.autoP6Active = false;
+        targetPage = 0;
+      }
     }
   }
 
@@ -1406,4 +1561,83 @@ export function stepAutoPage(
   state.prevSummary = inSummary;
 
   return targetPage;
+}
+
+export const KOLEOS_SWC_DEBOUNCE_MS = 100;
+export const KOLEOS_SWC_LONG_MS = 500;
+
+export enum KoleosSwcAction {
+  NONE = 0,
+  NEXT_PAGE = 1,
+  PREV_PAGE = 2,
+  HOME_P1 = 3,
+}
+
+export interface SwcState {
+  initialized: boolean;
+  pendingBtn: 0 | 1 | 2;
+  stableBtn: 0 | 1 | 2;
+  pendingSinceMs: number;
+  pressSinceMs: number;
+  longFired: boolean;
+}
+
+export function createSwcState(): SwcState {
+  return {
+    initialized: false,
+    pendingBtn: 0,
+    stableBtn: 0,
+    pendingSinceMs: 0,
+    pressSinceMs: 0,
+    longFired: false,
+  };
+}
+
+export function stepSwc(
+  state: SwcState,
+  t: VehicleTelemetry,
+  blocked: boolean,
+  nowMs: number,
+): KoleosSwcAction {
+  if (blocked || !t.swcValid) {
+    state.pendingBtn = 0;
+    state.stableBtn = 0;
+    state.longFired = false;
+    state.pendingSinceMs = nowMs;
+    state.pressSinceMs = nowMs;
+    return KoleosSwcAction.NONE;
+  }
+
+  const raw: 0 | 1 | 2 = t.swcPlus && !t.swcMinus ? 1 : t.swcMinus && !t.swcPlus ? 2 : 0;
+
+  if (!state.initialized) {
+    state.initialized = true;
+    state.pendingBtn = raw;
+    state.stableBtn = raw;
+    state.pendingSinceMs = nowMs;
+    state.pressSinceMs = nowMs;
+    state.longFired = raw !== 0;
+    return KoleosSwcAction.NONE;
+  }
+
+  if (raw !== state.pendingBtn) {
+    state.pendingBtn = raw;
+    state.pendingSinceMs = nowMs;
+  } else if (raw !== state.stableBtn && nowMs - state.pendingSinceMs >= KOLEOS_SWC_DEBOUNCE_MS) {
+    const prev = state.stableBtn;
+    state.stableBtn = raw;
+    if (raw !== 0) {
+      state.pressSinceMs = nowMs;
+      state.longFired = false;
+    } else if (prev !== 0 && !state.longFired) {
+      return prev === 1 ? KoleosSwcAction.NEXT_PAGE : KoleosSwcAction.PREV_PAGE;
+    }
+  }
+
+  if (state.stableBtn !== 0 && !state.longFired && nowMs - state.pressSinceMs >= KOLEOS_SWC_LONG_MS) {
+    state.longFired = true;
+    return KoleosSwcAction.HOME_P1;
+  }
+
+  return KoleosSwcAction.NONE;
 }

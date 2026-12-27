@@ -107,8 +107,8 @@ static void enter_deep_sleep(void)
     koleos_board_play_shutdown_chime();
     vTaskDelay(pdMS_TO_TICKS(350));
     save_stats_nvs(false);
-    save_stats_sd(s_sd_reset_pending);
     koleos_can_stop();
+    save_stats_sd(s_sd_reset_pending);
     koleos_ble_stop();
     koleos_board_pmu_prepare_sleep();
 
@@ -296,6 +296,7 @@ static void ui_task(void *arg)
         /* Sync daily driving records from NVS to SD card only after engine off
          * (or on explicit manual reset), avoiding SD mount/I/O contention while driving. */
         if (!s_input_busy && !ota.active && !ota.wifi_on &&
+            !koleos_can_log_is_active() &&
             koleos_ui_boot_done() && s_stats.sd_dirty &&
             koleos_board_sd_detected() &&
             (s_sd_reset_pending || sd_flush_engine_off)) {

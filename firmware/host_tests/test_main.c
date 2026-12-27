@@ -1270,9 +1270,9 @@ static void test_theme_and_brightness_decoders(void)
 
     rx(&t, 10000);
 
-    /* 0x02BE CLUSTER_R4: skin=3 (DYNAMIC) at d[0] bits 0..1 => 0xC0,
+    /* 0x02BE CLUSTER_R4: raw=0 -> DYNAMIC (S4, swapped with S1) at d[0] bits 0..1 => 0x00,
      * dimmer raw=15 (75%) at d[1] bits 0..5 => 15 << 2 = 0x3C. */
-    uint8_t r4_dyn[] = {0xC0, 0x3C, 0x00};
+    uint8_t r4_dyn[] = {0x00, 0x3C, 0x00};
     CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, r4_dyn, 3));
     CHECK(t.cluster_skin_valid);
     CHECK(t.cluster_skin == KOLEOS_SKIN_DYNAMIC);
@@ -1282,8 +1282,8 @@ static void test_theme_and_brightness_decoders(void)
     /* Short frame rejected. */
     CHECK(!koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, r4_dyn, 1));
 
-    /* Raw dimmer > 20 clamps cleanly to 100%. skin=0 (ECO). */
-    uint8_t r4_clamp[] = {0x00, 0xFC, 0x00}; /* raw 63 -> clamp 100% */
+    /* Raw dimmer > 20 clamps cleanly to 100%. raw=3 -> ECO (S1, swapped with S4). */
+    uint8_t r4_clamp[] = {0xC0, 0xFC, 0x00}; /* raw 63 -> clamp 100% */
     CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, r4_clamp, 3));
     CHECK(t.cluster_skin == KOLEOS_SKIN_ECO);
     CHECK_NEAR(t.dimmer_pct.value, 100.0f, 0.01f);
@@ -1407,7 +1407,7 @@ static void test_theme_and_brightness_decoders(void)
     vehicle_telemetry_init(&t);
     rx(&t, 10000);
     {
-        uint8_t c2be_dyn[] = {0xC0, 0x3C, 0x00};
+        uint8_t c2be_dyn[] = {0x00, 0x3C, 0x00}; /* raw=0 -> DYNAMIC (S4) */
         CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, c2be_dyn, 3));
         CHECK(koleos_resolve_p1_skin(&t) == KOLEOS_SKIN_DYNAMIC);
         CHECK(koleos_resolve_p1_color(&t) == 2u); /* Red */
@@ -1925,7 +1925,7 @@ static void test_real_car_can001_log(void)
     CHECK_NEAR(t.module_voltage_v.value, 12.18f, 0.01f);
     uint8_t c2be[] = {0xCF, 0x41, 0x00};
     CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, c2be, 3));
-    CHECK(t.cluster_skin_valid && t.cluster_skin == KOLEOS_SKIN_DYNAMIC);
+    CHECK(t.cluster_skin_valid && t.cluster_skin == KOLEOS_SKIN_ECO);
     CHECK_NEAR(t.dimmer_pct.value, 80.0f, 0.01f);
     /* After 0x2BE expires, 0x503 agrees on 80% dimmer */
     rx(&t, 1000 + KOLEOS_PASSIVE_HOLD_US + 1);
@@ -2064,11 +2064,14 @@ static void test_real_car_can002_log(void)
         CHECK(t.ambi_color_valid && t.ambi_color == c);
     }
 
-    /* 0x2BE all 4 skins + 80% dimmer */
+    /* 0x2BE all 4 skins (raw 0<->3 swapped for S1/S4) + 80% dimmer */
+    const koleos_cluster_skin_t exp_2be_skin[4] = {
+        KOLEOS_SKIN_DYNAMIC, KOLEOS_SKIN_COMFORT, KOLEOS_SKIN_NORMAL, KOLEOS_SKIN_ECO
+    };
     for (uint8_t s = 0; s < 4; ++s) {
         uint8_t c2be[] = {(uint8_t)((s << 6) | 0x0Du), 0x41, 0x00};
         CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, c2be, 3));
-        CHECK(t.cluster_skin_valid && t.cluster_skin == (koleos_cluster_skin_t)s);
+        CHECK(t.cluster_skin_valid && t.cluster_skin == exp_2be_skin[s]);
         CHECK_NEAR(t.dimmer_pct.value, 80.0f, 0.01f);
     }
 
@@ -2170,12 +2173,13 @@ static void test_real_car_can005_log(void)
     const char *mode_lbl[5] = {"ECO", "COMFORT", "NEUTRAL", "SPORT", "PERSO"};
     const uint8_t can005_col[5] = {1u, 3u, 5u, 2u, 4u}; /* Green, Blue, Gold, Red, Purple */
     const koleos_cluster_skin_t can005_skin[5] = {
-        KOLEOS_SKIN_DYNAMIC, KOLEOS_SKIN_DYNAMIC, KOLEOS_SKIN_DYNAMIC,
-        KOLEOS_SKIN_DYNAMIC, KOLEOS_SKIN_NORMAL
+        KOLEOS_SKIN_ECO, KOLEOS_SKIN_ECO, KOLEOS_SKIN_ECO,
+        KOLEOS_SKIN_ECO, KOLEOS_SKIN_NORMAL
     };
+    const uint8_t can005_raw[5] = {3u, 3u, 3u, 3u, 2u};
     for (int i = 0; i < 5; ++i) {
         uint8_t dm[] = {0x00, 0x00, mode_bytes[i], 0x00, 0x00};
-        uint8_t c2be[] = {(uint8_t)((can005_skin[i] << 6) | 0x0Du), 0x41, 0x00};
+        uint8_t c2be[] = {(uint8_t)((can005_raw[i] << 6) | 0x0Du), 0x41, 0x00};
         uint8_t m529[] = {0x00, 0x00, 0x05, (uint8_t)(can005_col[i] << 3), 0x00, 0x00, 0x00};
         CHECK(koleos_decode_passive(&t, KOLEOS_ID_DRIVE_MODE, dm, 5));
         CHECK(koleos_decode_passive(&t, KOLEOS_ID_CLUSTER_R4, c2be, 3));
@@ -2206,76 +2210,147 @@ static void test_manual_shift_and_auto_pages(void)
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_NONE);
 
-    /* Gentle throttle (20%): 2200 optimal, >=3200 upshift, hysteresis down to 2950 */
+    /* ECO gentle throttle (20%): M2 ref 15-35 km/h, 1900 optimal, >=2250 upshift, hysteresis down to 2000 */
     t.gear = KOLEOS_GEAR_M2;
-    t.rpm.value = 2200.0f;
+    t.speed_kmh.value = 26.0f;
+    t.rpm.value = 1900.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
+    CHECK(adv.mode == KOLEOS_SHIFT_MODE_ECO);
     CHECK(adv.current_gear_num == 2u);
+    CHECK(adv.ref_spd_min_kmh == 15u);
+    CHECK(adv.ref_spd_max_kmh == 35u);
+    CHECK(adv.tcc_locked_est == true);
 
-    t.rpm.value = 3250.0f;
+    t.rpm.value = 2300.0f;
     koleos_eval_shift(&t, adv.hint, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_UP);
     CHECK(adv.target_gear_num == 3u);
 
-    t.rpm.value = 3000.0f;
+    t.rpm.value = 2050.0f;
     koleos_eval_shift(&t, adv.hint, &adv);
-    CHECK(adv.hint == KOLEOS_SHIFT_UP); /* hysteresis holds above 2950 */
+    CHECK(adv.hint == KOLEOS_SHIFT_UP); /* hysteresis holds above 2000 */
 
-    t.rpm.value = 2900.0f;
+    t.rpm.value = 1950.0f;
     koleos_eval_shift(&t, adv.hint, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
 
-    /* Heavy throttle (80%): up threshold rises to 5500, urgent redline at 5800 */
+    /* Speed-assisted ECO upshift: M2 at 36 km/h (>=35) and 2000 rpm prompts M3 */
+    t.speed_kmh.value = 36.0f;
+    t.rpm.value = 2000.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.hint == KOLEOS_SHIFT_UP);
+    CHECK(adv.target_gear_num == 3u);
+
+    /* Power/overtake mode (80%): up at 4600 (5200 at >=85%), urgent at 5900, power downshift <3200 */
+    t.gear = KOLEOS_GEAR_M3;
+    t.speed_kmh.value = 48.0f;
     t.accel_pct.value = 80.0f;
-    t.rpm.value = 4600.0f;
+    t.rpm.value = 2800.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.mode == KOLEOS_SHIFT_MODE_POWER);
+    CHECK(adv.hint == KOLEOS_SHIFT_DOWN); /* pull into 3500-4500 peak torque band */
+    CHECK(adv.target_gear_num == 2u);
+
+    t.rpm.value = 3900.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
 
-    t.rpm.value = 5550.0f;
+    t.rpm.value = 4650.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.hint == KOLEOS_SHIFT_UP);
+    CHECK(adv.target_gear_num == 4u);
+
+    t.accel_pct.value = 90.0f;
+    t.rpm.value = 4900.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.hint == KOLEOS_SHIFT_HOLD); /* >=85% holds until 5200 */
+
+    t.rpm.value = 5250.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_UP);
 
-    t.rpm.value = 5850.0f;
+    t.rpm.value = 5950.0f;
     koleos_eval_shift(&t, adv.hint, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_UP_URGENT);
-    CHECK(adv.target_gear_num == 3u);
+    CHECK(adv.target_gear_num == 4u);
 
     /* Top gear M7 never suggests M8 upshift */
     t.gear = KOLEOS_GEAR_M7;
+    t.speed_kmh.value = 110.0f;
     t.rpm.value = 6100.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
+    CHECK(adv.ref_spd_min_kmh == 90u);
+    CHECK(adv.ref_spd_max_kmh == 0u);
 
-    /* Lugging downshift in M3 at speed >=10 km/h, plus hysteresis */
+    /* Anti-stall downshift (<1200 rpm) in M3 at speed >=10 km/h, plus hysteresis to 1400 */
     t.gear = KOLEOS_GEAR_M3;
     t.accel_pct.value = 25.0f;
     t.speed_kmh.value = 34.0f;
-    t.rpm.value = 1220.0f;
+    t.rpm.value = 1150.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_DOWN);
     CHECK(adv.target_gear_num == 2u);
 
-    t.rpm.value = 1480.0f;
+    t.rpm.value = 1350.0f;
     koleos_eval_shift(&t, adv.hint, &adv);
-    CHECK(adv.hint == KOLEOS_SHIFT_DOWN);
+    CHECK(adv.hint == KOLEOS_SHIFT_DOWN); /* hysteresis holds below 1400 */
 
-    t.rpm.value = 1650.0f;
+    t.rpm.value = 1480.0f;
     koleos_eval_shift(&t, adv.hint, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
 
-    /* Stopped in M2 or in M1 never demands downshift */
+    /* Anti-lug protection: M5 at 30 km/h suggests 2-gear drop to M3 */
+    t.gear = KOLEOS_GEAR_M5;
+    t.speed_kmh.value = 30.0f;
+    t.rpm.value = 1600.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.hint == KOLEOS_SHIFT_DOWN);
+    CHECK(adv.target_gear_num == 3u);
+
+    /* Downhill engine braking: off-throttle in M2 at 40 km/h holds up to 4500 rpm */
     t.gear = KOLEOS_GEAR_M2;
+    t.accel_pct.value = 0.0f;
+    t.speed_kmh.value = 40.0f;
+    t.rpm.value = 3500.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.mode == KOLEOS_SHIFT_MODE_ENG_BRAKE);
+    CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
+
+    t.rpm.value = 4600.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.mode == KOLEOS_SHIFT_MODE_ENG_BRAKE);
+    CHECK(adv.hint == KOLEOS_SHIFT_UP);
+
+    /* CVT oil >= 110 C protection overrides heavy throttle and caps upshift at 2500 rpm */
+    t.gear = KOLEOS_GEAR_M3;
+    t.accel_pct.value = 80.0f;
+    t.speed_kmh.value = 45.0f;
+    t.rpm.value = 2600.0f;
+    t.cvt_oil_c.valid = true;
+    t.cvt_oil_c.value = 112.0f;
+    koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
+    CHECK(adv.mode == KOLEOS_SHIFT_MODE_CVT_PROT);
+    CHECK(adv.cvt_overtemp == true);
+    CHECK(adv.hint == KOLEOS_SHIFT_UP);
+    t.cvt_oil_c.valid = false;
+
+    /* Stopped in M2 or in M1 never demands downshift; TCC unlocked below 25 km/h */
+    t.gear = KOLEOS_GEAR_M2;
+    t.accel_pct.value = 20.0f;
     t.speed_kmh.value = 0.0f;
     t.rpm.value = 780.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
+    CHECK(adv.tcc_locked_est == false);
 
     t.gear = KOLEOS_GEAR_M1;
     t.speed_kmh.value = 15.0f;
     t.rpm.value = 1100.0f;
     koleos_eval_shift(&t, KOLEOS_SHIFT_NONE, &adv);
     CHECK(adv.hint == KOLEOS_SHIFT_HOLD);
+    CHECK(adv.tcc_locked_est == false);
 
     /* Auto page coordinator: boot guard, OTA guard, M->P8, D->P1, ignition off->P6 */
     koleos_auto_page_t ap;
@@ -2317,6 +2392,66 @@ static void test_manual_shift_and_auto_pages(void)
     t.rpm.value = 850.0f;
     t.gear = KOLEOS_GEAR_D;
     CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 7000u) == 0);
+
+    /* Drive mode change jumps back to P1 (0), same mode doesn't re-trigger */
+    t.drive_mode_valid = true;
+    t.drive_mode = KOLEOS_DRIVE_MODE_COMFORT;
+    CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 7500u) == -1); /* initial baseline */
+    t.drive_mode = KOLEOS_DRIVE_MODE_SPORT;
+    CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 7600u) == 0);
+    CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 7700u) == -1);
+    t.drive_mode = KOLEOS_DRIVE_MODE_ECO;
+    CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 7800u) == 0);
+
+    /* Steering-wheel +/- button page switcher: debounce, short press, long press P1, blocked guard */
+    koleos_swc_state_t swc;
+    koleos_swc_init(&swc);
+    t.swc_valid = true;
+    t.swc_plus = false;
+    t.swc_minus = false;
+    CHECK(koleos_swc_step(&swc, &t, false, 1000u) == KOLEOS_SWC_NONE);
+
+    /* Glitch <100 ms must not trigger */
+    t.swc_plus = true;
+    CHECK(koleos_swc_step(&swc, &t, false, 1020u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 1080u) == KOLEOS_SWC_NONE);
+    t.swc_plus = false;
+    CHECK(koleos_swc_step(&swc, &t, false, 1100u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 1250u) == KOLEOS_SWC_NONE);
+
+    /* Short press + -> NEXT_PAGE on release */
+    t.swc_plus = true;
+    CHECK(koleos_swc_step(&swc, &t, false, 1300u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 1410u) == KOLEOS_SWC_NONE); /* debounced down */
+    t.swc_plus = false;
+    CHECK(koleos_swc_step(&swc, &t, false, 1450u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 1560u) == KOLEOS_SWC_NEXT_PAGE);
+
+    /* Short press - -> PREV_PAGE on release */
+    t.swc_minus = true;
+    CHECK(koleos_swc_step(&swc, &t, false, 1600u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 1710u) == KOLEOS_SWC_NONE);
+    t.swc_minus = false;
+    CHECK(koleos_swc_step(&swc, &t, false, 1760u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 1870u) == KOLEOS_SWC_PREV_PAGE);
+
+    /* Long press >=500 ms -> HOME_P1 once; release does not fire NEXT_PAGE */
+    t.swc_plus = true;
+    CHECK(koleos_swc_step(&swc, &t, false, 2000u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 2110u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 2500u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 2620u) == KOLEOS_SWC_HOME_P1);
+    CHECK(koleos_swc_step(&swc, &t, false, 2800u) == KOLEOS_SWC_NONE);
+    t.swc_plus = false;
+    CHECK(koleos_swc_step(&swc, &t, false, 2850u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, false, 3000u) == KOLEOS_SWC_NONE);
+
+    /* Blocked state (OTA/summary/boot) suppresses actions */
+    t.swc_plus = true;
+    CHECK(koleos_swc_step(&swc, &t, true, 3100u) == KOLEOS_SWC_NONE);
+    CHECK(koleos_swc_step(&swc, &t, true, 3300u) == KOLEOS_SWC_NONE);
+    t.swc_plus = false;
+    CHECK(koleos_swc_step(&swc, &t, true, 3400u) == KOLEOS_SWC_NONE);
 }
 
 int main(void)

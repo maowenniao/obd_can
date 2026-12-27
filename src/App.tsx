@@ -42,6 +42,7 @@ import {
 } from './firmware/ota';
 import {
   createAutoPageState,
+  createSwcState,
   createVehicleTelemetry,
   decodePassive,
   formatHexBytes,
@@ -54,12 +55,14 @@ import {
   KoleosGear,
   evalShiftAdvice,
   KoleosShiftHint,
+  KoleosSwcAction,
   KOLEOS_TIRE_RL,
   KOLEOS_TPMS_OFFLINE_RAW,
   KoleosUdsStatus,
   noteTelemetryRx,
   parseHexBytes,
   stepAutoPage,
+  stepSwc,
   udsApplyPayload,
   udsParseReadResponse,
   updateTripMax,
@@ -108,6 +111,8 @@ const INITIAL_MANUAL: ManualState = {
   turnRightOn: false,
   cruiseMode: 0,
   startStopOff: false,
+  swcPlus: false,
+  swcMinus: false,
 };
 
 function playChime880() {
@@ -353,6 +358,7 @@ export function App() {
   const bootStartRef = useRef<number>(performance.now());
   const bootSkippedRef = useRef<boolean>(false);
   const autoPageRef = useRef(createAutoPageState());
+  const swcStateRef = useRef(createSwcState());
   const statsRef = useRef<DrivingStatsState>(createDrivingStats(true));
   const lastStatsSaveRef = useRef<number>(0);
   const tlRef = useRef(createTrafficLightState());
@@ -476,6 +482,9 @@ export function App() {
           t.cruiseMode = m.cruiseMode;
           t.startStopValid = true;
           t.startStopOff = m.startStopOff;
+          t.swcValid = true;
+          t.swcPlus = m.swcPlus;
+          t.swcMinus = m.swcMinus;
 
           for (let i = 0; i < 4; i++) {
             if (i === KOLEOS_TIRE_RL && m.rlOffline) {
@@ -604,6 +613,22 @@ export function App() {
       );
       if (autoPg !== null) {
         setPage(autoPg);
+      }
+      const swcAct = stepSwc(
+        swcStateRef.current,
+        t,
+        !bootDoneNow || otaBusyNow || fsm.showSummary,
+        nowMs,
+      );
+      if (swcAct === KoleosSwcAction.NEXT_PAGE) {
+        setPage((p) => (p + 1) % 8);
+        if (soundRef.current) playShiftBeep();
+      } else if (swcAct === KoleosSwcAction.PREV_PAGE) {
+        setPage((p) => (p + 7) % 8);
+        if (soundRef.current) playShiftBeep();
+      } else if (swcAct === KoleosSwcAction.HOME_P1) {
+        setPage(0);
+        if (soundRef.current) playShiftBeep();
       }
 
       // Update P6 buddy / hydro water ball spring physics at 20 Hz

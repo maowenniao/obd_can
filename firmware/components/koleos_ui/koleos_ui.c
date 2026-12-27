@@ -203,6 +203,7 @@ static lv_obj_t *s_batt_line;
 static lv_obj_t *s_dev_batt;
 static lv_obj_t *s_cvt_card;
 static lv_obj_t *s_cvt_line;
+static lv_obj_t *s_cvt_spd_line;
 static lv_obj_t *s_att_zero;
 static bool s_att_zero_flashing;
 static uint32_t s_att_zero_flash_ms;
@@ -231,6 +232,8 @@ static lv_obj_t *s_ota_src;
 static lv_obj_t *s_ota_ap;
 static lv_obj_t *s_ota_url;
 static lv_obj_t *s_ota_stop;
+static lv_obj_t *s_can_log_btn;
+static lv_obj_t *s_can_log_info;
 static lv_obj_t *s_ota_rtc_lbl;
 static lv_obj_t *s_ota_rtc_val;
 static float s_trail_lat[7];
@@ -302,6 +305,7 @@ static lv_point_t s_edge_drag_pt;
 
 /* P8: Manual Mode Shift Advisor (auto on M1..M8 / M, back to P1 on D) */
 static koleos_auto_page_t s_auto_page;
+static koleos_swc_state_t s_swc;
 static koleos_shift_hint_t s_p8_shift_hint = KOLEOS_SHIFT_NONE;
 static lv_obj_t *s_p8_rpm_arc;
 static lv_obj_t *s_p8_title;
@@ -313,6 +317,7 @@ static lv_obj_t *s_p8_spd_val;
 static lv_obj_t *s_p8_trq_val;
 static lv_obj_t *s_p8_rpm_val;
 static lv_obj_t *s_p8_band_lbl;
+static lv_obj_t *s_p8_ref_lbl;
 
 static void build_p1(lv_obj_t *page);
 static void build_p2(lv_obj_t *page);
@@ -911,6 +916,9 @@ static void apply_theme(const vehicle_telemetry_t *t)
         set_bg_color(s_cvt_card, s_theme.card_bg);
         set_border_color(s_cvt_card, s_theme.accent);
     }
+    if (s_cvt_spd_line) {
+        set_text_color(s_cvt_spd_line, s_theme.accent);
+    }
     if (s_att_zero && !s_att_zero_flashing) {
         set_bg_color(s_att_zero, s_theme.card_bg);
         set_border_color(s_att_zero, s_theme.accent);
@@ -947,6 +955,9 @@ static void apply_theme(const vehicle_telemetry_t *t)
     }
     if (s_ota_stop) {
         set_bg_color(s_ota_stop, s_theme.card_bg);
+    }
+    if (s_can_log_btn) {
+        set_bg_color(s_can_log_btn, s_theme.card_bg);
     }
     if (s_sum_cool) {
         set_text_color(s_sum_cool, s_theme.accent);
@@ -1756,7 +1767,17 @@ static void build_p3(lv_obj_t *page)
     s_cvt_card = make_card(page, 240, 300, COL_INFO);
     s_cvt_line = make_label(s_cvt_card, &lv_font_montserrat_16, COL_OK);
     lv_label_set_text(s_cvt_line, "CVT --°C");
-    lv_obj_center(s_cvt_line);
+    lv_obj_set_width(s_cvt_line, 148);
+    lv_label_set_long_mode(s_cvt_line, LV_LABEL_LONG_CLIP);
+    lv_obj_set_style_text_align(s_cvt_line, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_cvt_line, LV_ALIGN_TOP_MID, 0, 6);
+
+    s_cvt_spd_line = make_label(s_cvt_card, &lv_font_montserrat_14, COL_WHITE);
+    lv_label_set_text(s_cvt_spd_line, "SPD --");
+    lv_obj_set_width(s_cvt_spd_line, 148);
+    lv_label_set_long_mode(s_cvt_spd_line, LV_LABEL_LONG_CLIP);
+    lv_obj_set_style_text_align(s_cvt_spd_line, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_align(s_cvt_spd_line, LV_ALIGN_BOTTOM_MID, 0, -6);
 
     s_att_zero = lv_btn_create(page);
     lv_obj_set_size(s_att_zero, 88, 28);
@@ -1994,6 +2015,20 @@ static void on_ota_stop(lv_event_t *e)
     }
 }
 
+static void on_can_log_toggle(lv_event_t *e)
+{
+    (void)e;
+    if (koleos_can_log_is_active()) {
+        koleos_can_log_request_stop();
+    } else {
+        (void)koleos_can_log_start();
+    }
+    koleos_board_play_shift_beep();
+    if (s_root) {
+        lv_obj_invalidate(s_root);
+    }
+}
+
 static void build_p5(lv_obj_t *page)
 {
     lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
@@ -2065,16 +2100,22 @@ static void build_p5(lv_obj_t *page)
     lv_obj_set_size(s_ota_ap, 118, 40);
     s_ota_url = make_ota_btn(page, "URL OTA", COL_AMBER, 68, 252, on_ota_url);
     lv_obj_set_size(s_ota_url, 118, 40);
-    s_ota_stop = make_ota_btn(page, "STOP", COL_SEC, 0, 304, on_ota_stop);
+    s_ota_stop = make_ota_btn(page, "STOP", COL_SEC, -68, 304, on_ota_stop);
     lv_obj_set_size(s_ota_stop, 118, 40);
+    s_can_log_btn = make_ota_btn(page, "CAN LOG", COL_AMBER, 68, 304, on_can_log_toggle);
+    lv_obj_set_size(s_can_log_btn, 118, 40);
+
+    s_can_log_info = make_label(page, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(s_can_log_info, "TEMP SWC LOG (SD)");
+    lv_obj_align(s_can_log_info, LV_ALIGN_TOP_MID, 0, 350);
 
     s_ota_rtc_lbl = make_label(page, &lv_font_montserrat_12, COL_AMBER);
     lv_label_set_text(s_ota_rtc_lbl, "TIME NOT SYNCED");
-    lv_obj_align(s_ota_rtc_lbl, LV_ALIGN_TOP_MID, 0, 362);
+    lv_obj_align(s_ota_rtc_lbl, LV_ALIGN_TOP_MID, 0, 372);
 
     s_ota_rtc_val = make_label(page, &lv_font_montserrat_16, COL_AMBER);
     lv_label_set_text(s_ota_rtc_val, "----/--/-- --:--:--");
-    lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 380);
+    lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 390);
 }
 
 static void on_fun_toggle(lv_event_t *e)
@@ -2848,6 +2889,59 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
         }
     }
 
+    if (s_can_log_btn && s_can_log_info) {
+        koleos_can_log_status_t lg;
+        koleos_can_log_status(&lg);
+        if (lg.active) {
+            set_label_text(btn_label(s_can_log_btn), "STOP LOG");
+            set_border_color(s_can_log_btn, COL_RED);
+            set_text_color(btn_label(s_can_log_btn), COL_RED);
+            if (lv_obj_has_state(s_can_log_btn, LV_STATE_DISABLED)) {
+                lv_obj_clear_state(s_can_log_btn, LV_STATE_DISABLED);
+            }
+            if (lg.filename[0] != '\0') {
+                if (lg.dropped > 0u) {
+                    snprintf(buf, sizeof(buf), "REC %s %lu D%lu", lg.filename,
+                             (unsigned long)lg.frames, (unsigned long)lg.dropped);
+                } else {
+                    snprintf(buf, sizeof(buf), "REC %s %lu", lg.filename,
+                             (unsigned long)lg.frames);
+                }
+            } else {
+                snprintf(buf, sizeof(buf), "%s", lg.status[0] ? lg.status : "OPENING SD...");
+            }
+            set_label_text(s_can_log_info, buf);
+            set_text_color(s_can_log_info, COL_RED);
+        } else {
+            set_label_text(btn_label(s_can_log_btn), "CAN LOG");
+            if (ota->active) {
+                set_border_color(s_can_log_btn, COL_SEC);
+                set_text_color(btn_label(s_can_log_btn), COL_SEC);
+                if (!lv_obj_has_state(s_can_log_btn, LV_STATE_DISABLED)) {
+                    lv_obj_add_state(s_can_log_btn, LV_STATE_DISABLED);
+                }
+            } else {
+                set_border_color(s_can_log_btn, COL_AMBER);
+                set_text_color(btn_label(s_can_log_btn), COL_AMBER);
+                if (lv_obj_has_state(s_can_log_btn, LV_STATE_DISABLED)) {
+                    lv_obj_clear_state(s_can_log_btn, LV_STATE_DISABLED);
+                }
+            }
+            if (lg.err) {
+                set_label_text(s_can_log_info, lg.status[0] ? lg.status : "LOG ERR");
+                set_text_color(s_can_log_info, COL_RED);
+            } else if (lg.filename[0] != '\0') {
+                snprintf(buf, sizeof(buf), "SAVED %s (%lu)", lg.filename,
+                         (unsigned long)lg.frames);
+                set_label_text(s_can_log_info, buf);
+                set_text_color(s_can_log_info, COL_OK);
+            } else {
+                set_label_text(s_can_log_info, "TEMP SWC LOG (SD)");
+                set_text_color(s_can_log_info, COL_SEC);
+            }
+        }
+    }
+
     {
         bool rtc_ok = (rtc_time_str != NULL && rtc_time_str[0] != '\0');
         koleos_time_sync_state_t t_st =
@@ -3112,6 +3206,7 @@ void koleos_ui_init(void)
     build_p5(s_pages[6]); /* P7: OTA Update */
     build_p8(s_pages[7]); /* P8: Manual Shift Advisor */
     koleos_auto_page_init(&s_auto_page);
+    koleos_swc_init(&s_swc);
     for (int i = 0; i < KOLEOS_PAGE_COUNT; ++i) {
         s_dots[i] = lv_obj_create(s_root);
         lv_obj_set_size(s_dots[i], 8, 8);
@@ -3780,7 +3875,11 @@ static void build_p8(lv_obj_t *page)
 
     s_p8_band_lbl = make_label(page, &lv_font_montserrat_14, COL_SEC);
     lv_label_set_text(s_p8_band_lbl, "AUTO SHIFT ADVISOR");
-    lv_obj_align(s_p8_band_lbl, LV_ALIGN_TOP_MID, 0, 360);
+    lv_obj_align(s_p8_band_lbl, LV_ALIGN_TOP_MID, 0, 358);
+
+    s_p8_ref_lbl = make_label(page, &lv_font_montserrat_14, COL_SEC);
+    lv_label_set_text(s_p8_ref_lbl, "M5R 2.0L | JF016E");
+    lv_obj_align(s_p8_ref_lbl, LV_ALIGN_TOP_MID, 0, 380);
 }
 
 static void update_p8(const vehicle_telemetry_t *t, const koleos_shift_advice_t *adv, int rpm_i)
@@ -3882,20 +3981,70 @@ static void update_p8(const vehicle_telemetry_t *t, const koleos_shift_advice_t 
     lv_obj_invalidate(s_p8_banner);
 
     if (adv->hint != KOLEOS_SHIFT_NONE) {
-        if (adv->current_gear_num >= 7u) {
-            snprintf(buf, sizeof(buf), "TOP GEAR  |  DN %u", (unsigned)lroundf(adv->down_rpm));
+        const char *mode_tag = "ECO";
+        lv_color_t band_col = COL_SEC;
+        switch (adv->mode) {
+        case KOLEOS_SHIFT_MODE_CVT_PROT:
+            mode_tag = "CVT HOT";
+            band_col = COL_RED;
+            break;
+        case KOLEOS_SHIFT_MODE_ENG_BRAKE:
+            mode_tag = "ENG BRK";
+            band_col = COL_INFO;
+            break;
+        case KOLEOS_SHIFT_MODE_POWER:
+            mode_tag = "PWR";
+            band_col = COL_AMBER;
+            break;
+        case KOLEOS_SHIFT_MODE_NORM:
+            mode_tag = "NORM";
+            band_col = COL_SEC;
+            break;
+        case KOLEOS_SHIFT_MODE_ECO:
+        default:
+            mode_tag = "ECO";
+            band_col = COL_SEC;
+            break;
+        }
+        set_text_color(s_p8_band_lbl, band_col);
+
+        if (adv->mode == KOLEOS_SHIFT_MODE_CVT_PROT) {
+            snprintf(buf, sizeof(buf), "%s | UP %u", mode_tag, (unsigned)lroundf(adv->up_rpm));
+        } else if (adv->mode == KOLEOS_SHIFT_MODE_ENG_BRAKE) {
+            snprintf(buf, sizeof(buf), "%s | HOLD <= %u", mode_tag, (unsigned)lroundf(adv->up_rpm));
+        } else if (adv->current_gear_num >= 7u) {
+            snprintf(buf, sizeof(buf), "%s | TOP  DN %u", mode_tag, (unsigned)lroundf(adv->down_rpm));
         } else if (adv->current_gear_num == 1u) {
-            snprintf(buf, sizeof(buf), "UP %u  |  1ST GEAR", (unsigned)lroundf(adv->up_rpm));
+            snprintf(buf, sizeof(buf), "%s | UP %u  1ST", mode_tag, (unsigned)lroundf(adv->up_rpm));
         } else if (adv->current_gear_num >= 2u) {
-            snprintf(buf, sizeof(buf), "UP %u  |  DN %u",
+            snprintf(buf, sizeof(buf), "%s | UP %u  DN %u",
+                     mode_tag,
                      (unsigned)lroundf(adv->up_rpm), (unsigned)lroundf(adv->down_rpm));
         } else {
-            snprintf(buf, sizeof(buf), "UP %u RPM", (unsigned)lroundf(adv->up_rpm));
+            snprintf(buf, sizeof(buf), "%s | UP %u RPM", mode_tag, (unsigned)lroundf(adv->up_rpm));
         }
+        set_label_text(s_p8_band_lbl, buf);
+
+        if (adv->current_gear_num >= 7u) {
+            snprintf(buf, sizeof(buf), "REF %u+ km/h%s",
+                     (unsigned)adv->ref_spd_min_kmh,
+                     adv->tcc_locked_est ? "  TCC" : "");
+        } else if (adv->current_gear_num >= 1u) {
+            snprintf(buf, sizeof(buf), "REF %u-%u km/h%s",
+                     (unsigned)adv->ref_spd_min_kmh,
+                     (unsigned)adv->ref_spd_max_kmh,
+                     adv->tcc_locked_est ? "  TCC" : "");
+        } else {
+            snprintf(buf, sizeof(buf), adv->tcc_locked_est ? "TCC LOCKED" : "TCC SLIP");
+        }
+        set_text_color(s_p8_ref_lbl, adv->tcc_locked_est ? COL_OK : COL_SEC);
+        set_label_text(s_p8_ref_lbl, buf);
     } else {
-        snprintf(buf, sizeof(buf), "AUTO SHIFT ADVISOR");
+        set_text_color(s_p8_band_lbl, COL_SEC);
+        set_label_text(s_p8_band_lbl, "AUTO SHIFT ADVISOR");
+        set_text_color(s_p8_ref_lbl, COL_SEC);
+        set_label_text(s_p8_ref_lbl, "M5R 2.0L | JF016E");
     }
-    set_label_text(s_p8_band_lbl, buf);
 }
 
 void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
@@ -3926,15 +4075,31 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
     {
         bool ota_busy = (ota != NULL && (ota->active || ota->wifi_on));
+        bool boot_ok = atomic_load(&s_boot_done);
+        uint32_t tick_ms = lv_tick_get();
         int auto_pg = koleos_auto_page_step(&s_auto_page, t, fsm->show_summary, ota_busy,
-                                            atomic_load(&s_boot_done), lv_tick_get());
+                                            boot_ok, tick_ms);
         if (auto_pg >= 0 && auto_pg != s_page) {
             show_page(auto_pg);
+        }
+        koleos_swc_action_t swc_act = koleos_swc_step(
+            &s_swc, t, !boot_ok || ota_busy || fsm->show_summary, tick_ms);
+        if (swc_act == KOLEOS_SWC_NEXT_PAGE) {
+            show_page((s_page + 1) % KOLEOS_PAGE_COUNT);
+            koleos_board_play_shift_beep();
+        } else if (swc_act == KOLEOS_SWC_PREV_PAGE) {
+            show_page((s_page + KOLEOS_PAGE_COUNT - 1) % KOLEOS_PAGE_COUNT);
+            koleos_board_play_shift_beep();
+        } else if (swc_act == KOLEOS_SWC_HOME_P1) {
+            if (s_page != 0) {
+                show_page(0);
+            }
+            koleos_board_play_shift_beep();
         }
     }
 
     float rpm = t->rpm.valid ? t->rpm.value : 0.0f;
-    float spd = t->speed_kmh.valid ? t->speed_kmh.value : 0.0f;
+    float spd = t->speed_kmh.valid ? (t->speed_kmh.value + 3.0f) : 0.0f;
     s_disp_rpm = damp(s_disp_rpm, rpm);
     s_disp_speed = damp_speed(s_disp_speed, spd);
     if (t->coolant_c.valid) {
@@ -3959,14 +4124,14 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         const char *mode_name = koleos_p1_status_label(t);
 #if CONFIG_KOLEOS_DEMO_MODE
         set_label_text(s_status, mode_name);
-        set_text_color(s_status, COL_AMBER);
+        set_text_color(s_status, s_theme.accent);
 #else
         if (!snap->can_alive) {
             set_label_text(s_status, "NO LINK");
             set_text_color(s_status, COL_RED);
         } else {
             set_label_text(s_status, mode_name);
-            set_text_color(s_status, COL_OK);
+            set_text_color(s_status, s_theme.accent);
         }
 #endif
 
@@ -4163,7 +4328,9 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         koleos_shift_advice_t adv;
         koleos_eval_shift(t, s_p8_shift_hint, &adv);
         if (adv.hint != s_p8_shift_hint) {
-            if (adv.hint == KOLEOS_SHIFT_UP || adv.hint == KOLEOS_SHIFT_DOWN) {
+            if (adv.hint == KOLEOS_SHIFT_UP ||
+                adv.hint == KOLEOS_SHIFT_UP_URGENT ||
+                adv.hint == KOLEOS_SHIFT_DOWN) {
                 koleos_board_play_shift_beep();
             }
         }
@@ -4280,6 +4447,12 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             set_label_text(s_cvt_line, "CVT --°C");
             set_text_color(s_cvt_line, COL_OK);
         }
+        if (t->speed_kmh.valid && isfinite(t->speed_kmh.value)) {
+            snprintf(buf, sizeof(buf), "%d km/h", (int)(t->speed_kmh.value + 3.0f + 0.5f));
+            set_label_text(s_cvt_spd_line, buf);
+        } else {
+            set_label_text(s_cvt_spd_line, "SPD --");
+        }
     }
 
     if (fsm->show_summary) {
@@ -4308,10 +4481,13 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
 
     if (!t->speed_kmh.valid || !isfinite(t->speed_kmh.value)) {
         s_overspeed_active = false;
-    } else if (!s_overspeed_active && t->speed_kmh.value > OVERSPEED_ON_KMH) {
-        s_overspeed_active = true;
-    } else if (s_overspeed_active && t->speed_kmh.value < OVERSPEED_OFF_KMH) {
-        s_overspeed_active = false;
+    } else {
+        float disp_spd = t->speed_kmh.value + 3.0f;
+        if (!s_overspeed_active && disp_spd > OVERSPEED_ON_KMH) {
+            s_overspeed_active = true;
+        } else if (s_overspeed_active && disp_spd < OVERSPEED_OFF_KMH) {
+            s_overspeed_active = false;
+        }
     }
     bool show_overspeed = s_overspeed_active && atomic_load(&s_boot_done) &&
                           !fsm->show_summary && !fsm->fade_active &&

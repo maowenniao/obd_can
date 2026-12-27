@@ -113,6 +113,9 @@ koleos_sd_status_t koleos_board_stream_sd_file(const char *name,
                                                bool (*send_cb)(const uint8_t *buf, size_t len, void *ctx),
                                                void *ctx);
 koleos_sd_status_t koleos_board_delete_sd_file(const char *name);
+/* Temporary SWC CAN capture helpers: hold s_sd_mux while the CSV stays open. */
+bool koleos_board_open_can_log(FILE **out_f, char *out_name, size_t out_name_len);
+void koleos_board_close_can_log(FILE *f);
 
 bool koleos_board_lock(void);
 void koleos_board_unlock(void);

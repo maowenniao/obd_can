@@ -453,8 +453,15 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
             !extract_bits(data, dlc, 1, 0, 6, &dim_raw)) {
             return false;
         }
+        /* Real-car cluster swaps S1 (ECO) and S4 (DYNAMIC) raw trigger values. */
         t->cluster_skin_valid = true;
-        t->cluster_skin = (koleos_cluster_skin_t)(skin_raw & 0x03u);
+        switch (skin_raw & 0x03u) {
+        case 0u: t->cluster_skin = KOLEOS_SKIN_DYNAMIC; break;
+        case 1u: t->cluster_skin = KOLEOS_SKIN_COMFORT; break;
+        case 2u: t->cluster_skin = KOLEOS_SKIN_NORMAL;  break;
+        case 3u: t->cluster_skin = KOLEOS_SKIN_ECO;     break;
+        default: t->cluster_skin = KOLEOS_SKIN_COMFORT; break;
+        }
         t->passive_skin_status_us = now;
         {
             float pct = (float)dim_raw * 5.0f;
@@ -574,7 +581,13 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         if (skin_req >= 1u && skin_req <= 4u &&
             !passive_fresh(t, t->passive_skin_status_us)) {
             t->cluster_skin_valid = true;
-            t->cluster_skin = (koleos_cluster_skin_t)(skin_req - 1u);
+            switch ((skin_req - 1u) & 0x03u) {
+            case 0u: t->cluster_skin = KOLEOS_SKIN_DYNAMIC; break;
+            case 1u: t->cluster_skin = KOLEOS_SKIN_COMFORT; break;
+            case 2u: t->cluster_skin = KOLEOS_SKIN_NORMAL;  break;
+            case 3u: t->cluster_skin = KOLEOS_SKIN_ECO;     break;
+            default: t->cluster_skin = KOLEOS_SKIN_COMFORT; break;
+            }
         }
         if (!passive_fresh(t, t->passive_dimmer_status_us)) {
             float pct = (float)dim_req * 5.0f;
@@ -611,6 +624,14 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
     }
 
     default:
+#if KOLEOS_SWC_CAN_ID != 0u
+        if (id == KOLEOS_SWC_CAN_ID && dlc > KOLEOS_SWC_BYTE) {
+            t->swc_valid = true;
+            t->swc_plus = ((data[KOLEOS_SWC_BYTE] & KOLEOS_SWC_PLUS_MASK) != 0u);
+            t->swc_minus = ((data[KOLEOS_SWC_BYTE] & KOLEOS_SWC_MINUS_MASK) != 0u);
+            return true;
+        }
+#endif
         return false;
     }
 }
@@ -1057,6 +1078,46 @@ bool koleos_gear_is_manual(koleos_gear_t gear)
            (gear >= KOLEOS_GEAR_M1 && gear <= KOLEOS_GEAR_M8);
 }
 
+typedef struct {
+    uint8_t up_min_kmh;
+    uint8_t up_max_kmh;
+    uint8_t cruise_min_kmh;
+    uint8_t cruise_max_kmh;
+} koleos_m_gear_ref_t;
+
+/* Renault Koleos II 2.0L (M5R 110kW/6000rpm, 200Nm/4400rpm) + Jatco JF016E
+ * simulated 7-speed CVT manual (M) mode reference table. */
+static const koleos_m_gear_ref_t k_m_gear_ref[7] = {
+    { 15u, 20u,  0u,  20u }, /* M1: steep climb / mud / snow */
+    { 25u, 35u, 15u,  35u }, /* M2: traffic / garage climb / hairpins */
+    { 40u, 50u, 30u,  50u }, /* M3: urban main / light downhill engine brake */
+    { 55u, 65u, 45u,  65u }, /* M4: urban expressway */
+    { 70u, 80u, 60u,  80u }, /* M5: provincial / suburban cruise */
+    { 85u, 95u, 75u,  95u }, /* M6: ring road / steady highway */
+    {  0u,  0u, 90u, 250u }, /* M7: highway eco cruise (100km/h ~1800-1900rpm) */
+};
+
+static uint8_t suggest_down_gear(uint8_t gnum, float spd, bool is_power, bool severe_lug)
+{
+    if (gnum < 2u) {
+        return 0u;
+    }
+    if (!severe_lug) {
+        return (uint8_t)(gnum - 1u);
+    }
+    uint8_t min_g = (is_power && spd >= 20.0f) ? 2u : 1u;
+    uint8_t floor_g = (gnum > 2u) ? (uint8_t)(gnum - 2u) : min_g;
+    if (floor_g < min_g) {
+        floor_g = min_g;
+    }
+    for (int g = (int)gnum - 1; g >= (int)floor_g; g--) {
+        if (spd >= (float)k_m_gear_ref[g - 1].cruise_min_kmh) {
+            return (uint8_t)g;
+        }
+    }
+    return floor_g;
+}
+
 void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hint,
                        koleos_shift_advice_t *out)
 {
@@ -1065,6 +1126,7 @@ void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hi
     }
     memset(out, 0, sizeof(*out));
     out->hint = KOLEOS_SHIFT_NONE;
+    out->mode = KOLEOS_SHIFT_MODE_ECO;
 
     if (t == NULL || !t->gear_valid || !koleos_gear_is_manual(t->gear) ||
         !t->rpm.valid || !isfinite(t->rpm.value)) {
@@ -1077,7 +1139,21 @@ void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hi
     }
     out->current_gear_num = gnum;
 
-    float accel = (t->accel_pct.valid && isfinite(t->accel_pct.value)) ? t->accel_pct.value : 25.0f;
+    const koleos_m_gear_ref_t *ref = NULL;
+    if (gnum >= 1u && gnum <= 7u) {
+        ref = &k_m_gear_ref[gnum - 1u];
+        out->ref_spd_min_kmh = ref->cruise_min_kmh;
+        out->ref_spd_max_kmh = (gnum == 7u) ? 0u : ref->cruise_max_kmh;
+    }
+
+    bool spd_valid = t->speed_kmh.valid && isfinite(t->speed_kmh.value);
+    float spd = spd_valid ? t->speed_kmh.value : 0.0f;
+    out->tcc_locked_est = spd_valid && spd >= 25.0f;
+    out->cvt_overtemp = t->cvt_oil_c.valid && isfinite(t->cvt_oil_c.value) &&
+                        t->cvt_oil_c.value >= 110.0f;
+
+    bool accel_valid = t->accel_pct.valid && isfinite(t->accel_pct.value);
+    float accel = accel_valid ? t->accel_pct.value : 25.0f;
     if (accel < 0.0f) {
         accel = 0.0f;
     }
@@ -1085,23 +1161,49 @@ void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hi
         accel = 100.0f;
     }
 
-    /* Dynamic Koleos II 2.0L MR20DD shift points scaled by throttle demand. */
-    float up_rpm = (accel >= 70.0f) ? 5500.0f
-                 : (accel >= 35.0f) ? 4300.0f
-                                    : 3200.0f;
-    const float urgent_rpm = 5800.0f;
-    float down_rpm = (accel >= 65.0f && t->speed_kmh.valid && t->speed_kmh.value >= 20.0f)
-                   ? 2300.0f
-                   : 1350.0f;
+    /* Mode selection (priority: CVT high-temp -> engine braking -> power -> norm -> eco) */
+    bool eng_brake = accel_valid && accel <= 2.0f && spd_valid &&
+                     ((t->brake_valid && t->brake_pressed && spd >= 20.0f &&
+                       gnum >= 1u && gnum <= 4u) ||
+                      ((gnum == 2u || gnum == 3u) && spd >= 25.0f && spd <= 55.0f));
+
+    koleos_shift_mode_t mode;
+    float up_rpm;
+    float down_rpm;
+    const float urgent_rpm = 5900.0f; /* Ahead of TCU forced upshift at 6000-6200 rpm */
+
+    if (out->cvt_overtemp) {
+        mode = KOLEOS_SHIFT_MODE_CVT_PROT;
+        up_rpm = (accel < 35.0f) ? 2250.0f : 2500.0f;
+        down_rpm = 1200.0f;
+    } else if (eng_brake) {
+        mode = KOLEOS_SHIFT_MODE_ENG_BRAKE;
+        up_rpm = 4500.0f; /* Hold gear up to 4500 rpm during downhill braking */
+        down_rpm = 1200.0f;
+    } else if (accel >= 65.0f) {
+        mode = KOLEOS_SHIFT_MODE_POWER;
+        up_rpm = (accel >= 85.0f) ? 5200.0f : 4600.0f; /* 4500-5500 rpm power band */
+        down_rpm = (spd_valid && spd >= 20.0f) ? 3200.0f : 1200.0f;
+    } else if (accel >= 35.0f) {
+        mode = KOLEOS_SHIFT_MODE_NORM;
+        up_rpm = 2800.0f;
+        down_rpm = 1250.0f;
+    } else {
+        mode = KOLEOS_SHIFT_MODE_ECO;
+        up_rpm = 2250.0f; /* 2000-2300 rpm daily eco upshift */
+        down_rpm = 1200.0f; /* Just above TCU auto-downshift at 1100-1200 rpm */
+    }
+
+    out->mode = mode;
     out->up_rpm = up_rpm;
     out->down_rpm = down_rpm;
 
     float rpm = t->rpm.value;
     bool can_up = (gnum == 0u || gnum < 7u);
     bool can_down = (gnum >= 2u);
-    float spd = (t->speed_kmh.valid && isfinite(t->speed_kmh.value)) ? t->speed_kmh.value : 0.0f;
     float min_down_spd = (prev_hint == KOLEOS_SHIFT_DOWN) ? 8.0f : 10.0f;
 
+    /* 1. Redline protection just ahead of TCU forced upshift (6000-6200 rpm) */
     if (can_up && (rpm >= urgent_rpm ||
                    (prev_hint == KOLEOS_SHIFT_UP_URGENT && rpm >= (urgent_rpm - 250.0f)))) {
         out->hint = KOLEOS_SHIFT_UP_URGENT;
@@ -1109,19 +1211,46 @@ void koleos_eval_shift(const vehicle_telemetry_t *t, koleos_shift_hint_t prev_hi
         return;
     }
 
-    if (can_up && (rpm >= up_rpm ||
-                   (prev_hint == KOLEOS_SHIFT_UP && rpm >= (up_rpm - 250.0f)))) {
+    /* 2. Upshift by RPM threshold or ECO/CVT-protection speed upper boundary */
+    bool rpm_up_hit = (rpm >= up_rpm ||
+                       (prev_hint == KOLEOS_SHIFT_UP && rpm >= (up_rpm - 250.0f)));
+    bool spd_up_hit = false;
+    if (spd_valid && ref != NULL && gnum < 7u &&
+        (mode == KOLEOS_SHIFT_MODE_ECO || mode == KOLEOS_SHIFT_MODE_CVT_PROT)) {
+        float spd_trig = (float)ref->up_max_kmh;
+        spd_up_hit = (spd >= spd_trig && rpm >= 1950.0f) ||
+                     (prev_hint == KOLEOS_SHIFT_UP && spd >= (spd_trig - 3.0f) && rpm >= 1750.0f);
+    }
+    if (can_up && (rpm_up_hit || spd_up_hit)) {
         out->hint = KOLEOS_SHIFT_UP;
         out->target_gear_num = (gnum >= 1u && gnum < 7u) ? (uint8_t)(gnum + 1u) : 0u;
         return;
     }
 
-    if (can_down && t->speed_kmh.valid && spd >= min_down_spd && rpm < (up_rpm - 400.0f) &&
-        (rpm < down_rpm ||
-         (prev_hint == KOLEOS_SHIFT_DOWN && rpm < (down_rpm + 220.0f)))) {
-        out->hint = KOLEOS_SHIFT_DOWN;
-        out->target_gear_num = (uint8_t)(gnum - 1u);
-        return;
+    /* 3. Downshift: anti-stall (<1200 rpm), power overtake (<3200 rpm), or anti-lug speed */
+    if (can_down && spd_valid && spd >= min_down_spd && rpm < (up_rpm - 400.0f)) {
+        bool low_rpm_hit = (rpm < down_rpm ||
+                            (prev_hint == KOLEOS_SHIFT_DOWN && rpm < (down_rpm + 200.0f)));
+        /* Avoid forcing a harsh power downshift into M1 at >=20 km/h */
+        if (mode == KOLEOS_SHIFT_MODE_POWER && gnum == 2u && spd >= 20.0f && rpm >= 1400.0f) {
+            low_rpm_hit = false;
+        }
+        bool anti_lug_hit = false;
+        bool severe_lug = false;
+        if (ref != NULL && gnum >= 3u && mode != KOLEOS_SHIFT_MODE_CVT_PROT) {
+            float lug_margin = (prev_hint == KOLEOS_SHIFT_DOWN) ? 2.0f : 5.0f;
+            if (spd < (float)ref->cruise_min_kmh - lug_margin) {
+                anti_lug_hit = true;
+                severe_lug = (spd < (float)ref->cruise_min_kmh - 12.0f);
+            }
+        }
+        if (low_rpm_hit || anti_lug_hit) {
+            out->hint = KOLEOS_SHIFT_DOWN;
+            out->target_gear_num = suggest_down_gear(gnum, spd,
+                                                     mode == KOLEOS_SHIFT_MODE_POWER,
+                                                     severe_lug);
+            return;
+        }
     }
 
     out->hint = KOLEOS_SHIFT_HOLD;
@@ -1144,6 +1273,9 @@ int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *
 
     int target_page = -1;
     bool is_manual = t->gear_valid && koleos_gear_is_manual(t->gear);
+    bool dm_ok = t->drive_mode_valid &&
+                 (uint32_t)t->drive_mode >= (uint32_t)KOLEOS_DRIVE_MODE_ECO &&
+                 (uint32_t)t->drive_mode <= (uint32_t)KOLEOS_DRIVE_MODE_PERSO;
     bool rpm_ok = t->rpm.valid && isfinite(t->rpm.value);
     bool eng_running = rpm_ok && t->rpm.value >= 350.0f;
 
@@ -1151,17 +1283,33 @@ int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *
     if (!state->initialized) {
         state->initialized = true;
         state->prev_manual = is_manual;
+        state->prev_drive_mode_valid = dm_ok;
+        state->prev_drive_mode = dm_ok ? (uint8_t)t->drive_mode : 0u;
         if (is_manual) {
             target_page = 7;
         }
-    } else if (is_manual && !state->prev_manual) {
-        state->prev_manual = true;
-        state->auto_p6_active = false;
-        target_page = 7;
-    } else if (!is_manual && state->prev_manual) {
-        state->prev_manual = false;
-        if (t->gear_valid && t->gear == KOLEOS_GEAR_D) {
-            target_page = 0;
+    } else {
+        if (is_manual && !state->prev_manual) {
+            state->prev_manual = true;
+            state->auto_p6_active = false;
+            target_page = 7;
+        } else if (!is_manual && state->prev_manual) {
+            state->prev_manual = false;
+            if (t->gear_valid && t->gear == KOLEOS_GEAR_D) {
+                target_page = 0;
+            }
+        }
+
+        /* 1b. Drive mode change -> jump back to P1 (index 0) to display active mode theme */
+        if (dm_ok) {
+            if (!state->prev_drive_mode_valid) {
+                state->prev_drive_mode_valid = true;
+                state->prev_drive_mode = (uint8_t)t->drive_mode;
+            } else if ((uint8_t)t->drive_mode != state->prev_drive_mode) {
+                state->prev_drive_mode = (uint8_t)t->drive_mode;
+                state->auto_p6_active = false;
+                target_page = 0;
+            }
         }
     }
 
@@ -1200,4 +1348,66 @@ int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *
     state->prev_summary = in_summary;
 
     return target_page;
+}
+
+void koleos_swc_init(koleos_swc_state_t *state)
+{
+    if (state != NULL) {
+        memset(state, 0, sizeof(*state));
+    }
+}
+
+koleos_swc_action_t koleos_swc_step(koleos_swc_state_t *state, const vehicle_telemetry_t *t,
+                                    bool blocked, uint32_t now_ms)
+{
+    if (state == NULL || t == NULL || blocked || !t->swc_valid) {
+        if (state != NULL && (blocked || t == NULL || !t->swc_valid)) {
+            state->pending_btn = 0u;
+            state->stable_btn = 0u;
+            state->long_fired = false;
+            state->pending_since_ms = now_ms;
+            state->press_since_ms = now_ms;
+        }
+        return KOLEOS_SWC_NONE;
+    }
+
+    uint8_t raw = 0u;
+    if (t->swc_plus && !t->swc_minus) {
+        raw = 1u;
+    } else if (t->swc_minus && !t->swc_plus) {
+        raw = 2u;
+    }
+
+    if (!state->initialized) {
+        state->initialized = true;
+        state->pending_btn = raw;
+        state->stable_btn = raw;
+        state->pending_since_ms = now_ms;
+        state->press_since_ms = now_ms;
+        state->long_fired = (raw != 0u); /* ignore button already held at boot */
+        return KOLEOS_SWC_NONE;
+    }
+
+    if (raw != state->pending_btn) {
+        state->pending_btn = raw;
+        state->pending_since_ms = now_ms;
+    } else if (raw != state->stable_btn &&
+               (now_ms - state->pending_since_ms) >= KOLEOS_SWC_DEBOUNCE_MS) {
+        uint8_t prev = state->stable_btn;
+        state->stable_btn = raw;
+        if (raw != 0u) {
+            state->press_since_ms = now_ms;
+            state->long_fired = false;
+        } else if (prev != 0u && !state->long_fired) {
+            return (prev == 1u) ? KOLEOS_SWC_NEXT_PAGE : KOLEOS_SWC_PREV_PAGE;
+        }
+    }
+
+    if (state->stable_btn != 0u && !state->long_fired &&
+        (now_ms - state->press_since_ms) >= KOLEOS_SWC_LONG_MS) {
+        state->long_fired = true;
+        return KOLEOS_SWC_HOME_P1;
+    }
+
+    return KOLEOS_SWC_NONE;
 }

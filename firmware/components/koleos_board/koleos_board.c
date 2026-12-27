@@ -811,6 +811,98 @@ cleanup:
 #endif
 }
 
+bool koleos_board_open_can_log(FILE **out_f, char *out_name, size_t out_name_len)
+{
+    if (out_f != NULL) {
+        *out_f = NULL;
+    }
+    if (out_name != NULL && out_name_len > 0) {
+        out_name[0] = '\0';
+    }
+    if (out_f == NULL) {
+        return false;
+    }
+#ifdef BSP_SD_MOUNT_POINT
+    if (s_sd_mux == NULL) {
+        return false;
+    }
+    if (xSemaphoreTake(s_sd_mux, pdMS_TO_TICKS(1500)) != pdTRUE) {
+        ESP_LOGW(TAG, "SD mutex timeout; cannot open CAN log");
+        return false;
+    }
+    if (bsp_sdcard_mount() != ESP_OK) {
+        atomic_store(&s_sd_detected, false);
+        xSemaphoreGive(s_sd_mux);
+        return false;
+    }
+    atomic_store(&s_sd_detected, true);
+
+    char name[24] = {0};
+    char path[96] = {0};
+    bool found = false;
+    for (unsigned idx = 1u; idx <= 999u; ++idx) {
+        struct stat st;
+        snprintf(name, sizeof(name), "SWC%03u.CSV", idx);
+        if (!sd_join_path(BSP_SD_MOUNT_POINT, name, path, sizeof(path))) {
+            continue;
+        }
+        if (stat(path, &st) != 0) {
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        (void)bsp_sdcard_unmount();
+        xSemaphoreGive(s_sd_mux);
+        return false;
+    }
+
+    FILE *f = fopen(path, "wb");
+    if (f == NULL) {
+        ESP_LOGW(TAG, "Failed to open %s", path);
+        (void)bsp_sdcard_unmount();
+        xSemaphoreGive(s_sd_mux);
+        return false;
+    }
+
+    char dt[32] = {0};
+    if (!koleos_board_get_datetime_str(dt, sizeof(dt))) {
+        snprintf(dt, sizeof(dt), "unknown");
+    }
+    (void)fprintf(f, "# koleos_can_log v2 (swc_temp, RX only)\n");
+    (void)fprintf(f, "# datetime: %s\n", dt);
+    (void)fputs("t_ms,dir,id,dlc,data\n", f);
+    (void)fflush(f);
+
+    if (out_name != NULL && out_name_len > 0) {
+        snprintf(out_name, out_name_len, "%s", name);
+    }
+    *out_f = f;
+    ESP_LOGI(TAG, "Temporary CAN log started: %s", name);
+    /* Keep s_sd_mux held until koleos_board_close_can_log(). */
+    return true;
+#else
+    return false;
+#endif
+}
+
+void koleos_board_close_can_log(FILE *f)
+{
+#ifdef BSP_SD_MOUNT_POINT
+    if (f != NULL) {
+        (void)fflush(f);
+        (void)fclose(f);
+    }
+    (void)bsp_sdcard_unmount();
+    if (s_sd_mux != NULL) {
+        xSemaphoreGive(s_sd_mux);
+    }
+    ESP_LOGI(TAG, "Temporary CAN log closed");
+#else
+    (void)f;
+#endif
+}
+
 void koleos_board_free_boot_anim(koleos_boot_anim_t *anim)
 {
     if (anim == NULL) {

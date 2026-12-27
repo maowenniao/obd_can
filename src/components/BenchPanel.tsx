@@ -114,6 +114,8 @@ export interface ManualState {
   turnRightOn: boolean;
   cruiseMode: 0 | 1 | 2;
   startStopOff: boolean;
+  swcPlus: boolean;
+  swcMinus: boolean;
 }
 
 export interface FrameLogEntry {
@@ -138,7 +140,7 @@ const PASSIVE_PRESETS: { id: number; label: string; hex: string }[] = [
   { id: KOLEOS_ID_CVT_OIL, label: '0x3A8 CVT Oil (112°C)', hex: '98 00 00 00 00 00 00 00' },
   { id: KOLEOS_ID_FUEL, label: '0x44E Fuel 42L + Night', hex: '00 00 00 00 2A 02 00' },
   { id: KOLEOS_ID_DRIVE_MODE, label: '0x45A DriveMode NEUTRAL (0x3B)', hex: '00 00 3B 00 00' },
-  { id: KOLEOS_ID_CLUSTER_R4, label: '0x2BE Skin DYNAMIC + Dim 75%', hex: 'C0 3C 00' },
+  { id: KOLEOS_ID_CLUSTER_R4, label: '0x2BE Skin DYNAMIC + Dim 75%', hex: '00 3C 00' },
   { id: KOLEOS_ID_USER_PREF_R2, label: '0x503 SkinReq COMFORT + Dim 40%', hex: '20 00 00 00 00 08 00' },
   { id: KOLEOS_ID_MM_MMI_R1, label: '0x529 Ambi #5 Gold + Int 70%', hex: '00 00 00 2B 80' },
   { id: KOLEOS_ID_BCM_STATUS_R1, label: '0x459 BCM DayNightSynth = NIGHT', hex: '00 00 00 00 00 00 00 40' },
@@ -971,6 +973,38 @@ export function BenchPanel({
                     }`}
                   >
                     {manual.startStopOff ? 'A-Stop OFF' : 'A-Stop ON'}
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onPointerDown={() => onManualChange({ swcMinus: true })}
+                    onPointerUp={() => window.setTimeout(() => onManualChange({ swcMinus: false }), 120)}
+                    onPointerLeave={() => onManualChange({ swcMinus: false })}
+                    onPointerCancel={() => onManualChange({ swcMinus: false })}
+                    className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer select-none ${
+                      manual.swcMinus
+                        ? 'bg-[#38BDF8]/25 text-[#38BDF8] ring-[#38BDF8]/60'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                    title="Short press: previous page · Long press (>=500ms): home P1"
+                  >
+                    SWC − 上一页
+                  </button>
+                  <button
+                    type="button"
+                    onPointerDown={() => onManualChange({ swcPlus: true })}
+                    onPointerUp={() => window.setTimeout(() => onManualChange({ swcPlus: false }), 120)}
+                    onPointerLeave={() => onManualChange({ swcPlus: false })}
+                    onPointerCancel={() => onManualChange({ swcPlus: false })}
+                    className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-semibold ring-1 transition cursor-pointer select-none ${
+                      manual.swcPlus
+                        ? 'bg-[#18D97A]/25 text-[#18D97A] ring-[#18D97A]/60'
+                        : 'bg-white/5 text-[#8E9299] ring-white/10 hover:text-white'
+                    }`}
+                    title="Short press: next page · Long press (>=500ms): home P1"
+                  >
+                    SWC + 下一页
                   </button>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

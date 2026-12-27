@@ -99,6 +99,24 @@ extern "C" {
 #define KOLEOS_FUEL_INJ_GAP_US     5000000ull
 #define KOLEOS_FUEL_INJ_LSB_TO_LPH 0.288f
 
+/* Steering-wheel cruise/limiter +/- button passive CAN mapping (read-only).
+ * CAN005.CSV only logged the master switch (0x412 B3) and did not press +/-;
+ * keep KOLEOS_SWC_CAN_ID = 0x000u until verified by a real-car +/- capture. */
+#ifndef KOLEOS_SWC_CAN_ID
+#define KOLEOS_SWC_CAN_ID      0x000u
+#endif
+#ifndef KOLEOS_SWC_BYTE
+#define KOLEOS_SWC_BYTE        0u
+#endif
+#ifndef KOLEOS_SWC_PLUS_MASK
+#define KOLEOS_SWC_PLUS_MASK   0x00u
+#endif
+#ifndef KOLEOS_SWC_MINUS_MASK
+#define KOLEOS_SWC_MINUS_MASK  0x00u
+#endif
+#define KOLEOS_SWC_DEBOUNCE_MS 100u
+#define KOLEOS_SWC_LONG_MS     500u
+
 typedef enum {
     KOLEOS_GEAR_P = 0,
     KOLEOS_GEAR_R = 1,
@@ -241,6 +259,11 @@ typedef struct {
     bool drive_mode_valid;
     koleos_drive_mode_t drive_mode;
 
+    /* Steering-wheel cruise/limiter +/- button raw states (read-only broadcast) */
+    bool swc_valid;
+    bool swc_plus;
+    bool swc_minus;
+
     koleos_tire_t tire[KOLEOS_TIRE_COUNT];
     koleos_tpms_slot_t tpms_slot[KOLEOS_TPMS_SLOT_COUNT];
     bool tpms_state_valid;
@@ -340,10 +363,23 @@ typedef enum {
     KOLEOS_SHIFT_DOWN = 4
 } koleos_shift_hint_t;
 
+typedef enum {
+    KOLEOS_SHIFT_MODE_ECO = 0,       /* Daily smooth/eco: 2000-2300 rpm upshift */
+    KOLEOS_SHIFT_MODE_NORM = 1,      /* Moderate accel: ~2800 rpm upshift */
+    KOLEOS_SHIFT_MODE_POWER = 2,     /* Overtake/WOT (>=65% pedal): 4500-5500 up, 3200 down */
+    KOLEOS_SHIFT_MODE_ENG_BRAKE = 3, /* Downhill engine braking: hold up to 4500 rpm */
+    KOLEOS_SHIFT_MODE_CVT_PROT = 4   /* CVT oil >=110 C protection: early upshift <=2500 rpm */
+} koleos_shift_mode_t;
+
 typedef struct {
     koleos_shift_hint_t hint;
+    koleos_shift_mode_t mode;
     uint8_t current_gear_num; /* 1..8 when M1..M8, 0 otherwise */
     uint8_t target_gear_num;  /* Suggested target gear 1..7, 0 if N/A */
+    uint8_t ref_spd_min_kmh;  /* Cruise/reference speed low end for current gear */
+    uint8_t ref_spd_max_kmh;  /* Reference speed high end for current gear (0 = top gear 90+) */
+    bool cvt_overtemp;        /* True when CVT oil temp >= 110 C */
+    bool tcc_locked_est;      /* Estimated JF016E TCC lock-up (true when speed >= 25 km/h) */
     float up_rpm;
     float down_rpm;
 } koleos_shift_advice_t;
@@ -351,6 +387,8 @@ typedef struct {
 typedef struct {
     bool initialized;
     bool prev_manual;
+    bool prev_drive_mode_valid;
+    uint8_t prev_drive_mode;
     bool saw_engine_running;
     bool auto_p6_active;
     uint32_t engine_off_since_ms;
@@ -364,6 +402,26 @@ void koleos_auto_page_init(koleos_auto_page_t *state);
 int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *t,
                           bool in_summary, bool ota_active, bool boot_done,
                           uint32_t now_ms);
+
+typedef enum {
+    KOLEOS_SWC_NONE = 0,
+    KOLEOS_SWC_NEXT_PAGE = 1,
+    KOLEOS_SWC_PREV_PAGE = 2,
+    KOLEOS_SWC_HOME_P1 = 3
+} koleos_swc_action_t;
+
+typedef struct {
+    bool initialized;
+    uint8_t pending_btn;       /* 0=none, 1=plus, 2=minus */
+    uint8_t stable_btn;
+    uint32_t pending_since_ms;
+    uint32_t press_since_ms;
+    bool long_fired;
+} koleos_swc_state_t;
+
+void koleos_swc_init(koleos_swc_state_t *state);
+koleos_swc_action_t koleos_swc_step(koleos_swc_state_t *state, const vehicle_telemetry_t *t,
+                                    bool blocked, uint32_t now_ms);
 
 #ifdef __cplusplus
 }
