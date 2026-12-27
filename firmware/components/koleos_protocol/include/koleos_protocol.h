@@ -100,8 +100,11 @@ extern "C" {
 #define KOLEOS_FUEL_INJ_LSB_TO_LPH 0.288f
 
 /* Steering-wheel cruise/limiter +/- button passive CAN mapping (read-only).
- * CAN005.CSV only logged the master switch (0x412 B3) and did not press +/-;
- * keep KOLEOS_SWC_CAN_ID = 0x000u until verified by a real-car +/- capture. */
+ * Real-car SWC003.CSV verified:
+ *   0x412 B3 = 0x08 OFF, 0x28 Limiter standby, 0x18 Limiter active, 0x58 Cruise standby.
+ *   0x412 B2 = Set speed in km/h (0xFE/0xFF = none); + steps up (e.g. 1E->20->22),
+ *              - steps down (e.g. 22->20->1E).
+ * Optional raw bit-mask fallback stays disabled unless KOLEOS_SWC_CAN_ID != 0x000u. */
 #ifndef KOLEOS_SWC_CAN_ID
 #define KOLEOS_SWC_CAN_ID      0x000u
 #endif
@@ -259,10 +262,22 @@ typedef struct {
     bool drive_mode_valid;
     koleos_drive_mode_t drive_mode;
 
-    /* Steering-wheel cruise/limiter +/- button raw states (read-only broadcast) */
+    /* Steering-wheel cruise/limiter +/-:
+     * - SWC003.CSV verified 0x412 B2 set-speed delta -> swc_next_seq / swc_prev_seq
+     * - Optional raw button state for bench/direct button mapping -> swc_plus/swc_minus */
     bool swc_valid;
     bool swc_plus;
     bool swc_minus;
+    bool swc_set_valid;
+    uint8_t swc_set_kmh;
+    uint32_t swc_next_seq;
+    uint32_t swc_prev_seq;
+
+    /* SWC003.CSV + CAN005.CSV verified 0x459 B2 ECO indicator flag (0x10=ON, 0x20=OFF):
+     * re-pressing physical ECO button while already in ECO emits a 1.0 s 0x10->0x20->0x10 pulse. */
+    bool eco_btn_flag_valid;
+    bool eco_btn_flag_on;
+    uint32_t eco_btn_pulse_seq;
 
     koleos_tire_t tire[KOLEOS_TIRE_COUNT];
     koleos_tpms_slot_t tpms_slot[KOLEOS_TPMS_SLOT_COUNT];
@@ -389,6 +404,8 @@ typedef struct {
     bool prev_manual;
     bool prev_drive_mode_valid;
     uint8_t prev_drive_mode;
+    bool prev_eco_pulse_valid;
+    uint32_t prev_eco_pulse_seq;
     bool saw_engine_running;
     bool auto_p6_active;
     uint32_t engine_off_since_ms;
@@ -412,6 +429,9 @@ typedef enum {
 
 typedef struct {
     bool initialized;
+    bool seq_initialized;
+    uint32_t last_next_seq;
+    uint32_t last_prev_seq;
     uint8_t pending_btn;       /* 0=none, 1=plus, 2=minus */
     uint8_t stable_btn;
     uint32_t pending_since_ms;

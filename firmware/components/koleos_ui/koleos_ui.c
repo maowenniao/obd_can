@@ -363,6 +363,14 @@ static float damp_speed(float cur, float tgt)
     return cur + (tgt - cur) * 0.32f;
 }
 
+static float display_speed_kmh(float raw_kmh)
+{
+    if (!isfinite(raw_kmh) || raw_kmh < 0.5f) {
+        return 0.0f;
+    }
+    return raw_kmh + 3.0f;
+}
+
 static lv_obj_t *btn_label(lv_obj_t *btn)
 {
     return btn ? lv_obj_get_child(btn, 0) : NULL;
@@ -4099,7 +4107,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     }
 
     float rpm = t->rpm.valid ? t->rpm.value : 0.0f;
-    float spd = t->speed_kmh.valid ? (t->speed_kmh.value + 3.0f) : 0.0f;
+    float spd = t->speed_kmh.valid ? display_speed_kmh(t->speed_kmh.value) : 0.0f;
     s_disp_rpm = damp(s_disp_rpm, rpm);
     s_disp_speed = damp_speed(s_disp_speed, spd);
     if (t->coolant_c.valid) {
@@ -4448,7 +4456,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             set_text_color(s_cvt_line, COL_OK);
         }
         if (t->speed_kmh.valid && isfinite(t->speed_kmh.value)) {
-            snprintf(buf, sizeof(buf), "%d km/h", (int)(t->speed_kmh.value + 3.0f + 0.5f));
+            snprintf(buf, sizeof(buf), "%d km/h", (int)(display_speed_kmh(t->speed_kmh.value) + 0.5f));
             set_label_text(s_cvt_spd_line, buf);
         } else {
             set_label_text(s_cvt_spd_line, "SPD --");
@@ -4482,7 +4490,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
     if (!t->speed_kmh.valid || !isfinite(t->speed_kmh.value)) {
         s_overspeed_active = false;
     } else {
-        float disp_spd = t->speed_kmh.value + 3.0f;
+        float disp_spd = display_speed_kmh(t->speed_kmh.value);
         if (!s_overspeed_active && disp_spd > OVERSPEED_ON_KMH) {
             s_overspeed_active = true;
         } else if (s_overspeed_active && disp_spd < OVERSPEED_OFF_KMH) {

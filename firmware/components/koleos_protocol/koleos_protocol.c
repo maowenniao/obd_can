@@ -323,18 +323,35 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
             return false;
         }
         set_f(&t->fuel_inj_mm3, (float)data[0] * 80.0f);
-        /* CAN005.CSV: 0x412 B3 carries cruise/limiter standby mode
-         * (0x08=OFF, 0x58=CRUISE, 0x28=LIMITER). */
+        /* CAN005.CSV + SWC003.CSV: 0x412 B3 carries cruise/limiter mode
+         * (0x08=OFF, 0x58=CRUISE standby, 0x28=LIMITER standby, 0x18=LIMITER active).
+         * SWC003.CSV: 0x412 B2 carries set speed in km/h (0xFE=none; 0x1E->0x20->0x22). */
         if (dlc >= 4) {
+            bool is_lim_or_cc = false;
             if (data[3] == 0x58u) {
                 t->cruise_valid = true;
                 t->cruise_mode = KOLEOS_CRUISE_ON;
-            } else if (data[3] == 0x28u) {
+                is_lim_or_cc = true;
+            } else if (data[3] == 0x28u || data[3] == 0x18u) {
                 t->cruise_valid = true;
                 t->cruise_mode = KOLEOS_CRUISE_LIMITER;
+                is_lim_or_cc = true;
             } else if (data[3] == 0x08u) {
                 t->cruise_valid = true;
                 t->cruise_mode = KOLEOS_CRUISE_OFF;
+            }
+            if (is_lim_or_cc && data[2] < 0xF0u) {
+                if (t->swc_set_valid && data[2] != t->swc_set_kmh) {
+                    if (data[2] > t->swc_set_kmh) {
+                        t->swc_next_seq++;
+                    } else {
+                        t->swc_prev_seq++;
+                    }
+                }
+                t->swc_set_kmh = data[2];
+                t->swc_set_valid = true;
+            } else if (!is_lim_or_cc || data[2] >= 0xF0u) {
+                t->swc_set_valid = false;
             }
         }
         /* Real-car CAN002.CSV: B0 is a modulo-256 cumulative fuel injection
@@ -530,6 +547,15 @@ bool koleos_decode_passive(vehicle_telemetry_t *t, uint32_t can_id, const uint8_
         /* CAN005.CSV: 0x459 B4 bit0 (0x01) = solid hazard active. */
         t->hazard_valid = true;
         t->hazard_on = ((data[4] & 0x01u) != 0u);
+        /* CAN005.CSV + SWC003.CSV: 0x459 B2[5:4] = 0x10 (ECO active), 0x20 (OFF / 1.0 s re-press pulse). */
+        if ((data[2] & 0x30u) == 0x10u || (data[2] & 0x30u) == 0x20u) {
+            bool eco_on = ((data[2] & 0x30u) == 0x10u);
+            if (t->eco_btn_flag_valid && t->eco_btn_flag_on && !eco_on) {
+                t->eco_btn_pulse_seq++;
+            }
+            t->eco_btn_flag_valid = true;
+            t->eco_btn_flag_on = eco_on;
+        }
         if (extract_bits(data, dlc, 7, 1, 1, &raw) &&
             !passive_fresh(t, t->passive_daynight_cluster_us)) {
             t->day_night_valid = true;
@@ -1285,6 +1311,8 @@ int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *
         state->prev_manual = is_manual;
         state->prev_drive_mode_valid = dm_ok;
         state->prev_drive_mode = dm_ok ? (uint8_t)t->drive_mode : 0u;
+        state->prev_eco_pulse_valid = true;
+        state->prev_eco_pulse_seq = t->eco_btn_pulse_seq;
         if (is_manual) {
             target_page = 7;
         }
@@ -1307,6 +1335,18 @@ int koleos_auto_page_step(koleos_auto_page_t *state, const vehicle_telemetry_t *
                 state->prev_drive_mode = (uint8_t)t->drive_mode;
             } else if ((uint8_t)t->drive_mode != state->prev_drive_mode) {
                 state->prev_drive_mode = (uint8_t)t->drive_mode;
+                state->auto_p6_active = false;
+                target_page = 0;
+            }
+        }
+
+        /* 1c. Physical ECO button re-press while already in ECO mode (0x459 B2 1.0 s pulse) */
+        if (!state->prev_eco_pulse_valid) {
+            state->prev_eco_pulse_valid = true;
+            state->prev_eco_pulse_seq = t->eco_btn_pulse_seq;
+        } else if (t->eco_btn_pulse_seq != state->prev_eco_pulse_seq) {
+            state->prev_eco_pulse_seq = t->eco_btn_pulse_seq;
+            if (dm_ok && t->drive_mode == KOLEOS_DRIVE_MODE_ECO) {
                 state->auto_p6_active = false;
                 target_page = 0;
             }
@@ -1360,14 +1400,36 @@ void koleos_swc_init(koleos_swc_state_t *state)
 koleos_swc_action_t koleos_swc_step(koleos_swc_state_t *state, const vehicle_telemetry_t *t,
                                     bool blocked, uint32_t now_ms)
 {
-    if (state == NULL || t == NULL || blocked || !t->swc_valid) {
-        if (state != NULL && (blocked || t == NULL || !t->swc_valid)) {
-            state->pending_btn = 0u;
-            state->stable_btn = 0u;
-            state->long_fired = false;
-            state->pending_since_ms = now_ms;
-            state->press_since_ms = now_ms;
+    if (state == NULL || t == NULL) {
+        return KOLEOS_SWC_NONE;
+    }
+
+    /* Real-car 0x412 B2 set-speed delta path (verified SWC003.CSV). */
+    if (!state->seq_initialized) {
+        state->seq_initialized = true;
+        state->last_next_seq = t->swc_next_seq;
+        state->last_prev_seq = t->swc_prev_seq;
+    } else if (blocked) {
+        state->last_next_seq = t->swc_next_seq;
+        state->last_prev_seq = t->swc_prev_seq;
+    } else {
+        if (t->swc_next_seq != state->last_next_seq) {
+            state->last_next_seq = t->swc_next_seq;
+            state->last_prev_seq = t->swc_prev_seq;
+            return KOLEOS_SWC_NEXT_PAGE;
         }
+        if (t->swc_prev_seq != state->last_prev_seq) {
+            state->last_prev_seq = t->swc_prev_seq;
+            return KOLEOS_SWC_PREV_PAGE;
+        }
+    }
+
+    if (blocked || !t->swc_valid) {
+        state->pending_btn = 0u;
+        state->stable_btn = 0u;
+        state->long_fired = false;
+        state->pending_since_ms = now_ms;
+        state->press_since_ms = now_ms;
         return KOLEOS_SWC_NONE;
     }
 

@@ -220,6 +220,13 @@ export interface VehicleTelemetry {
   swcValid: boolean;
   swcPlus: boolean;
   swcMinus: boolean;
+  swcSetValid: boolean;
+  swcSetKmh: number;
+  swcNextSeq: number;
+  swcPrevSeq: number;
+  ecoBtnFlagValid: boolean;
+  ecoBtnFlagOn: boolean;
+  ecoBtnPulseSeq: number;
 
   tire: [KoleosTire, KoleosTire, KoleosTire, KoleosTire];
   tpmsSlot: [KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot, KoleosTpmsSlot];
@@ -380,6 +387,13 @@ export function createVehicleTelemetry(): VehicleTelemetry {
     swcValid: false,
     swcPlus: false,
     swcMinus: false,
+    swcSetValid: false,
+    swcSetKmh: 0,
+    swcNextSeq: 0,
+    swcPrevSeq: 0,
+    ecoBtnFlagValid: false,
+    ecoBtnFlagOn: false,
+    ecoBtnPulseSeq: 0,
     tire: [emptyTire(), emptyTire(), emptyTire(), emptyTire()],
     tpmsSlot: [emptySlot(), emptySlot(), emptySlot(), emptySlot()],
     tpmsStateValid: false,
@@ -683,15 +697,31 @@ export function decodePassive(
       if (dlc < 1) return false;
       setF(t.fuelInjMm3, data[0] * 80.0);
       if (dlc >= 4) {
+        let isLimOrCc = false;
         if (data[3] === 0x58) {
           t.cruiseValid = true;
           t.cruiseMode = 1;
-        } else if (data[3] === 0x28) {
+          isLimOrCc = true;
+        } else if (data[3] === 0x28 || data[3] === 0x18) {
           t.cruiseValid = true;
           t.cruiseMode = 2;
+          isLimOrCc = true;
         } else if (data[3] === 0x08) {
           t.cruiseValid = true;
           t.cruiseMode = 0;
+        }
+        if (isLimOrCc && data[2] < 0xf0) {
+          if (t.swcSetValid && data[2] !== t.swcSetKmh) {
+            if (data[2] > t.swcSetKmh) {
+              t.swcNextSeq += 1;
+            } else {
+              t.swcPrevSeq += 1;
+            }
+          }
+          t.swcSetKmh = data[2];
+          t.swcSetValid = true;
+        } else if (!isLimOrCc || data[2] >= 0xf0) {
+          t.swcSetValid = false;
         }
       }
       if (
@@ -841,6 +871,15 @@ export function decodePassive(
       if (dlc < 8) return false;
       t.hazardValid = true;
       t.hazardOn = (data[4] & 0x01) !== 0;
+      const b2Eco = data[2] & 0x30;
+      if (b2Eco === 0x10 || b2Eco === 0x20) {
+        const ecoOn = b2Eco === 0x10;
+        if (t.ecoBtnFlagValid && t.ecoBtnFlagOn && !ecoOn) {
+          t.ecoBtnPulseSeq += 1;
+        }
+        t.ecoBtnFlagValid = true;
+        t.ecoBtnFlagOn = ecoOn;
+      }
       const dn = extractBits(data, dlc, 7, 1, 1);
       if (dn !== null && !passiveFresh(t, t.passiveDaynightClusterUs)) {
         t.dayNightValid = true;
@@ -1308,6 +1347,8 @@ export interface AutoPageState {
   prevManual: boolean;
   prevDriveModeValid: boolean;
   prevDriveMode: number;
+  prevEcoPulseValid: boolean;
+  prevEcoPulseSeq: number;
   sawEngineRunning: boolean;
   autoP6Active: boolean;
   engineOffSinceMs: number;
@@ -1469,6 +1510,8 @@ export function createAutoPageState(): AutoPageState {
     prevManual: false,
     prevDriveModeValid: false,
     prevDriveMode: 0,
+    prevEcoPulseValid: false,
+    prevEcoPulseSeq: 0,
     sawEngineRunning: false,
     autoP6Active: false,
     engineOffSinceMs: 0,
@@ -1500,6 +1543,8 @@ export function stepAutoPage(
     state.prevManual = isManual;
     state.prevDriveModeValid = dmOk;
     state.prevDriveMode = dmOk ? t.driveMode : 0;
+    state.prevEcoPulseValid = true;
+    state.prevEcoPulseSeq = t.ecoBtnPulseSeq;
     if (isManual) {
       targetPage = 7;
     }
@@ -1521,6 +1566,17 @@ export function stepAutoPage(
         state.prevDriveMode = t.driveMode;
       } else if (t.driveMode !== state.prevDriveMode) {
         state.prevDriveMode = t.driveMode;
+        state.autoP6Active = false;
+        targetPage = 0;
+      }
+    }
+
+    if (!state.prevEcoPulseValid) {
+      state.prevEcoPulseValid = true;
+      state.prevEcoPulseSeq = t.ecoBtnPulseSeq;
+    } else if (t.ecoBtnPulseSeq !== state.prevEcoPulseSeq) {
+      state.prevEcoPulseSeq = t.ecoBtnPulseSeq;
+      if (dmOk && t.driveMode === KoleosDriveMode.ECO) {
         state.autoP6Active = false;
         targetPage = 0;
       }
@@ -1575,6 +1631,9 @@ export enum KoleosSwcAction {
 
 export interface SwcState {
   initialized: boolean;
+  seqInitialized: boolean;
+  lastNextSeq: number;
+  lastPrevSeq: number;
   pendingBtn: 0 | 1 | 2;
   stableBtn: 0 | 1 | 2;
   pendingSinceMs: number;
@@ -1585,6 +1644,9 @@ export interface SwcState {
 export function createSwcState(): SwcState {
   return {
     initialized: false,
+    seqInitialized: false,
+    lastNextSeq: 0,
+    lastPrevSeq: 0,
     pendingBtn: 0,
     stableBtn: 0,
     pendingSinceMs: 0,
@@ -1599,6 +1661,25 @@ export function stepSwc(
   blocked: boolean,
   nowMs: number,
 ): KoleosSwcAction {
+  if (!state.seqInitialized) {
+    state.seqInitialized = true;
+    state.lastNextSeq = t.swcNextSeq;
+    state.lastPrevSeq = t.swcPrevSeq;
+  } else if (blocked) {
+    state.lastNextSeq = t.swcNextSeq;
+    state.lastPrevSeq = t.swcPrevSeq;
+  } else {
+    if (t.swcNextSeq !== state.lastNextSeq) {
+      state.lastNextSeq = t.swcNextSeq;
+      state.lastPrevSeq = t.swcPrevSeq;
+      return KoleosSwcAction.NEXT_PAGE;
+    }
+    if (t.swcPrevSeq !== state.lastPrevSeq) {
+      state.lastPrevSeq = t.swcPrevSeq;
+      return KoleosSwcAction.PREV_PAGE;
+    }
+  }
+
   if (blocked || !t.swcValid) {
     state.pendingBtn = 0;
     state.stableBtn = 0;

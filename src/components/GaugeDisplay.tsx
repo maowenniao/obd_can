@@ -117,6 +117,11 @@ function rpmArcColorForSpeed(kmh: number, theme: ResolvedTheme): string {
   return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 }
 
+function displaySpeedKmh(rawKmh: number): number {
+  if (!Number.isFinite(rawKmh) || rawKmh < 0.5) return 0;
+  return rawKmh + 3;
+}
+
 function speedTextColorForSpeed(kmh: number, valid: boolean, theme: ResolvedTheme): string {
   if (!valid || !Number.isFinite(kmh) || kmh <= 0) return COL.white;
   const target = rpmArcRgbForSpeed(kmh, theme);
@@ -357,7 +362,7 @@ export function GaugeDisplay({
 
   // --- P1 computed values ---
   const rpmVal = t.rpm.valid ? Math.max(0, Math.min(6500, t.rpm.value)) : 0;
-  const targetSpd = t.speedKmh.valid ? t.speedKmh.value + 3 : 0;
+  const targetSpd = t.speedKmh.valid ? displaySpeedKmh(t.speedKmh.value) : 0;
   // Keep speed damping synchronized with firmware damp_speed (0.32 factor)
   const dispSpeedRef = useRef<number>(0);
   dispSpeedRef.current = dispSpeedRef.current + (targetSpd - dispSpeedRef.current) * 0.32;
@@ -370,7 +375,7 @@ export function GaugeDisplay({
     t.speedKmh.valid && spdVal >= 80
       ? `0 0 ${spdVal >= 120 ? 24 : 14}px rgba(${speedRgb.join(', ')}, ${spdVal >= 120 ? 0.45 : 0.25})`
       : 'none';
-  const rawSpdForOverspeed = t.speedKmh.valid ? t.speedKmh.value + 3 : 0;
+  const rawSpdForOverspeed = t.speedKmh.valid ? displaySpeedKmh(t.speedKmh.value) : 0;
   const overspeedActive =
     !t.speedKmh.valid || !Number.isFinite(t.speedKmh.value)
       ? false
@@ -678,7 +683,7 @@ export function GaugeDisplay({
                         textShadow: speedTextShadow,
                       }}
                     >
-                      {t.speedKmh.valid ? Math.round(t.speedKmh.value + 3) : '--'}
+                      {t.speedKmh.valid ? Math.round(displaySpeedKmh(t.speedKmh.value)) : '--'}
                     </div>
 
                     <div
@@ -1156,7 +1161,7 @@ export function GaugeDisplay({
                     className="w-[148px] truncate text-center font-mono text-[14px] font-semibold tabular-nums leading-tight transition-colors duration-300"
                     style={{ color: theme.accent }}
                   >
-                    {t.speedKmh.valid ? `${Math.round(t.speedKmh.value + 3)} km/h` : 'SPD --'}
+                    {t.speedKmh.valid ? `${Math.round(displaySpeedKmh(t.speedKmh.value))} km/h` : 'SPD --'}
                   </div>
                 </div>
 
@@ -2172,7 +2177,7 @@ export function GaugeDisplay({
                     <div className="absolute left-1/2 top-[248px] flex w-[296px] -translate-x-1/2 items-center justify-between">
                       <div className="w-[136px] text-center">
                         <div className="font-sans text-[32px] font-bold leading-none text-white tabular-nums">
-                          {t.speedKmh.valid ? Math.round(t.speedKmh.value + 3) : '--'}
+                          {t.speedKmh.valid ? Math.round(displaySpeedKmh(t.speedKmh.value)) : '--'}
                         </div>
                         <div className="mt-1 font-sans text-[13px] font-semibold tracking-wider" style={{ color: COL.sec }}>
                           SPEED km/h
