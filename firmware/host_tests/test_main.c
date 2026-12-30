@@ -6,6 +6,7 @@
 #include "koleos_imu_math.h"
 #include "koleos_ota_logic.h"
 #include "koleos_protocol.h"
+#include "koleos_remote_logic.h"
 #include "koleos_stats.h"
 #include "koleos_traffic_logic.h"
 
@@ -2438,6 +2439,268 @@ static void test_manual_shift_and_auto_pages(void)
     CHECK(koleos_auto_page_step(&ap, &t, false, false, true, 2300u) == -1);
 }
 
+static void test_ble_remote_logic(void)
+{
+    koleos_remote_action_t act;
+    koleos_tl_packet_t tl_pkt;
+
+    /* 1. GATT RX page-command parser & TL non-collision */
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"NEXT", 4, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+    CHECK(strcmp(koleos_remote_action_label(&act), "NEXT_PAGE") == 0);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"  prev\r\n", 8, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_PREV_PAGE);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"p", 1, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_PREV_PAGE);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"HOME", 4, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"h", 1, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"P1", 2, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_GOTO_PAGE && act.page_idx == 0);
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"p8", 2, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_GOTO_PAGE && act.page_idx == 7);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"PAGE:4", 6, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_GOTO_PAGE && act.page_idx == 3);
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"page=prev", 9, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_PREV_PAGE);
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"CMD:PG+", 7, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"{\"page\":\"next\"}", 15, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"{\"cmd\": \"home\"}", 15, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
+    CHECK(koleos_remote_parse_rx_cmd((const uint8_t *)"{\"page\": 7}", 11, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_GOTO_PAGE && act.page_idx == 6);
+
+    /* Reject invalid pages / TL tokens; TL parser still accepts "N", "R:5", "G" */
+    CHECK(!koleos_remote_parse_rx_cmd((const uint8_t *)"P0", 2, &act));
+    CHECK(!koleos_remote_parse_rx_cmd((const uint8_t *)"P9", 2, &act));
+    CHECK(!koleos_remote_parse_rx_cmd((const uint8_t *)"{\"page\":9}", 10, &act));
+    CHECK(!koleos_remote_parse_rx_cmd((const uint8_t *)"N", 1, &act));
+    CHECK(!koleos_remote_parse_rx_cmd((const uint8_t *)"R:5", 3, &act));
+    CHECK(!koleos_remote_parse_rx_cmd((const uint8_t *)"G", 1, &act));
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"N", 1, &tl_pkt) && tl_pkt.light == KOLEOS_TL_LIGHT_NONE);
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"R:5", 3, &tl_pkt) && tl_pkt.light == KOLEOS_TL_LIGHT_RED);
+    CHECK(koleos_tl_parse_packet((const uint8_t *)"G", 1, &tl_pkt) && tl_pkt.light == KOLEOS_TL_LIGHT_GREEN);
+
+    /* 2. Composite HID Report Map (Keyboard ID1, Consumer bitfield ID2, Consumer arr ID3, Mouse ID4, Digitizer ID5) */
+    static const uint8_t hid_desc[] = {
+        /* Report ID 1: Standard 8-byte Boot Keyboard */
+        0x05, 0x01,       /* Usage Page (Generic Desktop) */
+        0x09, 0x06,       /* Usage (Keyboard) */
+        0xA1, 0x01,       /* Collection (Application) */
+        0x85, 0x01,       /*   Report ID (1) */
+        0x05, 0x07,       /*   Usage Page (Keyboard/Keypad) */
+        0x19, 0xE0,       /*   Usage Minimum (Left Control) */
+        0x29, 0xE7,       /*   Usage Maximum (Right GUI) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x25, 0x01,       /*   Logical Maximum (1) */
+        0x75, 0x01,       /*   Report Size (1) */
+        0x95, 0x08,       /*   Report Count (8) */
+        0x81, 0x02,       /*   Input (Data,Var,Abs) */
+        0x95, 0x01,       /*   Report Count (1) */
+        0x75, 0x08,       /*   Report Size (8) */
+        0x81, 0x01,       /*   Input (Const) */
+        0x95, 0x06,       /*   Report Count (6) */
+        0x75, 0x08,       /*   Report Size (8) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x25, 0xFF,       /*   Logical Maximum (255) */
+        0x19, 0x00,       /*   Usage Minimum (0) */
+        0x29, 0xFF,       /*   Usage Maximum (255) */
+        0x81, 0x00,       /*   Input (Data,Array) */
+        0xC0,             /* End Collection */
+
+        /* Report ID 2: Consumer Control 8-bit bitfield (Vol+, Vol-, Next, Prev, PlayPause + 3 pad) */
+        0x05, 0x0C,       /* Usage Page (Consumer) */
+        0x09, 0x01,       /* Usage (Consumer Control) */
+        0xA1, 0x01,       /* Collection (Application) */
+        0x85, 0x02,       /*   Report ID (2) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x25, 0x01,       /*   Logical Maximum (1) */
+        0x75, 0x01,       /*   Report Size (1) */
+        0x95, 0x05,       /*   Report Count (5) */
+        0x09, 0xE9,       /*   Usage (Volume Increment) */
+        0x09, 0xEA,       /*   Usage (Volume Decrement) */
+        0x09, 0xB5,       /*   Usage (Scan Next Track) */
+        0x09, 0xB6,       /*   Usage (Scan Previous Track) */
+        0x09, 0xCD,       /*   Usage (Play/Pause) */
+        0x81, 0x02,       /*   Input (Data,Var,Abs) */
+        0x95, 0x03,       /*   Report Count (3) */
+        0x81, 0x01,       /*   Input (Const) */
+        0xC0,             /* End Collection */
+
+        /* Report ID 3: Consumer Control 16-bit array (1 slot) */
+        0x05, 0x0C,       /* Usage Page (Consumer) */
+        0x09, 0x01,       /* Usage (Consumer Control) */
+        0xA1, 0x01,       /* Collection (Application) */
+        0x85, 0x03,       /*   Report ID (3) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x26, 0xFF, 0x03, /*   Logical Maximum (1023) */
+        0x19, 0x00,       /*   Usage Minimum (0) */
+        0x2A, 0xFF, 0x03, /*   Usage Maximum (1023) */
+        0x75, 0x10,       /*   Report Size (16) */
+        0x95, 0x01,       /*   Report Count (1) */
+        0x81, 0x00,       /*   Input (Data,Array) */
+        0xC0,             /* End Collection */
+
+        /* Report ID 4: Relative Mouse (3 buttons + 5 pad + X + Y + Wheel) */
+        0x05, 0x01,       /* Usage Page (Generic Desktop) */
+        0x09, 0x02,       /* Usage (Mouse) */
+        0xA1, 0x01,       /* Collection (Application) */
+        0x85, 0x04,       /*   Report ID (4) */
+        0x05, 0x09,       /*   Usage Page (Button) */
+        0x19, 0x01,       /*   Usage Minimum (1) */
+        0x29, 0x03,       /*   Usage Maximum (3) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x25, 0x01,       /*   Logical Maximum (1) */
+        0x75, 0x01,       /*   Report Size (1) */
+        0x95, 0x03,       /*   Report Count (3) */
+        0x81, 0x02,       /*   Input (Data,Var,Abs) */
+        0x95, 0x05,       /*   Report Count (5) */
+        0x81, 0x01,       /*   Input (Const) */
+        0x05, 0x01,       /*   Usage Page (Generic Desktop) */
+        0x09, 0x30,       /*   Usage (X) */
+        0x09, 0x31,       /*   Usage (Y) */
+        0x09, 0x38,       /*   Usage (Wheel) */
+        0x15, 0x81,       /*   Logical Minimum (-127) */
+        0x25, 0x7F,       /*   Logical Maximum (127) */
+        0x75, 0x08,       /*   Report Size (8) */
+        0x95, 0x03,       /*   Report Count (3) */
+        0x81, 0x06,       /*   Input (Data,Var,Rel) */
+        0xC0,             /* End Collection */
+
+        /* Report ID 5: Digitizer Touch Screen (Tip Switch + 7 pad + 16-bit Abs X, Y) */
+        0x05, 0x0D,       /* Usage Page (Digitizers) */
+        0x09, 0x04,       /* Usage (Touch Screen) */
+        0xA1, 0x01,       /* Collection (Application) */
+        0x85, 0x05,       /*   Report ID (5) */
+        0x09, 0x42,       /*   Usage (Tip Switch) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x25, 0x01,       /*   Logical Maximum (1) */
+        0x75, 0x01,       /*   Report Size (1) */
+        0x95, 0x01,       /*   Report Count (1) */
+        0x81, 0x02,       /*   Input (Data,Var,Abs) */
+        0x95, 0x07,       /*   Report Count (7) */
+        0x81, 0x01,       /*   Input (Const) */
+        0x05, 0x01,       /*   Usage Page (Generic Desktop) */
+        0x09, 0x30,       /*   Usage (X) */
+        0x09, 0x31,       /*   Usage (Y) */
+        0x15, 0x00,       /*   Logical Minimum (0) */
+        0x26, 0xE8, 0x03, /*   Logical Maximum (1000) */
+        0x75, 0x10,       /*   Report Size (16) */
+        0x95, 0x02,       /*   Report Count (2) */
+        0x81, 0x02,       /*   Input (Data,Var,Abs) */
+        0xC0              /* End Collection */
+    };
+
+    koleos_hid_map_t map;
+    CHECK(koleos_hid_parse_report_map(hid_desc, sizeof(hid_desc), &map));
+    CHECK(map.valid && map.count == 5);
+    CHECK(map.entries[0].kind == KOLEOS_HID_KIND_KEYBOARD && map.entries[0].report_id == 1);
+    CHECK(map.entries[1].kind == KOLEOS_HID_KIND_CONSUMER && map.entries[1].consumer_is_bitfield);
+    CHECK(map.entries[2].kind == KOLEOS_HID_KIND_CONSUMER && !map.entries[2].consumer_is_bitfield);
+    CHECK(map.entries[3].kind == KOLEOS_HID_KIND_MOUSE_REL && map.entries[3].mouse_has_wheel);
+    CHECK(map.entries[4].kind == KOLEOS_HID_KIND_DIGITIZER_ABS && map.entries[4].dig_has_tip);
+
+    koleos_remote_state_t st;
+    koleos_remote_init(&st);
+
+    /* Consumer bitfield (ID 2): Vol+ (bit 0) short press -> fires NEXT_PAGE on release */
+    uint8_t c_vol_up[] = {0x01};
+    uint8_t c_rel[] = {0x00};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_vol_up, 1, 1000u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, &map, 2, c_rel, 1, 1120u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    /* Debounce: Prev track (bit 3) press + release within 50 ms of last_emit -> suppressed */
+    uint8_t c_prev[] = {0x08};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_prev, 1, 1140u, &act));
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_rel, 1, 1170u, &act));
+
+    /* Prev track after debounce fires PREV_PAGE on release */
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_prev, 1, 1300u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, &map, 2, c_rel, 1, 1450u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_PREV_PAGE);
+
+    /* Long press >= 650 ms fires HOME_P1 in tick and does NOT double-fire on release */
+    uint8_t c_next[] = {0x04};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_next, 1, 2000u, &act));
+    CHECK(!koleos_remote_tick(&st, 2600u, &act));
+    CHECK(koleos_remote_tick(&st, 2660u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_rel, 1, 2800u, &act));
+
+    /* Play/Pause (bit 4) fires HOME_P1 immediately on press */
+    uint8_t c_play[] = {0x10};
+    CHECK(koleos_remote_on_hid_report(&st, &map, 2, c_play, 1, 3000u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 2, c_rel, 1, 3100u, &act));
+
+    /* Consumer 16-bit array (ID 3): Scan Previous Track 0x00B6 */
+    uint8_t c16_prev[] = {0xB6, 0x00};
+    uint8_t c16_rel[] = {0x00, 0x00};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 3, c16_prev, 2, 3300u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, &map, 3, c16_rel, 2, 3420u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_PREV_PAGE);
+
+    /* Keyboard (ID 1): Right Arrow 0x4F on release, '5' (0x22) immediate P5, Enter (0x28) immediate HOME */
+    uint8_t kb_right[8] = {0, 0, 0x4F, 0, 0, 0, 0, 0};
+    uint8_t kb_rel[8]   = {0};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 1, kb_right, 8, 3600u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, &map, 1, kb_rel, 8, 3700u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    uint8_t kb_five[8] = {0, 0, 0x22, 0, 0, 0, 0, 0};
+    CHECK(koleos_remote_on_hid_report(&st, &map, 1, kb_five, 8, 3900u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_GOTO_PAGE && act.page_idx == 4);
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 1, kb_rel, 8, 4000u, &act));
+
+    /* Relative Mouse (ID 4): wheel down (-1) -> NEXT, wheel up (+1) -> PREV, swipe up (dy = -30) -> NEXT */
+    uint8_t m_wdown[4] = {0x00, 0x00, 0x00, 0xFF}; /* btns=0, dx=0, dy=0, w=-1 */
+    CHECK(koleos_remote_on_hid_report(&st, &map, 4, m_wdown, 4, 4200u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    uint8_t m_wup[4] = {0x00, 0x00, 0x00, 0x01};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 4, m_wup, 4, 4300u, &act)); /* cooldown < 320 ms */
+    CHECK(koleos_remote_on_hid_report(&st, &map, 4, m_wup, 4, 4600u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_PREV_PAGE);
+
+    uint8_t m_up1[4] = {0x01, 0x00, (uint8_t)-14, 0x00};
+    uint8_t m_up2[4] = {0x01, 0x00, (uint8_t)-16, 0x00};
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 4, m_up1, 4, 5000u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, &map, 4, m_up2, 4, 5020u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    /* Digitizer Touch (ID 5): touch at (500, 700), drag up to (500, 450), release -> NEXT_PAGE */
+    uint8_t d_down[5] = {0x01, 0xF4, 0x01, 0xBC, 0x02}; /* tip=1, x=500, y=700 */
+    uint8_t d_move[5] = {0x01, 0xF4, 0x01, 0xC2, 0x01}; /* tip=1, x=500, y=450 */
+    uint8_t d_up[5]   = {0x00, 0xF4, 0x01, 0xC2, 0x01}; /* tip=0 */
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 5, d_down, 5, 5500u, &act));
+    CHECK(!koleos_remote_on_hid_report(&st, &map, 5, d_move, 5, 5550u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, &map, 5, d_up, 5, 5600u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    /* Heuristic fallback when map is NULL: 2-byte Consumer LE & 8-byte Boot Keyboard */
+    koleos_remote_init(&st);
+    uint8_t fb_next[2] = {0xB5, 0x00};
+    uint8_t fb_zero[2] = {0x00, 0x00};
+    CHECK(!koleos_remote_on_hid_report(&st, NULL, 0, fb_next, 2, 100u, &act));
+    CHECK(koleos_remote_on_hid_report(&st, NULL, 0, fb_zero, 2, 220u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_NEXT_PAGE);
+
+    uint8_t fb_esc[8] = {0, 0, 0x29, 0, 0, 0, 0, 0};
+    CHECK(koleos_remote_on_hid_report(&st, NULL, 0, fb_esc, 8, 400u, &act));
+    CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -2466,6 +2729,7 @@ int main(void)
     test_real_car_can002_log();
     test_real_car_can005_log();
     test_manual_shift_and_auto_pages();
+    test_ble_remote_logic();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }

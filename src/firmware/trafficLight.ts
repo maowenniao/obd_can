@@ -253,3 +253,71 @@ export function trafficLightPhaseLabel(phase: TrafficLightPhase): string {
       return 'NONE';
   }
 }
+
+export enum BleRemoteState {
+  UNPAIRED = 0,
+  PAIRING = 1,
+  SEARCHING = 2,
+  CONNECTING = 3,
+  READY = 4,
+}
+
+export enum BleRemoteActionType {
+  NONE = 0,
+  NEXT_PAGE = 1,
+  PREV_PAGE = 2,
+  HOME_P1 = 3,
+  GOTO_PAGE = 4,
+}
+
+export interface BleRemoteAction {
+  type: BleRemoteActionType;
+  pageIdx: number;
+}
+
+function parsePageToken(raw: string): BleRemoteAction | null {
+  const t = raw.trim().toLowerCase();
+  if (!t) return null;
+  if (t === 'next' || t === 'nxt' || t === 'pg+' || t === 'page+' || t === 'right') {
+    return { type: BleRemoteActionType.NEXT_PAGE, pageIdx: 0 };
+  }
+  if (t === 'prev' || t === 'prv' || t === 'p' || t === 'pg-' || t === 'page-' || t === 'left') {
+    return { type: BleRemoteActionType.PREV_PAGE, pageIdx: 0 };
+  }
+  if (t === 'home' || t === 'h') {
+    return { type: BleRemoteActionType.HOME_P1, pageIdx: 0 };
+  }
+  if (/^p[1-8]$/.test(t)) {
+    return { type: BleRemoteActionType.GOTO_PAGE, pageIdx: Number(t[1]) - 1 };
+  }
+  if (/^[1-8]$/.test(t)) {
+    return { type: BleRemoteActionType.GOTO_PAGE, pageIdx: Number(t) - 1 };
+  }
+  return null;
+}
+
+export function parseBleRemoteCmd(raw: string): BleRemoteAction | null {
+  const s = raw.trim();
+  if (!s) return null;
+
+  if (s.startsWith('{')) {
+    try {
+      const obj = JSON.parse(s) as Record<string, unknown>;
+      const v = obj.page ?? obj.cmd ?? obj.action;
+      if (typeof v === 'string') return parsePageToken(v);
+      if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 8) {
+        return { type: BleRemoteActionType.GOTO_PAGE, pageIdx: v - 1 };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  const m = /^(?:page|cmd)\s*[:=\s]\s*(.+)$/i.exec(s);
+  if (m) {
+    return parsePageToken(m[1]);
+  }
+  return parsePageToken(s);
+}
+

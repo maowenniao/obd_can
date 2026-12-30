@@ -17,7 +17,7 @@ import {
 import { KoleosFsm, FsmState } from '../firmware/fsm';
 import { FuelView } from '../firmware/fuel';
 import { imuClampG, imuTotalG, KOLEOS_IMU_DIAL_MAX_G } from '../firmware/imu';
-import { TrafficLightPhase, TrafficLightView } from '../firmware/trafficLight';
+import { BleRemoteState, TrafficLightPhase, TrafficLightView } from '../firmware/trafficLight';
 import {
   otaResolveTimeSync,
   OtaSnapshot,
@@ -217,6 +217,9 @@ interface GaugeDisplayProps {
   onResetTodayStats: () => void;
   trafficLight: TrafficLightView;
   onTrafficLightDismiss: () => void;
+  bleRemoteState: BleRemoteState;
+  onBleRemotePair: () => void;
+  onBleRemoteClear: () => void;
 }
 
 export function GaugeDisplay({
@@ -245,6 +248,9 @@ export function GaugeDisplay({
   onResetTodayStats,
   trafficLight,
   onTrafficLightDismiss,
+  bleRemoteState,
+  onBleRemotePair,
+  onBleRemoteClear,
 }: GaugeDisplayProps) {
   const [funMode, setFunMode] = useState<FunMode>('buddy');
   const [statsSelIdx, setStatsSelIdx] = useState<number>(-1);
@@ -1867,7 +1873,7 @@ export function GaugeDisplay({
                   {ota.progress}%
                 </div>
 
-                {/* Source selector (256x36, y=204) */}
+                {/* Source selector (256x32, y=194) */}
                 <button
                   type="button"
                   disabled={ota.active}
@@ -1876,7 +1882,7 @@ export function GaugeDisplay({
                     onOtaCycleSource();
                   }}
                   title="Tap to switch OTA download mirror or AUTO fallback"
-                  className="absolute left-1/2 top-[204px] flex h-[36px] w-[256px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold tracking-wide transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute left-1/2 top-[194px] flex h-[32px] w-[256px] -translate-x-1/2 items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold tracking-wide transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: ota.active ? COL.sec : theme.accent,
@@ -1886,14 +1892,14 @@ export function GaugeDisplay({
                   SRC: {otaSourceDisplay(ota.source)}
                 </button>
 
-                {/* AP OTA / URL OTA / STOP buttons (118x40, y=252 & y=304) */}
+                {/* AP OTA / URL OTA / STOP / CAN LOG buttons (118x36, y=234 & y=276) */}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onOtaAp();
                   }}
-                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
+                  className="absolute left-1/2 top-[234px] flex h-[36px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
                   style={{ backgroundColor: theme.cardBg, borderColor: theme.accent, color: theme.accent }}
                 >
                   AP OTA
@@ -1904,7 +1910,7 @@ export function GaugeDisplay({
                     e.stopPropagation();
                     onOtaUrl();
                   }}
-                  className="absolute left-1/2 top-[252px] flex h-[40px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
+                  className="absolute left-1/2 top-[234px] flex h-[36px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 cursor-pointer"
                   style={{ backgroundColor: theme.cardBg, borderColor: COL.amber, color: COL.amber }}
                 >
                   URL OTA
@@ -1916,7 +1922,7 @@ export function GaugeDisplay({
                     e.stopPropagation();
                     onOtaStop();
                   }}
-                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute left-1/2 top-[276px] flex h-[36px] w-[118px] -translate-x-[127px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: ota.active ? COL.red : COL.sec,
@@ -1938,7 +1944,7 @@ export function GaugeDisplay({
                       setCanLogActive(true);
                     }
                   }}
-                  className="absolute left-1/2 top-[304px] flex h-[40px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute left-1/2 top-[276px] flex h-[36px] w-[118px] translate-x-[9px] items-center justify-center rounded-[14px] border-2 font-sans text-[14px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: canLogActive ? COL.red : ota.active ? COL.sec : COL.amber,
@@ -1949,7 +1955,7 @@ export function GaugeDisplay({
                 </button>
 
                 <div
-                  className="absolute left-0 right-0 top-[350px] text-center font-sans text-[12px] font-bold tracking-wider tabular-nums"
+                  className="absolute left-0 right-0 top-[316px] text-center font-sans text-[12px] font-bold tracking-wider tabular-nums"
                   style={{
                     color: canLogActive ? COL.red : canLogFilename ? COL.ok : COL.sec,
                   }}
@@ -1961,7 +1967,61 @@ export function GaugeDisplay({
                       : 'TEMP SWC LOG (SD)'}
                 </div>
 
-                {/* Bottom RTC sync status + live clock (y=372 & y=390, clear above page dots) */}
+                {/* BLE 5.3 HID Remote Pair / Unpair (y=334, h=32) */}
+                {(() => {
+                  const pTxt =
+                    bleRemoteState === BleRemoteState.PAIRING
+                      ? 'PAIRING...'
+                      : bleRemoteState === BleRemoteState.SEARCHING
+                        ? 'REM SEARCH'
+                        : bleRemoteState === BleRemoteState.CONNECTING
+                          ? 'REM LINK...'
+                          : bleRemoteState === BleRemoteState.READY
+                            ? 'REM: READY'
+                            : 'BLE PAIR';
+                  const pCol =
+                    bleRemoteState === BleRemoteState.READY
+                      ? COL.ok
+                      : bleRemoteState === BleRemoteState.UNPAIRED
+                        ? theme.accent
+                        : COL.amber;
+                  const canClear = bleRemoteState !== BleRemoteState.UNPAIRED;
+                  return (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onBleRemotePair();
+                        }}
+                        title="Scan & pair nearby BLE 5.3 HID remote (60s)"
+                        className="absolute left-1/2 top-[334px] flex h-[32px] w-[146px] -translate-x-[121px] items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold transition active:scale-95 cursor-pointer"
+                        style={{ backgroundColor: theme.cardBg, borderColor: pCol, color: pCol }}
+                      >
+                        {pTxt}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!canClear}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onBleRemoteClear();
+                        }}
+                        title="Clear bonded BLE remote"
+                        className="absolute left-1/2 top-[334px] flex h-[32px] w-[86px] translate-x-[33px] items-center justify-center rounded-[12px] border-2 font-sans text-[13px] font-bold transition active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                        style={{
+                          backgroundColor: theme.cardBg,
+                          borderColor: canClear ? COL.amber : COL.sec,
+                          color: canClear ? COL.amber : COL.sec,
+                        }}
+                      >
+                        UNPAIR
+                      </button>
+                    </>
+                  );
+                })()}
+
+                {/* Bottom RTC sync status + live clock (y=372 & y=389, clear above page dots) */}
                 {(() => {
                   const rtcOk = ota.timeSynced !== false;
                   const tState = otaResolveTimeSync(
@@ -1984,7 +2044,7 @@ export function GaugeDisplay({
                         {otaTimeSyncLabel(tState)}
                       </div>
                       <div
-                        className="absolute left-0 right-0 top-[390px] text-center font-mono text-[16px] font-semibold tracking-wide tabular-nums"
+                        className="absolute left-0 right-0 top-[389px] text-center font-mono text-[16px] font-semibold tracking-wide tabular-nums"
                         style={{ color: rtcOk ? COL.white : COL.amber }}
                       >
                         {timeStr}

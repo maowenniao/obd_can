@@ -234,6 +234,8 @@ static lv_obj_t *s_ota_url;
 static lv_obj_t *s_ota_stop;
 static lv_obj_t *s_can_log_btn;
 static lv_obj_t *s_can_log_info;
+static lv_obj_t *s_ble_pair_btn;
+static lv_obj_t *s_ble_clear_btn;
 static lv_obj_t *s_ota_rtc_lbl;
 static lv_obj_t *s_ota_rtc_val;
 static float s_trail_lat[7];
@@ -957,6 +959,12 @@ static void apply_theme(const vehicle_telemetry_t *t)
     }
     if (s_can_log_btn) {
         set_bg_color(s_can_log_btn, s_theme.card_bg);
+    }
+    if (s_ble_pair_btn) {
+        set_bg_color(s_ble_pair_btn, s_theme.card_bg);
+    }
+    if (s_ble_clear_btn) {
+        set_bg_color(s_ble_clear_btn, s_theme.card_bg);
     }
     if (s_sum_cool) {
         set_text_color(s_sum_cool, s_theme.accent);
@@ -2028,6 +2036,26 @@ static void on_can_log_toggle(lv_event_t *e)
     }
 }
 
+static void on_ble_pair_click(lv_event_t *e)
+{
+    (void)e;
+    koleos_ble_start_pair(60000u);
+    koleos_board_play_shift_beep();
+    if (s_root) {
+        lv_obj_invalidate(s_root);
+    }
+}
+
+static void on_ble_clear_click(lv_event_t *e)
+{
+    (void)e;
+    koleos_ble_clear_bond();
+    koleos_board_play_shift_beep();
+    if (s_root) {
+        lv_obj_invalidate(s_root);
+    }
+}
+
 static void build_p5(lv_obj_t *page)
 {
     lv_obj_t *title = make_label(page, &lv_font_montserrat_16, COL_WHITE);
@@ -2091,22 +2119,30 @@ static void build_p5(lv_obj_t *page)
     lv_label_set_text(s_ota_pct, "0%");
     lv_obj_align(s_ota_pct, LV_ALIGN_TOP_MID, 0, 172);
 
-    s_ota_src = make_ota_btn(page, "SRC: AUTO (FALLBACK)", COL_INFO, 0, 204, on_ota_src);
-    lv_obj_set_size(s_ota_src, 256, 36);
+    s_ota_src = make_ota_btn(page, "SRC: AUTO (FALLBACK)", COL_INFO, 0, 194, on_ota_src);
+    lv_obj_set_size(s_ota_src, 256, 32);
     lv_obj_set_style_radius(s_ota_src, 12, 0);
 
-    s_ota_ap = make_ota_btn(page, "AP OTA", COL_INFO, -68, 252, on_ota_ap);
-    lv_obj_set_size(s_ota_ap, 118, 40);
-    s_ota_url = make_ota_btn(page, "URL OTA", COL_AMBER, 68, 252, on_ota_url);
-    lv_obj_set_size(s_ota_url, 118, 40);
-    s_ota_stop = make_ota_btn(page, "STOP", COL_SEC, -68, 304, on_ota_stop);
-    lv_obj_set_size(s_ota_stop, 118, 40);
-    s_can_log_btn = make_ota_btn(page, "CAN LOG", COL_AMBER, 68, 304, on_can_log_toggle);
-    lv_obj_set_size(s_can_log_btn, 118, 40);
+    s_ota_ap = make_ota_btn(page, "AP OTA", COL_INFO, -68, 234, on_ota_ap);
+    lv_obj_set_size(s_ota_ap, 118, 36);
+    s_ota_url = make_ota_btn(page, "URL OTA", COL_AMBER, 68, 234, on_ota_url);
+    lv_obj_set_size(s_ota_url, 118, 36);
+    s_ota_stop = make_ota_btn(page, "STOP", COL_SEC, -68, 276, on_ota_stop);
+    lv_obj_set_size(s_ota_stop, 118, 36);
+    s_can_log_btn = make_ota_btn(page, "CAN LOG", COL_AMBER, 68, 276, on_can_log_toggle);
+    lv_obj_set_size(s_can_log_btn, 118, 36);
 
     s_can_log_info = make_label(page, &lv_font_montserrat_12, COL_SEC);
     lv_label_set_text(s_can_log_info, "TEMP SWC LOG (SD)");
-    lv_obj_align(s_can_log_info, LV_ALIGN_TOP_MID, 0, 350);
+    lv_obj_align(s_can_log_info, LV_ALIGN_TOP_MID, 0, 316);
+
+    s_ble_pair_btn = make_ota_btn(page, "BLE PAIR", COL_INFO, -48, 334, on_ble_pair_click);
+    lv_obj_set_size(s_ble_pair_btn, 146, 32);
+    lv_obj_set_style_radius(s_ble_pair_btn, 12, 0);
+
+    s_ble_clear_btn = make_ota_btn(page, "UNPAIR", COL_SEC, 76, 334, on_ble_clear_click);
+    lv_obj_set_size(s_ble_clear_btn, 86, 32);
+    lv_obj_set_style_radius(s_ble_clear_btn, 12, 0);
 
     s_ota_rtc_lbl = make_label(page, &lv_font_montserrat_12, COL_AMBER);
     lv_label_set_text(s_ota_rtc_lbl, "TIME NOT SYNCED");
@@ -2114,7 +2150,7 @@ static void build_p5(lv_obj_t *page)
 
     s_ota_rtc_val = make_label(page, &lv_font_montserrat_16, COL_AMBER);
     lv_label_set_text(s_ota_rtc_val, "----/--/-- --:--:--");
-    lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 390);
+    lv_obj_align(s_ota_rtc_val, LV_ALIGN_TOP_MID, 0, 389);
 }
 
 static void on_fun_toggle(lv_event_t *e)
@@ -2937,6 +2973,56 @@ static void update_p5(const koleos_ota_snapshot_t *ota, const char *rtc_time_str
             } else {
                 set_label_text(s_can_log_info, "TEMP SWC LOG (SD)");
                 set_text_color(s_can_log_info, COL_SEC);
+            }
+        }
+    }
+
+    if (s_ble_pair_btn && s_ble_clear_btn) {
+        koleos_ble_remote_info_t rinfo;
+        koleos_ble_get_remote_info(&rinfo);
+        const char *ptxt = "BLE PAIR";
+        lv_color_t pcol = s_theme.accent;
+        switch (rinfo.state) {
+        case KOLEOS_BLE_REM_PAIRING:
+            ptxt = "PAIRING...";
+            pcol = COL_AMBER;
+            break;
+        case KOLEOS_BLE_REM_SEARCHING:
+            ptxt = "REM SEARCH";
+            pcol = COL_AMBER;
+            break;
+        case KOLEOS_BLE_REM_CONNECTING:
+            ptxt = "REM LINK...";
+            pcol = COL_AMBER;
+            break;
+        case KOLEOS_BLE_REM_READY:
+            ptxt = "REM: READY";
+            pcol = COL_OK;
+            break;
+        case KOLEOS_BLE_REM_UNPAIRED:
+        default:
+            ptxt = "BLE PAIR";
+            pcol = s_theme.accent;
+            break;
+        }
+        set_label_text(btn_label(s_ble_pair_btn), ptxt);
+        set_border_color(s_ble_pair_btn, pcol);
+        set_text_color(btn_label(s_ble_pair_btn), pcol);
+
+        bool can_clear = rinfo.has_bond || rinfo.connected ||
+                         rinfo.state == KOLEOS_BLE_REM_PAIRING ||
+                         rinfo.state == KOLEOS_BLE_REM_CONNECTING;
+        if (can_clear) {
+            set_border_color(s_ble_clear_btn, COL_AMBER);
+            set_text_color(btn_label(s_ble_clear_btn), COL_AMBER);
+            if (lv_obj_has_state(s_ble_clear_btn, LV_STATE_DISABLED)) {
+                lv_obj_clear_state(s_ble_clear_btn, LV_STATE_DISABLED);
+            }
+        } else {
+            set_border_color(s_ble_clear_btn, COL_SEC);
+            set_text_color(btn_label(s_ble_clear_btn), COL_SEC);
+            if (!lv_obj_has_state(s_ble_clear_btn, LV_STATE_DISABLED)) {
+                lv_obj_add_state(s_ble_clear_btn, LV_STATE_DISABLED);
             }
         }
     }
@@ -4079,6 +4165,30 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                                             boot_ok, tick_ms);
         if (auto_pg >= 0 && auto_pg != s_page) {
             show_page(auto_pg);
+        }
+    }
+    {
+        koleos_remote_action_t ract;
+        while (koleos_ble_pop_remote_action(&ract)) {
+            if (!atomic_load(&s_boot_done) || fsm->show_summary ||
+                fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP ||
+                (tl != NULL && tl->preempt)) {
+                continue;
+            }
+            int next_pg = s_page;
+            if (ract.type == KOLEOS_REMOTE_ACT_NEXT_PAGE) {
+                next_pg = (s_page + 1) % KOLEOS_PAGE_COUNT;
+            } else if (ract.type == KOLEOS_REMOTE_ACT_PREV_PAGE) {
+                next_pg = (s_page + KOLEOS_PAGE_COUNT - 1) % KOLEOS_PAGE_COUNT;
+            } else if (ract.type == KOLEOS_REMOTE_ACT_HOME_P1) {
+                next_pg = 0;
+            } else if (ract.type == KOLEOS_REMOTE_ACT_GOTO_PAGE) {
+                next_pg = (int)(ract.page_idx % KOLEOS_PAGE_COUNT);
+            }
+            if (next_pg != s_page) {
+                show_page(next_pg);
+                koleos_board_play_shift_beep();
+            }
         }
     }
 

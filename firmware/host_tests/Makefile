@@ -20,7 +20,8 @@ SRCS := test_main.c \
         $(ROOT)/components/koleos_ota/koleos_ota_logic.c \
         $(ROOT)/components/koleos_board/axp2101_decode.c \
         $(ROOT)/components/koleos_stats/koleos_stats.c \
-        $(ROOT)/components/koleos_ble/koleos_traffic_logic.c
+        $(ROOT)/components/koleos_ble/koleos_traffic_logic.c \
+        $(ROOT)/components/koleos_ble/koleos_remote_logic.c
 
 .PHONY: test clean
 

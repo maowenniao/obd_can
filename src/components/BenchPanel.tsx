@@ -70,10 +70,13 @@ import {
   SKIN_THEMES,
 } from '../firmware/theme';
 import {
+  BleRemoteActionType,
+  BleRemoteState,
   KOLEOS_BLE_DEVICE_NAME,
   KOLEOS_BLE_RX_CHAR_UUID,
   KOLEOS_BLE_SERVICE_UUID,
   KOLEOS_BLE_TX_CHAR_UUID,
+  parseBleRemoteCmd,
   parseTrafficLightPacket,
   TrafficLightPhase,
   trafficLightPhaseLabel,
@@ -217,6 +220,10 @@ interface BenchPanelProps {
   onTlSendRaw: (payload: string) => void;
   onTlStartCycle: () => void;
   onTlDismiss: () => void;
+  bleRemoteState: BleRemoteState;
+  onBleRemotePair: () => void;
+  onBleRemoteClear: () => void;
+  onBleRemoteAction: (action: BleRemoteActionType) => void;
 }
 
 export function BenchPanel({
@@ -264,6 +271,10 @@ export function BenchPanel({
   onTlSendRaw,
   onTlStartCycle,
   onTlDismiss,
+  bleRemoteState,
+  onBleRemotePair,
+  onBleRemoteClear,
+  onBleRemoteAction,
 }: BenchPanelProps) {
   const [tab, setTab] = useState<'bench' | 'can' | 'ota' | 'ble'>('bench');
   const [canKind, setCanKind] = useState<'passive' | 'uds'>('passive');
@@ -1395,6 +1406,77 @@ export function BenchPanel({
               </div>
             </div>
 
+            {/* BLE 5.3 HID Remote Simulator (Central 0x1812) */}
+            <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-widest text-[#8E9299]">
+                  BLE 5.3 HID REMOTE (0x1812)
+                </span>
+                <span
+                  className={`font-mono text-[10px] font-bold ${
+                    bleRemoteState === BleRemoteState.READY
+                      ? 'text-[#18D97A]'
+                      : bleRemoteState === BleRemoteState.UNPAIRED
+                        ? 'text-[#8E9299]'
+                        : 'text-[#F59E0B]'
+                  }`}
+                >
+                  {bleRemoteState === BleRemoteState.READY
+                    ? 'PAIRED READY'
+                    : bleRemoteState === BleRemoteState.PAIRING
+                      ? 'PAIRING SCAN...'
+                      : bleRemoteState === BleRemoteState.SEARCHING
+                        ? 'SEARCHING BOND'
+                        : bleRemoteState === BleRemoteState.CONNECTING
+                          ? 'CONNECTING'
+                          : 'UNPAIRED'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={onBleRemotePair}
+                  className="rounded-lg bg-[#38BDF8]/15 py-1.5 font-mono text-[11px] font-semibold text-[#38BDF8] ring-1 ring-[#38BDF8]/40 hover:bg-[#38BDF8]/25 transition cursor-pointer"
+                >
+                  Pair Remote (60s)
+                </button>
+                <button
+                  type="button"
+                  disabled={bleRemoteState === BleRemoteState.UNPAIRED}
+                  onClick={onBleRemoteClear}
+                  className="rounded-lg bg-white/5 py-1.5 font-mono text-[11px] font-semibold text-[#8E9299] ring-1 ring-white/10 hover:text-white disabled:opacity-40 transition cursor-pointer"
+                >
+                  Forget Bond
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onBleRemoteAction(BleRemoteActionType.PREV_PAGE)}
+                  className="rounded-lg bg-white/10 py-1.5 font-mono text-[11px] font-bold text-white hover:bg-white/20 transition cursor-pointer"
+                >
+                  ◀ Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onBleRemoteAction(BleRemoteActionType.HOME_P1)}
+                  className="rounded-lg bg-[#F59E0B]/15 py-1.5 font-mono text-[11px] font-bold text-[#F59E0B] ring-1 ring-[#F59E0B]/40 hover:bg-[#F59E0B]/25 transition cursor-pointer"
+                >
+                  Home P1
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onBleRemoteAction(BleRemoteActionType.NEXT_PAGE)}
+                  className="rounded-lg bg-white/10 py-1.5 font-mono text-[11px] font-bold text-white hover:bg-white/20 transition cursor-pointer"
+                >
+                  Next ▶
+                </button>
+              </div>
+              <div className="font-mono text-[10px] leading-snug text-[#8E9299]">
+                Supports standard BLE 5.3 HID remotes (Next/Prev/Vol+/Vol-/Play/Arrows/Swipe) + GATT RX (<span className="text-white">NEXT</span>, <span className="text-white">PREV</span>, <span className="text-white">HOME</span>, <span className="text-white">P1..P8</span>).
+              </div>
+            </div>
+
             <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">
               <div className="font-mono text-[10px] tracking-widest text-[#8E9299]">
                 RAW BLE RX PAYLOAD
@@ -1404,15 +1486,16 @@ export function BenchPanel({
                   type="text"
                   value={tlRaw}
                   onChange={(e) => setTlRaw(e.target.value)}
-                  placeholder='R:5 or {"state":"red","countdown":5}'
+                  placeholder='R:5, NEXT, PREV, P3, {"page":"next"}'
                   className="flex-1 rounded-lg border border-white/10 bg-black/60 px-2.5 py-1.5 font-mono text-[11px] text-white outline-none focus:border-[#38BDF8]"
                 />
                 <button
                   type="button"
                   onClick={() => {
+                    const rcmd = parseBleRemoteCmd(tlRaw);
                     const parsed = parseTrafficLightPacket(tlRaw);
-                    if (!parsed) {
-                      setTlStatusMsg('Invalid payload (try R:5, RED:12, G, Y:3, C)');
+                    if (!rcmd && !parsed) {
+                      setTlStatusMsg('Invalid payload (try R:5, G, NEXT, PREV, HOME, P1..P8)');
                       return;
                     }
                     onTlSendRaw(tlRaw);
@@ -1427,10 +1510,10 @@ export function BenchPanel({
                 <div className="font-mono text-[10px] text-[#38BDF8]">{tlStatusMsg}</div>
               )}
               <div className="font-mono text-[10px] text-[#8E9299]">
-                Supports ASCII (<span className="text-white">R:5</span>,{' '}
-                <span className="text-white">RED:12</span>, <span className="text-white">G</span>,{' '}
-                <span className="text-white">Y:3</span>, <span className="text-white">C</span>) or
-                JSON (<span className="text-white">{`{"state":"red","countdown":5}`}</span>).
+                Supports TL (<span className="text-white">R:5</span>,{' '}
+                <span className="text-white">G</span>, <span className="text-white">C</span>) &amp;
+                Page (<span className="text-white">NEXT</span>, <span className="text-white">PREV</span>,{' '}
+                <span className="text-white">HOME</span>, <span className="text-white">P1..P8</span>).
               </div>
             </div>
 

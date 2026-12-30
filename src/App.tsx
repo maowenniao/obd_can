@@ -67,9 +67,12 @@ import {
 } from './firmware/protocol';
 import {
   applyTrafficLightPacket,
+  BleRemoteActionType,
+  BleRemoteState,
   clearTrafficLightState,
   createTrafficLightState,
   onTrafficLightDisconnect,
+  parseBleRemoteCmd,
   parseTrafficLightPacket,
   tickTrafficLight,
   TrafficLightPhase,
@@ -335,6 +338,8 @@ export function App() {
 
   const [frameLog, setFrameLog] = useState<FrameLogEntry[]>([]);
   const [bleConnected, setBleConnected] = useState<boolean>(true);
+  const [bleRemoteState, setBleRemoteState] = useState<BleRemoteState>(BleRemoteState.UNPAIRED);
+  const blePairTimerRef = useRef<number | null>(null);
 
   // Mutable simulation refs so the 20 Hz loop stays zero-overhead and faithful to C firmware
   const telemRef = useRef<VehicleTelemetry>(createVehicleTelemetry());
@@ -1025,6 +1030,9 @@ export function App() {
       if (tlCycleTimerRef.current !== null) {
         window.clearTimeout(tlCycleTimerRef.current);
       }
+      if (blePairTimerRef.current !== null) {
+        window.clearTimeout(blePairTimerRef.current);
+      }
     };
   }, []);
 
@@ -1035,7 +1043,55 @@ export function App() {
     }
   };
 
+  const applyRemoteAction = (type: BleRemoteActionType, pageIdx = 0) => {
+    if (!lastBootDoneRef.current || fsmRef.current.showSummary) return;
+    setPage((prev) => {
+      let next = prev;
+      if (type === BleRemoteActionType.NEXT_PAGE) next = (prev + 1) % 8;
+      else if (type === BleRemoteActionType.PREV_PAGE) next = (prev + 7) % 8;
+      else if (type === BleRemoteActionType.HOME_P1) next = 0;
+      else if (type === BleRemoteActionType.GOTO_PAGE) next = pageIdx % 8;
+      if (next !== prev && soundRef.current) {
+        playShiftBeep();
+      }
+      return next;
+    });
+  };
+
+  const handleBleRemotePair = () => {
+    if (blePairTimerRef.current !== null) {
+      window.clearTimeout(blePairTimerRef.current);
+    }
+    setBleRemoteState(BleRemoteState.PAIRING);
+    if (soundRef.current) playShiftBeep();
+    blePairTimerRef.current = window.setTimeout(() => {
+      setBleRemoteState(BleRemoteState.CONNECTING);
+      blePairTimerRef.current = window.setTimeout(() => {
+        setBleRemoteState(BleRemoteState.READY);
+        blePairTimerRef.current = null;
+      }, 450);
+    }, 800);
+  };
+
+  const handleBleRemoteClear = () => {
+    if (blePairTimerRef.current !== null) {
+      window.clearTimeout(blePairTimerRef.current);
+      blePairTimerRef.current = null;
+    }
+    setBleRemoteState(BleRemoteState.UNPAIRED);
+    if (soundRef.current) playShiftBeep();
+  };
+
   const handleTlSendRaw = (payload: string) => {
+    const rcmd = parseBleRemoteCmd(payload);
+    if (rcmd) {
+      if (!bleConnectedRef.current) {
+        setBleConnected(true);
+        bleConnectedRef.current = true;
+      }
+      applyRemoteAction(rcmd.type, rcmd.pageIdx);
+      return;
+    }
     const pkt = parseTrafficLightPacket(payload);
     if (!pkt) return;
     if (!bleConnectedRef.current) {
@@ -1150,6 +1206,9 @@ export function App() {
             onResetTodayStats={handleResetTodayStats}
             trafficLight={tlView}
             onTrafficLightDismiss={handleTlDismiss}
+            bleRemoteState={bleRemoteState}
+            onBleRemotePair={handleBleRemotePair}
+            onBleRemoteClear={handleBleRemoteClear}
           />
         </div>
 
@@ -1207,6 +1266,10 @@ export function App() {
           onTlSendRaw={handleTlSendRaw}
           onTlStartCycle={handleTlStartCycle}
           onTlDismiss={handleTlDismiss}
+          bleRemoteState={bleRemoteState}
+          onBleRemotePair={handleBleRemotePair}
+          onBleRemoteClear={handleBleRemoteClear}
+          onBleRemoteAction={(act) => applyRemoteAction(act)}
         />
         </div>
       </main>
