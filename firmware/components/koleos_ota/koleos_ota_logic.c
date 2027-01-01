@@ -227,7 +227,7 @@ bool koleos_ota_transition_ok(koleos_ota_state_t from, koleos_ota_state_t to)
     case KOLEOS_OTA_CONNECTING:
         return to == KOLEOS_OTA_DOWNLOADING;
     case KOLEOS_OTA_DOWNLOADING:
-        return to == KOLEOS_OTA_FLASHING;
+        return to == KOLEOS_OTA_FLASHING || to == KOLEOS_OTA_DONE;
     case KOLEOS_OTA_FLASHING:
         return to == KOLEOS_OTA_REBOOTING || to == KOLEOS_OTA_DONE ||
                to == KOLEOS_OTA_DOWNLOADING;

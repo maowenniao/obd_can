@@ -1972,18 +1972,21 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
         char slot_buf[KOLEOS_OTA_SLOT_MAX];
         resolve_running_identity(local_ver, sizeof(local_ver), slot_buf, sizeof(slot_buf));
 
-        if (esp_https_ota_get_img_desc(handle, &remote_desc) == ESP_OK && remote_desc.version[0] != '\0') {
-            ESP_LOGI(TAG, "OTA version check: local=%s, remote=%s", local_ver, remote_desc.version);
-            if (koleos_ota_version_cmp(local_ver, remote_desc.version) >= 0) {
-                ESP_LOGI(TAG, "Remote firmware version (%s) is not newer than local running version (%s); skipping update",
-                         remote_desc.version, local_ver);
-                (void)esp_https_ota_abort(handle);
-                atomic_store(&s_flashing, false);
-                set_status(KOLEOS_OTA_DONE, "UP TO DATE", remote_desc.version);
-                if (err_buf != NULL && err_len > 0) {
-                    snprintf(err_buf, err_len, "Up to date (v%s)", remote_desc.version);
+        if (esp_https_ota_get_img_desc(handle, &remote_desc) == ESP_OK) {
+            remote_desc.version[sizeof(remote_desc.version) - 1u] = '\0';
+            if (remote_desc.version[0] != '\0') {
+                ESP_LOGI(TAG, "OTA version check: local=%s, remote=%s", local_ver, remote_desc.version);
+                if (koleos_ota_version_cmp(local_ver, remote_desc.version) >= 0) {
+                    ESP_LOGI(TAG, "Remote firmware version (%s) is not newer than local running version (%s); skipping update",
+                             remote_desc.version, local_ver);
+                    (void)esp_https_ota_abort(handle);
+                    atomic_store(&s_flashing, false);
+                    set_status(KOLEOS_OTA_DONE, "UP TO DATE", remote_desc.version);
+                    if (err_buf != NULL && err_len > 0) {
+                        snprintf(err_buf, err_len, "Up to date (v%s)", remote_desc.version);
+                    }
+                    return true; /* treated as successful check with no update needed */
                 }
-                return true; /* treated as successful check with no update needed */
             }
         }
     }
@@ -2225,11 +2228,9 @@ static void worker_task(void *arg)
                 set_time_sync_state(true, -1);
                 (void)sntp_sync_to_rtc(2500u);
                 set_time_sync_state(false, -1);
-                if (!run_url_ota()) {
-                    int st = atomic_load(&s_state);
-                    if (st != (int)KOLEOS_OTA_DONE && st != (int)KOLEOS_OTA_REBOOTING) {
-                        wifi_shutdown();
-                    }
+                (void)run_url_ota();
+                if (atomic_load(&s_state) != (int)KOLEOS_OTA_REBOOTING) {
+                    wifi_shutdown();
                 }
             } else if (atomic_load(&s_abort)) {
                 wifi_shutdown();

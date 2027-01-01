@@ -220,6 +220,12 @@ static char s_cand_name[24];
 static int8_t s_last_rssi;
 static uint32_t s_pair_deadline_ms;
 static bool s_pair_window_active;
+static _Atomic bool s_clear_bond_pending;
+static _Atomic bool s_start_pair_pending;
+static uint32_t s_start_pair_dur_ms;
+static bool s_pending_del_addr_valid;
+static ble_addr_t s_pending_del_addr;
+static bool s_pending_cancel_conn;
 
 #define MAX_SEEN_DEVS 16u
 static uint8_t s_seen_macs[MAX_SEEN_DEVS][6];
@@ -604,6 +610,7 @@ static void hid_subscribe_next(uint16_t conn_handle)
     s_disc_in_progress = false;
     struct ble_gap_conn_desc desc;
     if (ble_gap_conn_find(conn_handle, &desc) == 0) {
+        char bond_name_local[sizeof(s_bond_name)] = {0};
         if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
             s_has_bond = true;
             s_bond_addr = desc.peer_id_addr;
@@ -612,13 +619,15 @@ static void hid_subscribe_next(uint16_t conn_handle)
             } else if (s_bond_name[0] == '\0') {
                 snprintf(s_bond_name, sizeof(s_bond_name), "BLE-HID");
             }
+            snprintf(bond_name_local, sizeof(bond_name_local), "%s", s_bond_name);
             s_pair_window_active = false;
             s_hid_state = KOLEOS_BLE_REM_READY;
             xSemaphoreGive(s_mux);
         }
-        save_bond_nvs(&desc.peer_id_addr, s_bond_name);
+        save_bond_nvs(&desc.peer_id_addr, bond_name_local);
         BLE_LOGI("HID READY (%s, chrs=%u, map=%u)",
-                 s_bond_name, (unsigned)s_hid_chr_cnt, (unsigned)s_hid_map.count);
+                 bond_name_local[0] ? bond_name_local : "BLE-HID",
+                 (unsigned)s_hid_chr_cnt, (unsigned)s_hid_map.count);
     } else if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
         s_hid_state = KOLEOS_BLE_REM_READY;
         s_pair_window_active = false;
@@ -995,6 +1004,7 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
         }
 
         (void)ble_gap_disc_cancel();
+        char cand_name_local[sizeof(s_cand_name)] = {0};
         if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
             s_hid_state = KOLEOS_BLE_REM_CONNECTING;
             s_last_rssi = event->disc.rssi;
@@ -1008,11 +1018,12 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
             } else {
                 s_cand_name[0] = '\0';
             }
+            snprintf(cand_name_local, sizeof(cand_name_local), "%s", s_cand_name);
             xSemaphoreGive(s_mux);
         }
 
         BLE_LOGI("Connecting HID (%s, rssi=%d)",
-                 s_cand_name[0] ? s_cand_name : "HID", (int)event->disc.rssi);
+                 cand_name_local[0] ? cand_name_local : "HID", (int)event->disc.rssi);
         int rc = ble_gap_connect(s_own_addr_type, &event->disc.addr, 15000, NULL,
                                  central_gap_event_cb, NULL);
         if (rc != 0) {
@@ -1221,7 +1232,7 @@ static void nimble_host_task(void *param)
 
 bool koleos_ble_init(void)
 {
-    if (s_inited) {
+    if (atomic_load(&s_inited)) {
         return true;
     }
     if (s_ble_log == NULL) {
@@ -1241,8 +1252,14 @@ bool koleos_ble_init(void)
     s_act_cnt = 0u;
     s_has_bond = false;
     s_pair_window_active = false;
+    s_start_pair_dur_ms = KOLEOS_BLE_PAIR_DEF_MS;
+    s_pending_del_addr_valid = false;
+    s_pending_cancel_conn = false;
+    memset(&s_pending_del_addr, 0, sizeof(s_pending_del_addr));
     memset(&s_bond_addr, 0, sizeof(s_bond_addr));
     memset(s_bond_name, 0, sizeof(s_bond_name));
+    atomic_store(&s_clear_bond_pending, false);
+    atomic_store(&s_start_pair_pending, false);
     load_bond_nvs();
     s_hid_state = s_has_bond ? KOLEOS_BLE_REM_SEARCHING : KOLEOS_BLE_REM_UNPAIRED;
 
@@ -1298,6 +1315,9 @@ void koleos_ble_stop(void)
     }
     atomic_store(&s_connected, false);
     atomic_store(&s_disconnect_pending, false);
+    atomic_store(&s_clear_bond_pending, false);
+    atomic_store(&s_start_pair_pending, false);
+    (void)ble_gap_conn_cancel();
     (void)ble_gap_disc_cancel();
     (void)ble_gap_adv_stop();
     int rc = nimble_port_stop();
@@ -1311,59 +1331,52 @@ void koleos_ble_start_pair(uint32_t duration_ms)
     if (!atomic_load(&s_inited)) {
         return;
     }
+    /* Never issue NimBLE GAP commands directly from the LVGL PSRAM-stack task;
+     * defer execution to koleos_ble_tick() on the internal-SRAM ui_task. */
     uint32_t dur = (duration_ms == 0u) ? KOLEOS_BLE_PAIR_DEF_MS : duration_ms;
-    uint16_t term_handle = BLE_HS_CONN_HANDLE_NONE;
-
     if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
         s_pair_window_active = true;
         s_pair_deadline_ms = now_ms_u32() + dur;
+        s_start_pair_dur_ms = dur;
         reset_seen_devs();
-        term_handle = s_hid_conn_handle;
-        if (term_handle == BLE_HS_CONN_HANDLE_NONE) {
+        if (s_hid_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
             s_hid_state = KOLEOS_BLE_REM_PAIRING;
         }
+        atomic_store(&s_start_pair_pending, true);
         xSemaphoreGive(s_mux);
     }
-    if (term_handle != BLE_HS_CONN_HANDLE_NONE) {
-        (void)ble_gap_terminate(term_handle, BLE_ERR_REM_USER_CONN_TERM);
-    } else {
-        (void)ble_gap_disc_cancel();
-        start_hid_scan();
-    }
-    BLE_LOGI("Pairing scan enabled (%u ms, min_rssi=%d)",
-             (unsigned)dur, (int)KOLEOS_BLE_PAIR_MIN_RSSI);
 }
 
 void koleos_ble_clear_bond(void)
 {
-    ble_addr_t old_addr;
-    bool had_addr = false;
-    uint16_t term_handle = BLE_HS_CONN_HANDLE_NONE;
-
+    /* Never write NVS (erase_bond_nvs / ble_store_util_delete_peer) or call
+     * NimBLE GAP APIs from the LVGL task whose stack lives in Octal PSRAM:
+     * SPI flash writes disable cache and panic the ESP32-S3. Stage the clear
+     * here and execute it safely in koleos_ble_tick() on ui_task. */
     if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
-        had_addr = s_has_bond;
-        old_addr = s_bond_addr;
+        if (s_has_bond) {
+            s_pending_del_addr = s_bond_addr;
+            s_pending_del_addr_valid = true;
+        }
+        if (s_hid_conn_handle == BLE_HS_CONN_HANDLE_NONE &&
+            s_hid_state == KOLEOS_BLE_REM_CONNECTING) {
+            s_pending_cancel_conn = true;
+        }
         s_has_bond = false;
         s_pair_window_active = false;
         memset(&s_bond_addr, 0, sizeof(s_bond_addr));
         memset(s_bond_name, 0, sizeof(s_bond_name));
-        term_handle = s_hid_conn_handle;
-        if (term_handle == BLE_HS_CONN_HANDLE_NONE) {
+        if (s_hid_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
             s_hid_state = KOLEOS_BLE_REM_UNPAIRED;
         }
+        atomic_store(&s_start_pair_pending, false);
+        atomic_store(&s_clear_bond_pending, true);
         xSemaphoreGive(s_mux);
-    }
-
-    erase_bond_nvs();
-    if (had_addr) {
-        (void)ble_store_util_delete_peer(&old_addr);
-    }
-    if (term_handle != BLE_HS_CONN_HANDLE_NONE) {
-        (void)ble_gap_terminate(term_handle, BLE_ERR_REM_USER_CONN_TERM);
     } else {
-        (void)ble_gap_disc_cancel();
+        /* Fallback if s_mux is temporarily contended: still ensure NVS is cleared. */
+        atomic_store(&s_start_pair_pending, false);
+        atomic_store(&s_clear_bond_pending, true);
     }
-    BLE_LOGI("Cleared bonded BLE remote");
 }
 
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
@@ -1426,6 +1439,18 @@ void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
 void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *out)
 {
     bool cancel_scan = false;
+#if CONFIG_BT_ENABLED && CONFIG_BT_NIMBLE_ENABLED
+    bool do_clear = false;
+    bool del_addr_valid = false;
+    ble_addr_t del_addr;
+    uint16_t clear_term_handle = BLE_HS_CONN_HANDLE_NONE;
+    bool cancel_conn = false;
+
+    bool do_pair = false;
+    uint32_t pair_dur = KOLEOS_BLE_PAIR_DEF_MS;
+    uint16_t pair_term_handle = BLE_HS_CONN_HANDLE_NONE;
+    memset(&del_addr, 0, sizeof(del_addr));
+#endif
     if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(10)) == pdTRUE) {
         if (atomic_exchange(&s_disconnect_pending, false)) {
             koleos_tl_on_disconnect(&s_tl);
@@ -1437,6 +1462,41 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
             push_remote_action_locked(&ract);
         }
 #if CONFIG_BT_ENABLED && CONFIG_BT_NIMBLE_ENABLED
+        if (atomic_exchange(&s_clear_bond_pending, false)) {
+            do_clear = true;
+            if (s_pending_del_addr_valid) {
+                del_addr = s_pending_del_addr;
+                del_addr_valid = true;
+                s_pending_del_addr_valid = false;
+            } else if (s_has_bond) {
+                del_addr = s_bond_addr;
+                del_addr_valid = true;
+            }
+            if (s_pending_cancel_conn ||
+                (s_hid_conn_handle == BLE_HS_CONN_HANDLE_NONE &&
+                 s_hid_state == KOLEOS_BLE_REM_CONNECTING)) {
+                cancel_conn = true;
+            }
+            s_pending_cancel_conn = false;
+            s_has_bond = false;
+            s_pair_window_active = false;
+            memset(&s_bond_addr, 0, sizeof(s_bond_addr));
+            memset(s_bond_name, 0, sizeof(s_bond_name));
+            clear_term_handle = s_hid_conn_handle;
+            if (clear_term_handle == BLE_HS_CONN_HANDLE_NONE) {
+                s_hid_state = KOLEOS_BLE_REM_UNPAIRED;
+            }
+        }
+        if (atomic_exchange(&s_start_pair_pending, false)) {
+            do_pair = true;
+            pair_dur = s_start_pair_dur_ms;
+            s_pair_window_active = true;
+            s_pair_deadline_ms = now_ms + pair_dur;
+            pair_term_handle = s_hid_conn_handle;
+            if (pair_term_handle == BLE_HS_CONN_HANDLE_NONE) {
+                s_hid_state = KOLEOS_BLE_REM_PAIRING;
+            }
+        }
         if (s_pair_window_active && (int32_t)(now_ms - s_pair_deadline_ms) >= 0) {
             s_pair_window_active = false;
             if (s_hid_conn_handle == BLE_HS_CONN_HANDLE_NONE && s_hid_state == KOLEOS_BLE_REM_PAIRING) {
@@ -1450,7 +1510,36 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
         memset(out, 0, sizeof(*out));
     }
 #if CONFIG_BT_ENABLED && CONFIG_BT_NIMBLE_ENABLED
-    if (cancel_scan) {
+    /* Execute NVS erasures and NimBLE GAP actions outside s_mux on ui_task
+     * (12 KB internal SRAM stack). */
+    if (do_clear) {
+        erase_bond_nvs();
+        if (atomic_load(&s_inited)) {
+            if (del_addr_valid) {
+                (void)ble_store_util_delete_peer(&del_addr);
+            }
+            if (clear_term_handle != BLE_HS_CONN_HANDLE_NONE) {
+                (void)ble_gap_terminate(clear_term_handle, BLE_ERR_REM_USER_CONN_TERM);
+            } else {
+                if (cancel_conn) {
+                    (void)ble_gap_conn_cancel();
+                }
+                (void)ble_gap_disc_cancel();
+            }
+        }
+        BLE_LOGI("Cleared bonded BLE remote");
+    }
+    if (do_pair && atomic_load(&s_inited)) {
+        if (pair_term_handle != BLE_HS_CONN_HANDLE_NONE) {
+            (void)ble_gap_terminate(pair_term_handle, BLE_ERR_REM_USER_CONN_TERM);
+        } else {
+            (void)ble_gap_conn_cancel();
+            (void)ble_gap_disc_cancel();
+            start_hid_scan();
+        }
+        BLE_LOGI("Pairing scan enabled (%u ms, min_rssi=%d)",
+                 (unsigned)pair_dur, (int)KOLEOS_BLE_PAIR_MIN_RSSI);
+    } else if (cancel_scan && !do_clear) {
         (void)ble_gap_disc_cancel();
     }
 #else
