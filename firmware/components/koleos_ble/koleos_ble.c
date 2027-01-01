@@ -1,5 +1,6 @@
 #include "koleos_ble.h"
 
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -15,7 +16,7 @@
 static const char *TAG = "koleos_ble";
 
 #define BLE_LOG_CAP 4096u
-static char s_ble_log[BLE_LOG_CAP];
+static char *s_ble_log;
 static size_t s_ble_log_head;
 static size_t s_ble_log_len;
 static portMUX_TYPE s_log_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -24,7 +25,7 @@ static uint32_t now_ms_u32(void);
 
 static void ble_log_append_raw(const char *msg, size_t len)
 {
-    if (msg == NULL || len == 0u) {
+    if (s_ble_log == NULL || msg == NULL || len == 0u) {
         return;
     }
     portENTER_CRITICAL(&s_log_mux);
@@ -71,6 +72,10 @@ static void ble_log_appendf(const char *fmt, ...)
 void koleos_ble_get_log(char *out, size_t out_cap)
 {
     if (out == NULL || out_cap == 0u) {
+        return;
+    }
+    if (s_ble_log == NULL) {
+        out[0] = '\0';
         return;
     }
     size_t max_copy = out_cap - 1u;
@@ -1156,8 +1161,8 @@ static void start_hid_scan(void)
     memset(&dp, 0, sizeof(dp));
     dp.passive = 0; /* Active scan so SCAN_RSP names + 0x1812 UUIDs arrive reliably */
     dp.filter_duplicates = 0;
-    dp.itvl = BLE_GAP_SCAN_FAST_INTERVAL_MIN;
-    dp.window = BLE_GAP_SCAN_FAST_WINDOW;
+    dp.itvl = 0x00A0u;   /* 100 ms interval (0.625 ms units) */
+    dp.window = 0x0030u; /* 30 ms window (30% duty) to coexist with Wi-Fi SoftAP */
 
     int rc = ble_gap_disc(s_own_addr_type, pair_mode ? 15000 : BLE_HS_FOREVER,
                           &dp, central_gap_event_cb, NULL);
@@ -1199,6 +1204,10 @@ bool koleos_ble_init(void)
 {
     if (s_inited) {
         return true;
+    }
+    if (s_ble_log == NULL) {
+        /* Keep log buffer in Octal PSRAM so internal SRAM stays free for Wi-Fi SoftAP/BLE. */
+        s_ble_log = (char *)heap_caps_calloc(1, BLE_LOG_CAP, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     }
     if (s_mux == NULL) {
         s_mux = xSemaphoreCreateMutex();
