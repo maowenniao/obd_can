@@ -95,6 +95,7 @@ static char s_sta_pass[KOLEOS_OTA_PASS_MAX];
 static char s_ota_url[KOLEOS_OTA_URL_MAX + 1];
 
 static void post_req(int req);
+static void resolve_running_identity(char *ver_out, size_t ver_len, char *slot_out, size_t slot_len);
 
 static const char INDEX_HTML[] =
     "<!DOCTYPE html><html><head><meta charset='utf-8'>"
@@ -1966,21 +1967,21 @@ static bool run_url_ota_single(const char *url, size_t idx, size_t total,
 
     /* Version comparison check: inspect remote image headers / app descriptor if available */
     {
-        const esp_app_desc_t *remote_desc = esp_https_ota_get_app_description(handle);
+        esp_app_desc_t remote_desc;
         char local_ver[KOLEOS_OTA_VERSION_MAX];
         char slot_buf[KOLEOS_OTA_SLOT_MAX];
         resolve_running_identity(local_ver, sizeof(local_ver), slot_buf, sizeof(slot_buf));
 
-        if (remote_desc != NULL && remote_desc->version[0] != '\0') {
-            ESP_LOGI(TAG, "OTA version check: local=%s, remote=%s", local_ver, remote_desc->version);
-            if (koleos_ota_version_cmp(local_ver, remote_desc->version) >= 0) {
+        if (esp_https_ota_get_img_desc(handle, &remote_desc) == ESP_OK && remote_desc.version[0] != '\0') {
+            ESP_LOGI(TAG, "OTA version check: local=%s, remote=%s", local_ver, remote_desc.version);
+            if (koleos_ota_version_cmp(local_ver, remote_desc.version) >= 0) {
                 ESP_LOGI(TAG, "Remote firmware version (%s) is not newer than local running version (%s); skipping update",
-                         remote_desc->version, local_ver);
+                         remote_desc.version, local_ver);
                 (void)esp_https_ota_abort(handle);
                 atomic_store(&s_flashing, false);
-                set_status(KOLEOS_OTA_DONE, "UP TO DATE", remote_desc->version);
+                set_status(KOLEOS_OTA_DONE, "UP TO DATE", remote_desc.version);
                 if (err_buf != NULL && err_len > 0) {
-                    snprintf(err_buf, err_len, "Up to date (v%s)", remote_desc->version);
+                    snprintf(err_buf, err_len, "Up to date (v%s)", remote_desc.version);
                 }
                 return true; /* treated as successful check with no update needed */
             }
