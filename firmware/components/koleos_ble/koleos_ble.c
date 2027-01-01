@@ -884,6 +884,25 @@ static bool adv_is_hid_remote(const struct ble_hs_adv_fields *fields)
          fields->appearance == 0x0180u)) {
         return true;
     }
+    if (fields->name != NULL && fields->name_len > 0u) {
+        char name_buf[32];
+        size_t n = (fields->name_len < sizeof(name_buf) - 1u) ? fields->name_len : (sizeof(name_buf) - 1u);
+        memcpy(name_buf, fields->name, n);
+        name_buf[n] = '\0';
+        for (int i = 0; name_buf[i] != '\0'; i++) {
+            if (name_buf[i] >= 'a' && name_buf[i] <= 'z') {
+                name_buf[i] -= 32;
+            }
+        }
+        if (strstr(name_buf, "REMOTE") != NULL ||
+            strstr(name_buf, "SMART") != NULL ||
+            strstr(name_buf, "HID") != NULL ||
+            strstr(name_buf, "MEDIA") != NULL ||
+            strstr(name_buf, "CTRL") != NULL ||
+            strstr(name_buf, "KEY") != NULL) {
+            return true;
+        }
+    }
     return false;
 }
 
