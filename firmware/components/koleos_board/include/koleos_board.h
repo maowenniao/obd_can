@@ -35,6 +35,11 @@ extern "C" {
 #define KOLEOS_PIN_TWAI_TX      17
 #define KOLEOS_PIN_TWAI_RX      18
 
+/* Expansion header H2 free pins for ML307C-GC-CN OpenCPU (UART1 + optional PWRKEY). */
+#define KOLEOS_PIN_LTE_TX       43
+#define KOLEOS_PIN_LTE_RX       44
+#define KOLEOS_PIN_LTE_PWRKEY   16
+
 #define KOLEOS_PIN_I2S_DOUT     8
 #define KOLEOS_PIN_I2S_BCLK     9
 #define KOLEOS_PIN_I2S_DIN      10

@@ -3,6 +3,7 @@
 #include "koleos_can.h"
 #include "koleos_fsm.h"
 #include "koleos_imu.h"
+#include "koleos_lte.h"
 #include "koleos_ota.h"
 #include "koleos_stats.h"
 #include "koleos_ui.h"
@@ -107,9 +108,13 @@ static void enter_deep_sleep(void)
     koleos_board_play_shutdown_chime();
     vTaskDelay(pdMS_TO_TICKS(350));
     save_stats_nvs(false);
+    koleos_snapshot_t sleep_snap;
+    koleos_can_snapshot(&sleep_snap);
+    koleos_lte_send_trip_end_and_park(&sleep_snap.telem);
     koleos_can_stop();
     save_stats_sd(s_sd_reset_pending);
     koleos_ble_stop();
+    koleos_lte_stop();
     koleos_board_pmu_prepare_sleep();
 
     configure_rtc_wake_input(can_rx);
@@ -289,8 +294,17 @@ static void ui_task(void *arg)
 
         if (engine_off && !was_engine_off) {
             sd_flush_engine_off = true;
+            koleos_lte_send_trip_end_and_park(&snap.telem);
         } else if (!engine_off) {
             sd_flush_engine_off = false;
+        }
+
+        {
+            axp2101_battery_t dev_bat;
+            koleos_board_copy_battery(&dev_bat);
+            int dev_bat_pct = (dev_bat.valid && dev_bat.bat_present) ? (int)dev_bat.percent : -1;
+            bool lte_driving = (!engine_off && s_fsm.state == KOLEOS_FSM_RUNNING);
+            koleos_lte_tick(t, &snap, lte_driving, dev_bat_pct, date_ymd, s_input_busy);
         }
 
         /* Sync daily driving records from NVS to SD card only after engine off
@@ -377,6 +391,9 @@ void app_main(void)
     }
     if (!koleos_ble_init()) {
         ESP_LOGW(TAG, "BLE traffic-light peripheral unavailable");
+    }
+    if (!koleos_lte_init()) {
+        ESP_LOGW(TAG, "ML307C LTE UART link unavailable");
     }
 
 #if !CONFIG_KOLEOS_DEMO_MODE

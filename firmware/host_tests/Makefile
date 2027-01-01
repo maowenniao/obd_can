@@ -9,7 +9,8 @@ INCLUDES := -I$(ROOT)/components/koleos_protocol/include \
             -I$(ROOT)/components/koleos_ota/include \
             -I$(ROOT)/components/koleos_board/include \
             -I$(ROOT)/components/koleos_stats/include \
-            -I$(ROOT)/components/koleos_ble/include
+            -I$(ROOT)/components/koleos_ble/include \
+            -I$(ROOT)/components/koleos_lte/include
 SRCS := test_main.c \
         $(ROOT)/components/koleos_protocol/koleos_protocol.c \
         $(ROOT)/components/koleos_fuel/koleos_fuel.c \
@@ -21,7 +22,8 @@ SRCS := test_main.c \
         $(ROOT)/components/koleos_board/axp2101_decode.c \
         $(ROOT)/components/koleos_stats/koleos_stats.c \
         $(ROOT)/components/koleos_ble/koleos_traffic_logic.c \
-        $(ROOT)/components/koleos_ble/koleos_remote_logic.c
+        $(ROOT)/components/koleos_ble/koleos_remote_logic.c \
+        $(ROOT)/components/koleos_lte/koleos_lte_logic.c
 
 .PHONY: test clean
 

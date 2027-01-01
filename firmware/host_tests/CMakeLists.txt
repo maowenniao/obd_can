@@ -15,6 +15,7 @@ add_executable(koleos_host_tests
     ${ROOT}/components/koleos_imu/koleos_imu_math.c
     ${ROOT}/components/koleos_ota/koleos_ota_logic.c
     ${ROOT}/components/koleos_board/axp2101_decode.c
+    ${ROOT}/components/koleos_lte/koleos_lte_logic.c
 )
 
 target_include_directories(koleos_host_tests PRIVATE
@@ -25,6 +26,7 @@ target_include_directories(koleos_host_tests PRIVATE
     ${ROOT}/components/koleos_imu/include
     ${ROOT}/components/koleos_ota/include
     ${ROOT}/components/koleos_board/include
+    ${ROOT}/components/koleos_lte/include
 )
 
 target_compile_options(koleos_host_tests PRIVATE -Wall -Wextra -Werror)

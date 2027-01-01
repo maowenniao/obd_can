@@ -508,7 +508,30 @@ export function GaugeDisplay({
                 const isNormal = skin === 2;
                 const isDynamic = skin === 3;
                 const pedalPct = t.accelPct.valid ? Math.max(0, Math.min(100, t.accelPct.value)) : 0;
-                const torqueLabel = t.torqueNm.valid ? `${Math.round(t.torqueNm.value)}Nm` : '--Nm';
+                const torqueMinNm = -80;
+                const torqueMaxNm = 200;
+                const torqueSpanNm = torqueMaxNm - torqueMinNm;
+                const torqueZeroPct = (-torqueMinNm / torqueSpanNm) * 100;
+                const torqueVal = t.torqueNm.valid
+                  ? Math.max(torqueMinNm, Math.min(torqueMaxNm, t.torqueNm.value))
+                  : 0;
+                const torqueValPct = t.torqueNm.valid
+                  ? ((torqueVal - torqueMinNm) / torqueSpanNm) * 100
+                  : torqueZeroPct;
+                const torqueNeg = t.torqueNm.valid && torqueVal < 0;
+                const torqueLeftPct = Math.min(torqueZeroPct, torqueValPct);
+                const torqueWidthPct = t.torqueNm.valid
+                  ? Math.abs(torqueValPct - torqueZeroPct)
+                  : 0;
+                const torqueBarColor = torqueNeg
+                  ? COL.info
+                  : torqueVal >= 140
+                    ? COL.amber
+                    : theme.accent;
+                const torqueRounded = Math.round(t.torqueNm.value);
+                const torqueLabel = t.torqueNm.valid
+                  ? `${torqueRounded === 0 ? 0 : torqueRounded}Nm`
+                  : '--Nm';
 
                 // Arc geometry per Style (replaces fixed single layout)
                 const rpmStart = isEco ? 150 : isNormal ? 130 : isDynamic ? 125 : 135;
@@ -704,19 +727,35 @@ export function GaugeDisplay({
                       </span>
                     </div>
 
-                    {/* Style 1 ECO: horizontal eco throttle bar neatly between COOLANT and FUEL */}
+                    {/* Style 1 ECO: asymmetric torque bar (-80..200 Nm) neatly between COOLANT and FUEL */}
                     {isEco && (
-                      <div
-                        className="absolute left-1/2 top-[308px] h-[8px] w-[120px] -translate-x-1/2 overflow-hidden rounded-full"
-                        style={{ backgroundColor: theme.track }}
-                      >
+                      <div className="absolute left-1/2 top-[308px] flex w-[120px] -translate-x-1/2 flex-col items-center">
                         <div
-                          className="h-full rounded-full transition-all duration-100"
-                          style={{
-                            width: `${pedalPct}%`,
-                            backgroundColor: pedalPct >= 45 ? COL.amber : theme.accent,
-                          }}
-                        />
+                          className="relative h-[8px] w-full overflow-hidden rounded-full"
+                          style={{ backgroundColor: theme.track }}
+                        >
+                          <div
+                            className="absolute top-0 bottom-0 transition-all duration-100"
+                            style={{
+                              left: `${torqueLeftPct}%`,
+                              width: `${torqueWidthPct}%`,
+                              backgroundColor: torqueBarColor,
+                              borderRadius: torqueNeg
+                                ? '9999px 0 0 9999px'
+                                : '0 9999px 9999px 0',
+                            }}
+                          />
+                          <div
+                            className="pointer-events-none absolute top-0 h-full w-[2px] -translate-x-1/2 bg-white/60"
+                            style={{ left: `${torqueZeroPct}%` }}
+                          />
+                        </div>
+                        <div
+                          className="mt-[2px] font-mono text-[10px] font-semibold leading-none tracking-wider tabular-nums"
+                          style={{ color: COL.sec }}
+                        >
+                          TRQ {torqueLabel}
+                        </div>
                       </div>
                     )}
 

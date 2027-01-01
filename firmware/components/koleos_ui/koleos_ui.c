@@ -168,6 +168,8 @@ static lv_obj_t *s_fuel_cap;
 static lv_obj_t *s_p1_extra_val;
 static lv_obj_t *s_p1_extra_cap;
 static lv_obj_t *s_p1_bar;
+static lv_obj_t *s_p1_bar_zero;
+static lv_obj_t *s_p1_bar_cap;
 static lv_obj_t *s_footer;
 static lv_obj_t *s_warn_brake;
 static lv_obj_t *s_warn_seatbelt;
@@ -603,7 +605,7 @@ static void apply_p1_layout(uint32_t skin)
 
     switch ((koleos_cluster_skin_t)skin) {
     case KOLEOS_SKIN_ECO:
-        /* Style 1 ECO: thin open RPM arc, bold bottom fuel arc, eco pedal bar.
+        /* Style 1 ECO: thin open RPM arc, bold bottom fuel arc, torque bar.
          * All lower text/bars stay clear of the fuel arc end-caps. */
         lv_arc_set_bg_angles(s_rpm_arc, 150, 30);
         lv_obj_set_style_arc_width(s_rpm_arc, 10, LV_PART_MAIN);
@@ -624,8 +626,19 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 42);
         if (s_p1_bar) {
             set_obj_hidden(s_p1_bar, false);
+            lv_bar_set_range(s_p1_bar, -80, 200);
+            lv_bar_set_mode(s_p1_bar, LV_BAR_MODE_SYMMETRICAL);
             lv_obj_set_size(s_p1_bar, 120, 8);
             lv_obj_align(s_p1_bar, LV_ALIGN_CENTER, 0, 79);
+        }
+        if (s_p1_bar_zero) {
+            set_obj_hidden(s_p1_bar_zero, false);
+            /* Zero tick at 80/(80+200) of 120px bar (~34px from left -> -26px from center). */
+            lv_obj_align(s_p1_bar_zero, LV_ALIGN_CENTER, -26, 79);
+        }
+        if (s_p1_bar_cap) {
+            set_obj_hidden(s_p1_bar_cap, false);
+            lv_obj_align(s_p1_bar_cap, LV_ALIGN_CENTER, 0, 92);
         }
         if (s_p1_extra_val && s_p1_extra_cap) {
             set_obj_hidden(s_p1_extra_val, false);
@@ -689,6 +702,8 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_set_style_border_width(s_gear_box, 2, 0);
         lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 72);
         set_obj_hidden(s_p1_bar, true);
+        set_obj_hidden(s_p1_bar_zero, true);
+        set_obj_hidden(s_p1_bar_cap, true);
         if (s_p1_extra_val && s_p1_extra_cap) {
             set_obj_hidden(s_p1_extra_val, false);
             set_obj_hidden(s_p1_extra_cap, false);
@@ -751,9 +766,13 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 39);
         if (s_p1_bar) {
             set_obj_hidden(s_p1_bar, false);
+            lv_bar_set_mode(s_p1_bar, LV_BAR_MODE_NORMAL);
+            lv_bar_set_range(s_p1_bar, 0, 100);
             lv_obj_set_size(s_p1_bar, 150, 8);
             lv_obj_align(s_p1_bar, LV_ALIGN_CENTER, 0, -133);
         }
+        set_obj_hidden(s_p1_bar_zero, true);
+        set_obj_hidden(s_p1_bar_cap, true);
         if (s_p1_extra_val && s_p1_extra_cap) {
             set_obj_hidden(s_p1_extra_val, false);
             set_obj_hidden(s_p1_extra_cap, false);
@@ -817,6 +836,8 @@ static void apply_p1_layout(uint32_t skin)
         lv_obj_set_style_border_width(s_gear_box, 2, 0);
         lv_obj_align(s_gear_box, LV_ALIGN_CENTER, 0, 70);
         set_obj_hidden(s_p1_bar, true);
+        set_obj_hidden(s_p1_bar_zero, true);
+        set_obj_hidden(s_p1_bar_cap, true);
         set_obj_hidden(s_p1_extra_val, true);
         set_obj_hidden(s_p1_extra_cap, true);
         lv_obj_align(s_cool_val, LV_ALIGN_BOTTOM_LEFT, 78, -168);
@@ -1505,6 +1526,18 @@ static void build_p1(lv_obj_t *page)
     lv_obj_set_style_radius(s_p1_bar, 5, LV_PART_MAIN);
     lv_obj_set_style_radius(s_p1_bar, 5, LV_PART_INDICATOR);
     lv_obj_add_flag(s_p1_bar, LV_OBJ_FLAG_HIDDEN);
+
+    s_p1_bar_zero = lv_obj_create(page);
+    lv_obj_remove_style_all(s_p1_bar_zero);
+    lv_obj_set_size(s_p1_bar_zero, 2, 8);
+    lv_obj_set_style_bg_color(s_p1_bar_zero, COL_WHITE, 0);
+    lv_obj_set_style_bg_opa(s_p1_bar_zero, LV_OPA_60, 0);
+    lv_obj_clear_flag(s_p1_bar_zero, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_p1_bar_zero, LV_OBJ_FLAG_HIDDEN);
+
+    s_p1_bar_cap = make_label(page, &lv_font_montserrat_12, COL_SEC);
+    lv_label_set_text(s_p1_bar_cap, "TRQ --Nm");
+    lv_obj_add_flag(s_p1_bar_cap, LV_OBJ_FLAG_HIDDEN);
 
     s_gear_box = lv_obj_create(page);
     lv_obj_set_size(s_gear_box, 88, 58);
@@ -4286,9 +4319,28 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                 }
                 set_label_text(s_p1_extra_val, buf);
                 set_text_color(s_p1_extra_val, (pedal_i >= 45) ? COL_AMBER : s_theme.accent);
+                float trq_nm = t->torque_nm.valid ? t->torque_nm.value : 0.0f;
+                long trq_i = t->torque_nm.valid ? (long)lroundf(trq_nm) : 0;
+                if (trq_i < -80) {
+                    trq_i = -80;
+                }
+                if (trq_i > 200) {
+                    trq_i = 200;
+                }
                 if (s_p1_bar) {
-                    lv_bar_set_value(s_p1_bar, pedal_i, LV_ANIM_OFF);
-                    lv_obj_set_style_bg_color(s_p1_bar, (pedal_i >= 45) ? COL_AMBER : s_theme.accent, LV_PART_INDICATOR);
+                    lv_bar_set_value(s_p1_bar, (int32_t)trq_i, LV_ANIM_OFF);
+                    lv_color_t bar_col = (t->torque_nm.valid && trq_i < 0)
+                        ? COL_INFO
+                        : ((t->torque_nm.valid && trq_i >= 140) ? COL_AMBER : s_theme.accent);
+                    lv_obj_set_style_bg_color(s_p1_bar, bar_col, LV_PART_INDICATOR);
+                }
+                if (s_p1_bar_cap) {
+                    if (t->torque_nm.valid) {
+                        snprintf(buf, sizeof(buf), "TRQ %ldNm", (long)lroundf(trq_nm));
+                    } else {
+                        snprintf(buf, sizeof(buf), "TRQ --Nm");
+                    }
+                    set_label_text(s_p1_bar_cap, buf);
                 }
             } else if (active_skin == KOLEOS_SKIN_NORMAL) {
                 if (t->rpm.valid) {

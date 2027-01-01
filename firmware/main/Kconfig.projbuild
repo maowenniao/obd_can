@@ -54,4 +54,49 @@ config KOLEOS_OTA_URL
         Used when NVS has no custom URL saved. The GitHub Releases latest
         download URL redirects to the current firmware-latest asset.
 
+config KOLEOS_LTE_ENABLE
+    bool "Enable ML307C-GC-CN OpenCPU UART link"
+    default y
+    help
+        Enables UART1 NDJSON communication with an external ML307C-GC-CN
+        OpenCPU 4G/BDS co-processor on expansion header H2 (GPIO 43/44).
+
+config KOLEOS_LTE_TX_GPIO
+    int "ML307C UART TX GPIO (ESP32-S3 -> ML307C RXD)"
+    default 43
+    depends on KOLEOS_LTE_ENABLE
+
+config KOLEOS_LTE_RX_GPIO
+    int "ML307C UART RX GPIO (ML307C TXD -> ESP32-S3)"
+    default 44
+    depends on KOLEOS_LTE_ENABLE
+
+config KOLEOS_LTE_BAUD
+    int "ML307C UART baud rate"
+    default 115200
+    depends on KOLEOS_LTE_ENABLE
+
+config KOLEOS_LTE_TEL_INTERVAL_MS
+    int "ML307C telemetry send interval (ms)"
+    default 1500
+    range 500 10000
+    depends on KOLEOS_LTE_ENABLE
+
+config KOLEOS_LTE_PWRKEY_GPIO
+    int "ML307C PWRKEY GPIO (-1 to disable)"
+    default 16
+    depends on KOLEOS_LTE_ENABLE
+
+config KOLEOS_LTE_PWRKEY_PULSE
+    bool "Pulse ML307C PWRKEY on boot"
+    default n
+    depends on KOLEOS_LTE_ENABLE
+    help
+        Enable only if the ML307C carrier board does not auto-power-on.
+
+config KOLEOS_LTE_PWRKEY_ACTIVE_HIGH
+    bool "PWRKEY GPIO is active-high (via NPN inverter)"
+    default n
+    depends on KOLEOS_LTE_PWRKEY_PULSE
+
 endmenu

@@ -4,6 +4,7 @@
 #include "koleos_fsm.h"
 #include "koleos_fuel.h"
 #include "koleos_imu_math.h"
+#include "koleos_lte_logic.h"
 #include "koleos_ota_logic.h"
 #include "koleos_protocol.h"
 #include "koleos_remote_logic.h"
@@ -2701,6 +2702,141 @@ static void test_ble_remote_logic(void)
     CHECK(act.type == KOLEOS_REMOTE_ACT_HOME_P1);
 }
 
+static void test_lte_logic(void)
+{
+    /* Line framer: CRLF, chunking, empty lines, and overflow recovery */
+    koleos_lte_line_buf_t lb;
+    koleos_lte_line_init(&lb);
+    char line[KOLEOS_LTE_LINE_MAX];
+    size_t line_len = 0u;
+    const char *sample = "\r\n{\"t\":\"lte\",\"csq\":24,\"reg\":1,\"mqtt\":1,\"qlen\":3}\r\n";
+    bool got = false;
+    for (size_t i = 0; sample[i] != '\0'; ++i) {
+        if (koleos_lte_line_push(&lb, sample[i], line, sizeof(line), &line_len)) {
+            got = true;
+            break;
+        }
+    }
+    CHECK(got);
+    CHECK(strcmp(line, "{\"t\":\"lte\",\"csq\":24,\"reg\":1,\"mqtt\":1,\"qlen\":3}") == 0);
+
+    /* Overflow drops oversized line cleanly and recovers on next newline */
+    for (size_t i = 0; i < KOLEOS_LTE_LINE_MAX + 32u; ++i) {
+        CHECK(!koleos_lte_line_push(&lb, 'x', line, sizeof(line), &line_len));
+    }
+    CHECK(!koleos_lte_line_push(&lb, '\n', line, sizeof(line), &line_len));
+    const char *ok_after = "{\"t\":\"lte\",\"csq\":18}\n";
+    got = false;
+    for (size_t i = 0; ok_after[i] != '\0'; ++i) {
+        if (koleos_lte_line_push(&lb, ok_after[i], line, sizeof(line), &line_len)) {
+            got = true;
+        }
+    }
+    CHECK(got);
+    CHECK(strcmp(line, "{\"t\":\"lte\",\"csq\":18}") == 0);
+
+    /* Parse LTE frame */
+    koleos_lte_rx_t rx;
+    const char *lte_json = "{\"t\":\"lte\",\"csq\":24,\"reg\":1,\"mqtt\":1,\"qlen\":3}";
+    CHECK(koleos_lte_parse_line(lte_json, strlen(lte_json), 1000u, &rx));
+    CHECK(rx.type == KOLEOS_LTE_RX_LTE);
+    CHECK(rx.lte.csq == 24);
+    CHECK(rx.lte.reg && rx.lte.mqtt && rx.lte.qlen == 3u);
+
+    /* Parse GPS BDS frame + ISO UTC -> CST-8 conversion */
+    const char *gps_json =
+        "{\"t\":\"gps\",\"fix\":1,\"src\":\"bds\",\"lat\":31.230416,\"lon\":121.473701,"
+        "\"spd\":75.2,\"alt\":12.4,\"hdg\":180.5,\"sat\":9,\"utc\":\"2026-12-31T20:15:30Z\"}";
+    CHECK(koleos_lte_parse_line(gps_json, strlen(gps_json), 2000u, &rx));
+    CHECK(rx.type == KOLEOS_LTE_RX_GPS);
+    CHECK(rx.gps.fix && rx.gps.src == KOLEOS_GPS_SRC_BDS);
+    CHECK(rx.gps.lat_valid && fabs(rx.gps.lat - 31.230416) < 1e-6);
+    CHECK(rx.gps.lon_valid && fabs(rx.gps.lon - 121.473701) < 1e-6);
+    CHECK(rx.gps.sat == 9u);
+    CHECK(rx.gps.local_dt_valid);
+    CHECK(rx.gps.local_dt.year == 2027);
+    CHECK(rx.gps.local_dt.month == 1);
+    CHECK(rx.gps.local_dt.day == 1);
+    CHECK(rx.gps.local_dt.hour == 4);
+    CHECK(rx.gps.local_dt.min == 15);
+    CHECK(rx.gps.local_dt.sec == 30);
+    CHECK(rx.gps.local_dt.dotw == 5); /* 2027-01-01 is Friday */
+
+    /* Leap-year rollover: 2024-02-28T20:00:00Z -> 2024-02-29 04:00:00 CST-8 */
+    koleos_lte_datetime_t dt;
+    CHECK(koleos_lte_parse_iso_utc_to_local("2024-02-28T20:00:00Z", 8, &dt));
+    CHECK(dt.year == 2024 && dt.month == 2 && dt.day == 29 && dt.hour == 4);
+
+    /* Reject (0,0) as valid fix */
+    const char *zero_gps = "{\"t\":\"gps\",\"fix\":1,\"src\":\"bds\",\"lat\":0.0,\"lon\":0.0,\"utc\":null}";
+    CHECK(koleos_lte_parse_line(zero_gps, strlen(zero_gps), 2500u, &rx));
+    CHECK(!rx.gps.fix && !rx.gps.lat_valid && !rx.gps.lon_valid && !rx.gps.utc_valid);
+
+    /* Format telemetry: confirm internal RR(2)/RL(3) remap to protocol [FL, FR, RL, RR] */
+    vehicle_telemetry_t t;
+    vehicle_telemetry_init(&t);
+    t.speed_kmh.valid = true; t.speed_kmh.value = 76.5f;
+    t.rpm.valid = true; t.rpm.value = 2150.0f;
+    t.gear_valid = true; t.gear = KOLEOS_GEAR_D;
+    t.coolant_c.valid = true; t.coolant_c.value = 90.0f;
+    t.cvt_oil_c.valid = true; t.cvt_oil_c.value = 88.0f;
+    t.module_voltage_v.valid = true; t.module_voltage_v.value = 14.10f;
+    t.battery_soc_pct.valid = true; t.battery_soc_pct.value = 84.0f;
+    t.odometer_km.valid = true; t.odometer_km.value = 48210u;
+    t.steer_deg.valid = true; t.steer_deg.value = 12.5f;
+    t.imu_valid = true; t.lat_g = 0.28f; t.lon_g = -0.15f;
+    t.passive_tpms_us = 1000u;
+    t.tire[KOLEOS_TIRE_FL] = (koleos_tire_t){.online = true, .pressure_valid = true, .temp_valid = true, .pressure_bar = 2.31f, .temp_c = 30.0f, .status = 0};
+    t.tire[KOLEOS_TIRE_FR] = (koleos_tire_t){.online = true, .pressure_valid = true, .temp_valid = true, .pressure_bar = 2.32f, .temp_c = 31.0f, .status = 0};
+    t.tire[KOLEOS_TIRE_RL] = (koleos_tire_t){.online = true, .pressure_valid = true, .temp_valid = true, .pressure_bar = 2.33f, .temp_c = 32.0f, .status = 0};
+    t.tire[KOLEOS_TIRE_RR] = (koleos_tire_t){.online = false, .pressure_valid = false, .temp_valid = false, .status = 1};
+
+    koleos_fuel_view_t fv = {
+        .show_numeric = true, .liters = 42.0f, .percent = 72.4f, .level = KOLEOS_FUEL_OK
+    };
+    char tx[KOLEOS_LTE_TX_BUF_MAX];
+    int n = koleos_lte_format_tel(tx, sizeof(tx), 102u, &t, &fv, 85);
+    CHECK(n > 0 && tx[n - 1] == '\n');
+    CHECK(strstr(tx, "\"tpms_bar\":[2.31,2.32,2.33,null]") != NULL);
+    CHECK(strstr(tx, "\"tpms_c\":[30,31,32,null]") != NULL);
+    CHECK(strstr(tx, "\"tpms_st\":[0,0,0,1]") != NULL);
+    CHECK(strstr(tx, "\"gear\":\"D\"") != NULL);
+    CHECK(strstr(tx, "\"dev_bat\":85") != NULL);
+
+    /* Trip end, alert, and power mode frames */
+    t.max_coolant_valid = true; t.max_coolant_c = 95.0f;
+    t.max_cvt_valid = true; t.max_cvt_c = 102.0f;
+    n = koleos_lte_format_trip_end(tx, sizeof(tx), 104u, &t);
+    CHECK(n > 0 && strstr(tx, "\"k\":\"trip_end\"") != NULL);
+    CHECK(strstr(tx, "\"max_clt\":95") != NULL && strstr(tx, "\"max_cvt\":102") != NULL);
+    n = koleos_lte_format_alert(tx, sizeof(tx), 105u, KOLEOS_LTE_ALERT_CVT_HOT, true, 106.0f);
+    CHECK(n > 0 && strstr(tx, "\"code\":\"CVT_HOT\"") != NULL);
+    n = koleos_lte_format_pwr(tx, sizeof(tx), true);
+    CHECK(n > 0 && strcmp(tx, "{\"t\":\"pwr\",\"mode\":\"park\"}\n") == 0);
+
+    /* Edge-triggered alerts with hysteresis */
+    koleos_lte_alert_tracker_t tr;
+    koleos_lte_alerts_init(&tr);
+    koleos_lte_alert_event_t evts[KOLEOS_LTE_ALERT_COUNT];
+
+    /* RR offline fires TPMS_OFFLINE once */
+    size_t ec = koleos_lte_alerts_check(&tr, &t, &fv, evts, KOLEOS_LTE_ALERT_COUNT);
+    CHECK(ec == 1u && evts[0].code == KOLEOS_LTE_ALERT_TPMS_OFFLINE);
+    CHECK(koleos_lte_alerts_check(&tr, &t, &fv, evts, KOLEOS_LTE_ALERT_COUNT) == 0u);
+
+    /* CVT >= 105 triggers once, stays latched at 102, clears at 99, re-triggers at 106 */
+    t.cvt_oil_c.value = 105.0f;
+    ec = koleos_lte_alerts_check(&tr, &t, &fv, evts, KOLEOS_LTE_ALERT_COUNT);
+    CHECK(ec == 1u && evts[0].code == KOLEOS_LTE_ALERT_CVT_HOT);
+    t.cvt_oil_c.value = 102.0f;
+    CHECK(koleos_lte_alerts_check(&tr, &t, &fv, evts, KOLEOS_LTE_ALERT_COUNT) == 0u);
+    t.cvt_oil_c.value = 99.0f;
+    CHECK(koleos_lte_alerts_check(&tr, &t, &fv, evts, KOLEOS_LTE_ALERT_COUNT) == 0u);
+    t.cvt_oil_c.value = 106.0f;
+    ec = koleos_lte_alerts_check(&tr, &t, &fv, evts, KOLEOS_LTE_ALERT_COUNT);
+    CHECK(ec == 1u && evts[0].code == KOLEOS_LTE_ALERT_CVT_HOT);
+}
+
 int main(void)
 {
     test_passive_decoders();
@@ -2730,6 +2866,7 @@ int main(void)
     test_real_car_can005_log();
     test_manual_shift_and_auto_pages();
     test_ble_remote_logic();
+    test_lte_logic();
     printf("koleos host tests: %d passed, %d failed\n", g_passes, g_fails);
     return g_fails ? 1 : 0;
 }
