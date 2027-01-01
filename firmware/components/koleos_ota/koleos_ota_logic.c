@@ -126,6 +126,65 @@ uint8_t koleos_ota_progress_pct(int written, int total)
     return (uint8_t)(((int64_t)written * 100) / total);
 }
 
+int koleos_ota_version_cmp(const char *local_v, const char *remote_v)
+{
+    if (local_v == NULL || local_v[0] == '\0') {
+        local_v = "0.0.0";
+    }
+    if (remote_v == NULL || remote_v[0] == '\0') {
+        remote_v = "0.0.0";
+    }
+    if (local_v[0] == 'v' || local_v[0] == 'V') {
+        local_v++;
+    }
+    if (remote_v[0] == 'v' || remote_v[0] == 'V') {
+        remote_v++;
+    }
+
+    int l_parts[4] = {0};
+    int r_parts[4] = {0};
+    int l_cnt = 0;
+    int r_cnt = 0;
+
+    const char *p = local_v;
+    while (*p != '\0' && l_cnt < 4) {
+        while (*p != '\0' && (*p < '0' || *p > '9')) {
+            p++;
+        }
+        if (*p == '\0') break;
+        int val = 0;
+        while (*p >= '0' && *p <= '9') {
+            val = val * 10 + (*p - '0');
+            p++;
+        }
+        l_parts[l_cnt++] = val;
+    }
+
+    p = remote_v;
+    while (*p != '\0' && r_cnt < 4) {
+        while (*p != '\0' && (*p < '0' || *p > '9')) {
+            p++;
+        }
+        if (*p == '\0') break;
+        int val = 0;
+        while (*p >= '0' && *p <= '9') {
+            val = val * 10 + (*p - '0');
+            p++;
+        }
+        r_parts[r_cnt++] = val;
+    }
+
+    for (int i = 0; i < 4; ++i) {
+        if (l_parts[i] < r_parts[i]) {
+            return -1; /* local is older */
+        }
+        if (l_parts[i] > r_parts[i]) {
+            return 1;  /* local is newer */
+        }
+    }
+    return 0; /* equal */
+}
+
 bool koleos_ota_state_inhibits_sleep(koleos_ota_state_t state)
 {
     switch (state) {

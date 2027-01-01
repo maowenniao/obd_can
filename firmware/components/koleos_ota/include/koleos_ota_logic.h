@@ -99,6 +99,7 @@ bool koleos_ota_sta_password_valid(const char *password);
 bool koleos_ota_ap_password_wpa2(const char *password);
 bool koleos_ota_url_valid(const char *url);
 bool koleos_ota_url_is_https(const char *url);
+int koleos_ota_version_cmp(const char *local_v, const char *remote_v);
 uint8_t koleos_ota_clamp_progress(int percent);
 uint8_t koleos_ota_progress_pct(int written, int total);
 bool koleos_ota_state_inhibits_sleep(koleos_ota_state_t state);
