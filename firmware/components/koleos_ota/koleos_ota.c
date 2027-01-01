@@ -17,6 +17,7 @@
 #include "freertos/event_groups.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "koleos_ble.h"
 #include "koleos_board.h"
 #include "nvs.h"
 #include "nvs_flash.h"
@@ -123,6 +124,9 @@ static const char INDEX_HTML[] =
     ".fdel{background:#374151;color:#F87171;}"
     ".fdel.arm{background:#EF4444;color:#fff;}"
     "#sdmsg{min-height:16px;margin:6px 0 0;}"
+    "#blelog{background:#05070A;color:#E5E7EB;font:11px/1.4 monospace;padding:8px;border-radius:8px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:6px 0 0;border:1px solid #1F2937;}"
+    ".bgrid{display:flex;gap:6px;flex-wrap:wrap;}"
+    ".bgrid button{width:auto;flex:1 1 auto;margin:0;padding:8px 8px;font-size:12px;}"
     "</style></head><body><main>"
     "<h1>KOLEOS OTA</h1>"
     "<p id='meta'>Loading...</p>"
@@ -136,6 +140,15 @@ static const char INDEX_HTML[] =
     "<label style='flex:1;margin:0'>SD Card Files</label>"
     "<button type='button' onclick='loadFiles()' style='margin:0;padding:6px 10px'>REFRESH</button></div>"
     "<p id='sdmsg'>Loading...</p><div id='sdlist'></div></div>"
+    "<div class='card'><div class='row'>"
+    "<label style='flex:1;margin:0'>BLE Remote &amp; Pairing Log</label>"
+    "<button type='button' onclick='loadBleLog()' style='margin:0;padding:6px 10px'>REFRESH</button></div>"
+    "<div class='bgrid' style='margin-top:6px'>"
+    "<button type='button' onclick='bleCmd(\"/ble/pair\")'>BLE PAIR</button>"
+    "<button type='button' onclick='bleCmd(\"/ble/unpair\")' style='background:#374151;color:#F59E0B'>UNPAIR</button>"
+    "<button type='button' onclick='bleCmd(\"/ble/log/clear\")' style='background:#374151;color:#E5E7EB'>CLEAR</button>"
+    "<button type='button' onclick='saveBleLog()' style='background:#38BDF8;color:#000'>SAVE TXT</button></div>"
+    "<pre id='blelog'>Loading...</pre></div>"
     "<div class='card'><label>Station SSID</label>"
     "<div class='row'><input id='ssid' maxlength='32'>"
     "<button type='button' onclick='scanWifi()'>SCAN WIFI</button></div>"
@@ -244,7 +257,16 @@ static const char INDEX_HTML[] =
     "const d=document.createElement('button');d.type='button';d.className='fbtn fdel';"
     "d.textContent='DEL';d.onclick=function(){delFile(f.name,d);};row.appendChild(d);"
     "box.appendChild(row);});}catch(e){st.textContent='SD read failed';}}"
-    "refresh();loadFiles().then(function(){syncTime(true);scanWifi();});"
+    "let lastBleLog='';"
+    "async function loadBleLog(){try{const r=await fetch('/ble/log',{cache:'no-store'});if(!r.ok)return;"
+    "const t=await r.text();lastBleLog=t;const el=document.getElementById('blelog');"
+    "const atBot=(el.scrollTop+el.clientHeight>=el.scrollHeight-24);el.textContent=t;"
+    "if(atBot)el.scrollTop=el.scrollHeight;}catch(e){}}"
+    "async function bleCmd(u){try{await fetch(u,{method:'POST'});setTimeout(loadBleLog,250);}catch(e){}}"
+    "function saveBleLog(){const b=new Blob([lastBleLog||document.getElementById('blelog').textContent||''],{type:'text/plain'});"
+    "const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='koleos_ble_log.txt';"
+    "a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}"
+    "refresh();loadBleLog();setInterval(loadBleLog,2000);loadFiles().then(function(){syncTime(true);scanWifi();});"
     "</script></main></body></html>";
 
 static void copy_trunc(char *dst, size_t dst_len, const char *src)
@@ -1551,6 +1573,80 @@ static esp_err_t sd_delete_post(httpd_req_t *req)
     return httpd_resp_send(req, "DELETED", HTTPD_RESP_USE_STRLEN);
 }
 
+static const char *ble_state_str(koleos_ble_remote_state_t st)
+{
+    switch (st) {
+    case KOLEOS_BLE_REM_PAIRING:
+        return "PAIRING";
+    case KOLEOS_BLE_REM_SEARCHING:
+        return "SEARCHING";
+    case KOLEOS_BLE_REM_CONNECTING:
+        return "CONNECTING";
+    case KOLEOS_BLE_REM_READY:
+        return "READY";
+    case KOLEOS_BLE_REM_UNPAIRED:
+    default:
+        return "UNPAIRED";
+    }
+}
+
+static esp_err_t ble_log_get(httpd_req_t *req)
+{
+    const size_t cap = 4480u;
+    char *buf = (char *)ota_psram_calloc(cap);
+    if (buf == NULL) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "OOM");
+        return ESP_FAIL;
+    }
+    koleos_ble_remote_info_t info;
+    koleos_ble_get_remote_info(&info);
+    int hdr = snprintf(buf, cap,
+                       "STATE: %s | BOND: %s | PEER: %s | RSSI: %d dBm | PHONE: %s\n---\n",
+                       ble_state_str(info.state),
+                       info.has_bond ? "yes" : "no",
+                       info.peer_name[0] ? info.peer_name : "--",
+                       (int)info.last_rssi,
+                       koleos_ble_is_connected() ? "yes" : "no");
+    if (hdr < 0) {
+        hdr = 0;
+    }
+    size_t off = ((size_t)hdr < cap - 1u) ? (size_t)hdr : (cap - 1u);
+    koleos_ble_get_log(buf + off, cap - off);
+    if (buf[off] == '\0') {
+        snprintf(buf + off, cap - off, "(no BLE log entries yet)\n");
+    }
+    httpd_resp_set_type(req, "text/plain; charset=utf-8");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
+    esp_err_t err = httpd_resp_send(req, buf, HTTPD_RESP_USE_STRLEN);
+    free(buf);
+    return err;
+}
+
+static esp_err_t ble_pair_post(httpd_req_t *req)
+{
+    koleos_ble_start_pair(60000u);
+    httpd_resp_set_type(req, "text/plain");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    return httpd_resp_send(req, "OK", HTTPD_RESP_USE_STRLEN);
+}
+
+static esp_err_t ble_unpair_post(httpd_req_t *req)
+{
+    koleos_ble_clear_bond();
+    httpd_resp_set_type(req, "text/plain");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    return httpd_resp_send(req, "OK", HTTPD_RESP_USE_STRLEN);
+}
+
+static esp_err_t ble_log_clear_post(httpd_req_t *req)
+{
+    koleos_ble_clear_log();
+    httpd_resp_set_type(req, "text/plain");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    return httpd_resp_send(req, "OK", HTTPD_RESP_USE_STRLEN);
+}
+
 static bool http_start(void)
 {
     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
@@ -1563,13 +1659,17 @@ static bool http_start(void)
     httpd_uri_t sd_list = {.uri = "/sd/list", .method = HTTP_GET, .handler = sd_list_get};
     httpd_uri_t sd_dl = {.uri = "/sd/download", .method = HTTP_GET, .handler = sd_download_get};
     httpd_uri_t sd_del = {.uri = "/sd/delete", .method = HTTP_POST, .handler = sd_delete_post};
+    httpd_uri_t ble_log = {.uri = "/ble/log", .method = HTTP_GET, .handler = ble_log_get};
+    httpd_uri_t ble_pair = {.uri = "/ble/pair", .method = HTTP_POST, .handler = ble_pair_post};
+    httpd_uri_t ble_unpair = {.uri = "/ble/unpair", .method = HTTP_POST, .handler = ble_unpair_post};
+    httpd_uri_t ble_clear = {.uri = "/ble/log/clear", .method = HTTP_POST, .handler = ble_log_clear_post};
 
     cfg.server_port = 80;
     cfg.stack_size = 8192;
     cfg.recv_wait_timeout = 30;
     cfg.send_wait_timeout = 30;
     cfg.lru_purge_enable = true;
-    cfg.max_uri_handlers = 12;
+    cfg.max_uri_handlers = 16;
 
     if (s_httpd != NULL) {
         return true;
@@ -1587,7 +1687,11 @@ static bool http_start(void)
         httpd_register_uri_handler(s_httpd, &time_uri) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &sd_list) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &sd_dl) != ESP_OK ||
-        httpd_register_uri_handler(s_httpd, &sd_del) != ESP_OK) {
+        httpd_register_uri_handler(s_httpd, &sd_del) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &ble_log) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &ble_pair) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &ble_unpair) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &ble_clear) != ESP_OK) {
         http_stop();
         return false;
     }

@@ -4,6 +4,7 @@
 #include "koleos_traffic_logic.h"
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -47,6 +48,8 @@ bool koleos_ble_pop_remote_action(koleos_remote_action_t *out);
 void koleos_ble_start_pair(uint32_t duration_ms); /* 0 -> 60000 ms default */
 void koleos_ble_clear_bond(void);
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out);
+void koleos_ble_get_log(char *out, size_t out_cap);
+void koleos_ble_clear_log(void);
 
 #ifdef __cplusplus
 }

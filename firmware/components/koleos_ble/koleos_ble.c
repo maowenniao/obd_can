@@ -7,11 +7,100 @@
 #include "nvs.h"
 #include "sdkconfig.h"
 
+#include <stdarg.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <string.h>
 
 static const char *TAG = "koleos_ble";
+
+#define BLE_LOG_CAP 4096u
+static char s_ble_log[BLE_LOG_CAP];
+static size_t s_ble_log_head;
+static size_t s_ble_log_len;
+static portMUX_TYPE s_log_mux = portMUX_INITIALIZER_UNLOCKED;
+
+static uint32_t now_ms_u32(void);
+
+static void ble_log_append_raw(const char *msg, size_t len)
+{
+    if (msg == NULL || len == 0u) {
+        return;
+    }
+    portENTER_CRITICAL(&s_log_mux);
+    for (size_t i = 0u; i < len; ++i) {
+        size_t pos;
+        if (s_ble_log_len < BLE_LOG_CAP) {
+            pos = (s_ble_log_head + s_ble_log_len) % BLE_LOG_CAP;
+            s_ble_log_len++;
+        } else {
+            pos = s_ble_log_head;
+            s_ble_log_head = (s_ble_log_head + 1u) % BLE_LOG_CAP;
+        }
+        s_ble_log[pos] = msg[i];
+    }
+    portEXIT_CRITICAL(&s_log_mux);
+}
+
+static void ble_log_appendf(const char *fmt, ...)
+{
+    char tmp[224];
+    uint32_t ms = now_ms_u32();
+    int p = snprintf(tmp, sizeof(tmp), "[%u.%us] ",
+                     (unsigned)(ms / 1000u), (unsigned)((ms % 1000u) / 100u));
+    if (p < 0) {
+        return;
+    }
+    size_t pos = ((size_t)p < sizeof(tmp) - 2u) ? (size_t)p : (sizeof(tmp) - 2u);
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(tmp + pos, sizeof(tmp) - pos - 1u, fmt, ap);
+    va_end(ap);
+    if (n > 0) {
+        size_t avail = sizeof(tmp) - pos - 1u;
+        pos += ((size_t)n < avail) ? (size_t)n : avail;
+    }
+    tmp[pos++] = '\n';
+    ble_log_append_raw(tmp, pos);
+}
+
+#define BLE_LOGI(fmt, ...) do { ESP_LOGI(TAG, fmt, ##__VA_ARGS__); ble_log_appendf(fmt, ##__VA_ARGS__); } while (0)
+#define BLE_LOGW(fmt, ...) do { ESP_LOGW(TAG, fmt, ##__VA_ARGS__); ble_log_appendf("W: " fmt, ##__VA_ARGS__); } while (0)
+#define BLE_LOGE(fmt, ...) do { ESP_LOGE(TAG, fmt, ##__VA_ARGS__); ble_log_appendf("E: " fmt, ##__VA_ARGS__); } while (0)
+
+void koleos_ble_get_log(char *out, size_t out_cap)
+{
+    if (out == NULL || out_cap == 0u) {
+        return;
+    }
+    size_t max_copy = out_cap - 1u;
+    size_t copied = 0u;
+    portENTER_CRITICAL(&s_log_mux);
+    size_t start_off = (s_ble_log_len > max_copy) ? (s_ble_log_len - max_copy) : 0u;
+    size_t to_copy = s_ble_log_len - start_off;
+    for (size_t i = 0u; i < to_copy; ++i) {
+        out[i] = s_ble_log[(s_ble_log_head + start_off + i) % BLE_LOG_CAP];
+    }
+    copied = to_copy;
+    portEXIT_CRITICAL(&s_log_mux);
+    out[copied] = '\0';
+    /* Drop partial leading line when truncated. */
+    if (start_off > 0u) {
+        char *nl = strchr(out, '\n');
+        if (nl != NULL) {
+            size_t rest = strlen(nl + 1);
+            memmove(out, nl + 1, rest + 1u);
+        }
+    }
+}
+
+void koleos_ble_clear_log(void)
+{
+    portENTER_CRITICAL(&s_log_mux);
+    s_ble_log_head = 0u;
+    s_ble_log_len = 0u;
+    portEXIT_CRITICAL(&s_log_mux);
+}
 
 static SemaphoreHandle_t s_mux;
 static koleos_tl_state_t s_tl;
@@ -127,6 +216,56 @@ static int8_t s_last_rssi;
 static uint32_t s_pair_deadline_ms;
 static bool s_pair_window_active;
 
+#define MAX_SEEN_DEVS 16u
+static uint8_t s_seen_macs[MAX_SEEN_DEVS][6];
+static uint8_t s_seen_flags[MAX_SEEN_DEVS]; /* bit0=named, bit1=hid */
+static uint8_t s_seen_cnt;
+static uint8_t s_raw_log_left;
+
+static void reset_seen_devs(void)
+{
+    memset(s_seen_macs, 0, sizeof(s_seen_macs));
+    memset(s_seen_flags, 0, sizeof(s_seen_flags));
+    s_seen_cnt = 0u;
+}
+
+static bool should_log_seen_dev(const uint8_t addr[6], bool has_name, bool is_hid)
+{
+    uint8_t flags = (uint8_t)((has_name ? 1u : 0u) | (is_hid ? 2u : 0u));
+    for (uint8_t i = 0u; i < s_seen_cnt; ++i) {
+        if (memcmp(s_seen_macs[i], addr, 6u) == 0) {
+            if ((flags & (uint8_t)(~s_seen_flags[i])) != 0u) {
+                s_seen_flags[i] |= flags;
+                return true;
+            }
+            return false;
+        }
+    }
+    if (s_seen_cnt >= MAX_SEEN_DEVS) {
+        return false;
+    }
+    memcpy(s_seen_macs[s_seen_cnt], addr, 6u);
+    s_seen_flags[s_seen_cnt] = flags;
+    s_seen_cnt++;
+    return true;
+}
+
+static void fmt_hex_preview(const uint8_t *buf, size_t len, char *out, size_t out_cap)
+{
+    size_t pos = 0u;
+    size_t show = (len > 8u) ? 8u : len;
+    if (out_cap == 0u) {
+        return;
+    }
+    out[0] = '\0';
+    for (size_t i = 0u; i < show && pos + 4u < out_cap; ++i) {
+        int n = snprintf(out + pos, out_cap - pos, "%s%02x", (i > 0u) ? " " : "", (unsigned)buf[i]);
+        if (n > 0) {
+            pos += (size_t)n;
+        }
+    }
+}
+
 static uint16_t s_hid_svc_start;
 static uint16_t s_hid_svc_end;
 static uint16_t s_report_map_handle;
@@ -156,7 +295,7 @@ static void load_bond_nvs(void)
             memcpy(s_bond_addr.val, rec.addr, 6u);
             memcpy(s_bond_name, rec.name, sizeof(s_bond_name));
             s_bond_name[sizeof(s_bond_name) - 1u] = '\0';
-            ESP_LOGI(TAG, "Loaded bonded BLE remote: %s (%02x:%02x:%02x:%02x:%02x:%02x)",
+            BLE_LOGI("Loaded bonded remote: %s (%02x:%02x:%02x:%02x:%02x:%02x)",
                      s_bond_name[0] ? s_bond_name : "HID",
                      rec.addr[5], rec.addr[4], rec.addr[3], rec.addr[2], rec.addr[1], rec.addr[0]);
         }
@@ -335,7 +474,7 @@ static int periph_gap_event_cb(struct ble_gap_event *event, void *arg)
             s_tl_conn_handle = event->connect.conn_handle;
             atomic_store(&s_disconnect_pending, false);
             atomic_store(&s_connected, true);
-            ESP_LOGI(TAG, "Phone BLE connected (handle=%u)", (unsigned)s_tl_conn_handle);
+            BLE_LOGI("Phone BLE connected (handle=%u)", (unsigned)s_tl_conn_handle);
         } else {
             start_advertising();
         }
@@ -350,9 +489,9 @@ static int periph_gap_event_cb(struct ble_gap_event *event, void *arg)
             xSemaphoreGive(s_mux);
         } else {
             atomic_store(&s_disconnect_pending, true);
-            ESP_LOGW(TAG, "BLE disconnect cleanup deferred");
+            BLE_LOGW("BLE disconnect cleanup deferred");
         }
-        ESP_LOGI(TAG, "Phone BLE disconnected; resuming advertising");
+        BLE_LOGI("Phone BLE disconnected; resuming adv");
         start_advertising();
         return 0;
 
@@ -423,7 +562,7 @@ static int on_hid_cccd_write_cb(uint16_t conn_handle, const struct ble_gatt_erro
         return 0;
     }
     if (error->status != 0) {
-        ESP_LOGW(TAG, "HID CCCD write status=%d (slot=%u)", error->status, (unsigned)s_disc_idx);
+        BLE_LOGW("HID CCCD write status=%d (slot=%u)", error->status, (unsigned)s_disc_idx);
         if (att_err_needs_sec((uint16_t)error->status) && !s_hid_encrypted) {
             s_need_enc_retry = true;
             (void)ble_gap_security_initiate(conn_handle);
@@ -452,7 +591,7 @@ static void hid_subscribe_next(uint16_t conn_handle)
             if (rc == 0) {
                 return;
             }
-            ESP_LOGW(TAG, "ble_gattc_write_flat CCCD failed: %d", rc);
+            BLE_LOGW("ble_gattc_write_flat CCCD failed: %d", rc);
         }
         s_disc_idx++;
     }
@@ -473,7 +612,7 @@ static void hid_subscribe_next(uint16_t conn_handle)
             xSemaphoreGive(s_mux);
         }
         save_bond_nvs(&desc.peer_id_addr, s_bond_name);
-        ESP_LOGI(TAG, "BLE HID remote READY (%s, chrs=%u, map_entries=%u)",
+        BLE_LOGI("HID READY (%s, chrs=%u, map=%u)",
                  s_bond_name, (unsigned)s_hid_chr_cnt, (unsigned)s_hid_map.count);
     } else if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
         s_hid_state = KOLEOS_BLE_REM_READY;
@@ -592,7 +731,7 @@ static int on_hid_report_map_cb(uint16_t conn_handle, const struct ble_gatt_erro
         }
         if (mlen > 0u && os_mbuf_copydata(attr->om, 0, mlen, s_map_buf) == 0) {
             (void)koleos_hid_parse_report_map(s_map_buf, mlen, &s_hid_map);
-            ESP_LOGI(TAG, "Parsed HID Report Map (%u bytes -> %u entries)",
+            BLE_LOGI("HID Report Map (%u bytes -> %u entries)",
                      (unsigned)mlen, (unsigned)s_hid_map.count);
         }
     } else if (att_err_needs_sec((uint16_t)error->status) && !s_hid_encrypted) {
@@ -600,7 +739,7 @@ static int on_hid_report_map_cb(uint16_t conn_handle, const struct ble_gatt_erro
         (void)ble_gap_security_initiate(conn_handle);
         return 0;
     } else {
-        ESP_LOGW(TAG, "HID Report Map read status=%d; falling back to heuristics", error->status);
+        BLE_LOGW("HID Report Map status=%d (fallback)", error->status);
     }
 
     s_disc_idx = 0u;
@@ -651,13 +790,13 @@ static int on_hid_chr_cb(uint16_t conn_handle, const struct ble_gatt_error *erro
             (void)ble_gap_security_initiate(conn_handle);
             return 0;
         }
-        ESP_LOGW(TAG, "HID chr disc failed: %d", error->status);
+        BLE_LOGW("HID chr disc failed: %d", error->status);
         s_disc_in_progress = false;
         return 0;
     }
 
     if (s_hid_chr_cnt == 0u) {
-        ESP_LOGW(TAG, "No HID Report characteristics found on peer");
+        BLE_LOGW("No HID Report chrs on peer");
         s_disc_in_progress = false;
         return 0;
     }
@@ -690,16 +829,16 @@ static int on_hid_svc_cb(uint16_t conn_handle, const struct ble_gatt_error *erro
             int rc = ble_gattc_disc_all_chrs(conn_handle, s_hid_svc_start, s_hid_svc_end,
                                              on_hid_chr_cb, NULL);
             if (rc != 0) {
-                ESP_LOGW(TAG, "ble_gattc_disc_all_chrs failed: %d", rc);
+                BLE_LOGW("disc_all_chrs failed: %d", rc);
                 s_disc_in_progress = false;
             }
         } else {
-            ESP_LOGW(TAG, "HID Service 0x1812 not found on peer");
+            BLE_LOGW("HID Svc 0x1812 not found on peer");
             s_disc_in_progress = false;
         }
         return 0;
     }
-    ESP_LOGW(TAG, "HID svc discovery error=%d", error->status);
+    BLE_LOGW("HID svc disc err=%d", error->status);
     s_disc_in_progress = false;
     return 0;
 }
@@ -799,6 +938,26 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
         bool match = false;
         if (pair_mode) {
             match = is_hid && (event->disc.rssi >= KOLEOS_BLE_PAIR_MIN_RSSI);
+            bool has_name = (fields.name != NULL && fields.name_len > 0u);
+            if (should_log_seen_dev(event->disc.addr.val, has_name, is_hid)) {
+                char dname[24];
+                if (has_name) {
+                    size_t dn = (fields.name_len < sizeof(dname) - 1u)
+                                    ? fields.name_len : (sizeof(dname) - 1u);
+                    memcpy(dname, fields.name, dn);
+                    dname[dn] = '\0';
+                } else {
+                    strcpy(dname, "-");
+                }
+                unsigned u0 = (fields.uuids16 != NULL && fields.num_uuids16 > 0u)
+                                  ? (unsigned)fields.uuids16[0].value : 0u;
+                unsigned app = fields.appearance_is_present ? (unsigned)fields.appearance : 0u;
+                BLE_LOGI("ADV %02x:%02x:%02x:%02x rssi=%d name=%s u=0x%04x app=0x%04x hid=%d match=%d",
+                         event->disc.addr.val[3], event->disc.addr.val[2],
+                         event->disc.addr.val[1], event->disc.addr.val[0],
+                         (int)event->disc.rssi, dname, u0, app,
+                         is_hid ? 1 : 0, match ? 1 : 0);
+            }
         } else if (has_bond) {
             if (ble_addr_cmp(&event->disc.addr, &bond_addr) == 0) {
                 match = true;
@@ -828,12 +987,12 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
             xSemaphoreGive(s_mux);
         }
 
-        ESP_LOGI(TAG, "Connecting BLE HID remote (%s, rssi=%d)",
+        BLE_LOGI("Connecting HID (%s, rssi=%d)",
                  s_cand_name[0] ? s_cand_name : "HID", (int)event->disc.rssi);
         int rc = ble_gap_connect(s_own_addr_type, &event->disc.addr, 15000, NULL,
                                  central_gap_event_cb, NULL);
         if (rc != 0) {
-            ESP_LOGW(TAG, "ble_gap_connect failed: %d", rc);
+            BLE_LOGW("ble_gap_connect failed: %d", rc);
             if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
                 hid_reset_session_locked();
                 xSemaphoreGive(s_mux);
@@ -871,12 +1030,13 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                 koleos_remote_init(&s_rem);
                 xSemaphoreGive(s_mux);
             }
-            ESP_LOGI(TAG, "BLE HID connected (handle=%u), initiating HOGP security & discovery",
+            s_raw_log_left = 10u;
+            BLE_LOGI("HID connected (h=%u), sec+disc",
                      (unsigned)event->connect.conn_handle);
             (void)ble_gap_security_initiate(event->connect.conn_handle);
             hid_begin_discovery(event->connect.conn_handle);
         } else {
-            ESP_LOGW(TAG, "BLE HID connect status=%d", event->connect.status);
+            BLE_LOGW("HID connect status=%d", event->connect.status);
             if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
                 hid_reset_session_locked();
                 xSemaphoreGive(s_mux);
@@ -887,7 +1047,7 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
 
     case BLE_GAP_EVENT_ENC_CHANGE:
         if (event->enc_change.conn_handle == s_hid_conn_handle) {
-            ESP_LOGI(TAG, "BLE HID enc_change status=%d", event->enc_change.status);
+            BLE_LOGI("HID enc_change status=%d", event->enc_change.status);
             if (event->enc_change.status == 0) {
                 s_hid_encrypted = true;
                 if (s_need_enc_retry) {
@@ -930,12 +1090,20 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                 uint32_t t = now_ms_u32();
                 if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
                     if (koleos_remote_on_hid_report(&s_rem, &s_hid_map, report_id, buf, len, t, &ract)) {
+                        char hbuf[32];
+                        fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
                         push_remote_action_locked(&ract);
-                        ESP_LOGI(TAG, "HID remote action: %s (page=%u, rid=%u, b0=0x%02x)",
+                        BLE_LOGI("ACT %s p=%u rid=%u [%s]",
                                  koleos_remote_action_label(&ract),
                                  (unsigned)ract.page_idx + 1u,
                                  (unsigned)report_id,
-                                 (unsigned)buf[0]);
+                                 hbuf);
+                    } else if (s_raw_log_left > 0u) {
+                        char hbuf[32];
+                        s_raw_log_left--;
+                        fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
+                        BLE_LOGI("RAW rid=%u len=%u [%s]",
+                                 (unsigned)report_id, (unsigned)len, hbuf);
                     }
                     xSemaphoreGive(s_mux);
                 }
@@ -945,7 +1113,7 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
 
     case BLE_GAP_EVENT_DISCONNECT:
         if (event->disconnect.conn.conn_handle == s_hid_conn_handle) {
-            ESP_LOGI(TAG, "BLE HID remote disconnected (reason=%d)", event->disconnect.reason);
+            BLE_LOGI("HID disconnected (reason=%d)", event->disconnect.reason);
             if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
                 hid_reset_session_locked();
                 xSemaphoreGive(s_mux);
@@ -994,7 +1162,7 @@ static void start_hid_scan(void)
     int rc = ble_gap_disc(s_own_addr_type, pair_mode ? 15000 : BLE_HS_FOREVER,
                           &dp, central_gap_event_cb, NULL);
     if (rc != 0 && rc != BLE_HS_EALREADY && rc != BLE_HS_EBUSY) {
-        ESP_LOGW(TAG, "ble_gap_disc failed: %d", rc);
+        BLE_LOGW("ble_gap_disc failed: %d", rc);
     }
 }
 
@@ -1002,22 +1170,22 @@ static void ble_on_sync(void)
 {
     int rc = ble_hs_util_ensure_addr(0);
     if (rc != 0) {
-        ESP_LOGE(TAG, "ble_hs_util_ensure_addr failed: %d", rc);
+        BLE_LOGE("ble_hs_util_ensure_addr failed: %d", rc);
         return;
     }
     rc = ble_hs_id_infer_auto(0, &s_own_addr_type);
     if (rc != 0) {
-        ESP_LOGE(TAG, "ble_hs_id_infer_auto failed: %d", rc);
+        BLE_LOGE("ble_hs_id_infer_auto failed: %d", rc);
         return;
     }
     start_advertising();
     start_hid_scan();
-    ESP_LOGI(TAG, "BLE dual-role ready (Periph=%s, Central=HID 0x1812)", KOLEOS_BLE_DEVICE_NAME);
+    BLE_LOGI("BLE ready (Periph=%s, Central=HID 0x1812)", KOLEOS_BLE_DEVICE_NAME);
 }
 
 static void ble_on_reset(int reason)
 {
-    ESP_LOGW(TAG, "NimBLE host reset: reason=%d", reason);
+    BLE_LOGW("NimBLE host reset: reason=%d", reason);
 }
 
 static void nimble_host_task(void *param)
@@ -1121,6 +1289,7 @@ void koleos_ble_start_pair(uint32_t duration_ms)
     if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
         s_pair_window_active = true;
         s_pair_deadline_ms = now_ms_u32() + dur;
+        reset_seen_devs();
         term_handle = s_hid_conn_handle;
         if (term_handle == BLE_HS_CONN_HANDLE_NONE) {
             s_hid_state = KOLEOS_BLE_REM_PAIRING;
@@ -1133,7 +1302,8 @@ void koleos_ble_start_pair(uint32_t duration_ms)
         (void)ble_gap_disc_cancel();
         start_hid_scan();
     }
-    ESP_LOGI(TAG, "BLE remote pairing scan enabled for %u ms", (unsigned)dur);
+    BLE_LOGI("Pairing scan enabled (%u ms, min_rssi=%d)",
+             (unsigned)dur, (int)KOLEOS_BLE_PAIR_MIN_RSSI);
 }
 
 void koleos_ble_clear_bond(void)
@@ -1165,7 +1335,7 @@ void koleos_ble_clear_bond(void)
     } else {
         (void)ble_gap_disc_cancel();
     }
-    ESP_LOGI(TAG, "Cleared bonded BLE remote");
+    BLE_LOGI("Cleared bonded BLE remote");
 }
 
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
