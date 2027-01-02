@@ -170,8 +170,8 @@ void ble_store_config_init(void);
 #define UUID16_GATT_CCCD         0x2902u
 #define UUID16_HID_REPORT_REF    0x2908u
 
-#define MAX_HID_CHRS             12u
-#define MAX_REPORT_MAP_BYTES     1024u
+#define MAX_HID_CHRS             24u
+#define MAX_REPORT_MAP_BYTES     2048u
 
 typedef struct {
     uint16_t def_handle;
@@ -287,6 +287,9 @@ static void fmt_hex_preview(const uint8_t *buf, size_t len, char *out, size_t ou
 static uint16_t s_hid_svc_start;
 static uint16_t s_hid_svc_end;
 static uint16_t s_report_map_handle;
+static uint8_t s_map_buf[MAX_REPORT_MAP_BYTES];
+static uint16_t s_map_len;
+static uint16_t s_map_total;
 static uint8_t s_hid_chr_cnt;
 static hid_chr_slot_t s_hid_chrs[MAX_HID_CHRS];
 static uint8_t s_disc_idx;
@@ -787,22 +790,87 @@ static int on_hid_report_map_cb(uint16_t conn_handle, const struct ble_gatt_erro
         return 0;
     }
     if (error->status == 0 && attr != NULL && attr->om != NULL) {
-        static uint8_t s_map_buf[MAX_REPORT_MAP_BYTES];
-        uint16_t mlen = OS_MBUF_PKTLEN(attr->om);
-        if (mlen > sizeof(s_map_buf)) {
-            mlen = sizeof(s_map_buf);
+        uint16_t off = attr->offset;
+        uint16_t clen = OS_MBUF_PKTLEN(attr->om);
+        if ((uint32_t)off + (uint32_t)clen > (uint32_t)s_map_total) {
+            s_map_total = ((uint32_t)off + (uint32_t)clen > 0xFFFFu)
+                              ? 0xFFFFu
+                              : (uint16_t)(off + clen);
         }
-        if (mlen > 0u && os_mbuf_copydata(attr->om, 0, mlen, s_map_buf) == 0) {
-            (void)koleos_hid_parse_report_map(s_map_buf, mlen, &s_hid_map);
-            BLE_LOGI("HID Report Map (%u bytes -> %u entries)",
-                     (unsigned)mlen, (unsigned)s_hid_map.count);
+        if (off < sizeof(s_map_buf) && clen > 0u) {
+            uint16_t copy_len = (uint16_t)(sizeof(s_map_buf) - off);
+            if (clen < copy_len) {
+                copy_len = clen;
+            }
+            if (os_mbuf_copydata(attr->om, 0, copy_len, s_map_buf + off) == 0) {
+                uint16_t end = (uint16_t)(off + copy_len);
+                if (end > s_map_len) {
+                    s_map_len = end;
+                }
+            }
         }
-    } else if (att_err_needs_sec((uint16_t)error->status) && !s_hid_encrypted) {
+        return 0;
+    }
+
+    if (att_err_needs_sec((uint16_t)error->status) && !s_hid_encrypted) {
         s_need_enc_retry = true;
         (void)ble_gap_security_initiate(conn_handle);
         return 0;
-    } else {
-        BLE_LOGW("HID Report Map status=%d (fallback)", error->status);
+    }
+
+    bool done_ok = (error->status == BLE_HS_EDONE) ||
+                   (error->status == (BLE_HS_ERR_ATT_BASE + BLE_ATT_ERR_INVALID_OFFSET) &&
+                    s_map_len > 0u);
+    if (done_ok && s_map_len > 0u) {
+        uint8_t map_cnt = 0u;
+        bool has_hap = false;
+        uint8_t hap_rid = 0u;
+        typedef struct {
+            uint8_t rid;
+            uint8_t kind;
+            uint8_t has_btn;
+            uint16_t btn_off;
+            uint8_t has_dial;
+            uint16_t dial_off;
+            uint8_t dial_bits;
+            int32_t dial_min;
+            int32_t dial_max;
+        } map_dbg_t;
+        map_dbg_t dbg[6];
+        memset(dbg, 0, sizeof(dbg));
+
+        if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
+            (void)koleos_hid_parse_report_map(s_map_buf, s_map_len, &s_hid_map);
+            map_cnt = s_hid_map.count;
+            has_hap = s_hid_map.has_haptic_out;
+            hap_rid = s_hid_map.haptic_report_id;
+            for (uint8_t i = 0u; i < map_cnt && i < 6u; ++i) {
+                const koleos_hid_report_entry_t *e = &s_hid_map.entries[i];
+                dbg[i].rid = e->report_id;
+                dbg[i].kind = (uint8_t)e->kind;
+                dbg[i].has_btn = e->radial_has_btn ? 1u : 0u;
+                dbg[i].btn_off = e->radial_btn_bit_off;
+                dbg[i].has_dial = e->radial_has_dial ? 1u : 0u;
+                dbg[i].dial_off = e->radial_dial_bit_off;
+                dbg[i].dial_bits = e->radial_dial_bits;
+                dbg[i].dial_min = e->radial_dial_min;
+                dbg[i].dial_max = e->radial_dial_max;
+            }
+            xSemaphoreGive(s_mux);
+        }
+        BLE_LOGI("HID Report Map (%u/%u B -> %u entries, hap=%u rid=%u)",
+                 (unsigned)s_map_len, (unsigned)s_map_total,
+                 (unsigned)map_cnt, has_hap ? 1u : 0u, (unsigned)hap_rid);
+        for (uint8_t i = 0u; i < map_cnt && i < 6u; ++i) {
+            BLE_LOGI("MAP[%u] rid=%u k=%u btn=%u@%u dial=%u@%u(%ub) [%ld..%ld]",
+                     (unsigned)i, (unsigned)dbg[i].rid, (unsigned)dbg[i].kind,
+                     (unsigned)dbg[i].has_btn, (unsigned)dbg[i].btn_off,
+                     (unsigned)dbg[i].has_dial, (unsigned)dbg[i].dial_off,
+                     (unsigned)dbg[i].dial_bits,
+                     (long)dbg[i].dial_min, (long)dbg[i].dial_max);
+        }
+    } else if (error->status != BLE_HS_EDONE) {
+        BLE_LOGW("HID Report Map status=%d (len=%u)", error->status, (unsigned)s_map_len);
     }
 
     s_disc_idx = 0u;
@@ -865,10 +933,14 @@ static int on_hid_chr_cb(uint16_t conn_handle, const struct ble_gatt_error *erro
     }
 
     if (s_report_map_handle != 0u) {
-        int rc = ble_gattc_read(conn_handle, s_report_map_handle, on_hid_report_map_cb, NULL);
+        s_map_len = 0u;
+        s_map_total = 0u;
+        int rc = ble_gattc_read_long(conn_handle, s_report_map_handle, 0,
+                                     on_hid_report_map_cb, NULL);
         if (rc == 0) {
             return 0;
         }
+        BLE_LOGW("ble_gattc_read_long Report Map failed: %d", rc);
     }
     s_disc_idx = 0u;
     hid_disc_next_dsc(conn_handle);
@@ -916,10 +988,15 @@ static void hid_begin_discovery(uint16_t conn_handle)
     s_hid_svc_start = 0u;
     s_hid_svc_end = 0u;
     s_report_map_handle = 0u;
+    s_map_len = 0u;
+    s_map_total = 0u;
     s_hid_chr_cnt = 0u;
     s_disc_idx = 0u;
     memset(s_hid_chrs, 0, sizeof(s_hid_chrs));
-    memset(&s_hid_map, 0, sizeof(s_hid_map));
+    if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
+        memset(&s_hid_map, 0, sizeof(s_hid_map));
+        xSemaphoreGive(s_mux);
+    }
 
     int rc = ble_gattc_disc_svc_by_uuid(conn_handle, &s_hid_svc_uuid.u, on_hid_svc_cb, NULL);
     if (rc != 0) {

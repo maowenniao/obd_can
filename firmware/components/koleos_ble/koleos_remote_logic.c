@@ -983,6 +983,7 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
             if (st->last_emit_ms == 0u ||
                 (uint32_t)(now_ms - st->last_emit_ms) >= 80u) {
                 st->last_emit_ms = now_ms;
+                st->radial_acc = 0;
                 out_act->type = KOLEOS_REMOTE_ACT_CLICK;
                 out_act->page_idx = 0u;
                 return true;
@@ -992,10 +993,6 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
     }
 
     if (dial != 0) {
-        /* If user turns while holding the dial, cancel the pending short click. */
-        if (st->radial_btn_down) {
-            st->radial_long_fired = true;
-        }
         int32_t span = (e->radial_dial_max > e->radial_dial_min)
                            ? (e->radial_dial_max - e->radial_dial_min)
                            : 0;
@@ -1014,6 +1011,11 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
             if (st->radial_acc > step) {
                 st->radial_acc = step;
             }
+            /* Only cancel a pending click once rotation crosses a real detent step,
+             * avoiding spurious cancellation from ±1 count press jitter. */
+            if (st->radial_btn_down) {
+                st->radial_long_fired = true;
+            }
             if (st->radial_last_step_ms == 0u ||
                 (uint32_t)(now_ms - st->radial_last_step_ms) >= KOLEOS_REMOTE_RADIAL_MIN_MS) {
                 st->radial_last_step_ms = now_ms;
@@ -1025,6 +1027,9 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
             st->radial_acc += step;
             if (st->radial_acc < -step) {
                 st->radial_acc = -step;
+            }
+            if (st->radial_btn_down) {
+                st->radial_long_fired = true;
             }
             if (st->radial_last_step_ms == 0u ||
                 (uint32_t)(now_ms - st->radial_last_step_ms) >= KOLEOS_REMOTE_RADIAL_MIN_MS) {
