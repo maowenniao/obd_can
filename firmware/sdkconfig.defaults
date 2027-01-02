@@ -85,6 +85,8 @@ CONFIG_BT_NIMBLE_NVS_PERSIST=y
 CONFIG_BT_NIMBLE_SM_LEGACY=y
 CONFIG_BT_NIMBLE_SM_SC=y
 CONFIG_BT_NIMBLE_GATT_MAX_PROCS=16
+# Give NimBLE host task headroom for GAP/GATT callbacks, log formatting, and NVS bond commits.
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=6144
 # Route console logs to native USB-Serial/JTAG so GPIO 43/44 stay dedicated
 # to UART1 (ML307C-GC-CN OpenCPU NDJSON link).
 CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

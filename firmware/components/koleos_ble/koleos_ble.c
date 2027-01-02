@@ -19,16 +19,18 @@ static const char *TAG = "koleos_ble";
 static char *s_ble_log;
 static size_t s_ble_log_head;
 static size_t s_ble_log_len;
-static portMUX_TYPE s_log_mux = portMUX_INITIALIZER_UNLOCKED;
+static SemaphoreHandle_t s_log_mux;
 
 static uint32_t now_ms_u32(void);
 
 static void ble_log_append_raw(const char *msg, size_t len)
 {
-    if (s_ble_log == NULL || msg == NULL || len == 0u) {
+    if (s_ble_log == NULL || s_log_mux == NULL || msg == NULL || len == 0u) {
         return;
     }
-    portENTER_CRITICAL(&s_log_mux);
+    if (xSemaphoreTake(s_log_mux, pdMS_TO_TICKS(10)) != pdTRUE) {
+        return;
+    }
     for (size_t i = 0u; i < len; ++i) {
         size_t pos;
         if (s_ble_log_len < BLE_LOG_CAP) {
@@ -40,7 +42,7 @@ static void ble_log_append_raw(const char *msg, size_t len)
         }
         s_ble_log[pos] = msg[i];
     }
-    portEXIT_CRITICAL(&s_log_mux);
+    xSemaphoreGive(s_log_mux);
 }
 
 static void ble_log_appendf(const char *fmt, ...)
@@ -80,14 +82,17 @@ void koleos_ble_get_log(char *out, size_t out_cap)
     }
     size_t max_copy = out_cap - 1u;
     size_t copied = 0u;
-    portENTER_CRITICAL(&s_log_mux);
+    if (s_log_mux == NULL || xSemaphoreTake(s_log_mux, pdMS_TO_TICKS(50)) != pdTRUE) {
+        out[0] = '\0';
+        return;
+    }
     size_t start_off = (s_ble_log_len > max_copy) ? (s_ble_log_len - max_copy) : 0u;
     size_t to_copy = s_ble_log_len - start_off;
     for (size_t i = 0u; i < to_copy; ++i) {
         out[i] = s_ble_log[(s_ble_log_head + start_off + i) % BLE_LOG_CAP];
     }
     copied = to_copy;
-    portEXIT_CRITICAL(&s_log_mux);
+    xSemaphoreGive(s_log_mux);
     out[copied] = '\0';
     /* Drop partial leading line when truncated. */
     if (start_off > 0u) {
@@ -101,10 +106,12 @@ void koleos_ble_get_log(char *out, size_t out_cap)
 
 void koleos_ble_clear_log(void)
 {
-    portENTER_CRITICAL(&s_log_mux);
+    if (s_log_mux == NULL || xSemaphoreTake(s_log_mux, pdMS_TO_TICKS(50)) != pdTRUE) {
+        return;
+    }
     s_ble_log_head = 0u;
     s_ble_log_len = 0u;
-    portEXIT_CRITICAL(&s_log_mux);
+    xSemaphoreGive(s_log_mux);
 }
 
 static SemaphoreHandle_t s_mux;
@@ -163,8 +170,8 @@ void ble_store_config_init(void);
 #define UUID16_GATT_CCCD         0x2902u
 #define UUID16_HID_REPORT_REF    0x2908u
 
-#define MAX_HID_CHRS             8u
-#define MAX_REPORT_MAP_BYTES     768u
+#define MAX_HID_CHRS             12u
+#define MAX_REPORT_MAP_BYTES     1024u
 
 typedef struct {
     uint16_t def_handle;
@@ -287,6 +294,9 @@ static bool s_hid_encrypted;
 static bool s_need_enc_retry;
 static bool s_disc_in_progress;
 static koleos_hid_map_t s_hid_map;
+static uint16_t s_haptic_val_handle;
+static uint8_t s_haptic_props;
+static _Atomic int s_pending_haptic;
 
 static void start_advertising(void);
 static void start_hid_scan(void);
@@ -374,6 +384,9 @@ static void hid_reset_session_locked(void)
     s_hid_encrypted = false;
     s_need_enc_retry = false;
     s_disc_in_progress = false;
+    s_haptic_val_handle = 0u;
+    s_haptic_props = 0u;
+    atomic_store(&s_pending_haptic, (int)KOLEOS_HAPTIC_NONE);
     memset(s_hid_chrs, 0, sizeof(s_hid_chrs));
     memset(&s_hid_map, 0, sizeof(s_hid_map));
     koleos_remote_init(&s_rem);
@@ -605,6 +618,42 @@ static void hid_subscribe_next(uint16_t conn_handle)
             BLE_LOGW("ble_gattc_write_flat CCCD failed: %d", rc);
         }
         s_disc_idx++;
+    }
+
+    /* Locate Surface Dial Haptic Output report (report_type == 2) if advertised. */
+    uint16_t hap_handle = 0u;
+    uint8_t hap_props = 0u;
+    if (s_hid_map.has_haptic_out) {
+        for (uint8_t i = 0u; i < s_hid_chr_cnt; ++i) {
+            hid_chr_slot_t *sl = &s_hid_chrs[i];
+            if (sl->report_type == 2u &&
+                (sl->props & (BLE_GATT_CHR_PROP_WRITE_NO_RSP | BLE_GATT_CHR_PROP_WRITE)) != 0u &&
+                (sl->report_id == s_hid_map.haptic_report_id || s_hid_map.haptic_report_id == 0u)) {
+                hap_handle = sl->val_handle;
+                hap_props = sl->props;
+                break;
+            }
+        }
+        if (hap_handle == 0u) {
+            for (uint8_t i = 0u; i < s_hid_chr_cnt; ++i) {
+                hid_chr_slot_t *sl = &s_hid_chrs[i];
+                if (sl->report_type == 2u &&
+                    (sl->props & (BLE_GATT_CHR_PROP_WRITE_NO_RSP | BLE_GATT_CHR_PROP_WRITE)) != 0u) {
+                    hap_handle = sl->val_handle;
+                    hap_props = sl->props;
+                    break;
+                }
+            }
+        }
+    }
+    if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
+        s_haptic_val_handle = hap_handle;
+        s_haptic_props = hap_props;
+        xSemaphoreGive(s_mux);
+    }
+    if (hap_handle != 0u) {
+        BLE_LOGI("HID Haptic Out: val=%u id=%u props=0x%02x",
+                 (unsigned)hap_handle, (unsigned)s_hid_map.haptic_report_id, (unsigned)hap_props);
     }
 
     s_disc_in_progress = false;
@@ -908,7 +957,9 @@ static bool adv_is_hid_remote(const struct ble_hs_adv_fields *fields)
             strstr(name_buf, "HID") != NULL ||
             strstr(name_buf, "MEDIA") != NULL ||
             strstr(name_buf, "CTRL") != NULL ||
-            strstr(name_buf, "KEY") != NULL) {
+            strstr(name_buf, "KEY") != NULL ||
+            strstr(name_buf, "DIAL") != NULL ||
+            strstr(name_buf, "SURFACE") != NULL) {
             return true;
         }
     }
@@ -1122,25 +1173,32 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                     }
                 }
                 koleos_remote_action_t ract;
+                bool got_act = false;
+                bool log_raw = false;
                 uint32_t t = now_ms_u32();
                 if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
                     if (koleos_remote_on_hid_report(&s_rem, &s_hid_map, report_id, buf, len, t, &ract)) {
-                        char hbuf[32];
-                        fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
                         push_remote_action_locked(&ract);
-                        BLE_LOGI("ACT %s p=%u rid=%u [%s]",
-                                 koleos_remote_action_label(&ract),
-                                 (unsigned)ract.page_idx + 1u,
-                                 (unsigned)report_id,
-                                 hbuf);
+                        got_act = true;
                     } else if (s_raw_log_left > 0u) {
-                        char hbuf[32];
                         s_raw_log_left--;
-                        fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
-                        BLE_LOGI("RAW rid=%u len=%u [%s]",
-                                 (unsigned)report_id, (unsigned)len, hbuf);
+                        log_raw = true;
                     }
                     xSemaphoreGive(s_mux);
+                }
+                if (got_act) {
+                    char hbuf[32];
+                    fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
+                    BLE_LOGI("ACT %s p=%u rid=%u [%s]",
+                             koleos_remote_action_label(&ract),
+                             (unsigned)ract.page_idx + 1u,
+                             (unsigned)report_id,
+                             hbuf);
+                } else if (log_raw) {
+                    char hbuf[32];
+                    fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
+                    BLE_LOGI("RAW rid=%u len=%u [%s]",
+                             (unsigned)report_id, (unsigned)len, hbuf);
                 }
             }
         }
@@ -1239,6 +1297,9 @@ bool koleos_ble_init(void)
         /* Keep log buffer in Octal PSRAM so internal SRAM stays free for Wi-Fi SoftAP/BLE. */
         s_ble_log = (char *)heap_caps_calloc(1, BLE_LOG_CAP, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     }
+    if (s_log_mux == NULL) {
+        s_log_mux = xSemaphoreCreateMutex();
+    }
     if (s_mux == NULL) {
         s_mux = xSemaphoreCreateMutex();
         if (s_mux == NULL) {
@@ -1317,6 +1378,7 @@ void koleos_ble_stop(void)
     atomic_store(&s_disconnect_pending, false);
     atomic_store(&s_clear_bond_pending, false);
     atomic_store(&s_start_pair_pending, false);
+    atomic_store(&s_pending_haptic, (int)KOLEOS_HAPTIC_NONE);
     (void)ble_gap_conn_cancel();
     (void)ble_gap_disc_cancel();
     (void)ble_gap_adv_stop();
@@ -1379,6 +1441,14 @@ void koleos_ble_clear_bond(void)
     }
 }
 
+void koleos_ble_dial_haptic(koleos_haptic_kind_t kind)
+{
+    if (!atomic_load(&s_inited) || kind == KOLEOS_HAPTIC_NONE) {
+        return;
+    }
+    atomic_store(&s_pending_haptic, (int)kind);
+}
+
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
 {
     if (out == NULL) {
@@ -1427,6 +1497,11 @@ void koleos_ble_clear_bond(void)
 {
 }
 
+void koleos_ble_dial_haptic(koleos_haptic_kind_t kind)
+{
+    (void)kind;
+}
+
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
 {
     if (out != NULL) {
@@ -1449,6 +1524,11 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
     bool do_pair = false;
     uint32_t pair_dur = KOLEOS_BLE_PAIR_DEF_MS;
     uint16_t pair_term_handle = BLE_HS_CONN_HANDLE_NONE;
+    uint16_t hap_conn = BLE_HS_CONN_HANDLE_NONE;
+    uint16_t hap_handle = 0u;
+    uint8_t hap_props = 0u;
+    uint8_t hap_buf[16];
+    size_t hap_len = 0u;
     memset(&del_addr, 0, sizeof(del_addr));
 #endif
     if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(10)) == pdTRUE) {
@@ -1504,6 +1584,20 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
                 cancel_scan = !s_has_bond;
             }
         }
+        int pending_hap = atomic_exchange(&s_pending_haptic, (int)KOLEOS_HAPTIC_NONE);
+        if (pending_hap != (int)KOLEOS_HAPTIC_NONE &&
+            s_hid_conn_handle != BLE_HS_CONN_HANDLE_NONE &&
+            s_haptic_val_handle != 0u &&
+            s_hid_map.has_haptic_out) {
+            hap_len = koleos_hid_build_haptic_report(&s_hid_map,
+                                                     (koleos_haptic_kind_t)pending_hap,
+                                                     hap_buf, sizeof(hap_buf));
+            if (hap_len > 0u) {
+                hap_conn = s_hid_conn_handle;
+                hap_handle = s_haptic_val_handle;
+                hap_props = s_haptic_props;
+            }
+        }
 #endif
         xSemaphoreGive(s_mux);
     } else if (out != NULL) {
@@ -1531,16 +1625,27 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
     }
     if (do_pair && atomic_load(&s_inited)) {
         if (pair_term_handle != BLE_HS_CONN_HANDLE_NONE) {
-            (void)ble_gap_terminate(pair_term_handle, BLE_ERR_REM_USER_CONN_TERM);
+            if (!do_clear || pair_term_handle != clear_term_handle) {
+                (void)ble_gap_terminate(pair_term_handle, BLE_ERR_REM_USER_CONN_TERM);
+            }
         } else {
-            (void)ble_gap_conn_cancel();
-            (void)ble_gap_disc_cancel();
+            if (!do_clear) {
+                (void)ble_gap_conn_cancel();
+                (void)ble_gap_disc_cancel();
+            }
             start_hid_scan();
         }
         BLE_LOGI("Pairing scan enabled (%u ms, min_rssi=%d)",
                  (unsigned)pair_dur, (int)KOLEOS_BLE_PAIR_MIN_RSSI);
     } else if (cancel_scan && !do_clear) {
         (void)ble_gap_disc_cancel();
+    }
+    if (hap_len > 0u && !do_clear && hap_conn != BLE_HS_CONN_HANDLE_NONE && atomic_load(&s_inited)) {
+        if ((hap_props & BLE_GATT_CHR_PROP_WRITE_NO_RSP) != 0u) {
+            (void)ble_gattc_write_no_rsp_flat(hap_conn, hap_handle, hap_buf, (uint16_t)hap_len);
+        } else {
+            (void)ble_gattc_write_flat(hap_conn, hap_handle, hap_buf, (uint16_t)hap_len, NULL, NULL);
+        }
     }
 #else
     (void)cancel_scan;

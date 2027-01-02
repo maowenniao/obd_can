@@ -309,6 +309,29 @@ static lv_point_t s_edge_drag_pt;
 
 /* P8: Manual Mode Shift Advisor (auto on M1..M8 / M, back to P1 on D) */
 static koleos_auto_page_t s_auto_page;
+
+/* Surface Dial / rotary controller 2-level navigation state */
+typedef enum {
+    DIAL_MODE_PAGE = 0,
+    DIAL_MODE_FOCUS,
+    DIAL_MODE_BRI,
+} dial_mode_t;
+
+#define DIAL_FOCUS_TIMEOUT_MS 6000u
+#define DIAL_BRI_TIMEOUT_MS   5000u
+#define DIAL_BRI_STEP_PCT     5
+#define DIAL_MAX_FOCUS_ITEMS  16
+
+static dial_mode_t s_dial_mode;
+static int s_dial_focus_idx;
+static uint32_t s_dial_expire_ms;
+static uint32_t s_dial_pill_hide_ms;
+static int s_dial_bri_override = -1; /* -1 = auto day/night, 15..100 = manual */
+static lv_obj_t *s_dial_focused_obj;
+static lv_obj_t *s_dial_pill;
+static lv_obj_t *s_dial_pill_lbl;
+static void dial_exit_mode(void);
+static void dial_show_pill(const char *txt, uint32_t now_ms, uint32_t ttl_ms);
 static koleos_shift_hint_t s_p8_shift_hint = KOLEOS_SHIFT_NONE;
 static lv_obj_t *s_p8_rpm_arc;
 static lv_obj_t *s_p8_title;
@@ -1034,6 +1057,96 @@ static void apply_theme(const vehicle_telemetry_t *t)
     update_page_dots();
 }
 
+static void dial_push_if_visible(lv_obj_t *obj, lv_obj_t **out, int *cnt, int max_out)
+{
+    if (obj != NULL && *cnt < max_out && !lv_obj_has_flag(obj, LV_OBJ_FLAG_HIDDEN)) {
+        out[(*cnt)++] = obj;
+    }
+}
+
+static int dial_collect_focus_items(int page, lv_obj_t **out, int max_out)
+{
+    int cnt = 0;
+    if (out == NULL || max_out <= 0) {
+        return 0;
+    }
+    switch (page) {
+    case 0: /* P1 main gauge */
+        dial_push_if_visible(s_alert, out, &cnt, max_out);
+        break;
+    case 2: /* P3 attitude */
+        dial_push_if_visible(s_att_zero, out, &cnt, max_out);
+        break;
+    case 3: /* P4 G-meter */
+        dial_push_if_visible(s_gm_zero, out, &cnt, max_out);
+        break;
+    case 4: /* P5 Ponyo / Hydro Ball */
+        dial_push_if_visible(s_fun_title, out, &cnt, max_out);
+        dial_push_if_visible(s_fun_orb, out, &cnt, max_out);
+        dial_push_if_visible(s_fun_badge, out, &cnt, max_out);
+        break;
+    case 5: /* P6 daily trip stats */
+        dial_push_if_visible(s_st_mode_btn, out, &cnt, max_out);
+        dial_push_if_visible(s_st_reset_btn, out, &cnt, max_out);
+        for (int i = 0; i < KOLEOS_STATS_DAYS; ++i) {
+            dial_push_if_visible(s_st_bar_btn[i], out, &cnt, max_out);
+        }
+        break;
+    case 6: /* P7 OTA / CAN log / BLE remote */
+        dial_push_if_visible(s_ota_src, out, &cnt, max_out);
+        dial_push_if_visible(s_ota_ap, out, &cnt, max_out);
+        dial_push_if_visible(s_ota_url, out, &cnt, max_out);
+        dial_push_if_visible(s_ota_stop, out, &cnt, max_out);
+        dial_push_if_visible(s_can_log_btn, out, &cnt, max_out);
+        dial_push_if_visible(s_ble_pair_btn, out, &cnt, max_out);
+        dial_push_if_visible(s_ble_clear_btn, out, &cnt, max_out);
+        break;
+    default:
+        break;
+    }
+    return cnt;
+}
+
+static void dial_set_highlight(lv_obj_t *obj)
+{
+    if (s_dial_focused_obj != NULL && s_dial_focused_obj != obj) {
+        lv_obj_set_style_outline_width(s_dial_focused_obj, 0, 0);
+        lv_obj_set_style_outline_opa(s_dial_focused_obj, LV_OPA_TRANSP, 0);
+        lv_obj_invalidate(s_dial_focused_obj);
+    }
+    s_dial_focused_obj = obj;
+    if (obj != NULL) {
+        lv_obj_set_style_outline_color(obj, s_theme.accent, 0);
+        lv_obj_set_style_outline_width(obj, 3, 0);
+        lv_obj_set_style_outline_pad(obj, 3, 0);
+        lv_obj_set_style_outline_opa(obj, LV_OPA_COVER, 0);
+        lv_obj_invalidate(obj);
+    }
+}
+
+static void dial_show_pill(const char *txt, uint32_t now_ms, uint32_t ttl_ms)
+{
+    if (s_dial_pill == NULL || s_dial_pill_lbl == NULL || txt == NULL) {
+        return;
+    }
+    lv_label_set_text(s_dial_pill_lbl, txt);
+    lv_obj_set_style_border_color(s_dial_pill, s_theme.accent, 0);
+    set_obj_hidden(s_dial_pill, false);
+    s_dial_pill_hide_ms = now_ms + ttl_ms;
+}
+
+static void dial_exit_mode(void)
+{
+    dial_set_highlight(NULL);
+    s_dial_mode = DIAL_MODE_PAGE;
+    s_dial_focus_idx = 0;
+    s_dial_expire_ms = 0u;
+    s_dial_pill_hide_ms = 0u;
+    if (s_dial_pill != NULL) {
+        set_obj_hidden(s_dial_pill, true);
+    }
+}
+
 static void show_page(int page)
 {
     int prev = s_page;
@@ -1046,6 +1159,9 @@ static void show_page(int page)
     s_page = page;
     if (s_tv) {
         lv_obj_set_tile_id(s_tv, (uint32_t)page, 0, LV_ANIM_OFF);
+    }
+    if (page != prev && s_dial_mode != DIAL_MODE_PAGE) {
+        dial_exit_mode();
     }
     if (s_root && page != prev) {
         lv_obj_invalidate(s_root);
@@ -1070,6 +1186,9 @@ static void on_tile_changed(lv_event_t *e)
             s_page = i;
             break;
         }
+    }
+    if (s_page != prev && s_dial_mode != DIAL_MODE_PAGE) {
+        dial_exit_mode();
     }
     if (s_root && s_page != prev) {
         lv_obj_invalidate(s_root);
@@ -3200,7 +3319,9 @@ static uint8_t compute_target_brightness(const vehicle_telemetry_t *t, int hour_
 
 static void apply_day_night(const vehicle_telemetry_t *t, int hour)
 {
-    float target = (float)compute_target_brightness(t, hour);
+    float target = (s_dial_bri_override >= 15)
+                       ? (float)s_dial_bri_override
+                       : (float)compute_target_brightness(t, hour);
     if (s_disp_bri < 0.0f) {
         s_disp_bri = target;
     } else {
@@ -3436,6 +3557,22 @@ void koleos_ui_init(void)
     lv_obj_add_flag(s_tl_pill, LV_OBJ_FLAG_HIDDEN);
     s_tl_pill_lbl = make_label(s_tl_pill, &lv_font_montserrat_14, COL_WHITE);
     lv_obj_center(s_tl_pill_lbl);
+
+    /* Surface Dial transient mode pill (hidden unless selecting or adjusting brightness) */
+    s_dial_pill = lv_obj_create(s_root);
+    lv_obj_set_size(s_dial_pill, 148, 28);
+    lv_obj_align(s_dial_pill, LV_ALIGN_TOP_MID, 0, 14);
+    lv_obj_set_style_radius(s_dial_pill, 14, 0);
+    lv_obj_set_style_bg_color(s_dial_pill, lv_color_hex(0x0B1220), 0);
+    lv_obj_set_style_bg_opa(s_dial_pill, LV_OPA_90, 0);
+    lv_obj_set_style_border_width(s_dial_pill, 2, 0);
+    lv_obj_set_style_border_color(s_dial_pill, s_theme.accent, 0);
+    lv_obj_set_style_pad_all(s_dial_pill, 0, 0);
+    lv_obj_clear_flag(s_dial_pill, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_clear_flag(s_dial_pill, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(s_dial_pill, LV_OBJ_FLAG_HIDDEN);
+    s_dial_pill_lbl = make_label(s_dial_pill, &lv_font_montserrat_12, COL_WHITE);
+    lv_obj_center(s_dial_pill_lbl);
 
     s_tl_overlay = lv_obj_create(s_root);
     lv_obj_set_size(s_tl_overlay, KOLEOS_LCD_W, KOLEOS_LCD_H);
@@ -4201,13 +4338,146 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
         }
     }
     {
+        uint32_t now_ui_ms = lv_tick_get();
+        if (s_dial_mode != DIAL_MODE_PAGE && (int32_t)(now_ui_ms - s_dial_expire_ms) >= 0) {
+            dial_exit_mode();
+        } else if (s_dial_pill != NULL && !lv_obj_has_flag(s_dial_pill, LV_OBJ_FLAG_HIDDEN) &&
+                   s_dial_pill_hide_ms != 0u && (int32_t)(now_ui_ms - s_dial_pill_hide_ms) >= 0) {
+            set_obj_hidden(s_dial_pill, true);
+            s_dial_pill_hide_ms = 0u;
+        }
+        if (tl != NULL && tl->preempt && s_dial_mode != DIAL_MODE_PAGE) {
+            dial_exit_mode();
+        }
+
         koleos_remote_action_t ract;
         while (koleos_ble_pop_remote_action(&ract)) {
             if (!atomic_load(&s_boot_done) || fsm->show_summary ||
-                fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP ||
-                (tl != NULL && tl->preempt)) {
+                fsm->fade_active || fsm->state == KOLEOS_FSM_SLEEP) {
                 continue;
             }
+            if (tl != NULL && tl->preempt) {
+                if (ract.type == KOLEOS_REMOTE_ACT_CLICK) {
+                    on_tl_overlay_tap(NULL);
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_CLICK);
+                }
+                continue;
+            }
+
+            if (ract.type == KOLEOS_REMOTE_ACT_DIAL_CW || ract.type == KOLEOS_REMOTE_ACT_DIAL_CCW) {
+                int dir = (ract.type == KOLEOS_REMOTE_ACT_DIAL_CW) ? 1 : -1;
+                if (s_dial_mode == DIAL_MODE_FOCUS) {
+                    lv_obj_t *items[DIAL_MAX_FOCUS_ITEMS];
+                    int n = dial_collect_focus_items(s_page, items, DIAL_MAX_FOCUS_ITEMS);
+                    if (n <= 0) {
+                        dial_exit_mode();
+                    } else {
+                        s_dial_focus_idx = (s_dial_focus_idx + dir + n) % n;
+                        dial_set_highlight(items[s_dial_focus_idx]);
+                        s_dial_expire_ms = now_ui_ms + DIAL_FOCUS_TIMEOUT_MS;
+                        char pbuf[24];
+                        snprintf(pbuf, sizeof(pbuf), "SELECT %d/%d", s_dial_focus_idx + 1, n);
+                        dial_show_pill(pbuf, now_ui_ms, DIAL_FOCUS_TIMEOUT_MS);
+                        koleos_ble_dial_haptic(KOLEOS_HAPTIC_DETENT);
+                    }
+                } else if (s_dial_mode == DIAL_MODE_BRI) {
+                    int base = (s_dial_bri_override >= 15)
+                                   ? s_dial_bri_override
+                                   : ((s_last_bri_sent >= 15) ? s_last_bri_sent : 80);
+                    int nb = base + dir * DIAL_BRI_STEP_PCT;
+                    if (nb < 15) {
+                        nb = 15;
+                    }
+                    if (nb > 100) {
+                        nb = 100;
+                    }
+                    s_dial_bri_override = nb;
+                    s_dial_expire_ms = now_ui_ms + DIAL_BRI_TIMEOUT_MS;
+                    char bbuf[24];
+                    snprintf(bbuf, sizeof(bbuf), "BRI %d%%", nb);
+                    dial_show_pill(bbuf, now_ui_ms, DIAL_BRI_TIMEOUT_MS);
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_DETENT);
+                } else {
+                    int next_pg = (s_page + dir + KOLEOS_PAGE_COUNT) % KOLEOS_PAGE_COUNT;
+                    show_page(next_pg);
+                    koleos_board_play_shift_beep();
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_DETENT);
+                }
+                continue;
+            }
+
+            if (ract.type == KOLEOS_REMOTE_ACT_CLICK) {
+                if (s_dial_mode == DIAL_MODE_PAGE) {
+                    lv_obj_t *items[DIAL_MAX_FOCUS_ITEMS];
+                    int n = dial_collect_focus_items(s_page, items, DIAL_MAX_FOCUS_ITEMS);
+                    if (n > 0) {
+                        s_dial_mode = DIAL_MODE_FOCUS;
+                        s_dial_focus_idx = 0;
+                        dial_set_highlight(items[0]);
+                        s_dial_expire_ms = now_ui_ms + DIAL_FOCUS_TIMEOUT_MS;
+                        char pbuf[24];
+                        snprintf(pbuf, sizeof(pbuf), "SELECT 1/%d", n);
+                        dial_show_pill(pbuf, now_ui_ms, DIAL_FOCUS_TIMEOUT_MS);
+                        koleos_ble_dial_haptic(KOLEOS_HAPTIC_CLICK);
+                    } else {
+                        int cur_bri = (s_dial_bri_override >= 15)
+                                          ? s_dial_bri_override
+                                          : ((s_last_bri_sent >= 15) ? s_last_bri_sent : 80);
+                        s_dial_bri_override = cur_bri;
+                        s_dial_mode = DIAL_MODE_BRI;
+                        s_dial_expire_ms = now_ui_ms + DIAL_BRI_TIMEOUT_MS;
+                        char bbuf[24];
+                        snprintf(bbuf, sizeof(bbuf), "BRI %d%%", cur_bri);
+                        dial_show_pill(bbuf, now_ui_ms, DIAL_BRI_TIMEOUT_MS);
+                        koleos_ble_dial_haptic(KOLEOS_HAPTIC_CLICK);
+                    }
+                } else if (s_dial_mode == DIAL_MODE_FOCUS) {
+                    lv_obj_t *target_obj = s_dial_focused_obj;
+                    if (target_obj != NULL && !lv_obj_has_flag(target_obj, LV_OBJ_FLAG_HIDDEN)) {
+                        int page_before = s_page;
+                        lv_event_send(target_obj, LV_EVENT_CLICKED, NULL);
+                        koleos_ble_dial_haptic(KOLEOS_HAPTIC_CONFIRM);
+                        if (s_dial_mode != DIAL_MODE_FOCUS || s_page != page_before) {
+                            continue;
+                        }
+                        s_dial_expire_ms = now_ui_ms + DIAL_FOCUS_TIMEOUT_MS;
+                        lv_obj_t *items[DIAL_MAX_FOCUS_ITEMS];
+                        int n = dial_collect_focus_items(s_page, items, DIAL_MAX_FOCUS_ITEMS);
+                        if (n <= 0) {
+                            dial_exit_mode();
+                        } else {
+                            if (s_dial_focus_idx >= n) {
+                                s_dial_focus_idx = 0;
+                            }
+                            dial_set_highlight(items[s_dial_focus_idx]);
+                            dial_show_pill("OK", now_ui_ms, 900u);
+                        }
+                    } else {
+                        dial_exit_mode();
+                    }
+                } else if (s_dial_mode == DIAL_MODE_BRI) {
+                    dial_exit_mode();
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_CONFIRM);
+                }
+                continue;
+            }
+
+            if (ract.type == KOLEOS_REMOTE_ACT_LONG_PRESS) {
+                if (s_dial_mode == DIAL_MODE_FOCUS || s_dial_mode == DIAL_MODE_BRI) {
+                    dial_exit_mode();
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_DETENT);
+                } else if (s_page != 0) {
+                    show_page(0);
+                    koleos_board_play_shift_beep();
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_CONFIRM);
+                } else {
+                    s_dial_bri_override = -1;
+                    dial_show_pill("BRI AUTO", now_ui_ms, 1200u);
+                    koleos_ble_dial_haptic(KOLEOS_HAPTIC_CONFIRM);
+                }
+                continue;
+            }
+
             int next_pg = s_page;
             if (ract.type == KOLEOS_REMOTE_ACT_NEXT_PAGE) {
                 next_pg = (s_page + 1) % KOLEOS_PAGE_COUNT;
@@ -4221,6 +4491,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
             if (next_pg != s_page) {
                 show_page(next_pg);
                 koleos_board_play_shift_beep();
+                koleos_ble_dial_haptic(KOLEOS_HAPTIC_DETENT);
             }
         }
     }

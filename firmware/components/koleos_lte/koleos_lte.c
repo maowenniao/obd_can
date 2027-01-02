@@ -227,7 +227,7 @@ bool koleos_lte_init(void)
 
     atomic_store(&s_ready, true);
     atomic_store(&s_running, true);
-    BaseType_t ok = xTaskCreatePinnedToCore(lte_rx_task, "lte_rx", 4096, NULL, 4, &s_rx_task, 0);
+    BaseType_t ok = xTaskCreatePinnedToCore(lte_rx_task, "lte_rx", 6144, NULL, 4, &s_rx_task, 0);
     if (ok != pdPASS) {
         ESP_LOGE(TAG, "Failed to create lte_rx task");
         atomic_store(&s_running, false);

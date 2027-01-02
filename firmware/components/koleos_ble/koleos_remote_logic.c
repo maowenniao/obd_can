@@ -71,6 +71,30 @@ static bool parse_page_token(const char *tok, size_t tlen, koleos_remote_action_
         out->page_idx = 0u;
         return true;
     }
+    if (ascii_ieq(tok, tlen, "cw") || ascii_ieq(tok, tlen, "dial+") ||
+        ascii_ieq(tok, tlen, "rot+")) {
+        out->type = KOLEOS_REMOTE_ACT_DIAL_CW;
+        out->page_idx = 0u;
+        return true;
+    }
+    if (ascii_ieq(tok, tlen, "ccw") || ascii_ieq(tok, tlen, "dial-") ||
+        ascii_ieq(tok, tlen, "rot-")) {
+        out->type = KOLEOS_REMOTE_ACT_DIAL_CCW;
+        out->page_idx = 0u;
+        return true;
+    }
+    if (ascii_ieq(tok, tlen, "click") || ascii_ieq(tok, tlen, "ok") ||
+        ascii_ieq(tok, tlen, "enter") || ascii_ieq(tok, tlen, "press")) {
+        out->type = KOLEOS_REMOTE_ACT_CLICK;
+        out->page_idx = 0u;
+        return true;
+    }
+    if (ascii_ieq(tok, tlen, "long") || ascii_ieq(tok, tlen, "back") ||
+        ascii_ieq(tok, tlen, "hold")) {
+        out->type = KOLEOS_REMOTE_ACT_LONG_PRESS;
+        out->page_idx = 0u;
+        return true;
+    }
     if (tlen == 2u && (tok[0] == 'p' || tok[0] == 'P') && tok[1] >= '1' && tok[1] <= '8') {
         out->type = KOLEOS_REMOTE_ACT_GOTO_PAGE;
         out->page_idx = (uint8_t)(tok[1] - '1');
@@ -362,7 +386,9 @@ bool koleos_hid_parse_report_map(const uint8_t *desc, size_t len, koleos_hid_map
                 uint32_t bits = g.report_size * g.report_count;
 
                 koleos_hid_kind_t kind = KOLEOS_HID_KIND_NONE;
-                if (app_usage_page == 0x0Cu || g.usage_page == 0x0Cu) {
+                if (app_usage_page == 0x01u && app_usage == 0x0Eu) {
+                    kind = KOLEOS_HID_KIND_RADIAL;
+                } else if (app_usage_page == 0x0Cu || g.usage_page == 0x0Cu) {
                     kind = KOLEOS_HID_KIND_CONSUMER;
                 } else if ((app_usage_page == 0x01u && (app_usage == 0x06u || app_usage == 0x07u)) ||
                            g.usage_page == 0x07u) {
@@ -370,7 +396,15 @@ bool koleos_hid_parse_report_map(const uint8_t *desc, size_t len, koleos_hid_map
                 } else if (app_usage_page == 0x0Du || g.usage_page == 0x0Du) {
                     kind = KOLEOS_HID_KIND_DIGITIZER_ABS;
                 } else if (app_usage_page == 0x01u && (app_usage == 0x02u || app_usage == 0x01u)) {
-                    kind = KOLEOS_HID_KIND_MOUSE_REL;
+                    /* Some rotary knobs expose Dial (0x37) inside Generic Desktop 0x01/0x01 */
+                    bool has_dial_u = false;
+                    for (uint32_t k = 0u; k < local_usage_cnt; ++k) {
+                        if (local_usages[k] == 0x00010037u) {
+                            has_dial_u = true;
+                            break;
+                        }
+                    }
+                    kind = has_dial_u ? KOLEOS_HID_KIND_RADIAL : KOLEOS_HID_KIND_MOUSE_REL;
                 }
 
                 if (kind != KOLEOS_HID_KIND_NONE && bits > 0u) {
@@ -493,9 +527,72 @@ bool koleos_hid_parse_report_map(const uint8_t *desc, size_t len, koleos_hid_map
                                         }
                                     }
                                 }
+                            } else if (kind == KOLEOS_HID_KIND_RADIAL) {
+                                if (is_var) {
+                                    for (uint32_t k = 0u; k < g.report_count; ++k) {
+                                        uint16_t bo = (uint16_t)(start_bit + k * g.report_size);
+                                        uint32_t full_u = (k < local_usage_cnt)
+                                                              ? local_usages[k]
+                                                              : (has_usage_min ? (usage_min + k) : 0u);
+                                        uint16_t up = (uint16_t)(full_u >> 16u);
+                                        uint16_t u = (uint16_t)(full_u & 0xFFFFu);
+                                        if (up == 0x09u && u == 0x01u && !e->radial_has_btn) {
+                                            e->radial_has_btn = true;
+                                            e->radial_btn_bit_off = bo;
+                                        } else if (up == 0x01u && u == 0x37u && !e->radial_has_dial) {
+                                            e->radial_has_dial = true;
+                                            e->radial_dial_bit_off = bo;
+                                            e->radial_dial_bits = (uint8_t)g.report_size;
+                                            e->radial_dial_min = g.logical_min;
+                                            e->radial_dial_max = g.logical_max;
+                                        }
+                                    }
+                                }
                             }
                         }
                         e->total_bits = (uint16_t)(e->total_bits + bits);
+                    }
+                }
+            } else if (tag == 0x9u) {
+                /* Output item: capture Simple Haptic Controller fields (Usage Page 0x0E) */
+                bool is_const = (uval & 0x01u) != 0u;
+                uint32_t bits = g.report_size * g.report_count;
+                if (bits > 0u && g.usage_page == 0x0Eu) {
+                    if (!out->has_haptic_out || out->haptic_report_id == g.report_id) {
+                        uint16_t start_bit = out->haptic_out_bits;
+                        out->has_haptic_out = true;
+                        out->haptic_report_id = g.report_id;
+                        if (!is_const) {
+                            for (uint32_t k = 0u; k < g.report_count; ++k) {
+                                uint16_t bo = (uint16_t)(start_bit + k * g.report_size);
+                                uint32_t full_u = (k < local_usage_cnt)
+                                                      ? local_usages[k]
+                                                      : (has_usage_min ? (usage_min + k) : 0u);
+                                uint16_t u = (uint16_t)(full_u & 0xFFFFu);
+                                if (u == 0x21u && !out->haptic_has_wf) {
+                                    out->haptic_has_wf = true;
+                                    out->haptic_wf_bit_off = bo;
+                                    out->haptic_wf_bits = (uint8_t)g.report_size;
+                                } else if (u == 0x22u && !out->haptic_has_assoc) {
+                                    out->haptic_has_assoc = true;
+                                    out->haptic_assoc_bit_off = bo;
+                                    out->haptic_assoc_bits = (uint8_t)g.report_size;
+                                } else if (u == 0x23u && !out->haptic_has_intensity) {
+                                    out->haptic_has_intensity = true;
+                                    out->haptic_intensity_bit_off = bo;
+                                    out->haptic_intensity_bits = (uint8_t)g.report_size;
+                                } else if (u == 0x24u && !out->haptic_has_repeat) {
+                                    out->haptic_has_repeat = true;
+                                    out->haptic_repeat_bit_off = bo;
+                                    out->haptic_repeat_bits = (uint8_t)g.report_size;
+                                } else if (u == 0x25u && !out->haptic_has_retrigger) {
+                                    out->haptic_has_retrigger = true;
+                                    out->haptic_retrigger_bit_off = bo;
+                                    out->haptic_retrigger_bits = (uint8_t)g.report_size;
+                                }
+                            }
+                        }
+                        out->haptic_out_bits = (uint16_t)(out->haptic_out_bits + bits);
                     }
                 }
             }
@@ -540,6 +637,86 @@ static int32_t read_bits_s(const uint8_t *data, size_t len, uint16_t bit_off, ui
         u |= (~0u << bit_cnt);
     }
     return (int32_t)u;
+}
+
+static void write_bits_u(uint8_t *data, size_t len, uint16_t bit_off, uint8_t bit_cnt, uint32_t val)
+{
+    if (bit_cnt == 0u || bit_cnt > 32u) {
+        return;
+    }
+    for (uint8_t i = 0u; i < bit_cnt; ++i) {
+        uint16_t b = (uint16_t)(bit_off + i);
+        size_t byte_idx = b / 8u;
+        uint8_t bit_idx = (uint8_t)(b % 8u);
+        if (byte_idx < len) {
+            if (((val >> i) & 1u) != 0u) {
+                data[byte_idx] |= (uint8_t)(1u << bit_idx);
+            } else {
+                data[byte_idx] &= (uint8_t)(~(1u << bit_idx));
+            }
+        }
+    }
+}
+
+size_t koleos_hid_build_haptic_report(const koleos_hid_map_t *map, koleos_haptic_kind_t kind,
+                                      uint8_t *out, size_t out_cap)
+{
+    if (map == NULL || !map->has_haptic_out || !map->haptic_has_wf ||
+        kind == KOLEOS_HAPTIC_NONE || out == NULL || out_cap == 0u) {
+        return 0u;
+    }
+    size_t nbytes = (size_t)((map->haptic_out_bits + 7u) / 8u);
+    if (nbytes == 0u || nbytes > out_cap) {
+        return 0u;
+    }
+    memset(out, 0, nbytes);
+
+    /* HID Simple Haptic Controller waveform ordinals:
+     * 0x1003 Click, 0x1004 Buzz, 0x1006 Press. */
+    uint32_t wf = 0x1003u;
+    uint32_t intensity = 48u;
+    uint32_t repeat = 0u;
+    uint32_t retrigger = 0u;
+
+    switch (kind) {
+    case KOLEOS_HAPTIC_DETENT:
+        wf = 0x1003u;
+        intensity = 42u;
+        repeat = 0u;
+        break;
+    case KOLEOS_HAPTIC_CLICK:
+        wf = 0x1006u;
+        intensity = 72u;
+        repeat = 0u;
+        break;
+    case KOLEOS_HAPTIC_CONFIRM:
+        wf = 0x1003u;
+        intensity = 88u;
+        repeat = 1u;
+        retrigger = 65u;
+        break;
+    case KOLEOS_HAPTIC_ALERT:
+        wf = 0x1004u;
+        intensity = 100u;
+        repeat = 2u;
+        retrigger = 90u;
+        break;
+    case KOLEOS_HAPTIC_NONE:
+    default:
+        return 0u;
+    }
+
+    write_bits_u(out, nbytes, map->haptic_wf_bit_off, map->haptic_wf_bits, wf);
+    if (map->haptic_has_intensity) {
+        write_bits_u(out, nbytes, map->haptic_intensity_bit_off, map->haptic_intensity_bits, intensity);
+    }
+    if (map->haptic_has_repeat) {
+        write_bits_u(out, nbytes, map->haptic_repeat_bit_off, map->haptic_repeat_bits, repeat);
+    }
+    if (map->haptic_has_retrigger && retrigger > 0u) {
+        write_bits_u(out, nbytes, map->haptic_retrigger_bit_off, map->haptic_retrigger_bits, retrigger);
+    }
+    return nbytes;
 }
 
 static bool map_consumer_usage(uint16_t usage, koleos_remote_action_t *act)
@@ -783,6 +960,84 @@ static bool handle_digitizer_abs(koleos_remote_state_t *st, const koleos_hid_rep
     return true;
 }
 
+static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_entry_t *e,
+                          const uint8_t *data, size_t len, uint32_t now_ms,
+                          koleos_remote_action_t *out_act)
+{
+    bool btn = e->radial_has_btn
+                   ? (read_bits_u(data, len, e->radial_btn_bit_off, 1u) != 0u)
+                   : false;
+    int32_t dial = e->radial_has_dial
+                       ? read_bits_s(data, len, e->radial_dial_bit_off, e->radial_dial_bits)
+                       : 0;
+
+    /* Button edge tracking (short click on release, long press in tick). */
+    if (btn && !st->radial_btn_down) {
+        st->radial_btn_down = true;
+        st->radial_long_fired = false;
+        st->radial_press_ms = now_ms;
+    } else if (!btn && st->radial_btn_down) {
+        st->radial_btn_down = false;
+        if (!st->radial_long_fired) {
+            st->radial_long_fired = true;
+            if (st->last_emit_ms == 0u ||
+                (uint32_t)(now_ms - st->last_emit_ms) >= 80u) {
+                st->last_emit_ms = now_ms;
+                out_act->type = KOLEOS_REMOTE_ACT_CLICK;
+                out_act->page_idx = 0u;
+                return true;
+            }
+        }
+        st->radial_long_fired = false;
+    }
+
+    if (dial != 0) {
+        /* If user turns while holding the dial, cancel the pending short click. */
+        if (st->radial_btn_down) {
+            st->radial_long_fired = true;
+        }
+        int32_t span = (e->radial_dial_max > e->radial_dial_min)
+                           ? (e->radial_dial_max - e->radial_dial_min)
+                           : 0;
+        int32_t step = 1;
+        if (span >= 1000) {
+            /* Microsoft Surface Dial reports tenths of a degree (-3600..3600):
+             * 150 units = 15 degrees = 24 crisp detents per revolution. */
+            step = 150;
+        } else if (span >= 48) {
+            step = span / 24;
+        }
+
+        st->radial_acc += dial;
+        if (st->radial_acc >= step) {
+            st->radial_acc -= step;
+            if (st->radial_acc > step) {
+                st->radial_acc = step;
+            }
+            if (st->radial_last_step_ms == 0u ||
+                (uint32_t)(now_ms - st->radial_last_step_ms) >= KOLEOS_REMOTE_RADIAL_MIN_MS) {
+                st->radial_last_step_ms = now_ms;
+                out_act->type = KOLEOS_REMOTE_ACT_DIAL_CW;
+                out_act->page_idx = 0u;
+                return true;
+            }
+        } else if (st->radial_acc <= -step) {
+            st->radial_acc += step;
+            if (st->radial_acc < -step) {
+                st->radial_acc = -step;
+            }
+            if (st->radial_last_step_ms == 0u ||
+                (uint32_t)(now_ms - st->radial_last_step_ms) >= KOLEOS_REMOTE_RADIAL_MIN_MS) {
+                st->radial_last_step_ms = now_ms;
+                out_act->type = KOLEOS_REMOTE_ACT_DIAL_CCW;
+                out_act->page_idx = 0u;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 static const koleos_hid_report_entry_t *find_map_entry(const koleos_hid_map_t *map, uint8_t report_id)
 {
     if (map == NULL || !map->valid) {
@@ -881,6 +1136,9 @@ bool koleos_remote_on_hid_report(koleos_remote_state_t *st, const koleos_hid_map
     case KOLEOS_HID_KIND_DIGITIZER_ABS:
         return handle_digitizer_abs(st, e, data, len, now_ms, out_act);
 
+    case KOLEOS_HID_KIND_RADIAL:
+        return handle_radial(st, e, data, len, now_ms, out_act);
+
     case KOLEOS_HID_KIND_NONE:
     default:
         return false;
@@ -902,6 +1160,15 @@ bool koleos_remote_tick(koleos_remote_state_t *st, uint32_t now_ms,
         st->long_fired = true;
         st->last_emit_ms = now_ms;
         out_act->type = KOLEOS_REMOTE_ACT_HOME_P1;
+        out_act->page_idx = 0u;
+        return true;
+    }
+
+    if (st->radial_btn_down && !st->radial_long_fired &&
+        (uint32_t)(now_ms - st->radial_press_ms) >= KOLEOS_REMOTE_LONG_PRESS_MS) {
+        st->radial_long_fired = true;
+        st->last_emit_ms = now_ms;
+        out_act->type = KOLEOS_REMOTE_ACT_LONG_PRESS;
         out_act->page_idx = 0u;
         return true;
     }
@@ -929,6 +1196,14 @@ const char *koleos_remote_action_label(const koleos_remote_action_t *act)
         return "HOME_P1";
     case KOLEOS_REMOTE_ACT_GOTO_PAGE:
         return "GOTO_PAGE";
+    case KOLEOS_REMOTE_ACT_DIAL_CW:
+        return "DIAL_CW";
+    case KOLEOS_REMOTE_ACT_DIAL_CCW:
+        return "DIAL_CCW";
+    case KOLEOS_REMOTE_ACT_CLICK:
+        return "CLICK";
+    case KOLEOS_REMOTE_ACT_LONG_PRESS:
+        return "LONG_PRESS";
     case KOLEOS_REMOTE_ACT_NONE:
     default:
         return "NONE";
