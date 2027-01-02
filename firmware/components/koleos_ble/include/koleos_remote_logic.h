@@ -165,9 +165,13 @@ typedef struct {
     uint32_t radial_press_ms;
     int32_t radial_acc;
     uint32_t radial_last_step_ms;
+    uint16_t dial_cpr;      /* 0 = auto, or 12..36000 counts per 360° revolution */
+    uint16_t dial_step_deg; /* 1..180 degrees per page/detent (0 -> default 15°) */
 } koleos_remote_state_t;
 
 void koleos_remote_init(koleos_remote_state_t *st);
+void koleos_remote_set_dial_cfg(koleos_remote_state_t *st, uint16_t cpr, uint16_t step_deg);
+int32_t koleos_remote_calc_dial_step(uint16_t cpr, uint16_t step_deg, int32_t span);
 
 /* Parses text or JSON BLE GATT RX remote commands ("NEXT", "PREV", "HOME",
  * "P1".."P8", "PAGE:3", "CW", "CCW", "CLICK", "LONG", etc.). */

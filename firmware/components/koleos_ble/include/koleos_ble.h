@@ -46,6 +46,8 @@ bool koleos_ble_is_connected(void);
 
 bool koleos_ble_pop_remote_action(koleos_remote_action_t *out);
 void koleos_ble_dial_haptic(koleos_haptic_kind_t kind);
+void koleos_ble_set_dial_cfg(uint16_t cpr, uint16_t step_deg);
+void koleos_ble_get_dial_cfg(uint16_t *cpr_out, uint16_t *step_deg_out);
 void koleos_ble_start_pair(uint32_t duration_ms); /* 0 -> 60000 ms default */
 void koleos_ble_clear_bond(void);
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out);

@@ -303,6 +303,9 @@ static koleos_hid_map_t s_hid_map;
 static uint16_t s_haptic_val_handle;
 static uint8_t s_haptic_props;
 static _Atomic int s_pending_haptic;
+static uint16_t s_dial_cpr;
+static uint16_t s_dial_step_deg = 15u;
+static _Atomic bool s_dial_cfg_dirty;
 
 static void start_advertising(void);
 static void start_hid_scan(void);
@@ -362,6 +365,43 @@ static void erase_bond_nvs(void)
     }
 }
 
+static void load_dial_cfg_nvs(void)
+{
+    nvs_handle_t h = 0;
+    uint32_t packed = 0u;
+    if (nvs_open(KOLEOS_BLE_NVS_NS, NVS_READONLY, &h) == ESP_OK) {
+        if (nvs_get_u32(h, "dial_cfg", &packed) == ESP_OK) {
+            uint16_t cpr = (uint16_t)(packed & 0xFFFFu);
+            uint16_t deg = (uint16_t)((packed >> 16u) & 0xFFFFu);
+            if (cpr != 0u && cpr < 12u) {
+                cpr = 12u;
+            } else if (cpr > 36000u) {
+                cpr = 36000u;
+            }
+            if (deg == 0u) {
+                deg = 15u;
+            } else if (deg > 180u) {
+                deg = 180u;
+            }
+            s_dial_cpr = cpr;
+            s_dial_step_deg = deg;
+        }
+        nvs_close(h);
+    }
+}
+
+static void save_dial_cfg_nvs(uint16_t cpr, uint16_t deg)
+{
+    nvs_handle_t h = 0;
+    uint32_t packed = (uint32_t)cpr | ((uint32_t)deg << 16u);
+    if (nvs_open(KOLEOS_BLE_NVS_NS, NVS_READWRITE, &h) == ESP_OK) {
+        if (nvs_set_u32(h, "dial_cfg", packed) == ESP_OK) {
+            (void)nvs_commit(h);
+        }
+        nvs_close(h);
+    }
+}
+
 static uint16_t uuid_u16(const ble_uuid_t *u)
 {
     return (u != NULL && u->type == BLE_UUID_TYPE_16) ? ble_uuid_u16(u) : 0u;
@@ -396,6 +436,7 @@ static void hid_reset_session_locked(void)
     memset(s_hid_chrs, 0, sizeof(s_hid_chrs));
     memset(&s_hid_map, 0, sizeof(s_hid_map));
     koleos_remote_init(&s_rem);
+    koleos_remote_set_dial_cfg(&s_rem, s_dial_cpr, s_dial_step_deg);
     if (s_pair_window_active) {
         s_hid_state = KOLEOS_BLE_REM_PAIRING;
     } else if (s_has_bond) {
@@ -1194,6 +1235,7 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                 s_need_enc_retry = false;
                 s_disc_in_progress = false;
                 koleos_remote_init(&s_rem);
+                koleos_remote_set_dial_cfg(&s_rem, s_dial_cpr, s_dial_step_deg);
                 xSemaphoreGive(s_mux);
             }
             s_raw_log_left = 10u;
@@ -1420,6 +1462,9 @@ bool koleos_ble_init(void)
     }
     koleos_tl_init(&s_tl);
     koleos_remote_init(&s_rem);
+    s_dial_cpr = 0u;
+    s_dial_step_deg = 15u;
+    atomic_store(&s_dial_cfg_dirty, false);
     s_act_head = 0u;
     s_act_tail = 0u;
     s_act_cnt = 0u;
@@ -1434,6 +1479,8 @@ bool koleos_ble_init(void)
     atomic_store(&s_clear_bond_pending, false);
     atomic_store(&s_start_pair_pending, false);
     load_bond_nvs();
+    load_dial_cfg_nvs();
+    koleos_remote_set_dial_cfg(&s_rem, s_dial_cpr, s_dial_step_deg);
     s_hid_state = s_has_bond ? KOLEOS_BLE_REM_SEARCHING : KOLEOS_BLE_REM_UNPAIRED;
 
     atomic_store(&s_connected, false);
@@ -1561,6 +1608,55 @@ void koleos_ble_dial_haptic(koleos_haptic_kind_t kind)
     atomic_store(&s_pending_haptic, (int)kind);
 }
 
+void koleos_ble_set_dial_cfg(uint16_t cpr, uint16_t step_deg)
+{
+    if (cpr != 0u) {
+        if (cpr < 12u) {
+            cpr = 12u;
+        } else if (cpr > 36000u) {
+            cpr = 36000u;
+        }
+    }
+    if (step_deg == 0u) {
+        step_deg = 15u;
+    } else if (step_deg > 180u) {
+        step_deg = 180u;
+    }
+    if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(50)) == pdTRUE) {
+        s_dial_cpr = cpr;
+        s_dial_step_deg = step_deg;
+        koleos_remote_set_dial_cfg(&s_rem, cpr, step_deg);
+        xSemaphoreGive(s_mux);
+    } else {
+        s_dial_cpr = cpr;
+        s_dial_step_deg = step_deg;
+    }
+    atomic_store(&s_dial_cfg_dirty, true);
+    int32_t eff_step = koleos_remote_calc_dial_step(cpr, step_deg, 65534);
+    BLE_LOGI("DIAL cfg updated: cpr=%u deg=%u (step=%ld)",
+             (unsigned)cpr, (unsigned)step_deg, (long)eff_step);
+}
+
+void koleos_ble_get_dial_cfg(uint16_t *cpr_out, uint16_t *step_deg_out)
+{
+    uint16_t cpr = 0u;
+    uint16_t deg = 15u;
+    if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(10)) == pdTRUE) {
+        cpr = s_dial_cpr;
+        deg = s_dial_step_deg;
+        xSemaphoreGive(s_mux);
+    } else {
+        cpr = s_dial_cpr;
+        deg = s_dial_step_deg;
+    }
+    if (cpr_out != NULL) {
+        *cpr_out = cpr;
+    }
+    if (step_deg_out != NULL) {
+        *step_deg_out = deg;
+    }
+}
+
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
 {
     if (out == NULL) {
@@ -1614,6 +1710,22 @@ void koleos_ble_dial_haptic(koleos_haptic_kind_t kind)
     (void)kind;
 }
 
+void koleos_ble_set_dial_cfg(uint16_t cpr, uint16_t step_deg)
+{
+    (void)cpr;
+    (void)step_deg;
+}
+
+void koleos_ble_get_dial_cfg(uint16_t *cpr_out, uint16_t *step_deg_out)
+{
+    if (cpr_out != NULL) {
+        *cpr_out = 0u;
+    }
+    if (step_deg_out != NULL) {
+        *step_deg_out = 15u;
+    }
+}
+
 void koleos_ble_get_remote_info(koleos_ble_remote_info_t *out)
 {
     if (out != NULL) {
@@ -1634,6 +1746,9 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
     bool cancel_conn = false;
 
     bool do_pair = false;
+    bool do_save_dial = false;
+    uint16_t save_cpr = 0u;
+    uint16_t save_deg = 15u;
     uint32_t pair_dur = KOLEOS_BLE_PAIR_DEF_MS;
     uint16_t pair_term_handle = BLE_HS_CONN_HANDLE_NONE;
     uint16_t hap_conn = BLE_HS_CONN_HANDLE_NONE;
@@ -1710,6 +1825,11 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
                 hap_props = s_haptic_props;
             }
         }
+        if (atomic_exchange(&s_dial_cfg_dirty, false)) {
+            do_save_dial = true;
+            save_cpr = s_dial_cpr;
+            save_deg = s_dial_step_deg;
+        }
 #endif
         xSemaphoreGive(s_mux);
     } else if (out != NULL) {
@@ -1718,6 +1838,9 @@ void koleos_ble_tick(uint32_t now_ms, bool suppress_preempt, koleos_tl_view_t *o
 #if CONFIG_BT_ENABLED && CONFIG_BT_NIMBLE_ENABLED
     /* Execute NVS erasures and NimBLE GAP actions outside s_mux on ui_task
      * (12 KB internal SRAM stack). */
+    if (do_save_dial) {
+        save_dial_cfg_nvs(save_cpr, save_deg);
+    }
     if (do_clear) {
         erase_bond_nvs();
         if (atomic_load(&s_inited)) {

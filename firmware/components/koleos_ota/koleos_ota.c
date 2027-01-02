@@ -149,7 +149,23 @@ static const char INDEX_HTML[] =
     "<button type='button' onclick='bleCmd(\"/ble/unpair\")' style='background:#374151;color:#F59E0B'>UNPAIR</button>"
     "<button type='button' onclick='bleCmd(\"/ble/log/clear\")' style='background:#374151;color:#E5E7EB'>CLEAR</button>"
     "<button type='button' onclick='saveBleLog()' style='background:#38BDF8;color:#000'>SAVE TXT</button></div>"
-    "<pre id='blelog'>Loading...</pre></div>"
+    "<pre id='blelog'>Loading...</pre>"
+    "<div style='border-top:1px solid #1F2937;margin-top:10px;padding-top:8px'>"
+    "<label>Dial Resolution (CPR / 360&deg;)</label>"
+    "<select id='dcpr' onchange='previewDial()'>"
+    "<option value='0'>Auto (step=15)</option>"
+    "<option value='3600'>3600 (0.1&deg; High-Res)</option>"
+    "<option value='360'>360 (1&deg; Standard)</option>"
+    "<option value='180'>180 (2&deg;)</option>"
+    "<option value='72'>72 (5&deg;)</option>"
+    "<option value='36'>36 (10&deg; Detent)</option>"
+    "<option value='24'>24 (15&deg; Detent)</option>"
+    "</select>"
+    "<label>Angle per Page (&deg;)</label>"
+    "<input id='ddeg' type='number' min='1' max='180' step='1' value='15' oninput='previewDial()'>"
+    "<p id='dialmsg' style='min-height:16px;margin:4px 0'></p>"
+    "<button type='button' onclick='saveDial()'>SAVE DIAL SETTINGS</button>"
+    "</div></div>"
     "<div class='card'><label>Station SSID</label>"
     "<div class='row'><input id='ssid' maxlength='32'>"
     "<button type='button' onclick='scanWifi()'>SCAN WIFI</button></div>"
@@ -267,7 +283,29 @@ static const char INDEX_HTML[] =
     "function saveBleLog(){const b=new Blob([lastBleLog||document.getElementById('blelog').textContent||''],{type:'text/plain'});"
     "const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='koleos_ble_log.txt';"
     "a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}"
-    "refresh();loadBleLog();setInterval(loadBleLog,2000);loadFiles().then(function(){syncTime(true);scanWifi();});"
+    "function previewDial(){const c=parseInt(document.getElementById('dcpr').value,10)||0;"
+    "const d=parseInt(document.getElementById('ddeg').value,10)||15;"
+    "const m=document.getElementById('dialmsg');"
+    "if(c===0){m.textContent='Effective step: 15 (Auto; choose CPR to tune by angle)';}"
+    "else{const s=Math.max(1,Math.floor((c*Math.min(180,Math.max(1,d))+180)/360));"
+    "m.textContent='Effective step: '+s+' count(s) (~'+d+' deg/page)';}}"
+    "function setDialCpr(val){const sel=document.getElementById('dcpr');const sv=String(val);"
+    "if(![].some.call(sel.options,function(o){return o.value===sv;})){"
+    "const o=document.createElement('option');o.value=sv;o.textContent=sv+' (Custom)';sel.appendChild(o);}"
+    "sel.value=sv;}"
+    "async function loadDialCfg(){try{const r=await fetch('/ble/dial',{cache:'no-store'});if(!r.ok)return;"
+    "const j=await r.json();setDialCpr(j.cpr||0);"
+    "document.getElementById('ddeg').value=String(j.deg||15);previewDial();}catch(e){}}"
+    "async function saveDial(){const c=parseInt(document.getElementById('dcpr').value,10)||0;"
+    "const d=parseInt(document.getElementById('ddeg').value,10);"
+    "const m=document.getElementById('dialmsg');"
+    "if(!Number.isFinite(d)||d<1||d>180){m.textContent='Angle must be 1..180';return;}"
+    "try{const b=new URLSearchParams();b.set('cpr',String(c));b.set('deg',String(d));"
+    "const r=await fetch('/ble/dial',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b});"
+    "if(!r.ok){m.textContent='SAVE FAILED ('+r.status+')';return;}"
+    "const j=await r.json();setDialCpr(j.cpr||0);document.getElementById('ddeg').value=String(j.deg||15);"
+    "m.textContent='SAVED: step='+j.step+' (cpr='+j.cpr+', deg='+j.deg+')';}catch(e){m.textContent='SAVE FAILED';}}"
+    "refresh();loadBleLog();loadDialCfg();setInterval(loadBleLog,2000);loadFiles().then(function(){syncTime(true);scanWifi();});"
     "</script></main></body></html>";
 
 static void copy_trunc(char *dst, size_t dst_len, const char *src)
@@ -1648,6 +1686,69 @@ static esp_err_t ble_log_clear_post(httpd_req_t *req)
     return httpd_resp_send(req, "OK", HTTPD_RESP_USE_STRLEN);
 }
 
+static esp_err_t ble_dial_get(httpd_req_t *req)
+{
+    uint16_t cpr = 0u;
+    uint16_t deg = 15u;
+    int32_t step;
+    char resp[96];
+
+    koleos_ble_get_dial_cfg(&cpr, &deg);
+    step = koleos_remote_calc_dial_step(cpr, deg, 65534);
+    snprintf(resp, sizeof(resp), "{\"cpr\":%u,\"deg\":%u,\"step\":%ld}",
+             (unsigned)cpr, (unsigned)deg, (long)step);
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    return httpd_resp_send(req, resp, HTTPD_RESP_USE_STRLEN);
+}
+
+static esp_err_t ble_dial_post(httpd_req_t *req)
+{
+    char body[128];
+    char cpr_s[16];
+    char deg_s[16];
+    char *endp = NULL;
+    long cpr_l = 0;
+    long deg_l = 0;
+    uint16_t cpr = 0u;
+    uint16_t deg = 15u;
+    int32_t step;
+    char resp[112];
+
+    if (req->content_len <= 0 || req->content_len >= (int)sizeof(body)) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Bad dial body");
+        return ESP_FAIL;
+    }
+    if (!recv_full_body(req, body, (size_t)req->content_len)) {
+        httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Recv failed");
+        return ESP_FAIL;
+    }
+    cpr_s[0] = deg_s[0] = '\0';
+    if (!form_get(body, "cpr", cpr_s, sizeof(cpr_s)) ||
+        !form_get(body, "deg", deg_s, sizeof(deg_s))) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing cpr or deg");
+        return ESP_FAIL;
+    }
+    cpr_l = strtol(cpr_s, &endp, 10);
+    if (endp == cpr_s || *endp != '\0' || (cpr_l != 0 && (cpr_l < 12 || cpr_l > 36000))) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid cpr");
+        return ESP_FAIL;
+    }
+    deg_l = strtol(deg_s, &endp, 10);
+    if (endp == deg_s || *endp != '\0' || deg_l < 1 || deg_l > 180) {
+        httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid deg");
+        return ESP_FAIL;
+    }
+    koleos_ble_set_dial_cfg((uint16_t)cpr_l, (uint16_t)deg_l);
+    koleos_ble_get_dial_cfg(&cpr, &deg);
+    step = koleos_remote_calc_dial_step(cpr, deg, 65534);
+    snprintf(resp, sizeof(resp), "{\"ok\":true,\"cpr\":%u,\"deg\":%u,\"step\":%ld}",
+             (unsigned)cpr, (unsigned)deg, (long)step);
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    return httpd_resp_send(req, resp, HTTPD_RESP_USE_STRLEN);
+}
+
 static bool http_start(void)
 {
     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
@@ -1664,13 +1765,15 @@ static bool http_start(void)
     httpd_uri_t ble_pair = {.uri = "/ble/pair", .method = HTTP_POST, .handler = ble_pair_post};
     httpd_uri_t ble_unpair = {.uri = "/ble/unpair", .method = HTTP_POST, .handler = ble_unpair_post};
     httpd_uri_t ble_clear = {.uri = "/ble/log/clear", .method = HTTP_POST, .handler = ble_log_clear_post};
+    httpd_uri_t ble_dial_r = {.uri = "/ble/dial", .method = HTTP_GET, .handler = ble_dial_get};
+    httpd_uri_t ble_dial_w = {.uri = "/ble/dial", .method = HTTP_POST, .handler = ble_dial_post};
 
     cfg.server_port = 80;
     cfg.stack_size = 8192;
     cfg.recv_wait_timeout = 30;
     cfg.send_wait_timeout = 30;
     cfg.lru_purge_enable = true;
-    cfg.max_uri_handlers = 16;
+    cfg.max_uri_handlers = 20;
 
     if (s_httpd != NULL) {
         return true;
@@ -1692,7 +1795,9 @@ static bool http_start(void)
         httpd_register_uri_handler(s_httpd, &ble_log) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &ble_pair) != ESP_OK ||
         httpd_register_uri_handler(s_httpd, &ble_unpair) != ESP_OK ||
-        httpd_register_uri_handler(s_httpd, &ble_clear) != ESP_OK) {
+        httpd_register_uri_handler(s_httpd, &ble_clear) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &ble_dial_r) != ESP_OK ||
+        httpd_register_uri_handler(s_httpd, &ble_dial_w) != ESP_OK) {
         http_stop();
         return false;
     }

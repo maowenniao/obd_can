@@ -194,6 +194,55 @@ void koleos_remote_init(koleos_remote_state_t *st)
         return;
     }
     memset(st, 0, sizeof(*st));
+    st->dial_step_deg = 15u;
+}
+
+void koleos_remote_set_dial_cfg(koleos_remote_state_t *st, uint16_t cpr, uint16_t step_deg)
+{
+    if (st == NULL) {
+        return;
+    }
+    if (cpr != 0u) {
+        if (cpr < 12u) {
+            cpr = 12u;
+        } else if (cpr > 36000u) {
+            cpr = 36000u;
+        }
+    }
+    if (step_deg == 0u) {
+        step_deg = 15u;
+    } else if (step_deg > 180u) {
+        step_deg = 180u;
+    }
+    st->dial_cpr = cpr;
+    st->dial_step_deg = step_deg;
+    st->radial_acc = 0;
+}
+
+int32_t koleos_remote_calc_dial_step(uint16_t cpr, uint16_t step_deg, int32_t span)
+{
+    if (step_deg == 0u) {
+        step_deg = 15u;
+    } else if (step_deg > 180u) {
+        step_deg = 180u;
+    }
+    if (cpr != 0u) {
+        if (cpr < 12u) {
+            cpr = 12u;
+        } else if (cpr > 36000u) {
+            cpr = 36000u;
+        }
+        int32_t step = ((int32_t)cpr * (int32_t)step_deg + 180) / 360;
+        return (step < 1) ? 1 : step;
+    }
+    if (span >= 1000) {
+        return 15;
+    }
+    if (span >= 48) {
+        int32_t step = span / 24;
+        return (step < 1) ? 1 : step;
+    }
+    return 1;
 }
 
 /* ==================== HID Report Map (0x2A4B) Parser ==================== */
@@ -996,15 +1045,7 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
         int32_t span = (e->radial_dial_max > e->radial_dial_min)
                            ? (e->radial_dial_max - e->radial_dial_min)
                            : 0;
-        int32_t step = 1;
-        if (span >= 1000) {
-            /* Surface Dial reports signed 16-bit deltas inside a wide logical range
-             * (-32767..32767). Without Resolution Multiplier configured, deltas can be
-             * small; 15 rejects ±1 press jitter while staying responsive to slow turns. */
-            step = 15;
-        } else if (span >= 48) {
-            step = span / 24;
-        }
+        int32_t step = koleos_remote_calc_dial_step(st->dial_cpr, st->dial_step_deg, span);
 
         st->radial_acc += dial;
         if (st->radial_acc >= step) {
