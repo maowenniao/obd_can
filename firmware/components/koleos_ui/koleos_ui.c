@@ -4375,7 +4375,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                         s_dial_focus_idx = (s_dial_focus_idx + dir + n) % n;
                         dial_set_highlight(items[s_dial_focus_idx]);
                         s_dial_expire_ms = now_ui_ms + DIAL_FOCUS_TIMEOUT_MS;
-                        char pbuf[24];
+                        char pbuf[32];
                         snprintf(pbuf, sizeof(pbuf), "SELECT %d/%d", s_dial_focus_idx + 1, n);
                         dial_show_pill(pbuf, now_ui_ms, DIAL_FOCUS_TIMEOUT_MS);
                         koleos_ble_dial_haptic(KOLEOS_HAPTIC_DETENT);
@@ -4415,7 +4415,7 @@ void koleos_ui_tick(const koleos_snapshot_t *snap, const koleos_fsm_t *fsm,
                         s_dial_focus_idx = 0;
                         dial_set_highlight(items[0]);
                         s_dial_expire_ms = now_ui_ms + DIAL_FOCUS_TIMEOUT_MS;
-                        char pbuf[24];
+                        char pbuf[32];
                         snprintf(pbuf, sizeof(pbuf), "SELECT 1/%d", n);
                         dial_show_pill(pbuf, now_ui_ms, DIAL_FOCUS_TIMEOUT_MS);
                         koleos_ble_dial_haptic(KOLEOS_HAPTIC_CLICK);
