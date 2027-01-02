@@ -34,6 +34,8 @@ jobs:
     needs: host-tests
     runs-on: ubuntu-latest
     container: espressif/idf:v6.0.2
+    outputs:
+      fw_ver: ${{ steps.build.outputs.fw_ver }}
     defaults:
       run:
         shell: bash
@@ -45,6 +47,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Build ESP32-S3 firmware
+        id: build
         run: |
           . /opt/esp/idf/export.sh
           python -m pip install --no-cache-dir "idf-component-manager==2.5.3"
@@ -55,6 +58,7 @@ jobs:
             FW_VER="${BASE_VER:-1.1}.${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
           fi
           echo "Building firmware version: ${FW_VER}"
+          echo "fw_ver=${FW_VER}" >> "$GITHUB_OUTPUT"
           export PROJECT_VER="${FW_VER}"
           idf.py -C firmware -DPROJECT_VER="${FW_VER}" set-target esp32s3
           if grep -q '^CONFIG_KOLEOS_DEMO_MODE=y$' firmware/sdkconfig; then
@@ -64,6 +68,8 @@ jobs:
           idf.py -C firmware -DPROJECT_VER="${FW_VER}" build
 
       - name: Package release assets
+        env:
+          FW_VER: ${{ steps.build.outputs.fw_ver }}
         run: |
           . /opt/esp/idf/export.sh
           mkdir -p "$GITHUB_WORKSPACE/release-assets"
@@ -88,6 +94,7 @@ jobs:
           fi
           cp firmware/build/flash_args \
             "$GITHUB_WORKSPACE/release-assets/flash_args"
+          printf '%s\n' "${FW_VER}" > "$GITHUB_WORKSPACE/release-assets/VERSION.txt"
 
           (
             cd "$GITHUB_WORKSPACE/release-assets"
@@ -97,6 +104,7 @@ jobs:
               bootloader.bin
               partition-table.bin
               flash_args
+              VERSION.txt
             )
             if [ -f ota_data_initial.bin ]; then
               files+=(ota_data_initial.bin)
@@ -105,6 +113,8 @@ jobs:
           )
 
           ls -l "$GITHUB_WORKSPACE/release-assets"
+          echo "----- VERSION.txt -----"
+          cat "$GITHUB_WORKSPACE/release-assets/VERSION.txt"
           echo "----- flash_args -----"
           cat "$GITHUB_WORKSPACE/release-assets/flash_args"
           echo "----- SHA256SUMS.txt -----"
@@ -122,6 +132,8 @@ jobs:
     needs: build-firmware
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -138,46 +150,78 @@ jobs:
           git tag -f firmware-latest "$GITHUB_SHA"
           git push --force origin "refs/tags/firmware-latest"
 
-      - name: Publish versioned GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          make_latest: true
-          files: release-assets/*
-          body: |
-            ESP32-S3 firmware for the Koleos II OBD gauge, built with ESP-IDF 6.0.2.
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FW_VER_OUT: ${{ needs.build-firmware.outputs.fw_ver }}
+        run: |
+          set -euo pipefail
 
-            ## Which file to use
+          FW_VER="${FW_VER_OUT}"
+          if [[ -z "${FW_VER}" && -f release-assets/VERSION.txt ]]; then
+            FW_VER="$(tr -d '[:space:]' < release-assets/VERSION.txt)"
+          fi
+          if [[ -z "${FW_VER}" ]]; then
+            FW_VER="$(tr -d '[:space:]' < firmware/version.txt)"
+          fi
 
-            - `koleos_obd_gauge.bin` — application image for P5 OTA. Upload it from `http://192.168.4.1/` (AP OTA) or use URL OTA.
-            - `koleos_obd_gauge_merged.bin` — single full-flash image starting at `0x0` for USB flashing of a blank or recovered board:
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            TITLE="${GITHUB_REF_NAME}"
+            HEADER="ESP32-S3 firmware **v${FW_VER}** for the Koleos II OBD gauge (\`${GITHUB_SHA}\`), built with ESP-IDF 6.0.2."
+          else
+            TAG="firmware-latest"
+            TITLE="Latest Main Firmware (v${FW_VER})"
+            HEADER="Rolling ESP32-S3 firmware **v${FW_VER}** from \`${GITHUB_SHA}\`, built with ESP-IDF 6.0.2."
+          fi
 
-            ```bash
-            esptool.py --chip esp32s3 write_flash 0x0 koleos_obd_gauge_merged.bin
-            ```
+          NOTES_FILE="$(mktemp)"
+          cat > "${NOTES_FILE}" <<EOF
+          ${HEADER}
 
-            Individual images (`bootloader.bin`, `partition-table.bin`, `ota_data_initial.bin`) and `flash_args` are included for manual `esptool.py` flashes. Verify downloads with `SHA256SUMS.txt`.
+          - **Version:** \`v${FW_VER}\`
+          - **Commit:** \`${GITHUB_SHA}\`
 
-      - name: Publish rolling Latest Main Firmware release
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: firmware-latest
-          name: Latest Main Firmware
-          make_latest: true
-          files: release-assets/*
-          body: |
-            Rolling ESP32-S3 firmware from `${{ github.sha }}`, built with ESP-IDF 6.0.2.
+          ## Which file to use
 
-            ## Which file to use
+          - \`koleos_obd_gauge.bin\` — application image for P5 OTA. Upload it from \`http://192.168.4.1/\` (AP OTA) or use URL OTA.
+          - \`koleos_obd_gauge_merged.bin\` — single full-flash image starting at \`0x0\` for USB flashing of a blank or recovered board:
 
-            - `koleos_obd_gauge.bin` — application image for P5 OTA. Upload it from `http://192.168.4.1/` (AP OTA) or use URL OTA.
-            - `koleos_obd_gauge_merged.bin` — single full-flash image starting at `0x0` for USB flashing of a blank or recovered board:
+          \`\`\`bash
+          esptool.py --chip esp32s3 write_flash 0x0 koleos_obd_gauge_merged.bin
+          \`\`\`
 
-            ```bash
-            esptool.py --chip esp32s3 write_flash 0x0 koleos_obd_gauge_merged.bin
-            ```
+          Individual images (\`bootloader.bin\`, \`partition-table.bin\`, \`ota_data_initial.bin\`), \`VERSION.txt\`, and \`flash_args\` are included for manual \`esptool.py\` flashes. Verify downloads with \`SHA256SUMS.txt\`.
+          EOF
 
-            Individual images (`bootloader.bin`, `partition-table.bin`, `ota_data_initial.bin`) and `flash_args` are included for manual `esptool.py` flashes. Verify downloads with `SHA256SUMS.txt`.
+          shopt -s nullglob
+          files=(release-assets/*)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "ERROR: release-assets/ is empty"
+            exit 1
+          fi
+          ls -l release-assets/
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "${TITLE}" --notes-file "${NOTES_FILE}" --latest
+          else
+            gh release create "${TAG}" --title "${TITLE}" --notes-file "${NOTES_FILE}" --latest
+          fi
+
+          for f in "${files[@]}"; do
+            ok=0
+            for attempt in 1 2 3; do
+              echo "Uploading $(basename "${f}") (attempt ${attempt}/3)..."
+              if gh release upload "${TAG}" "${f}" --clobber; then
+                ok=1
+                break
+              fi
+              echo "WARN: upload failed for $(basename "${f}"), retrying..."
+              sleep $((attempt * 5))
+            done
+            if [[ "${ok}" -ne 1 ]]; then
+              echo "ERROR: failed to upload ${f} after 3 attempts"
+              exit 1
+            fi
+          done
+          echo "Published ${TAG} with version v${FW_VER} (${#files[@]} assets)."
