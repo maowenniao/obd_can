@@ -104,6 +104,8 @@ void koleos_ble_get_log(char *out, size_t out_cap)
     }
 }
 
+static _Atomic uint8_t s_dial_dbg_left;
+
 void koleos_ble_clear_log(void)
 {
     if (s_log_mux == NULL || xSemaphoreTake(s_log_mux, pdMS_TO_TICKS(50)) != pdTRUE) {
@@ -112,6 +114,7 @@ void koleos_ble_clear_log(void)
     s_ble_log_head = 0u;
     s_ble_log_len = 0u;
     xSemaphoreGive(s_log_mux);
+    atomic_store(&s_dial_dbg_left, 12u);
 }
 
 static SemaphoreHandle_t s_mux;
@@ -1194,6 +1197,7 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                 xSemaphoreGive(s_mux);
             }
             s_raw_log_left = 10u;
+            atomic_store(&s_dial_dbg_left, 16u);
             BLE_LOGI("HID connected (h=%u), sec+disc",
                      (unsigned)event->connect.conn_handle);
             (void)ble_gap_security_initiate(event->connect.conn_handle);
@@ -1252,6 +1256,13 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                 koleos_remote_action_t ract;
                 bool got_act = false;
                 bool log_raw = false;
+                bool log_dial = false;
+                int32_t dbg_acc = 0;
+                uint8_t dbg_hd = 0u;
+                uint16_t dbg_doff = 0u;
+                uint8_t dbg_dbits = 0u;
+                int32_t dbg_dmin = 0;
+                int32_t dbg_dmax = 0;
                 uint32_t t = now_ms_u32();
                 if (s_mux != NULL && xSemaphoreTake(s_mux, pdMS_TO_TICKS(20)) == pdTRUE) {
                     if (koleos_remote_on_hid_report(&s_rem, &s_hid_map, report_id, buf, len, t, &ract)) {
@@ -1260,6 +1271,23 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                     } else if (s_raw_log_left > 0u) {
                         s_raw_log_left--;
                         log_raw = true;
+                    } else if (len >= 3u && (buf[1] != 0u || buf[2] != 0u)) {
+                        uint8_t left = atomic_load(&s_dial_dbg_left);
+                        if (left > 0u) {
+                            atomic_store(&s_dial_dbg_left, (uint8_t)(left - 1u));
+                            log_dial = true;
+                            dbg_acc = s_rem.radial_acc;
+                            for (uint8_t mi = 0u; mi < s_hid_map.count; ++mi) {
+                                if (s_hid_map.entries[mi].report_id == report_id) {
+                                    dbg_hd = s_hid_map.entries[mi].radial_has_dial ? 1u : 0u;
+                                    dbg_doff = s_hid_map.entries[mi].radial_dial_bit_off;
+                                    dbg_dbits = s_hid_map.entries[mi].radial_dial_bits;
+                                    dbg_dmin = s_hid_map.entries[mi].radial_dial_min;
+                                    dbg_dmax = s_hid_map.entries[mi].radial_dial_max;
+                                    break;
+                                }
+                            }
+                        }
                     }
                     xSemaphoreGive(s_mux);
                 }
@@ -1276,6 +1304,13 @@ static int central_gap_event_cb(struct ble_gap_event *event, void *arg)
                     fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
                     BLE_LOGI("RAW rid=%u len=%u [%s]",
                              (unsigned)report_id, (unsigned)len, hbuf);
+                } else if (log_dial) {
+                    char hbuf[32];
+                    fmt_hex_preview(buf, len, hbuf, sizeof(hbuf));
+                    BLE_LOGI("DIAL rid=%u [%s] acc=%ld hd=%u@%u(%ub) [%ld..%ld]",
+                             (unsigned)report_id, hbuf, (long)dbg_acc,
+                             (unsigned)dbg_hd, (unsigned)dbg_doff, (unsigned)dbg_dbits,
+                             (long)dbg_dmin, (long)dbg_dmax);
                 }
             }
         }

@@ -998,19 +998,17 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
                            : 0;
         int32_t step = 1;
         if (span >= 1000) {
-            /* Microsoft Surface Dial reports tenths of a degree (-3600..3600):
-             * 150 units = 15 degrees = 24 crisp detents per revolution. */
-            step = 150;
+            /* Surface Dial reports signed 16-bit deltas inside a wide logical range
+             * (-32767..32767). Without Resolution Multiplier configured, deltas can be
+             * small; 15 rejects ±1 press jitter while staying responsive to slow turns. */
+            step = 15;
         } else if (span >= 48) {
             step = span / 24;
         }
 
         st->radial_acc += dial;
         if (st->radial_acc >= step) {
-            st->radial_acc -= step;
-            if (st->radial_acc > step) {
-                st->radial_acc = step;
-            }
+            st->radial_acc = 0;
             /* Only cancel a pending click once rotation crosses a real detent step,
              * avoiding spurious cancellation from ±1 count press jitter. */
             if (st->radial_btn_down) {
@@ -1024,10 +1022,7 @@ static bool handle_radial(koleos_remote_state_t *st, const koleos_hid_report_ent
                 return true;
             }
         } else if (st->radial_acc <= -step) {
-            st->radial_acc += step;
-            if (st->radial_acc < -step) {
-                st->radial_acc = -step;
-            }
+            st->radial_acc = 0;
             if (st->radial_btn_down) {
                 st->radial_long_fired = true;
             }
@@ -1053,7 +1048,10 @@ static const koleos_hid_report_entry_t *find_map_entry(const koleos_hid_map_t *m
             return &map->entries[i];
         }
     }
-    if (map->count == 1u) {
+    /* Only fall back to the sole entry for report-ID-less devices (rid==0).
+     * Multi-report peripherals like Surface Dial emit unrelated reports (e.g. rid=50)
+     * that must never be decoded as rid=1 radial input. */
+    if (map->count == 1u && (report_id == 0u || map->entries[0].report_id == 0u)) {
         return &map->entries[0];
     }
     return NULL;
